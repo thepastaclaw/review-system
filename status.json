@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-11-29T03:23:00Z",
-  "generated_at": "2026-11-29T03:23:02Z",
+  "data_as_of": "2026-11-29T03:24:07Z",
+  "generated_at": "2026-11-29T03:24:08Z",
   "history": {
     "daily": [
       {
@@ -475,6 +475,46 @@
     },
     "recent_events": [
       {
+        "detail": "636072dc trigger=normal_request priority=0",
+        "kind": "head.queued",
+        "number": 8078,
+        "repo": "dashpay/dash",
+        "run_id": null,
+        "ts": "2026-11-29T03:23:55Z"
+      },
+      {
+        "detail": "867d752d trigger=normal_request priority=0",
+        "kind": "head.queued",
+        "number": 8079,
+        "repo": "dashpay/dash",
+        "run_id": null,
+        "ts": "2026-11-29T03:23:54Z"
+      },
+      {
+        "detail": null,
+        "kind": "phase1.model_selected",
+        "number": 7887,
+        "repo": "dashpay/dash",
+        "run_id": 15985,
+        "ts": "2026-11-29T03:23:24Z"
+      },
+      {
+        "detail": null,
+        "kind": "phase1.model_selected",
+        "number": 8238,
+        "repo": "dashpay/dash",
+        "run_id": 15983,
+        "ts": "2026-11-29T03:23:18Z"
+      },
+      {
+        "detail": null,
+        "kind": "phase1.model_selected",
+        "number": 7593,
+        "repo": "dashpay/dash",
+        "run_id": 15984,
+        "ts": "2026-11-29T03:23:14Z"
+      },
+      {
         "detail": null,
         "kind": "watch.hit",
         "number": null,
@@ -753,46 +793,6 @@
         "repo": "PastaPastaPasta/yappr",
         "run_id": 15982,
         "ts": "2026-11-29T02:58:24Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 8278,
-        "repo": "dashpay/dash",
-        "run_id": null,
-        "ts": "2026-11-29T02:56:51Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 8278,
-        "repo": "dashpay/dash",
-        "run_id": null,
-        "ts": "2026-11-29T02:56:50Z"
-      },
-      {
-        "detail": "ok in 3470s",
-        "kind": "run.done",
-        "number": 1365,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": 15979,
-        "ts": "2026-11-29T02:56:11Z"
-      },
-      {
-        "detail": "068db63f trigger=new_push priority=0",
-        "kind": "head.queued",
-        "number": 8278,
-        "repo": "dashpay/dash",
-        "run_id": null,
-        "ts": "2026-11-29T02:54:40Z"
-      },
-      {
-        "detail": "head 19951 superseded by 068db63f",
-        "kind": "head.superseded",
-        "number": 8278,
-        "repo": "dashpay/dash",
-        "run_id": null,
-        "ts": "2026-11-29T02:54:40Z"
       }
     ],
     "tokens_by_effort": [
@@ -1412,35 +1412,35 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-11-29T09:22:51Z",
-        "deadline_in_seconds": 21591,
+        "deadline_in_seconds": 21524,
         "degraded": false,
-        "elapsed_seconds": 9,
+        "elapsed_seconds": 76,
         "findings": null,
-        "heartbeat_age_seconds": 9,
-        "heartbeat_at": "2026-11-29T03:22:51Z",
+        "heartbeat_age_seconds": 1,
+        "heartbeat_at": "2026-11-29T03:24:06Z",
         "id": 15983,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "xhigh",
             "line_position": null,
-            "model": "gpt-6.2-sol",
-            "phase": "prep",
-            "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 3,
+            "model": "muse-spark-1.3-contributor",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 49,
             "state": "running"
           }
         ],
         "number": 8238,
         "overdue": false,
-        "phase": "triage",
+        "phase": "phase1",
         "pr_url": "https://github.com/dashpay/dash/pull/8238",
         "priority": true,
-        "progress": 0.012,
+        "progress": 0.059,
         "queue": "live",
         "queued_at": "2026-11-29T03:16:04Z",
-        "remaining_seconds": 748,
+        "remaining_seconds": 1213,
         "repo": "dashpay/dash",
         "sha": "859eb4e54843738806c8826c987c6e9d55a01428",
         "started_at": "2026-11-29T03:22:51Z",
@@ -1454,27 +1454,57 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": [
+                "dash-core-commit-history"
+              ]
+            },
             "name": "select",
-            "seconds": 3,
+            "seconds": 16,
             "started_at": "2026-11-29T03:22:57Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.2-sol",
+              "reasoning": "This is a large, intricate cross-cutting change to EvoDB, chainstate, quorum, validation, and cache behavior, but it partitions derived caches without changing a critical surface such as consensus rules, cryptography, funds handling, networking deserialization, or storage migrations.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 16,
+            "started_at": "2026-11-29T03:22:57Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 3,
-            "started_at": "2026-11-29T03:22:57Z",
+            "name": "context",
+            "seconds": 5,
+            "started_at": "2026-11-29T03:23:13Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 49,
+            "started_at": "2026-11-29T03:23:18Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "normal",
         "title": "fix: partition Evo-derived caches by chainstate view",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "priority_request",
         "upcoming": [
-          "context",
           "phase2",
           "verify2",
           "publish"
@@ -1485,35 +1515,55 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-11-29T09:22:51Z",
-        "deadline_in_seconds": 21591,
+        "deadline_in_seconds": 21524,
         "degraded": false,
-        "elapsed_seconds": 9,
+        "elapsed_seconds": 76,
         "findings": null,
-        "heartbeat_age_seconds": 9,
-        "heartbeat_at": "2026-11-29T03:22:51Z",
+        "heartbeat_age_seconds": 1,
+        "heartbeat_at": "2026-11-29T03:24:06Z",
         "id": 15984,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "xhigh",
             "line_position": null,
-            "model": "gpt-6.2-sol",
-            "phase": "prep",
+            "model": "muse-spark-1.3-contributor",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 53,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.2-astra",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 2,
+            "role": "dash-core-commit-history",
+            "since_seconds": 53,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.2-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 52,
             "state": "running"
           }
         ],
         "number": 7593,
         "overdue": false,
-        "phase": "triage",
+        "phase": "phase2",
         "pr_url": "https://github.com/dashpay/dash/pull/7593",
         "priority": false,
-        "progress": 0.005,
+        "progress": 0.036,
         "queue": "live",
         "queued_at": "2026-11-29T03:16:04Z",
-        "remaining_seconds": 1824,
+        "remaining_seconds": 2036,
         "repo": "dashpay/dash",
         "sha": "2be7d2870f173096085de513836912b33abddc9c",
         "started_at": "2026-11-29T03:22:51Z",
@@ -1527,29 +1577,75 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": [
+                "dash-core-commit-history"
+              ]
+            },
             "name": "select",
-            "seconds": 3,
+            "seconds": 10,
             "started_at": "2026-11-29T03:22:57Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.2-sol",
+              "reasoning": "This is a large, intricate diff that changes consensus-critical Evo snapshot validation and peer-facing snapshot deserialization, including masternode, quorum, credit-pool, coinbase, and ChainLock state in files such as src/evo/snapshot.cpp, src/evo/snapshot_chain.cpp, and src/node/utxo_snapshot.cpp.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 9,
+            "started_at": "2026-11-29T03:22:58Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 2,
-            "started_at": "2026-11-29T03:22:58Z",
+            "name": "context",
+            "seconds": 7,
+            "started_at": "2026-11-29T03:23:07Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "dash-core-commit-history"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "dash-core-commit-history"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 53,
+            "started_at": "2026-11-29T03:23:14Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 53,
+            "started_at": "2026-11-29T03:23:14Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "feat: v4 evo snapshot with derived quorum dependencies, credit window and base coinbase",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "normal_request",
         "upcoming": [
-          "context",
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1559,35 +1655,55 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-11-29T09:22:51Z",
-        "deadline_in_seconds": 21591,
+        "deadline_in_seconds": 21524,
         "degraded": false,
-        "elapsed_seconds": 9,
+        "elapsed_seconds": 76,
         "findings": null,
-        "heartbeat_age_seconds": 9,
-        "heartbeat_at": "2026-11-29T03:22:51Z",
+        "heartbeat_age_seconds": 1,
+        "heartbeat_at": "2026-11-29T03:24:06Z",
         "id": 15985,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "xhigh",
             "line_position": null,
-            "model": "gpt-6.2-sol",
-            "phase": "prep",
+            "model": "muse-spark-1.3-contributor",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 43,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.2-astra",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 3,
+            "role": "dash-core-commit-history",
+            "since_seconds": 43,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.2-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 42,
             "state": "running"
           }
         ],
         "number": 7887,
         "overdue": false,
-        "phase": "triage",
+        "phase": "phase2",
         "pr_url": "https://github.com/dashpay/dash/pull/7887",
         "priority": false,
-        "progress": 0.005,
+        "progress": 0.036,
         "queue": "live",
         "queued_at": "2026-11-29T03:16:04Z",
-        "remaining_seconds": 1824,
+        "remaining_seconds": 2046,
         "repo": "dashpay/dash",
         "sha": "bc1e57ffd47eb580d776790f6956be334ea879d4",
         "started_at": "2026-11-29T03:22:51Z",
@@ -1601,29 +1717,75 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": [
+                "dash-core-commit-history"
+              ]
+            },
             "name": "select",
-            "seconds": 3,
+            "seconds": 15,
             "started_at": "2026-11-29T03:22:57Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.2-sol",
+              "reasoning": "This is a large, intricate change that modifies critical consensus and chainstate behavior in files such as src/validation.cpp, src/node/chainstate.cpp, and src/evo/evodb.cpp, including Evo state resolution and error handling during block and mempool validation.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 15,
+            "started_at": "2026-11-29T03:22:57Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 3,
-            "started_at": "2026-11-29T03:22:57Z",
+            "name": "context",
+            "seconds": 12,
+            "started_at": "2026-11-29T03:23:12Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "dash-core-commit-history"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "dash-core-commit-history"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 43,
+            "started_at": "2026-11-29T03:23:24Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 43,
+            "started_at": "2026-11-29T03:23:24Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "fix: name non-active Evo views and contain local Evo errors",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "normal_request",
         "upcoming": [
-          "context",
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1676,7 +1838,7 @@
       "closed": 1204,
       "done": 13228,
       "failed": 116,
-      "queued": 8,
+      "queued": 10,
       "running": 3,
       "superseded": 4496
     },
@@ -1703,7 +1865,7 @@
       },
       {
         "pool": "gpt",
-        "running": 3,
+        "running": 4,
         "slots": 8,
         "waiting": 0
       },
@@ -1715,7 +1877,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 3,
         "slots": 20,
         "waiting": 0
       }
@@ -1728,14 +1890,71 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1700,
+        "age_seconds": 173,
+        "attempts": 0,
+        "author": "PastaPastaPasta",
+        "eligible": true,
+        "eligible_at": "2026-11-29T03:23:01Z",
+        "eligible_in_seconds": 0,
+        "number": 7601,
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/dash/pull/7601",
+        "prioritize_url": "https://github.com/dashpay/dash/issues/7601#issuecomment-5681517098",
+        "priority": false,
+        "queued_at": "2026-11-29T03:21:14Z",
+        "reason": "waiting for a review slot",
+        "repo": "dashpay/dash",
+        "sha": "ab9e8ef1797f8234861d2c808271064547a1c314",
+        "title": "feat: emit the v4 evo snapshot section and require a matching evo pin",
+        "trigger": "normal_request"
+      },
+      {
+        "age_seconds": 66,
+        "attempts": 0,
+        "author": "PastaPastaPasta",
+        "eligible": true,
+        "eligible_at": "2026-11-29T03:23:01Z",
+        "eligible_in_seconds": 0,
+        "number": 8079,
+        "position": 2,
+        "pr_url": "https://github.com/dashpay/dash/pull/8079",
+        "prioritize_url": "https://github.com/dashpay/dash/issues/8079#issuecomment-6747285041",
+        "priority": false,
+        "queued_at": "2026-11-29T03:23:01Z",
+        "reason": "waiting for a review slot",
+        "repo": "dashpay/dash",
+        "sha": "867d752da18f0f1fd4220222437181cea3db80f9",
+        "title": "backport: bitcoin#29215, #29370, #29720, #29726, #30053, #29345, #29478, #30267, #29996, #30320, #29519, #30636, #30807, #30962, #30909, #34286, #34728, #34852",
+        "trigger": "normal_request"
+      },
+      {
+        "age_seconds": 66,
+        "attempts": 0,
+        "author": "PastaPastaPasta",
+        "eligible": true,
+        "eligible_at": "2026-11-29T03:23:01Z",
+        "eligible_in_seconds": 0,
+        "number": 8078,
+        "position": 3,
+        "pr_url": "https://github.com/dashpay/dash/pull/8078",
+        "prioritize_url": "https://github.com/dashpay/dash/issues/8078#issuecomment-6747285588",
+        "priority": false,
+        "queued_at": "2026-11-29T03:23:01Z",
+        "reason": "waiting for a review slot",
+        "repo": "dashpay/dash",
+        "sha": "636072dcaa46901bff555662ef2e08a48aeaddd2",
+        "title": "feat: load AssumeUTXO snapshots with loadtxoutset (regtest) and stall on missing Evo state",
+        "trigger": "normal_request"
+      },
+      {
+        "age_seconds": 1767,
         "attempts": 0,
         "author": "DCG-Claude",
         "eligible": false,
         "eligible_at": "2026-11-29T03:24:40Z",
-        "eligible_in_seconds": 100,
+        "eligible_in_seconds": 33,
         "number": 8278,
-        "position": 1,
+        "position": 4,
         "pr_url": "https://github.com/dashpay/dash/pull/8278",
         "prioritize_url": "https://github.com/dashpay/dash/issues/8278#issuecomment-7248739570",
         "priority": false,
@@ -1747,14 +1966,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1411,
+        "age_seconds": 1478,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-11-29T03:29:29Z",
-        "eligible_in_seconds": 389,
+        "eligible_in_seconds": 322,
         "number": 1365,
-        "position": 2,
+        "position": 5,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/1365",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/1365#issuecomment-7248040371",
         "priority": false,
@@ -1766,14 +1985,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1019,
+        "age_seconds": 1086,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-11-29T03:36:01Z",
-        "eligible_in_seconds": 781,
+        "eligible_in_seconds": 714,
         "number": 1372,
-        "position": 3,
+        "position": 6,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/1372",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/1372#issuecomment-7249889231",
         "priority": false,
@@ -1785,14 +2004,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 416,
+        "age_seconds": 483,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-11-29T03:46:04Z",
-        "eligible_in_seconds": 1384,
+        "eligible_in_seconds": 1317,
         "number": 8271,
-        "position": 4,
+        "position": 7,
         "pr_url": "https://github.com/dashpay/dash/pull/8271",
         "prioritize_url": "https://github.com/dashpay/dash/issues/8271#issuecomment-7228778630",
         "priority": false,
@@ -1804,14 +2023,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 416,
+        "age_seconds": 483,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-11-29T03:46:04Z",
-        "eligible_in_seconds": 1384,
+        "eligible_in_seconds": 1317,
         "number": 8270,
-        "position": 5,
+        "position": 8,
         "pr_url": "https://github.com/dashpay/dash/pull/8270",
         "prioritize_url": "https://github.com/dashpay/dash/issues/8270#issuecomment-7228698322",
         "priority": false,
@@ -1823,14 +2042,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 409,
+        "age_seconds": 476,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-11-29T03:46:11Z",
-        "eligible_in_seconds": 1391,
+        "eligible_in_seconds": 1324,
         "number": 1415,
-        "position": 6,
+        "position": 9,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/1415",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/1415#issuecomment-7249989747",
         "priority": false,
@@ -1842,14 +2061,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 106,
+        "age_seconds": 173,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-11-29T03:51:14Z",
-        "eligible_in_seconds": 1694,
+        "eligible_in_seconds": 1627,
         "number": 8272,
-        "position": 7,
+        "position": 10,
         "pr_url": "https://github.com/dashpay/dash/pull/8272",
         "prioritize_url": "https://github.com/dashpay/dash/issues/8272#issuecomment-7228863859",
         "priority": false,
@@ -1858,25 +2077,6 @@
         "repo": "dashpay/dash",
         "sha": "5289428249775efc076b0d0bac3aa50b449fff4e",
         "title": "feat: seed the evo snapshot section safely and rebuild it at completion",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 106,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": false,
-        "eligible_at": "2026-11-29T03:51:14Z",
-        "eligible_in_seconds": 1694,
-        "number": 7601,
-        "position": 8,
-        "pr_url": "https://github.com/dashpay/dash/pull/7601",
-        "prioritize_url": "https://github.com/dashpay/dash/issues/7601#issuecomment-5681517098",
-        "priority": false,
-        "queued_at": "2026-11-29T03:21:14Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/dash",
-        "sha": "ab9e8ef1797f8234861d2c808271064547a1c314",
-        "title": "feat: emit the v4 evo snapshot section and require a matching evo pin",
         "trigger": "new_push"
       }
     ],
@@ -1887,7 +2087,7 @@
       "reviews": 38,
       "tokens": 180611484
     },
-    "ts": "2026-11-29T03:23:00Z",
+    "ts": "2026-11-29T03:24:07Z",
     "typical_minutes_by_tier": {
       "critical": 27.3,
       "low": 18.0,
@@ -1897,8 +2097,8 @@
     },
     "watchdog": {
       "active": 3,
-      "eligible": 0,
-      "idle_minutes": 0.16666666666666666,
+      "eligible": 3,
+      "idle_minutes": 1.2666666666666666,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1906,7 +2106,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-11-29T03:23:00Z",
+    "generated_at": "2026-11-29T03:24:07Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
@@ -2183,8 +2383,8 @@
       "7d": {
         "overall": {
           "mean": 3.68,
-          "median": 2,
-          "n": 557
+          "median": 2.0,
+          "n": 556
         },
         "repos": {
           "PastaPastaPasta/dashwallet-desktop": {
@@ -2193,9 +2393,9 @@
             "n": 214
           },
           "PastaPastaPasta/yappr": {
-            "mean": 5.49,
-            "median": 2,
-            "n": 37
+            "mean": 5.61,
+            "median": 2.0,
+            "n": 36
           },
           "dashpay/base-sdk": {
             "mean": 1.0,
@@ -4770,15 +4970,15 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 347,
+          "approved_n": 346,
           "max": 35,
           "mean": 3.68,
-          "median": 2,
-          "n": 557,
+          "median": 2.0,
+          "n": 556,
           "p90": 8,
-          "share_over_5": 0.172,
+          "share_over_5": 0.173,
           "to_approve_mean": 2.44,
-          "to_approve_median": 2
+          "to_approve_median": 2.0
         },
         "repos": [
           {
@@ -4840,16 +5040,16 @@
           {
             "above_ceiling": true,
             "above_target": true,
-            "approved_n": 36,
+            "approved_n": 35,
             "max": 28,
-            "mean": 5.49,
-            "median": 2,
-            "n": 37,
+            "mean": 5.61,
+            "median": 2.0,
+            "n": 36,
             "p90": 22,
             "repo": "PastaPastaPasta/yappr",
-            "share_over_5": 0.216,
-            "to_approve_mean": 4.31,
-            "to_approve_median": 2.0
+            "share_over_5": 0.222,
+            "to_approve_mean": 4.4,
+            "to_approve_median": 2
           },
           {
             "above_ceiling": false,
