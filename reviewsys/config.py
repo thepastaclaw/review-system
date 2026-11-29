@@ -1486,12 +1486,14 @@ def _context(c: dict[str, Any]) -> ContextConfig:
         sister_owners=_strings(c.get("sister_owners", d.sister_owners)),
         sister_max_repos=max(0, int(c.get("sister_max_repos", d.sister_max_repos))),
         sister_budget_minutes=max(1, int(c.get("sister_budget_minutes", d.sister_budget_minutes))),
-        backport_tracker={
-            str(k): str(v)
-            for k, v in (c.get("backport_tracker", d.backport_tracker) or {}).items()
-            if str(v).strip()
-        },
+        backport_tracker=_backport_tracker(c.get("backport_tracker", d.backport_tracker)),
     )
+
+
+def _backport_tracker(value: Any) -> dict[str, str]:
+    if not isinstance(value, dict):
+        raise ValueError('[context] backport_tracker must be a table: { "owner/repo" = "url" }')
+    return {str(k): str(v).strip() for k, v in value.items() if str(v).strip()}
 
 
 def _ci(c: dict[str, Any]) -> CiConfig:

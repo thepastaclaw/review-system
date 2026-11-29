@@ -2,8 +2,9 @@
 
 import json
 import os
+import time
 
-from reviewsys import prompts, tracker
+from reviewsys import prompts, tracker, worker
 
 # the tracker's own words for dashpay/dash#8260's bitcoin#26008 (data/map.json, 2026-11-29)
 PARTIAL = (
@@ -71,10 +72,20 @@ def test_the_partial_and_dnm_prerequisites_reach_the_evidence():
     assert tracker.evidence(MAP, "fix: no upstream here", "u") is None
 
 
+def test_batch_titles_and_commit_subjects_name_every_upstream_pr():
+    """Opus review: Dash's batch titles name one PR per bitcoin# and the rest bare."""
+    title = "backport: bitcoin#29251, #29254, #29327, partial #29228 (dashpay/dash#8199)"
+    assert tracker.mentioned(title) == [29251, 29254, 29327, 29228]
+    subjects = "Merge bitcoin/bitcoin#26008: wallet: cache IsMine\nfix: #12 is a local issue"
+    assert tracker.mentioned(subjects) == [26008]
+    assert tracker.mentioned("see https://github.com/bitcoin/bitcoin/issues/99") == []
+
+
 def test_the_map_is_cached_and_a_failed_fetch_falls_back(tmp_path):
     src = tmp_path / "map.json"
     src.write_text(json.dumps(MAP))
-    cache = tmp_path / "cache" / "map.json"
+    cache = tracker.cache_path(tmp_path / "cache", src.as_uri())
+    assert cache != tracker.cache_path(tmp_path / "cache", "https://other/map.json")
     assert tracker.load(src.as_uri(), cache)["generated_at"] == MAP["generated_at"]
     assert cache.exists()
     src.unlink()  # the source is gone: a fresh cache answers, then a stale one
@@ -83,12 +94,60 @@ def test_the_map_is_cached_and_a_failed_fetch_falls_back(tmp_path):
     os.utime(cache, (old, old))
     assert tracker.load(src.as_uri(), cache)["nodes"]
     assert tracker.load(src.as_uri(), tmp_path / "none.json") is None
+    # a stale copy that answered for a dead source is good for another hour (no refetch storm)
+    assert time.time() - cache.stat().st_mtime < 60
+
+
+def test_a_bad_payload_never_replaces_the_good_copy(tmp_path):
+    src = tmp_path / "map.json"
+    src.write_text(json.dumps(MAP))
+    cache = tracker.cache_path(tmp_path / "cache", src.as_uri())
+    tracker.load(src.as_uri(), cache)
+    old = cache.stat().st_mtime - 2 * tracker.CACHE_S
+    os.utime(cache, (old, old))
+    src.write_text("[1, 2]")  # valid JSON, not a map
+    assert tracker.load(src.as_uri(), cache)["nodes"]
+    assert json.loads(cache.read_text())["nodes"]
+    assert tracker.load("ftp://x/map.json", tmp_path / "x.json") is None
+
+
+def test_the_thread_lane_judges_a_backport_with_the_tracker(cfg, skills_dir):
+    (skills_dir / "prompts" / "v12" / "thread.md").write_text("{static_review}\n{issues}\n")
+    text = prompts.thread_prompt(
+        cfg,
+        repo="dashpay/dash",
+        number=8260,
+        head_sha="a" * 40,
+        meta={"title": TITLE},
+        issues=[{"finding_hash": "abc"}],
+        linked_commits="",
+        evidence={"backport_tracker": tracker.evidence(MAP, TITLE, "u")},
+        standing_verdict=None,
+        same_sha=False,
+        structured=False,
+    )
+    assert "## Backport tracker" in text and "Dash has only 97a965d98f" in text
+    assert "not a missing hunk and never blocking" in text
+
+
+def test_a_replay_sees_the_tracker_production_saw():
+    from types import SimpleNamespace
+
+    from reviewsys import replay
+
+    assert "backport_tracker" in replay.REPLAYED_EVIDENCE
+    ctx = SimpleNamespace(evidence={}, is_audit=False)
+    ev = tracker.evidence(MAP, TITLE, "u")
+    worker._replayed_context(ctx, {"backport_tracker": ev})
+    assert ctx.evidence["backport_tracker"] == ev
 
 
 def test_the_note_tells_the_reviewer_not_to_ask_for_dnm_or_partial_prerequisites():
     notes = prompts.context_notes({"backport_tracker": {"prs": []}})
     assert "never ask for it, as a prerequisite or otherwise" in notes
-    assert "deliberate partial backport" in notes
+    assert "the rest is not owed by this pull request" in notes
+    assert "only not planned by the tracker" in notes  # skipped is no DNM
+    assert "A hunk whose target code Dash has is still owed" in notes
     assert "not a missing hunk and never blocking" in notes
     assert "git log -S" in notes
     assert prompts.BACKPORT_TRACKER_NOTE not in prompts.context_notes({})

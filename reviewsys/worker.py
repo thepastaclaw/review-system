@@ -22,6 +22,7 @@ import random
 import re
 import shutil
 import sqlite3
+import subprocess
 import threading
 import time
 import uuid
@@ -2066,14 +2067,36 @@ def _backport_tracker(ctx: RunContext) -> None:
     if not url or ctx.meta is None:
         return
     try:
-        data = tracker.load(url, ctx.cfg.work_dir / "backport-tracker" / "map.json")
-        text = f"{ctx.meta.title}\n{ctx.meta.body}"
+        text = f"{ctx.meta.title}\n{ctx.meta.body}\n{_commit_subjects(ctx)}"
+        if not tracker.mentioned(text):
+            return  # no upstream PR named: nothing to look up, no fetch
+        cache = tracker.cache_path(ctx.cfg.work_dir / "backport-tracker", url)
+        data = tracker.load(url, cache)
         ev = tracker.evidence(data, text, url) if data else None
     except Exception as exc:  # evidence only, never the run's problem
         _context_event(ctx, "context.tracker_failed", f"{type(exc).__name__}: {exc}"[:300])
         return
     if ev:
         ctx.evidence["backport_tracker"] = ev
+
+
+def _commit_subjects(ctx: RunContext) -> str:
+    """The subjects of the PR's own commits ("Merge bitcoin/bitcoin#26008: ..."), where a
+    batch backport names every upstream PR it lands; "" when git cannot tell."""
+    if ctx.worktree is None or not ctx.merge_base:
+        return ""
+    try:
+        res = subprocess.run(
+            ["git", "log", "--format=%s", "-n", "200", f"{ctx.merge_base}..{ctx.sha}"],
+            cwd=ctx.worktree,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    return res.stdout if res.returncode == 0 else ""
 
 
 def _replayed_context(ctx: RunContext, recorded: dict[str, Any]) -> None:

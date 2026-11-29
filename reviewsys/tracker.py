@@ -12,14 +12,18 @@ use it). Best effort: no map, or no mention, adds nothing.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
+import os
+import re
+import tempfile
 import time
 import urllib.request
 from pathlib import Path
 from typing import Any
 
-from .late import _UPSTREAM_REF
+from .late import UPSTREAM_REF
 
 log = logging.getLogger(__name__)
 
@@ -31,28 +35,42 @@ MAX_PRS = 12  # upstream PRs a pull request's evidence covers
 MAX_NOTE = 400
 
 
+def cache_path(cache_dir: Path, url: str) -> Path:
+    """One cache file per map URL (two repos' maps never share one)."""
+    return cache_dir / f"{hashlib.sha256(url.encode()).hexdigest()[:16]}.json"
+
+
 def load(url: str, cache: Path, *, now: float | None = None) -> dict[str, Any] | None:
     """The map, from `cache` when it is under an hour old, else fetched (and cached); a stale
-    cache when the fetch fails; None when there is neither."""
+    cache when the fetch fails. A failed fetch also freshens the stale copy's clock, so runs
+    in the next hour do not each wait out a dead source. None when there is neither."""
     now = time.time() if now is None else now
     try:
         if now - cache.stat().st_mtime < CACHE_S:
             return _as_map(json.loads(cache.read_text()))
     except (OSError, ValueError):
         pass
+    if not url.startswith(("https://", "file://")):
+        log.warning("backport tracker %s: only https:// and file:// are read", url)
+        return None
     try:
         with urllib.request.urlopen(url, timeout=FETCH_TIMEOUT_S) as res:
             raw = res.read()
-        data = json.loads(raw)
+        data = _as_map(json.loads(raw))
+        if data is None:
+            raise ValueError("not a JSON object")
         cache.parent.mkdir(parents=True, exist_ok=True)
-        tmp = cache.with_suffix(".tmp")
-        tmp.write_bytes(raw)
-        tmp.replace(cache)
-        return _as_map(data)
+        fd, tmp = tempfile.mkstemp(dir=cache.parent, suffix=".tmp")  # concurrent writers
+        with os.fdopen(fd, "wb") as f:
+            f.write(raw)
+        os.replace(tmp, cache)
+        return data
     except Exception as exc:
         log.warning("backport tracker %s unavailable: %s", url, exc)
     try:
-        return _as_map(json.loads(cache.read_text()))
+        stale = _as_map(json.loads(cache.read_text()))
+        os.utime(cache, (now, now))  # back off for an hour
+        return stale
     except (OSError, ValueError):
         return None
 
@@ -61,14 +79,25 @@ def _as_map(data: Any) -> dict[str, Any] | None:
     return data if isinstance(data, dict) else None
 
 
+_BARE_REF = re.compile(r"(?<![\w/.-])#(\d+)\b")
+
+
 def mentioned(text: str) -> list[int]:
-    """Upstream (bitcoin/bitcoin) PR numbers `text` names, in order, as `bitcoin#N`,
-    `bitcoin/bitcoin#N` or a link."""
+    """Upstream (bitcoin/bitcoin) PR numbers `text` names, in order: `bitcoin#N`,
+    `bitcoin/bitcoin#N`, a pull-request link, and the bare `#N` that follow a bitcoin
+    reference on the same line, as Dash's batch titles have it ("backport: bitcoin#29251,
+    #29254, partial #29228")."""
     seen: dict[int, None] = {}
-    for m in _UPSTREAM_REF.finditer(text):
-        repo = (m.group(1) or m.group(3) or "").lower()
-        if repo in ("bitcoin", UPSTREAM):
-            seen[int(m.group(2) or m.group(4))] = None
+    for line in text.splitlines():
+        first: int | None = None
+        for m in UPSTREAM_REF.finditer(line):
+            repo = (m.group(1) or m.group(3) or "").lower()
+            if repo in ("bitcoin", UPSTREAM) and "/issues/" not in m.group(0):
+                seen[int(m.group(2) or m.group(4))] = None
+                first = m.end() if first is None else first
+        if first is not None:
+            for m in _BARE_REF.finditer(line, first):
+                seen[int(m.group(1))] = None
     return list(seen)
 
 

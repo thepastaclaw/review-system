@@ -163,19 +163,21 @@ def repo_guidance(worktree: Path | None) -> str:
 BACKPORT_TRACKER_NOTE = (
     "- `backport_tracker` in the evidence below is the Dash backport tracker's view of the "
     "upstream PRs this pull request names: each one's `status` and, under `prerequisites`, the "
-    "earlier upstream PRs it builds on, with what Dash has of them (`note`). `dnm: true` (or "
-    "`status: skipped`) is an upstream PR the maintainers decided not to take (DNM, Did Not "
-    "Merge): never ask for it, as a prerequisite or otherwise. A prerequisite's `note` saying "
-    "Dash has only some of its commits is a deliberate partial backport, whatever its "
-    "`status`: the rest is not owed by this pull request.\n"
-    "- A hunk of the upstream change that only edits code an earlier upstream PR introduced, "
-    "one Dash did not take or took only in part, has nothing to apply to: leaving it out is "
-    "correct, so it is not a missing hunk and never blocking. Before calling a line part of "
-    "the upstream change, check which upstream commit added it (`git log -S`, `git blame` on "
-    "the upstream side; a merge's diff against its first parent shows a modified line, not an "
-    "added one). Never ask a backport to bring in another upstream PR, or to complete one, to "
-    "make such a hunk apply: at most a non-blocking note naming the upstream commits Dash "
-    "still lacks, for a later backport.\n"
+    "earlier upstream PRs it builds on, with what Dash has of them (`note`). `dnm: true` is an "
+    "upstream PR the maintainers decided not to take (DNM, Did Not Merge): never ask for it, as "
+    "a prerequisite or otherwise. `status: skipped` without it is only not planned by the "
+    "tracker (see `reason`), no decision against it. A prerequisite's `note` saying Dash has "
+    "only some of its commits means the rest is not owed by this pull request, whatever its "
+    "`status`.\n"
+    "- A hunk of the upstream change whose target code is absent from this Dash tree, because "
+    "an upstream PR (or the part of one) that Dash did not take introduced it, has nothing to "
+    "apply to: leaving it out is correct, so it is not a missing hunk and never blocking. A "
+    "hunk whose target code Dash has is still owed, whatever the tracker says about a "
+    "prerequisite. Before calling a line part of the upstream change, check which upstream "
+    "commit added it (`git log -S`, `git blame` on the upstream side; a merge's diff against "
+    "its first parent shows a modified line, not an added one). Never ask a backport to bring "
+    "in another upstream PR, or to complete one, to make such a hunk apply: at most a "
+    "non-blocking note naming the upstream commits Dash still lacks, for a later backport.\n"
 )
 
 
@@ -1516,6 +1518,13 @@ def thread_prompt(
         },
     )
     hashes = [str(i["finding_hash"]) for i in issues]
+    if evidence.get("backport_tracker"):  # the issues of a backport are judged with it too
+        rendered += (
+            "\n\n## Backport tracker\n\n"
+            + BACKPORT_TRACKER_NOTE
+            + "\n"
+            + _json_block(evidence["backport_tracker"], limit=30000)
+        )
     return rendered + _thread_output(hashes) + output_contract(structured)
 
 
