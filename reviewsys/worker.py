@@ -56,6 +56,7 @@ from .contract import (
     Finding,
     ReviewerOutput,
     VerifierOutput,
+    capped_severity,
     finding_dedupe_key,
     normalize_finding_text,
     parse_json_object,
@@ -1433,7 +1434,8 @@ def step_context(ctx: RunContext) -> None:
                 file=r["file"] or "",
                 title=r["title"],
                 body=r["body"] or "",
-                severity=r["severity"] or "nitpick",
+                # posted before test-coverage stopped blocking: it no longer holds the verdict
+                severity=capped_severity(r["category"] or "general", r["severity"] or "nitpick"),
                 category=r["category"] or "general",
                 line_start=r["line_start"],
                 line_end=r["line_end"],

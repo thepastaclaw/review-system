@@ -33,6 +33,13 @@ CATEGORIES = (
     "general",
     "backport-prereq",
 )
+# a missing or weaker test never blocks on its own (dashpay/dash#8269: a blocker asked for a
+# test that accepts a malformed block under assumevalid to prove a performance commit skips
+# the signature check); a defect in the untested code is reported as that defect instead.
+# Spellings a model writes for the category; the stored category (part of the hash) is kept.
+NEVER_BLOCKING_CATEGORIES = frozenset(
+    {"test-coverage", "test_coverage", "test coverage", "tests", "test", "testing", "coverage"}
+)
 # DISPUTED only restates a settled dispute (`converse.DISPUTED`); the orchestrator decides one
 REVALIDATION_STATUSES = (
     "STILL_VALID",
@@ -561,6 +568,22 @@ def parse_reviewer_output(
     )
 
 
+def capped_severity(category: str, severity: str) -> str:
+    """`severity`, with a blocking finding of a NEVER_BLOCKING_CATEGORIES category lowered to
+    a suggestion."""
+    if severity == "blocking" and category.strip().lower() in NEVER_BLOCKING_CATEGORIES:
+        return "suggestion"
+    return severity
+
+
+def _cap_never_blocking(findings: list[Finding], notes: list[str]) -> None:
+    for f in findings:
+        sev = capped_severity(f.category, f.severity)
+        if sev != f.severity:
+            notes.append(f"{f.category} finding {f.title!r} {f.severity} -> {sev}")
+            f.severity = sev
+
+
 def parse_verifier_output(
     raw: dict[str, Any],
     *,
@@ -594,6 +617,7 @@ def parse_verifier_output(
     if not isinstance(findings_raw, list):
         raise ReviewError(FailKind.CONTRACT, "verifier: findings must be a list")
     findings = [Finding.from_dict(f) for f in findings_raw]
+    _cap_never_blocking(findings, notes)
     # only the settled identities (and DISPUTED, a settled status only) are checked: the
     # verifier's reconciliation stays unvalidated otherwise (`worker._reconciliation` fills
     # in what it leaves out)

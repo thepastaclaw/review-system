@@ -36,7 +36,13 @@ from tests.test_worker_e2e import (  # fake_git: autouse, fakes the mirror and w
 
 C, D, E = "c" * 40, "d" * 40, "e" * 40
 B = {**_blocking("Race between the refresh and the wallet lock"), "category": "bug"}
-S = {**_sugg("Cover the refresh race in a test"), "line_start": 20, "line_end": 20}
+# not test-coverage, which the verifier parser never lets block
+S = {
+    **_sugg("Retry the refresh after a lost race"),
+    "category": "logic",
+    "line_start": 20,
+    "line_end": 20,
+}
 STILL = "The refresh still races the lock."
 
 

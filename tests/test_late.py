@@ -258,7 +258,8 @@ NIT = {**_sugg("Rename the local"), "severity": "nitpick", "line_start": 10, "li
 LATE_SUGG = {**_sugg("Document the invariant"), "line_start": 13, "line_end": 13}
 REAL = {**_blocking("Overflow on the fee sum"), "category": "bug"}
 FALSE = {**_blocking("Lock order may deadlock"), "line_start": 14, "line_end": 14}
-FRESH_SUGG = _sugg("Cover the new branch")  # on code this push changed
+# on code this push changed; not test-coverage, which the verifier parser never lets block
+FRESH_SUGG = {**_sugg("Handle the empty list on the new branch"), "category": "logic"}
 FALSE2 = {**FALSE, "title": "Lock order may deadlock (2)"}
 PANIC = {
     **_blocking("Unchecked index into the peers list"),
