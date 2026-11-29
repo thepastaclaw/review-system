@@ -138,20 +138,25 @@ def evidence(data: dict[str, Any], text: str, source: str) -> dict[str, Any] | N
     prs = []
     for n in refs:
         entry = {"pr": f"bitcoin#{n}", **_status(nodes.get(n))}
-        prereqs: list[dict[str, Any]] = []
+        prereqs: dict[int, dict[str, Any]] = {}
         for e in edges.get(n, ()):
             to = e.get("to")
-            if not isinstance(to, int) or any(p["pr"] == f"bitcoin#{to}" for p in prereqs):
+            if not isinstance(to, int):
                 continue
-            prereqs.append(
-                {
-                    "pr": f"bitcoin#{to}",
-                    "kind": e.get("kind"),
-                    "note": str(e.get("evidence") or "")[:MAX_NOTE],
-                    **_status(nodes.get(to)),
-                }
-            )
+            note = str(e.get("evidence") or "")
+            if to in prereqs:  # every edge's note: the one saying what Dash lacks may come last
+                p = prereqs[to]
+                if note and note not in p["note"]:
+                    p["note"] = f"{p['note']}; {note}"[: 2 * MAX_NOTE]
+                    p["kind"] = f"{p['kind']},{e.get('kind')}"
+                continue
+            prereqs[to] = {
+                "pr": f"bitcoin#{to}",
+                "kind": e.get("kind"),
+                "note": note[:MAX_NOTE],
+                **_status(nodes.get(to)),
+            }
         if prereqs:
-            entry["prerequisites"] = prereqs
+            entry["prerequisites"] = list(prereqs.values())
         prs.append(entry)
     return {"source": source, "generated_at": data.get("generated_at"), "prs": prs}

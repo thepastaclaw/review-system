@@ -65,6 +65,7 @@ def test_the_partial_and_dnm_prerequisites_reach_the_evidence():
     assert pr26008["status"] == "done" and pr26008["dash_pr"] == "dashpay/dash#8260"
     [p27920, p25970] = pr26008["prerequisites"]  # one entry per upstream PR
     assert p27920["pr"] == "bitcoin#27920" and "Dash has only 97a965d98f" in p27920["note"]
+    assert "touches walletdb.cpp" in p27920["note"]  # every edge's note is kept
     assert "dnm" not in p27920
     assert p25970["dnm"] is True and p25970["status"] == "skipped"
     assert pr29471["prerequisites"][0]["status"] == "not in the tracker"
@@ -131,7 +132,7 @@ def test_the_thread_lane_judges_a_backport_with_the_tracker(cfg, skills_dir):
         structured=False,
     )
     assert "## Backport tracker" in text and "Dash has only 97a965d98f" in text
-    assert "not a missing hunk and never blocking" in text
+    assert "not a missing hunk, never blocking" in text
 
 
 def test_a_replay_sees_the_tracker_production_saw():
@@ -151,9 +152,12 @@ def test_the_note_tells_the_reviewer_not_to_ask_for_dnm_or_partial_prerequisites
     assert "never ask for it, as a prerequisite or otherwise" in notes
     assert "the rest is not owed by this pull request" in notes
     assert "only not planned by the tracker" in notes  # skipped is no DNM
-    assert "A hunk whose edited line is in Dash is still owed" in notes
-    assert "whatever its own description or commit messages say it restores" in notes
-    assert "not a missing hunk and never blocking" in notes
+    assert "the PR's base plus the pull request's own earlier commits" in notes
+    assert "names that upstream PR among the ones it lands owes it" in notes
+    assert "or one that only adds lines, is still owed" in notes
+    assert "that the claim is inaccurate" in notes
+    assert "1d207e3931" not in notes  # no #8260 anchor in the general rule
+    assert "not a missing hunk, never blocking" in notes
     assert "git log -S" in notes
     assert prompts.BACKPORT_TRACKER_NOTE not in prompts.context_notes({})
 
@@ -183,3 +187,10 @@ def test_the_confirmation_lane_judges_a_backport_blocker_with_the_tracker(cfg):
         coverage_from="b" * 40,
         reported=[{"id": "c1", "title": "x"}],
     )
+
+
+def test_the_remaining_commits_note_survives_when_its_edge_comes_last():
+    edges = list(reversed(MAP["edges"]))  # the `file` edge before the `adapt` one
+    ev = tracker.evidence({**MAP, "edges": edges}, TITLE, "u")
+    note = ev["prs"][0]["prerequisites"][-1]["note"]
+    assert "Dash has only 97a965d98f" in note
