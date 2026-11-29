@@ -151,7 +151,35 @@ def test_the_note_tells_the_reviewer_not_to_ask_for_dnm_or_partial_prerequisites
     assert "never ask for it, as a prerequisite or otherwise" in notes
     assert "the rest is not owed by this pull request" in notes
     assert "only not planned by the tracker" in notes  # skipped is no DNM
-    assert "A hunk whose target code Dash has is still owed" in notes
+    assert "A hunk whose edited line is in Dash is still owed" in notes
+    assert "whatever its own description or commit messages say it restores" in notes
     assert "not a missing hunk and never blocking" in notes
     assert "git log -S" in notes
     assert prompts.BACKPORT_TRACKER_NOTE not in prompts.context_notes({})
+
+
+def test_the_confirmation_lane_judges_a_backport_blocker_with_the_tracker(cfg):
+    """dashpay/dash#8260 replay (2026-11-29): the late-blocker confirmation lane, which had no
+    tracker, confirmed the #27920 check as a missing #26008 hunk."""
+    ev = tracker.evidence(MAP, TITLE, "u")
+    text = prompts.confirmation_prompt(
+        cfg,
+        repo="dashpay/dash",
+        number=8260,
+        head_sha="a" * 40,
+        meta={"title": TITLE, "body": ""},
+        coverage_from="b" * 40,
+        reported=[{"id": "c1", "title": "x"}],
+        tracker=ev,
+    )
+    assert "## Backport tracker" in text and "Dash has only 97a965d98f" in text
+    assert "never blocking" in text
+    assert "## Backport tracker" not in prompts.confirmation_prompt(
+        cfg,
+        repo="dashpay/dash",
+        number=8260,
+        head_sha="a" * 40,
+        meta={"title": TITLE, "body": ""},
+        coverage_from="b" * 40,
+        reported=[{"id": "c1", "title": "x"}],
+    )

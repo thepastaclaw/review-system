@@ -169,15 +169,18 @@ BACKPORT_TRACKER_NOTE = (
     "tracker (see `reason`), no decision against it. A prerequisite's `note` saying Dash has "
     "only some of its commits means the rest is not owed by this pull request, whatever its "
     "`status`.\n"
-    "- A hunk of the upstream change whose target code is absent from this Dash tree, because "
-    "an upstream PR (or the part of one) that Dash did not take introduced it, has nothing to "
-    "apply to: leaving it out is correct, so it is not a missing hunk and never blocking. A "
-    "hunk whose target code Dash has is still owed, whatever the tracker says about a "
-    "prerequisite. Before calling a line part of the upstream change, check which upstream "
-    "commit added it (`git log -S`, `git blame` on the upstream side; a merge's diff against "
-    "its first parent shows a modified line, not an added one). Never ask a backport to bring "
-    "in another upstream PR, or to complete one, to make such a hunk apply: at most a "
-    "non-blocking note naming the upstream commits Dash still lacks, for a later backport.\n"
+    "- A hunk of the upstream change that edits a line an earlier upstream commit added is "
+    "this change's only when that line is in this Dash tree at the PR's base. Before calling "
+    "a line part of the upstream change, check which upstream commit added it (`git log -S`, "
+    "`git blame` on the upstream side; a merge's diff against its first parent shows a modified "
+    "line, not an added one). When a prerequisite's `note` lists that commit among the ones "
+    'Dash lacks ("remaining commits 1d207e3931 ..."), the line, and the check, call or error '
+    "path it carries, is that commit's content: bringing it in would backport that commit, "
+    "which this pull request does not owe, whatever its own description or commit messages "
+    "say it restores. Leaving such a hunk out is correct: it is not a missing hunk and never "
+    "blocking. At most, a non-blocking note naming the upstream commits Dash still lacks, for "
+    "a later backport. A hunk whose edited line is in Dash is still owed, whatever the "
+    "tracker says about a prerequisite.\n"
 )
 
 
@@ -1089,6 +1092,7 @@ def confirmation_prompt(
     reported: list[dict[str, Any]],
     guidance: str = "",
     settled: list[dict[str, Any]] | None = None,
+    tracker: dict[str, Any] | None = None,
     since_sha: str | None = None,
     rewrite: Rewrite | None = None,
 ) -> str:
@@ -1213,7 +1217,16 @@ def confirmation_prompt(
         "## Pull request\n\n"
         f"Title: {title}\n\n{body}\n\n"
         f"{settled_block}"
-        "## Reported findings\n\n"
+        + (
+            "## Backport tracker\n\n"
+            + BACKPORT_TRACKER_NOTE
+            + "\n"
+            + _json_block(tracker, limit=30000)
+            + "\n\n"
+            if tracker
+            else ""
+        )
+        + "## Reported findings\n\n"
         f"{CONFIRM_FENCE}\n{json.dumps(reported, indent=1)}\n```\n\n"
         "## Output\n\n"
         'One JSON object: `{"decisions": [{"id": "c1", "verdict": "blocking", "failure": '
