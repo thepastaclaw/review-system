@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-11-29T04:49:01Z",
-  "generated_at": "2026-11-29T04:49:02Z",
+  "data_as_of": "2026-11-29T04:50:07Z",
+  "generated_at": "2026-11-29T04:50:08Z",
   "history": {
     "daily": [
       {
@@ -448,7 +448,7 @@
           },
           "wait": {
             "median_seconds": 1818,
-            "n": 1910,
+            "n": 1911,
             "p90_seconds": 1930
           }
         },
@@ -474,6 +474,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 1 sha=211137ca",
+        "kind": "run.spawned",
+        "number": 1454,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "run_id": 16002,
+        "ts": "2026-11-29T04:49:52Z"
+      },
+      {
+        "detail": null,
+        "kind": "ci.watch_green",
+        "number": 7887,
+        "repo": "dashpay/dash",
+        "run_id": 15985,
+        "ts": "2026-11-29T04:49:16Z"
+      },
       {
         "detail": null,
         "kind": "run.cancelled",
@@ -777,22 +793,6 @@
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "run_id": 15999,
         "ts": "2026-11-29T04:07:27Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 8273,
-        "repo": "dashpay/dash",
-        "run_id": null,
-        "ts": "2026-11-29T04:01:19Z"
-      },
-      {
-        "detail": null,
-        "kind": "label.synced",
-        "number": 8273,
-        "repo": "dashpay/dash",
-        "run_id": null,
-        "ts": "2026-11-29T04:01:18Z"
       }
     ],
     "tokens_by_effort": [
@@ -1400,14 +1400,90 @@
       "findings_posted": 17967,
       "reviews": 13459,
       "reviews_imported": 2245,
-      "runs": 16001,
+      "runs": 16002,
       "tokens_in": 157255125399,
       "tokens_out": 1771565987,
       "tokens_total": 159026691386
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-11-29T10:49:52Z",
+        "deadline_in_seconds": 21585,
+        "degraded": false,
+        "elapsed_seconds": 15,
+        "findings": null,
+        "heartbeat_age_seconds": 0,
+        "heartbeat_at": "2026-11-29T04:50:07Z",
+        "id": 16002,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 1454,
+        "overdue": false,
+        "phase": "context",
+        "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/1454",
+        "priority": false,
+        "progress": 0.037,
+        "queue": "live",
+        "queued_at": "2026-11-29T04:19:44Z",
+        "remaining_seconds": 385,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "sha": "211137ca03f5bc8f2435d11d7ece64650a218ac8",
+        "started_at": "2026-11-29T04:49:52Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 5,
+            "started_at": "2026-11-29T04:49:52Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": []
+            },
+            "name": "select",
+            "seconds": 10,
+            "started_at": "2026-11-29T04:49:57Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.2-sol",
+              "reasoning": "This is a contained copy-only capitalization fix with matching test updates and no behavior or critical-surface changes.",
+              "tier": "trivial"
+            },
+            "name": "triage",
+            "seconds": 9,
+            "started_at": "2026-11-29T04:49:58Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 0,
+            "started_at": "2026-11-29T04:50:07Z",
+            "status": "running"
+          }
+        ],
+        "tier": "trivial",
+        "title": "fix(desktop): keep Platform capitalized in the network-switch refusal",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_pr",
+        "upcoming": [
+          "phase1",
+          "verify1",
+          "gate",
+          "publish"
+        ],
+        "wait_seconds": 1808
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1423,7 +1499,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 8,
       "priority_overflow": 2,
@@ -1434,16 +1510,16 @@
     },
     "ci_watches": {
       "queued": 0,
-      "watching": 10
+      "watching": 9
     },
     "degraded": {
       "active": false,
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-11-29T04:45:37Z",
+        "at": "2026-11-29T04:49:32Z",
         "quota_exhausted": false,
-        "reason": "gpt-6.2-sol answered"
+        "reason": "gpt-6.2-sol: probe failed (timed out); not treated as exhausted"
       },
       "mode": "pause",
       "sentinel": "gpt-6.2-sol",
@@ -1454,7 +1530,8 @@
       "closed": 1204,
       "done": 13243,
       "failed": 116,
-      "queued": 4,
+      "queued": 3,
+      "running": 1,
       "superseded": 4498
     },
     "ingest_error_streak": 0,
@@ -1498,40 +1575,21 @@
       }
     ],
     "last_run_done_at": "2026-11-29T04:25:26Z",
-    "last_run_started_at": "2026-11-29T04:25:12Z",
+    "last_run_started_at": "2026-11-29T04:49:52Z",
     "median_run_minutes": 26.4,
     "notify_last_at": "2026-11-29T04:48:55Z",
-    "oldest_queued_at": "2026-11-29T04:19:44Z",
+    "oldest_queued_at": "2026-11-29T04:33:32Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1757,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": false,
-        "eligible_at": "2026-11-29T04:49:44Z",
-        "eligible_in_seconds": 43,
-        "number": 1454,
-        "position": 1,
-        "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/1454",
-        "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/1454#issuecomment-7250627352",
-        "priority": false,
-        "queued_at": "2026-11-29T04:19:44Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "sha": "211137ca03f5bc8f2435d11d7ece64650a218ac8",
-        "title": "fix(desktop): keep Platform capitalized in the network-switch refusal",
-        "trigger": "new_pr"
-      },
-      {
-        "age_seconds": 929,
+        "age_seconds": 995,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-11-29T05:03:32Z",
-        "eligible_in_seconds": 871,
+        "eligible_in_seconds": 805,
         "number": 1457,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/1457",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/1457#issuecomment-7250771842",
         "priority": false,
@@ -1543,14 +1601,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 536,
+        "age_seconds": 602,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-11-29T05:10:05Z",
-        "eligible_in_seconds": 1264,
+        "eligible_in_seconds": 1198,
         "number": 1458,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/1458",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/1458#issuecomment-7250822937",
         "priority": false,
@@ -1562,14 +1620,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 536,
+        "age_seconds": 602,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-11-29T05:10:05Z",
-        "eligible_in_seconds": 1264,
+        "eligible_in_seconds": 1198,
         "number": 1095,
-        "position": 4,
+        "position": 3,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/1095",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/1095#issuecomment-7228023707",
         "priority": false,
@@ -1588,7 +1646,7 @@
       "reviews": 56,
       "tokens": 239727677
     },
-    "ts": "2026-11-29T04:49:01Z",
+    "ts": "2026-11-29T04:50:07Z",
     "typical_minutes_by_tier": {
       "critical": 27.3,
       "low": 18.0,
@@ -1597,9 +1655,9 @@
       "unknown": 0.8
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 23.816666666666666,
+      "idle_minutes": 0.26666666666666666,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1607,7 +1665,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-11-29T04:49:01Z",
+    "generated_at": "2026-11-29T04:50:07Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
