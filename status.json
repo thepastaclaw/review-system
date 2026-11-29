@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-11-29T02:41:04Z",
-  "generated_at": "2026-11-29T02:41:05Z",
+  "data_as_of": "2026-11-29T02:42:03Z",
+  "generated_at": "2026-11-29T02:42:04Z",
   "history": {
     "daily": [
       {
@@ -421,7 +421,7 @@
     ],
     "findings_by_severity": [
       {
-        "count": 65615,
+        "count": 65616,
         "severity": "blocking"
       },
       {
@@ -429,7 +429,7 @@
         "severity": "nitpick"
       },
       {
-        "count": 75891,
+        "count": 75893,
         "severity": "suggestion"
       }
     ],
@@ -822,9 +822,9 @@
       },
       {
         "effort": "high",
-        "lanes": 45864,
-        "tokens_in": 50234670364,
-        "tokens_out": 413478225
+        "lanes": 45865,
+        "tokens_in": 50239023213,
+        "tokens_out": 413494517
       },
       {
         "effort": "low",
@@ -849,11 +849,11 @@
         "tokens_out": 146439516
       },
       {
-        "avg_tokens_per_lane": 1004204.0,
-        "lanes": 11695,
+        "avg_tokens_per_lane": 1004491.0,
+        "lanes": 11696,
         "model": "gpt-6.2-sol",
-        "tokens_in": 11672216230,
-        "tokens_out": 71945951
+        "tokens_in": 11676569079,
+        "tokens_out": 71962243
       },
       {
         "avg_tokens_per_lane": 1019991.0,
@@ -899,8 +899,8 @@
       },
       {
         "run_id": 15979,
-        "tokens_in": 6645113,
-        "tokens_out": 256223
+        "tokens_in": 10997962,
+        "tokens_out": 272515
       },
       {
         "run_id": 15978,
@@ -1394,16 +1394,16 @@
       }
     ],
     "totals": {
-      "avg_tokens_per_completed_review": 12558771,
+      "avg_tokens_per_completed_review": 12559117,
       "completed_reviews": 12656,
-      "findings": 146813,
+      "findings": 146816,
       "findings_posted": 17944,
       "reviews": 13439,
       "reviews_imported": 2245,
       "runs": 15980,
-      "tokens_in": 157174614993,
-      "tokens_out": 1769196570,
-      "tokens_total": 158943811563
+      "tokens_in": 157178967842,
+      "tokens_out": 1769212862,
+      "tokens_total": 158948180704
     }
   },
   "live": {
@@ -1412,16 +1412,16 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-11-29T08:01:25Z",
-        "deadline_in_seconds": 19221,
+        "deadline_in_seconds": 19162,
         "degraded": false,
-        "elapsed_seconds": 2564,
+        "elapsed_seconds": 2623,
         "findings": {
           "blocking": 0,
           "nitpick": 1,
           "suggestion": 2
         },
-        "heartbeat_age_seconds": 12,
-        "heartbeat_at": "2026-11-29T02:40:52Z",
+        "heartbeat_age_seconds": 10,
+        "heartbeat_at": "2026-11-29T02:41:53Z",
         "id": 15979,
         "lanes": [
           {
@@ -1473,6 +1473,16 @@
             "status": "completed",
             "tokens_in": 1370043,
             "tokens_out": 12134
+          },
+          {
+            "attempt": 1,
+            "effort": "high",
+            "model": "gpt-6.2-sol",
+            "phase": "phase2",
+            "role": "general",
+            "status": "completed",
+            "tokens_in": 4352849,
+            "tokens_out": 16292
           }
         ],
         "live_lanes": [
@@ -1483,19 +1493,39 @@
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 783,
+            "since_seconds": 36,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.2-sol",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "rust-quality",
+            "since_seconds": 35,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.2-sol",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 34,
             "state": "running"
           }
         ],
         "number": 1365,
         "overdue": false,
-        "phase": "phase2",
+        "phase": "fresh_phase2",
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/1365",
         "priority": false,
-        "progress": 0.465,
+        "progress": 0.802,
         "queue": "live",
         "queued_at": "2026-11-29T01:28:14Z",
-        "remaining_seconds": 2950,
+        "remaining_seconds": 649,
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "sha": "b7a5fc4365318e38eeef29efa97e136cbf8ca4c6",
         "started_at": "2026-11-29T01:58:20Z",
@@ -1583,24 +1613,40 @@
                 "security-auditor"
               ]
             },
-            "lanes_done": 2,
-            "lanes_left": [
-              "general"
-            ],
+            "lanes_done": 3,
+            "lanes_left": [],
             "lanes_total": 3,
             "name": "phase2",
-            "seconds": 784,
+            "seconds": 807,
             "started_at": "2026-11-29T02:28:00Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 1,
+            "lanes_left": [
+              "rust-quality",
+              "security-auditor"
+            ],
+            "lanes_total": 3,
+            "name": "fresh_phase2",
+            "seconds": 36,
+            "started_at": "2026-11-29T02:41:27Z",
             "status": "running"
           }
         ],
         "tier": "normal",
         "title": "fix(windows): keep a link the OS opens when the WebView2 profile is still busy",
-        "tokens_in": 6645113,
-        "tokens_out": 256223,
+        "tokens_in": 10997962,
+        "tokens_out": 272515,
         "trigger": "new_push",
         "upcoming": [
-          "verify2",
           "publish"
         ],
         "wait_seconds": 1806
@@ -1679,7 +1725,7 @@
       },
       {
         "pool": "gpt",
-        "running": 1,
+        "running": 3,
         "slots": 8,
         "waiting": 0
       },
@@ -1704,12 +1750,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 785,
+        "age_seconds": 844,
         "attempts": 0,
         "author": "DCG-Claude",
         "eligible": false,
         "eligible_at": "2026-11-29T02:57:59Z",
-        "eligible_in_seconds": 1015,
+        "eligible_in_seconds": 956,
         "number": 8278,
         "position": 1,
         "pr_url": "https://github.com/dashpay/dash/pull/8278",
@@ -1723,12 +1769,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 780,
+        "age_seconds": 839,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-11-29T02:58:04Z",
-        "eligible_in_seconds": 1020,
+        "eligible_in_seconds": 961,
         "number": 1008,
         "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1008",
@@ -1749,7 +1795,7 @@
       "reviews": 35,
       "tokens": 165071602
     },
-    "ts": "2026-11-29T02:41:04Z",
+    "ts": "2026-11-29T02:42:03Z",
     "typical_minutes_by_tier": {
       "critical": 27.3,
       "low": 18.0,
@@ -1760,7 +1806,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 42.75,
+      "idle_minutes": 43.71666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1768,7 +1814,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-11-29T02:41:04Z",
+    "generated_at": "2026-11-29T02:42:03Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
