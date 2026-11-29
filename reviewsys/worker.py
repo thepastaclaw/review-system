@@ -2100,7 +2100,7 @@ def _commit_subjects(ctx: RunContext) -> str:
 
 
 def _replayed_context(ctx: RunContext, recorded: dict[str, Any]) -> None:
-    """The source run's `sister_repos` and `base_drift`, so a replay's lanes see the evidence
+    """The source run's `sister_repos`, `base_drift` and `backport_tracker`, so a replay's lanes see the evidence
     the production lanes saw. A checkout slot that is gone since gets a null path (the lanes'
     "not checked out"); one still there is touched, as live reuse does (gc goes by mtime; the
     replay also holds a lease on them, `sister.lease`)."""

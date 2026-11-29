@@ -61,9 +61,12 @@ def load(url: str, cache: Path, *, now: float | None = None) -> dict[str, Any] |
             raise ValueError("not a JSON object")
         cache.parent.mkdir(parents=True, exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=cache.parent, suffix=".tmp")  # concurrent writers
-        with os.fdopen(fd, "wb") as f:
-            f.write(raw)
-        os.replace(tmp, cache)
+        try:
+            with os.fdopen(fd, "wb") as f:
+                f.write(raw)
+            os.replace(tmp, cache)
+        finally:
+            Path(tmp).unlink(missing_ok=True)
         return data
     except Exception as exc:
         log.warning("backport tracker %s unavailable: %s", url, exc)
@@ -79,7 +82,8 @@ def _as_map(data: Any) -> dict[str, Any] | None:
     return data if isinstance(data, dict) else None
 
 
-_BARE_REF = re.compile(r"(?<![\w/.-])#(\d+)\b")
+# the bare refs of a batch list right after a bitcoin ref: ", #29254, partial #29228"
+_LIST_TAIL = re.compile(r"\s*(?:,|and)\s*(?:(?:partial|finish)\s+)?#(\d+)\b")
 
 
 def mentioned(text: str) -> list[int]:
@@ -89,15 +93,14 @@ def mentioned(text: str) -> list[int]:
     #29254, partial #29228")."""
     seen: dict[int, None] = {}
     for line in text.splitlines():
-        first: int | None = None
         for m in UPSTREAM_REF.finditer(line):
             repo = (m.group(1) or m.group(3) or "").lower()
             if repo in ("bitcoin", UPSTREAM) and "/issues/" not in m.group(0):
                 seen[int(m.group(2) or m.group(4))] = None
-                first = m.end() if first is None else first
-        if first is not None:
-            for m in _BARE_REF.finditer(line, first):
-                seen[int(m.group(1))] = None
+                pos = m.end()
+                while tail := _LIST_TAIL.match(line, pos):
+                    seen[int(tail.group(1))] = None
+                    pos = tail.end()
     return list(seen)
 
 

@@ -79,6 +79,10 @@ def test_batch_titles_and_commit_subjects_name_every_upstream_pr():
     subjects = "Merge bitcoin/bitcoin#26008: wallet: cache IsMine\nfix: #12 is a local issue"
     assert tracker.mentioned(subjects) == [26008]
     assert tracker.mentioned("see https://github.com/bitcoin/bitcoin/issues/99") == []
+    # a bare number elsewhere on the line is not an upstream PR
+    assert tracker.mentioned("Backports bitcoin#26008. Closes #8100") == [26008]
+    assert tracker.mentioned("Merge bitcoin/bitcoin#26008: wallet: x (#1234)") == [26008]
+    assert tracker.mentioned("bitcoin#1 and #2, finish #3") == [1, 2, 3]
 
 
 def test_the_map_is_cached_and_a_failed_fetch_falls_back(tmp_path):
