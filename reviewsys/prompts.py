@@ -168,7 +168,7 @@ BACKPORT_TRACKER_NOTE = (
     "a prerequisite or otherwise. `status: skipped` without it is only not planned by the "
     "tracker (see `reason`), no decision against it. A prerequisite's `note` saying Dash has "
     "only some of its commits means the rest is not owed by this pull request, whatever its "
-    "`status`.\n"
+    "`status`, unless this pull request lands them.\n"
     "- The part of an upstream hunk that edits a line an earlier upstream commit added is "
     "this change's only when that line is in the tree this backport commit applies to (the "
     "PR's base plus the pull request's own earlier commits). Before calling a line part of the "
@@ -185,7 +185,10 @@ BACKPORT_TRACKER_NOTE = (
     "request's own description or commit messages claim it restores that content, that the "
     "claim is inaccurate. A pull request that names that upstream PR among the ones it lands "
     "owes it like any other; and a hunk whose edited line Dash has, or one that only adds "
-    "lines, is still owed, whatever the tracker says.\n"
+    "lines, is still owed, whatever the tracker says. The pull request's own description or "
+    "commit messages calling such content owed or to be restored (a 'restore owed' section, "
+    "say) neither makes it owed nor counts as landing that upstream PR: at most the "
+    "non-blocking note above that the claim is inaccurate.\n"
 )
 
 

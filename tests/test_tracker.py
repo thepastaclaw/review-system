@@ -156,6 +156,8 @@ def test_the_note_tells_the_reviewer_not_to_ask_for_dnm_or_partial_prerequisites
     assert "names that upstream PR among the ones it lands owes it" in notes
     assert "or one that only adds lines, is still owed" in notes
     assert "that the claim is inaccurate" in notes
+    assert "a 'restore owed' section, say) neither makes it owed" in notes
+    assert "unless this pull request lands them" in notes
     assert "1d207e3931" not in notes  # no #8260 anchor in the general rule
     assert "not a missing hunk, never blocking" in notes
     assert "git log -S" in notes
@@ -192,5 +194,6 @@ def test_the_confirmation_lane_judges_a_backport_blocker_with_the_tracker(cfg):
 def test_the_remaining_commits_note_survives_when_its_edge_comes_last():
     edges = list(reversed(MAP["edges"]))  # the `file` edge before the `adapt` one
     ev = tracker.evidence({**MAP, "edges": edges}, TITLE, "u")
-    note = ev["prs"][0]["prerequisites"][-1]["note"]
+    [p27920] = [p for p in ev["prs"][0]["prerequisites"] if p["pr"] == "bitcoin#27920"]
+    note = p27920["note"]
     assert "Dash has only 97a965d98f" in note
