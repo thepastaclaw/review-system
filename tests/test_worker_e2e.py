@@ -4723,4 +4723,4 @@ def test_a_backport_review_sees_the_tracker(cfg, conn, gh, lanes, tmp_path):
     verifier = next(s.prompt for s in lanes.calls if s.role == "verifier")
     for prompt in (reviewer, verifier):
         assert "Dash has only 97a965d98f via dashpay/dash#6240" in prompt
-        assert "not a missing hunk and never blocking" in prompt
+        assert "not a missing hunk, never blocking" in prompt

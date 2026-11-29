@@ -168,16 +168,27 @@ BACKPORT_TRACKER_NOTE = (
     "a prerequisite or otherwise. `status: skipped` without it is only not planned by the "
     "tracker (see `reason`), no decision against it. A prerequisite's `note` saying Dash has "
     "only some of its commits means the rest is not owed by this pull request, whatever its "
-    "`status`.\n"
-    "- A hunk of the upstream change whose target code is absent from this Dash tree, because "
-    "an upstream PR (or the part of one) that Dash did not take introduced it, has nothing to "
-    "apply to: leaving it out is correct, so it is not a missing hunk and never blocking. A "
-    "hunk whose target code Dash has is still owed, whatever the tracker says about a "
-    "prerequisite. Before calling a line part of the upstream change, check which upstream "
-    "commit added it (`git log -S`, `git blame` on the upstream side; a merge's diff against "
-    "its first parent shows a modified line, not an added one). Never ask a backport to bring "
-    "in another upstream PR, or to complete one, to make such a hunk apply: at most a "
-    "non-blocking note naming the upstream commits Dash still lacks, for a later backport.\n"
+    "`status`, unless this pull request lands them.\n"
+    "- The part of an upstream hunk that edits a line an earlier upstream commit added is "
+    "this change's only when that line is in the tree this backport commit applies to (the "
+    "PR's base plus the pull request's own earlier commits). Before calling a line part of the "
+    "upstream change, check which upstream commit added it (`git log -S`, `git blame` on the "
+    "upstream side; a merge's diff against its first parent shows a modified line, not an "
+    "added one). When that commit is one Dash does not have (a prerequisite's `note` lists it "
+    'as remaining: "remaining commits <sha> (...); Dash has only <sha>", or its upstream PR '
+    "was never taken) and this pull request does not land it, the line, and the check, call or "
+    "error path it carries, is that commit's content: bringing it in would backport that "
+    "commit, which this pull request does not owe, whatever the upstream commit messages it "
+    "carries say. Leaving it out is correct: not a missing hunk, never blocking, and never ask "
+    "a backport to bring in or complete another upstream PR for it. At most a non-blocking "
+    "note naming the commits Dash still lacks, for a later backport, and, where the pull "
+    "request's own description or commit messages claim it restores that content, that the "
+    "claim is inaccurate. A pull request that names that upstream PR among the ones it lands "
+    "owes it like any other; and a hunk whose edited line Dash has, or one that only adds "
+    "lines, is still owed, whatever the tracker says. The pull request's own description or "
+    "commit messages calling such content owed or to be restored (a 'restore owed' section, "
+    "say) neither makes it owed nor counts as landing that upstream PR: at most the "
+    "non-blocking note above that the claim is inaccurate.\n"
 )
 
 
@@ -1089,6 +1100,7 @@ def confirmation_prompt(
     reported: list[dict[str, Any]],
     guidance: str = "",
     settled: list[dict[str, Any]] | None = None,
+    tracker: dict[str, Any] | None = None,
     since_sha: str | None = None,
     rewrite: Rewrite | None = None,
 ) -> str:
@@ -1213,7 +1225,16 @@ def confirmation_prompt(
         "## Pull request\n\n"
         f"Title: {title}\n\n{body}\n\n"
         f"{settled_block}"
-        "## Reported findings\n\n"
+        + (
+            "## Backport tracker\n\n"
+            + BACKPORT_TRACKER_NOTE
+            + "\n"
+            + _json_block(tracker, limit=30000)
+            + "\n\n"
+            if tracker
+            else ""
+        )
+        + "## Reported findings\n\n"
         f"{CONFIRM_FENCE}\n{json.dumps(reported, indent=1)}\n```\n\n"
         "## Output\n\n"
         'One JSON object: `{"decisions": [{"id": "c1", "verdict": "blocking", "failure": '

@@ -6186,6 +6186,7 @@ def _confirm_late(
         settled=settled_matters(ctx.prior),
         since_sha=_since(ctx),
         rewrite=_since_rewrite(ctx),
+        tracker=ctx.evidence.get("backport_tracker"),
     )
 
     def validate(raw: dict[str, Any]) -> dict[str, late.Decision]:
