@@ -157,9 +157,34 @@ def repo_guidance(worktree: Path | None) -> str:
     )
 
 
+# dashpay/dash#8260 (knst, 2026-11-29): the review asked the bitcoin#26008 backport to
+# "complete the required bitcoin#27920 prerequisite", a PR Dash took only in part on purpose,
+# and called the line #27920 added a missing #26008 hunk
+BACKPORT_TRACKER_NOTE = (
+    "- `backport_tracker` in the evidence below is the Dash backport tracker's view of the "
+    "upstream PRs this pull request names: each one's `status` and, under `prerequisites`, the "
+    "earlier upstream PRs it builds on, with what Dash has of them (`note`). `dnm: true` (or "
+    "`status: skipped`) is an upstream PR the maintainers decided not to take (DNM, Did Not "
+    "Merge): never ask for it, as a prerequisite or otherwise. A prerequisite's `note` saying "
+    "Dash has only some of its commits is a deliberate partial backport, whatever its "
+    "`status`: the rest is not owed by this pull request.\n"
+    "- A hunk of the upstream change that only edits code an earlier upstream PR introduced, "
+    "one Dash did not take or took only in part, has nothing to apply to: leaving it out is "
+    "correct, so it is not a missing hunk and never blocking. Before calling a line part of "
+    "the upstream change, check which upstream commit added it (`git log -S`, `git blame` on "
+    "the upstream side; a merge's diff against its first parent shows a modified line, not an "
+    "added one). Never ask a backport to bring in another upstream PR, or to complete one, to "
+    "make such a hunk apply: at most a non-blocking note naming the upstream commits Dash "
+    "still lacks, for a later backport.\n"
+)
+
+
 def context_notes(evidence: dict[str, Any]) -> str:
-    """How to use the sister checkouts and base drift in `evidence`, when it has them."""
+    """How to use the sister checkouts, base drift and backport tracker in `evidence`, when
+    it has them."""
     notes = SISTER_REPOS_NOTE if evidence.get("sister_repos") else ""
+    if evidence.get("backport_tracker"):
+        notes += BACKPORT_TRACKER_NOTE
     drift = evidence.get("base_drift")
     if isinstance(drift, dict) and drift.get("commits_behind"):  # 0: nothing landed since
         notes += BASE_DRIFT_NOTE

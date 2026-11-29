@@ -971,6 +971,22 @@ pipeline keep the earlier behaviour.
   consensus or exposes key material, or is a backport's missing hunk (and meets the
   reachability or project-rule test); otherwise it is `non_blocking`, "already reviewed,
   nothing in the change affects it". The reviewers and verifier get the same exceptions.
+- **The backport tracker's view goes to the reviewers.** For a repo with `[context]
+  backport_tracker` (dashpay/dash: backportsys's public map, thepastaclaw/backport-status
+  `data/map.json`, cached for an hour, a stale copy used when the fetch fails), the context
+  step looks up each upstream PR the pull request names (`bitcoin#N`, `bitcoin/bitcoin#N`, a
+  link; at most 12): its status (`dnm: true` for one the Dash tracking sheet marks DNM, Did Not
+  Merge) and its prerequisites, with the plan's note on what Dash has of each ("Dash has only
+  97a965d98f via dashpay/dash#6240"). It reaches every reviewer and verifier as
+  `backport_tracker` evidence (`tracker.py`, `prompts.BACKPORT_TRACKER_NOTE`), with the rule:
+  never ask for a DNM upstream PR; a prerequisite Dash took only in part is not owed by this
+  pull request; a hunk of the upstream change that only edits code from an upstream PR Dash
+  did not take, or took in part, is correctly left out, not a missing hunk, never blocking;
+  check which upstream commit added a line before calling it the change's. On
+  dashpay/dash#8260 (bitcoin#26008, 2026-11-29) a review blocked on "restore the
+  `id != spkm.GetID()` hunk or complete the required bitcoin#27920 prerequisite"; the check
+  came from #27920, which Dash took only in part on purpose (knst). Replays reuse the evidence
+  the production run saw.
 - **A backport's missing upstream follow-ups are enumerated once.** In a repository with
   `upstream_repos`, a new finding asking for one (`upstream_followup: true` on the finding,
   or a title starting `Missing follow-up:`, as the backport rules require) that names a

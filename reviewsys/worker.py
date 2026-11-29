@@ -49,6 +49,7 @@ from . import (
     schemas,
     sister,
     stepback,
+    tracker,
 )
 from . import prep as prep_mod
 from .config import Config, DegradedPolicy, LaneModel, TierEffort, min_effort
@@ -2046,6 +2047,7 @@ def _review_context(ctx: RunContext) -> None:
             _context_event(ctx, "context.sister_failed", f"{r['repo']}: {r['error']}")
     if repos:
         ctx.evidence["sister_repos"] = repos
+    _backport_tracker(ctx)
     if ctx.is_audit or not ctx.merge_base or not ctx.meta.base_ref:
         return
     try:
@@ -2055,6 +2057,23 @@ def _review_context(ctx: RunContext) -> None:
     ctx.evidence["base_drift"] = bd
     if bd.get("error"):
         _context_event(ctx, "context.base_drift_failed", bd["error"])
+
+
+def _backport_tracker(ctx: RunContext) -> None:
+    """The backport tracker's view of the upstream PRs the PR names (tracker.py), for a repo
+    that has one configured. Evidence only: a missing map or mention adds nothing."""
+    url = ctx.cfg.context.backport_tracker.get(ctx.repo)
+    if not url or ctx.meta is None:
+        return
+    try:
+        data = tracker.load(url, ctx.cfg.work_dir / "backport-tracker" / "map.json")
+        text = f"{ctx.meta.title}\n{ctx.meta.body}"
+        ev = tracker.evidence(data, text, url) if data else None
+    except Exception as exc:  # evidence only, never the run's problem
+        _context_event(ctx, "context.tracker_failed", f"{type(exc).__name__}: {exc}"[:300])
+        return
+    if ev:
+        ctx.evidence["backport_tracker"] = ev
 
 
 def _replayed_context(ctx: RunContext, recorded: dict[str, Any]) -> None:
@@ -2091,6 +2110,9 @@ def _replayed_context(ctx: RunContext, recorded: dict[str, Any]) -> None:
     bd = recorded.get("base_drift")
     if isinstance(bd, dict) and not ctx.is_audit:
         ctx.evidence["base_drift"] = bd
+    bt = recorded.get("backport_tracker")
+    if isinstance(bt, dict):
+        ctx.evidence["backport_tracker"] = bt
 
 
 def _context_event(ctx: RunContext, kind: str, detail: str) -> None:
