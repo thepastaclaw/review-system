@@ -22,6 +22,7 @@ import random
 import re
 import shutil
 import sqlite3
+import subprocess
 import threading
 import time
 import uuid
@@ -49,6 +50,7 @@ from . import (
     schemas,
     sister,
     stepback,
+    tracker,
 )
 from . import prep as prep_mod
 from .config import Config, DegradedPolicy, LaneModel, TierEffort, min_effort
@@ -2046,6 +2048,7 @@ def _review_context(ctx: RunContext) -> None:
             _context_event(ctx, "context.sister_failed", f"{r['repo']}: {r['error']}")
     if repos:
         ctx.evidence["sister_repos"] = repos
+    _backport_tracker(ctx)
     if ctx.is_audit or not ctx.merge_base or not ctx.meta.base_ref:
         return
     try:
@@ -2057,8 +2060,47 @@ def _review_context(ctx: RunContext) -> None:
         _context_event(ctx, "context.base_drift_failed", bd["error"])
 
 
+def _backport_tracker(ctx: RunContext) -> None:
+    """The backport tracker's view of the upstream PRs the PR names (tracker.py), for a repo
+    that has one configured. Evidence only: a missing map or mention adds nothing."""
+    url = ctx.cfg.context.backport_tracker.get(ctx.repo)
+    if not url or ctx.meta is None:
+        return
+    try:
+        text = f"{ctx.meta.title}\n{ctx.meta.body}\n{_commit_subjects(ctx)}"
+        if not tracker.mentioned(text):
+            return  # no upstream PR named: nothing to look up, no fetch
+        cache = tracker.cache_path(ctx.cfg.work_dir / "backport-tracker", url)
+        data = tracker.load(url, cache)
+        ev = tracker.evidence(data, text, url) if data else None
+    except Exception as exc:  # evidence only, never the run's problem
+        _context_event(ctx, "context.tracker_failed", f"{type(exc).__name__}: {exc}"[:300])
+        return
+    if ev:
+        ctx.evidence["backport_tracker"] = ev
+
+
+def _commit_subjects(ctx: RunContext) -> str:
+    """The subjects of the PR's own commits ("Merge bitcoin/bitcoin#26008: ..."), where a
+    batch backport names every upstream PR it lands; "" when git cannot tell."""
+    if ctx.worktree is None or not ctx.merge_base:
+        return ""
+    try:
+        res = subprocess.run(
+            ["git", "log", "--format=%s", "-n", "200", f"{ctx.merge_base}..{ctx.sha}"],
+            cwd=ctx.worktree,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    return res.stdout if res.returncode == 0 else ""
+
+
 def _replayed_context(ctx: RunContext, recorded: dict[str, Any]) -> None:
-    """The source run's `sister_repos` and `base_drift`, so a replay's lanes see the evidence
+    """The source run's `sister_repos`, `base_drift` and `backport_tracker`, so a replay's lanes see the evidence
     the production lanes saw. A checkout slot that is gone since gets a null path (the lanes'
     "not checked out"); one still there is touched, as live reuse does (gc goes by mtime; the
     replay also holds a lease on them, `sister.lease`)."""
@@ -2091,6 +2133,9 @@ def _replayed_context(ctx: RunContext, recorded: dict[str, Any]) -> None:
     bd = recorded.get("base_drift")
     if isinstance(bd, dict) and not ctx.is_audit:
         ctx.evidence["base_drift"] = bd
+    bt = recorded.get("backport_tracker")
+    if isinstance(bt, dict):
+        ctx.evidence["backport_tracker"] = bt
 
 
 def _context_event(ctx: RunContext, kind: str, detail: str) -> None:

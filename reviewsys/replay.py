@@ -136,6 +136,10 @@ class ReplayAborted(Exception):
 # ---- hooks ----
 
 
+# the production run's context evidence a replay's lanes see as it was (worker._replayed_context)
+REPLAYED_EVIDENCE = ("sister_repos", "base_drift", "backport_tracker")
+
+
 def seed_ledger(
     scratch_db: sqlite3.Connection,
     source_db: sqlite3.Connection,
@@ -999,9 +1003,7 @@ def _replay(
             }
             t0 = time.monotonic()
             recorded = {
-                k: v
-                for k, v in (evidence.get("evidence") or {}).items()
-                if k in ("sister_repos", "base_drift")
+                k: v for k, v in (evidence.get("evidence") or {}).items() if k in REPLAYED_EVIDENCE
             }
             # production gc never sees this replay's run: hold the checkouts it reads
             held = sister.lease(

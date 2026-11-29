@@ -466,6 +466,11 @@ class WebhookConfig:
     secret_file: Path = DEFAULT_WEBHOOK_SECRET
 
 
+DEFAULT_BACKPORT_TRACKER = (
+    "https://raw.githubusercontent.com/thepastaclaw/backport-status/main/data/map.json"
+)
+
+
 @dataclass(frozen=True, slots=True)
 class ContextConfig:
     """Review context beyond the PR itself, gathered by the context step: sister repositories
@@ -478,6 +483,11 @@ class ContextConfig:
     sister_max_repos: int = 6
     # wall-clock bound on all sister checkouts of one run (a first clone is the slow part)
     sister_budget_minutes: int = 10
+    # repo -> the backport tracker map (tracker.py) whose view of the upstream PRs a pull
+    # request names goes into its evidence: DNM / skipped / partly taken prerequisites
+    backport_tracker: dict[str, str] = field(
+        default_factory=lambda: {"dashpay/dash": DEFAULT_BACKPORT_TRACKER}
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -869,6 +879,9 @@ sister_owners = ["dashpay"]
 sister_max_repos = 6
 # wall-clock budget for all of one run's sister checkouts
 sister_budget_minutes = 10
+# repo -> backport tracker map: what it says about the upstream PRs a backport names (their
+# status, DNM, and the prerequisites Dash lacks) goes to the reviewers; {} = none
+# backport_tracker = { "dashpay/dash" = "https://raw.githubusercontent.com/thepastaclaw/backport-status/main/data/map.json" }
 
 [ci]
 # re-check an APPROVE when CI finishes after it: a failed check that looks related to the
@@ -1473,7 +1486,14 @@ def _context(c: dict[str, Any]) -> ContextConfig:
         sister_owners=_strings(c.get("sister_owners", d.sister_owners)),
         sister_max_repos=max(0, int(c.get("sister_max_repos", d.sister_max_repos))),
         sister_budget_minutes=max(1, int(c.get("sister_budget_minutes", d.sister_budget_minutes))),
+        backport_tracker=_backport_tracker(c.get("backport_tracker", d.backport_tracker)),
     )
+
+
+def _backport_tracker(value: Any) -> dict[str, str]:
+    if not isinstance(value, dict):
+        raise ValueError('[context] backport_tracker must be a table: { "owner/repo" = "url" }')
+    return {str(k): str(v).strip() for k, v in value.items() if str(v).strip()}
 
 
 def _ci(c: dict[str, Any]) -> CiConfig:

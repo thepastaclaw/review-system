@@ -4698,3 +4698,29 @@ def test_a_conversation_on_the_fallback_never_approves(cfg, conn, gh, lanes):
     upd = gh.posted_reviews[-1]
     assert upd["event"] == "COMMENT"
     assert f"`grok-4.7` (standing in for `{calls[0]}`)" in upd["body"]
+
+
+def test_a_backport_review_sees_the_tracker(cfg, conn, gh, lanes, tmp_path):
+    """End to end on the #8260 shape: the reviewer and verifier prompts carry the tracker's
+    note that Dash took bitcoin#27920 only in part, and the rule for such hunks."""
+    from test_tracker import MAP, TITLE
+
+    from reviewsys.config import ContextConfig
+
+    src = tmp_path / "map.json"
+    src.write_text(json.dumps(MAP))
+    cfg = dataclasses.replace(
+        cfg, context=ContextConfig(backport_tracker={"dashpay/platform": src.as_uri()})
+    )
+    gh.pr = {**gh.pr, "title": TITLE}
+    lanes.reviewer["default"] = {"summary": "ok", "findings": [], "out_of_scope_findings": []}
+    lanes.verifier["preliminary"] = _verifier([])
+    lanes.verifier["final"] = _verifier([])
+    rid, status = _run(cfg, conn, gh, lanes)
+    reason = conn.execute("SELECT reason FROM runs WHERE id=?", (rid,)).fetchone()[0]
+    assert status == RunStatus.DONE, reason
+    reviewer = next(s.prompt for s in lanes.calls if s.role == "general")
+    verifier = next(s.prompt for s in lanes.calls if s.role == "verifier")
+    for prompt in (reviewer, verifier):
+        assert "Dash has only 97a965d98f via dashpay/dash#6240" in prompt
+        assert "not a missing hunk and never blocking" in prompt

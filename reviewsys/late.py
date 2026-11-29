@@ -320,7 +320,7 @@ LATE_FOLLOWUP_NOTE = (
     "Found on a later round, on code already reviewed; it can be backported in its turn."
 )
 # a change in another repository: `owner/repo#N`, `repo#N` or a link to it
-_UPSTREAM_REF = re.compile(
+UPSTREAM_REF = _UPSTREAM_REF = re.compile(
     r"github\.com/([\w.-]+/[\w.-]+)/(?:pull|issues)/(\d+)"
     r"|(?<![\w./-])((?:[\w.-]+/)?[\w.-]+)#(\d+)\b"
 )
