@@ -83,7 +83,7 @@ from .contract import _expand, _status_spelling
 from .db import kv_get, kv_set, now, tx
 from .dedupe import THREAD_STATUS_RE
 from .models import FailKind, ReviewError
-from .prompts import RAW_JSON_CONTRACT, STATIC_REVIEW
+from .prompts import RAW_JSON_CONTRACT, STATIC_REVIEW, TEST_REQUESTS
 from .schemas import NO_REPLY, THREAD_STATUSES, check_thread_coverage
 
 CONVERSATION_STATUSES = (
@@ -799,6 +799,12 @@ def prompt(
         "current code is still wrong is the proposal a FIX_PENDING.\n"
         "- If you were wrong, or the finding was overstated, say so and WITHDRAW it. Conceding "
         "a point costs nothing; digging in costs the maintainers' trust.\n"
+        f"- A finding that asks for a test is held to this rule: {TEST_REQUESTS} When a reply "
+        "says the test you asked for would have to force invalid state or bypass consensus, or "
+        "would only prove that an optimization skips work, and that is so, WITHDRAW the "
+        "finding in a sentence. When a maintainer declines any other requested test, accept "
+        "that the same way: mark it WITHDRAWN in a sentence (a declined test needs no tracking "
+        "issue) and do not press it again.\n"
         "- Backported code is its own case. When this pull request lands commits already merged "
         "in an upstream project, or on another branch of this repository, and a reply says the "
         "flagged code is the same in the upstream commit, compare the two. If upstream behaves "

@@ -6,7 +6,8 @@ problem-first finding text rules and the verifier its summary rule (feat/blocker
 a backport's upstream follow-up is a maintainer's to defer without a tracking issue, and a
 later round's fresh pass is told the PR was reviewed before (fix/backport-followup-deferral);
 a later upstream fix found on a later round in a backport already reviewed is an optional
-follow-up rather than a maintainer's call (fix/rebase-aware-later-rounds)."""
+follow-up rather than a maintainer's call (fix/rebase-aware-later-rounds); a missing test never
+blocks on its own and an unnatural one is not asked for (fix/unnatural-test-requests-nonblocking)."""
 
 from __future__ import annotations
 

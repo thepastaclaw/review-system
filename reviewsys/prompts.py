@@ -233,6 +233,24 @@ RULE_BLOCKERS = (
 )
 
 
+# test requests (dashpay/dash#8269: a blocker asked for a test that accepts a malformed block
+# under assumevalid, to prove a performance commit skips the signature check); the verifier's
+# parser also publishes a blocking `test-coverage` finding as a suggestion
+# (`contract.NEVER_BLOCKING_CATEGORIES`)
+TEST_REQUESTS = (
+    "A missing or weaker test is never `blocking` on its own: a `test-coverage` finding is a "
+    "suggestion at most. Raise one only for a real behaviour change that a natural test can "
+    "observe through the project's ordinary surface (a unit test of the public interface, a "
+    "functional test over RPC or P2P). Do not ask at all for a test that would need forcing "
+    "invalid state or bypassing consensus or validation (accepting a malformed block under "
+    "assumevalid, injecting private state), or that exists only to show that a performance "
+    "optimization skips work: the author verifies those another way. Where the untested code "
+    "is itself wrong, report that defect with its failure, not the missing test. A test this "
+    "pull request breaks, that fails CI, or that asserts the wrong thing is a `bug` finding, "
+    "and a backport's missing upstream test hunk a `backport-prereq` one judged by the "
+    "backport rules; neither is `test-coverage`."
+)
+
 # what is reported on code a full review already read, beside what the change breaks: a
 # backport's missing hunk is a fidelity defect of the pull request itself
 ALREADY_REVIEWED_EXCEPTIONS = (
@@ -522,6 +540,7 @@ def reviewer_prompt(
         + prior_findings_block(prior, prior_sha, fresh=fresh, reviewed_before=incremental)
         + (incremental_block(str(since_sha), head_sha, rewrite) if incremental else "")
         + FINDING_TEXT
+        + f"- {TEST_REQUESTS}\n"
         + (
             "- Read the surrounding code needed to verify behavior.\n"
             if incremental
@@ -645,6 +664,7 @@ def verifier_prompt(
         )
         + SUMMARY_RULE
         + FINDING_TEXT
+        + f"- {TEST_REQUESTS}\n"
         + "- Independently verify every supplied reviewer claim against the exact source range and the PR evidence below.\n"
         + STATIC_REVIEW.format(number=number, repo=repo)
         + context_notes(evidence)
@@ -1152,6 +1172,8 @@ def confirmation_prompt(
         "it blocks, the absence of a crash does not make it `non_blocking`.\n"
         "- Within that, judge every finding on its own merits: a real, reachable failure is "
         "`blocking` however it is worded, and an alarming description without one is not.\n"
+        f"- {TEST_REQUESTS} A finding that only asks for a test is `non_blocking`, or "
+        "`invalid` when the test it asks for is one of those that should not be asked for.\n"
         + revived
         + round_rules
         + STATIC_REVIEW.format(number=number, repo=repo)
@@ -1199,6 +1221,7 @@ FINDER_OUTPUT = (
     "it otherwise, and never put prose there.\n"
     "`candidates` is `[]` when your method finds nothing. No ids, hashes, confidence, "
     "`review_phase` or `head_sha`: the orchestrator adds what it needs.\n"
+    f"{TEST_REQUESTS}\n"
 )
 
 VERIFY_OUTPUT = (
@@ -1228,6 +1251,7 @@ VERIFY_OUTPUT = (
     "No `review_action`, "
     "`finding_hash`, reconciliation or `review_phase`: the orchestrator decides the verdict from "
     "the ledger and your verdicts.\n"
+    f"{TEST_REQUESTS}\n"
 )
 
 

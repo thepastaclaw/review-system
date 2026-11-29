@@ -25,6 +25,7 @@ from .contract import (
     Finding,
     ReviewerOutput,
     _expand,
+    capped_severity,
     clean_impact,
 )
 from .ledger import Issue
@@ -484,6 +485,7 @@ def apply_rules(
         sev, body = g.severity, g.body
         if sev == "blocking" and g.verdict != "CONFIRMED":
             sev, body = "suggestion", body + _plausible_note(g.confirm_by)
+        sev = capped_severity(rep.category if rep else "general", sev)
         suggestion = g.suggestion
         if suggestion and len({(m.file, m.line_start, m.line_end) for m in members}) > 1:
             # the group's members point at different lines: replacement code committed onto
@@ -692,7 +694,7 @@ def carried(issues: Iterable[Issue], url: Callable[[Issue], str]) -> list[Findin
             file=i.file,
             title=i.title,
             body=i.body,
-            severity=i.severity,
+            severity=capped_severity(i.category, i.severity),
             category=i.category,
             line_start=i.line_start,
             line_end=i.line_end,
@@ -727,5 +729,6 @@ def project(
             out[h] = dataclasses.replace(out[h], status=st)
     for h in upgrades:
         if h in out:
-            out[h] = dataclasses.replace(out[h], severity="blocking")
+            sev = capped_severity(out[h].category, "blocking")
+            out[h] = dataclasses.replace(out[h], severity=sev)
     return out
