@@ -6,7 +6,7 @@ mkdir -p "$DATA"
 cd "$DATA"
 if [ ! -d .git ]; then git init -q; git checkout -q -b observability-data; git remote add origin https://github.com/thepastaclaw/review-system.git; fi
 # a lock this old was left by a git that was killed; nothing else writes here
-find .git -name '*.lock' -mmin +10 -delete
+find .git -type f -name '*.lock' -mmin +10 -delete
 mkdir -p .github/workflows
 cp "${BASE}/src/.github/workflows/pages.yml" .github/workflows/pages.yml
 git add status.json

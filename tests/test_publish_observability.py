@@ -40,10 +40,11 @@ def box(tmp_path) -> dict:
     workflows.mkdir(parents=True)
     (workflows / "pages.yml").write_text((ROOT / ".github" / "workflows" / "pages.yml").read_text())
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    env["HOME"] = str(home)
+    env.update(HOME=str(home), GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
+    files = ("-c", "init.defaultRefFormat=files")
     data.mkdir()
-    _git(tmp_path, "init", "-q", "--bare", str(remote), env=env)
-    _git(data, "init", "-q", env=env)
+    _git(tmp_path, *files, "init", "-q", "--bare", str(remote), env=env)
+    _git(data, *files, "init", "-q", env=env)
     _git(data, "checkout", "-q", "-b", BRANCH, env=env)
     _git(data, "remote", "add", "origin", str(remote), env=env)
     return {"home": home, "data": data, "remote": remote, "env": env}
