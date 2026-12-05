@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from datetime import UTC, datetime, timedelta
 
-from reviewsys import cli, rounds
+from reviewsys import cli, exporter, rounds
 from reviewsys.db import fmt_ts
 from reviewsys.exporter import build_export
 
@@ -218,7 +218,8 @@ def test_trend_crosses_the_iso_year_boundary(conn):
     assert [w["n"] for w in data["trend"]["overall"]] == [0, 1, 1]
 
 
-def test_disabled_repos_are_left_out(conn, cfg, capsys, tmp_path):
+def test_disabled_repos_are_left_out(conn, cfg, capsys, tmp_path, monkeypatch):
+    monkeypatch.setattr(exporter, "now_dt", lambda: AT)
     _pr_with_rounds(conn, 1, 2)
     _pr_with_rounds(conn, 2, 9, repo="dashpay/grovedb")
     _pr_with_rounds(conn, 3, 9, repo="dashpay/grovedb", state="open")

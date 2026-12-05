@@ -290,7 +290,7 @@ class ModelPolicy:
     # a second model run beside the primary on a sample of runs; None = never
     comparison: ComparisonPolicy | None = None
     # specialists Phase 1 runs beside `general` (when the selector picked them); None = every
-    # selected specialist. Phase 2 always runs every selected specialist.
+    # selected specialist. Phase 2 runs every selected specialist not in `phase2_exclude_repos`.
     phase1_specialists: tuple[str, ...] | None = None
     # how many verified Phase-1 findings defer Phase 2; None = any blocker does
     phase1_gate: GatePolicy | None = None
@@ -387,6 +387,7 @@ class Specialist:
     description: str
     always_run: bool = False
     trigger_hint: str | None = None
+    phase2_exclude_repos: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -661,6 +662,9 @@ class Config:
             # specialist to the selector; always-run ones are repo-specific by design
             return tuple(s for s in self.specialists if not s.always_run)
         return tuple(s for s in self.specialists if repo in s.repos)
+
+    def phase2_excluded_specialists(self, repo: str) -> frozenset[str]:
+        return frozenset(s.id for s in self.specialists if repo in s.phase2_exclude_repos)
 
     @property
     def mirrors_dir(self) -> Path:
@@ -1187,17 +1191,8 @@ def load_skills_config(
         )
         for r in raw["repos"]
     )
-    specialists = tuple(
-        Specialist(
-            id=str(s["id"]),
-            prompt=str(s["prompt"]),
-            repos=tuple(s.get("repos", [])),
-            description=str(s.get("description", "")),
-            always_run=bool(s.get("always_run", False)),
-            trigger_hint=s.get("trigger_hint"),
-        )
-        for s in raw.get("specialists", [])
-    )
+    repos_by_name = {r.repo: r for r in repos}
+    specialists = tuple(_specialist(s, repos_by_name) for s in raw.get("specialists", []))
     pol = raw["review_model_policy"]
     settings = raw.get("settings", {})
     p1_node = pol["phase1"]
@@ -1245,7 +1240,48 @@ def load_skills_config(
             "review_model_policy.fingerprint does not cover the pipeline block: recompute it "
             f"(expected {policy_fingerprint(pol)})"
         )
+    if policy.phase1_specialists is not None:
+        p1_allowed = set(policy.phase1_specialists)
+        for s in specialists:
+            if s.phase2_exclude_repos and s.id not in p1_allowed:
+                raise ValueError(
+                    f"specialist {s.id!r}: phase2_exclude_repos requires {s.id!r} in phase1.specialists"
+                )
     return repos, specialists, policy, settings
+
+
+def _specialist(raw: dict[str, Any], repos_by_name: dict[str, RepoConfig]) -> Specialist:
+    spec_id = str(raw["id"])
+    repos = tuple(raw.get("repos", []))
+    raw_excluded = raw.get("phase2_exclude_repos")
+    if raw_excluded is not None and (
+        not isinstance(raw_excluded, list) or not all(isinstance(x, str) for x in raw_excluded)
+    ):
+        raise ValueError(
+            f"specialist {spec_id!r}: phase2_exclude_repos must be a list of owner/name"
+        )
+    excluded = _repo_names(raw_excluded, "phase2_exclude_repos")
+    unknown = sorted(set(excluded) - set(repos))
+    if unknown:
+        raise ValueError(
+            f"specialist {spec_id!r}: phase2_exclude_repos {unknown!r} not in specialist repos"
+        )
+    no_phase1 = sorted(
+        r for r in excluded if (rc := repos_by_name.get(r)) is not None and not rc.phase1
+    )
+    if no_phase1:
+        raise ValueError(
+            f"specialist {spec_id!r}: phase2_exclude_repos {no_phase1!r} have phase1 disabled"
+        )
+    return Specialist(
+        id=spec_id,
+        prompt=str(raw["prompt"]),
+        repos=repos,
+        description=str(raw.get("description", "")),
+        always_run=bool(raw.get("always_run", False)),
+        trigger_hint=raw.get("trigger_hint"),
+        phase2_exclude_repos=excluded,
+    )
 
 
 def _phase1_specialists(

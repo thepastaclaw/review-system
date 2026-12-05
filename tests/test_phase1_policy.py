@@ -184,6 +184,86 @@ def test_phase1_only_review_keeps_every_specialist(cfg, conn, gh, lanes, skills_
     assert {s.role for s in _reviewers(lanes)} == REVIEWER_ROLES
 
 
+def test_phase2_exclude_repos_omits_specialist_from_phase2_only(
+    cfg, conn, gh, lanes, skills_dir, tmp_path
+):
+    def mutate(raw):
+        raw["review_model_policy"]["phase1"]["specialists"] = ["security-auditor"]
+        raw["specialists"][0]["phase2_exclude_repos"] = ["dashpay/platform"]
+
+    c = _policy(skills_dir, tmp_path, mutate)
+    assert c.phase2_excluded_specialists("dashpay/platform") == frozenset({"security-auditor"})
+    assert c.phase2_excluded_specialists("dashpay/dash") == frozenset()
+    lanes.reviewer["default"] = {"summary": "ok", "findings": [], "out_of_scope_findings": []}
+    lanes.verifier["default"] = _verifier([])
+    _, status = _run(c, conn, gh, lanes)
+    assert status == RunStatus.DONE
+    assert {s.role for s in _reviewers(lanes, "glm-5.3-flash")} == {"general", "security-auditor"}
+    assert {s.role for s in _reviewers(lanes, "gpt-6-astra")} == {"general", "always-on"}
+
+
+def test_phase2_exclude_repos_applies_on_single_stage_tier(
+    cfg, conn, gh, lanes, skills_dir, tmp_path
+):
+    def mutate(raw):
+        raw["review_model_policy"]["phase1"]["specialists"] = ["security-auditor"]
+        raw["review_model_policy"]["triage"]["tiers"]["critical"]["single_stage"] = True
+        raw["specialists"][0]["phase2_exclude_repos"] = ["dashpay/platform"]
+
+    c = _policy(skills_dir, tmp_path, mutate)
+    lanes.triage = {"tier": "critical", "reasoning": "consensus"}
+    lanes.reviewer["default"] = {"summary": "ok", "findings": [], "out_of_scope_findings": []}
+    lanes.verifier["default"] = _verifier([])
+    _, status = _run(c, conn, gh, lanes)
+    assert status == RunStatus.DONE
+    assert {s.role for s in _reviewers(lanes, "glm-5.3-flash")} == {"general", "security-auditor"}
+    assert {s.role for s in _reviewers(lanes, "gpt-6-astra")} == {"general", "always-on"}
+
+
+@pytest.mark.parametrize(
+    ("mutate", "message"),
+    [
+        (
+            lambda raw: raw["specialists"][0].update(phase2_exclude_repos=["not-a-repo"]),
+            "need owner/name",
+        ),
+        (
+            lambda raw: raw["specialists"][0].update(phase2_exclude_repos="dashpay/platform"),
+            "must be a list",
+        ),
+        (
+            lambda raw: raw["specialists"][0].update(phase2_exclude_repos=True),
+            "must be a list",
+        ),
+        (
+            lambda raw: raw["specialists"][0].update(phase2_exclude_repos={"dashpay/platform": 1}),
+            "must be a list",
+        ),
+        (
+            lambda raw: raw["specialists"][0].update(phase2_exclude_repos=["dashpay/dash"]),
+            "not in specialist repos",
+        ),
+        (
+            lambda raw: (
+                raw["repos"][0].update(phase1=False),
+                raw["specialists"][0].update(phase2_exclude_repos=["dashpay/platform"]),
+            ),
+            "have phase1 disabled",
+        ),
+        (
+            lambda raw: (
+                raw["review_model_policy"]["phase1"].update(specialists=[]),
+                raw["specialists"][0].update(phase2_exclude_repos=["dashpay/platform"]),
+            ),
+            "in phase1.specialists",
+        ),
+    ],
+)
+def test_bad_phase2_exclude_repos_rejected(skills_dir, tmp_path, cfg, mutate, message):
+    with pytest.raises(ValueError, match=message):
+        _policy(skills_dir, tmp_path, mutate)
+
+
 # ---- points gate ----
 
 
