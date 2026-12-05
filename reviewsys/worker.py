@@ -2666,11 +2666,18 @@ def _lane_title(ctx: RunContext, role: str) -> str:
 
 def _phase_roles(ctx: RunContext, phase: str) -> list[str]:
     """The reviewer roles of a phase: `general` plus the selected specialists. Phase 1 runs
-    only the specialists the policy lists for it (`phase1_specialists`), when it lists any."""
-    allowed = ctx.cfg.policy.phase1_specialists
+    only the specialists the policy lists for it (`phase1_specialists`), when it lists any;
+    Phase 2 omits specialists whose `phase2_exclude_repos` includes this repository (even
+    when Phase 1 is skipped, so Phase-2-only runs still avoid spending Phase-2 slots on them)."""
     picked = ctx.selection
-    if phase == "phase1" and allowed is not None and ctx.phase2_follows:
-        picked = [s for s in picked if s in allowed]
+    if phase == "phase1":
+        allowed = ctx.cfg.policy.phase1_specialists
+        if allowed is not None and ctx.phase2_follows:
+            picked = [s for s in picked if s in allowed]
+    elif phase == "phase2":
+        excluded = ctx.cfg.phase2_excluded_specialists(ctx.repo)
+        if excluded:
+            picked = [s for s in picked if s not in excluded]
     return ["general", *picked]
 
 
