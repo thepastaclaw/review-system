@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-06T14:23:03Z",
-  "generated_at": "2026-12-06T14:23:04Z",
+  "data_as_of": "2026-12-06T14:24:01Z",
+  "generated_at": "2026-12-06T14:24:02Z",
   "history": {
     "daily": [
       {
@@ -510,6 +510,22 @@
     },
     "recent_events": [
       {
+        "detail": null,
+        "kind": "phase1.model_selected",
+        "number": 6300,
+        "repo": "dashpay/platform",
+        "run_id": 18029,
+        "ts": "2026-12-06T14:23:31Z"
+      },
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 6300,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-06T14:23:20Z"
+      },
+      {
         "detail": "attempt 1 sha=8babaf25",
         "kind": "run.spawned",
         "number": 6300,
@@ -812,22 +828,6 @@
         "repo": "dashpay/dash",
         "run_id": 18017,
         "ts": "2026-12-06T13:39:46Z"
-      },
-      {
-        "detail": null,
-        "kind": "late.gated",
-        "number": 8276,
-        "repo": "dashpay/dash",
-        "run_id": 18017,
-        "ts": "2026-12-06T13:39:36Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 6564,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-06T13:38:12Z"
       }
     ],
     "tokens_by_effort": [
@@ -1454,24 +1454,35 @@
         "attempt": 1,
         "author": "shumkov",
         "deadline_at": "2026-12-06T20:22:59Z",
-        "deadline_in_seconds": 21596,
+        "deadline_in_seconds": 21538,
         "degraded": false,
-        "elapsed_seconds": 4,
+        "elapsed_seconds": 62,
         "findings": null,
-        "heartbeat_age_seconds": 4,
-        "heartbeat_at": "2026-12-06T14:22:59Z",
+        "heartbeat_age_seconds": 2,
+        "heartbeat_at": "2026-12-06T14:23:59Z",
         "id": 18029,
         "lanes": [],
-        "live_lanes": [],
+        "live_lanes": [
+          {
+            "effort": "xhigh",
+            "line_position": null,
+            "model": "muse-spark-1.3-contributor",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 30,
+            "state": "running"
+          }
+        ],
         "number": 6300,
         "overdue": false,
-        "phase": "worktree",
+        "phase": "phase1",
         "pr_url": "https://github.com/dashpay/platform/pull/6300",
         "priority": false,
-        "progress": 0.003,
+        "progress": 0.035,
         "queue": "live",
         "queued_at": "2026-12-06T13:52:55Z",
-        "remaining_seconds": 1409,
+        "remaining_seconds": 1727,
         "repo": "dashpay/platform",
         "sha": "8babaf256a89546b92316ec4baf0b2ad4c4c7019",
         "started_at": "2026-12-06T14:22:59Z",
@@ -1480,21 +1491,65 @@
           {
             "info": {},
             "name": "worktree",
-            "seconds": 4,
+            "seconds": 11,
             "started_at": "2026-12-06T14:22:59Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 12,
+            "started_at": "2026-12-06T14:23:10Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.2-sol",
+              "reasoning": "This is a substantial cross-cutting dashmate change spanning Docker state probing, sample collection and archiving, report deserialization, and diagnostic analysis, but it does not modify a critical protocol, funds, cryptographic, consensus, or storage-migration surface.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 11,
+            "started_at": "2026-12-06T14:23:11Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 8,
+            "started_at": "2026-12-06T14:23:22Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 31,
+            "started_at": "2026-12-06T14:23:30Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "normal",
         "title": "feat(dashmate): report nodes not restarted on the installed dashmate in doctor",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_push",
         "upcoming": [
-          "select",
-          "triage",
-          "context",
-          "phase1",
+          "verify1",
+          "gate",
           "phase2",
           "verify2",
           "publish"
@@ -1535,7 +1590,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-06T14:21:40Z",
+        "at": "2026-12-06T14:24:00Z",
         "quota_exhausted": false,
         "reason": "gpt-6.2-sol answered"
       },
@@ -1586,7 +1641,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       }
@@ -1605,7 +1660,7 @@
       "reviews": 165,
       "tokens": 1213623166
     },
-    "ts": "2026-12-06T14:23:03Z",
+    "ts": "2026-12-06T14:24:01Z",
     "typical_minutes_by_tier": {
       "critical": 24.9,
       "low": 25.1,
@@ -1616,7 +1671,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 0.06666666666666667,
+      "idle_minutes": 1.05,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1624,7 +1679,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-06T14:23:03Z",
+    "generated_at": "2026-12-06T14:24:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
