@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-07T13:44:10Z",
-  "generated_at": "2026-12-07T13:44:11Z",
+  "data_as_of": "2026-12-07T13:45:10Z",
+  "generated_at": "2026-12-07T13:45:11Z",
   "history": {
     "daily": [
       {
@@ -515,6 +515,30 @@
     },
     "recent_events": [
       {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 8349,
+        "repo": "dashpay/dash",
+        "run_id": null,
+        "ts": "2026-12-07T13:44:40Z"
+      },
+      {
+        "detail": null,
+        "kind": "phase1.model_selected",
+        "number": 8349,
+        "repo": "dashpay/dash",
+        "run_id": 18560,
+        "ts": "2026-12-07T13:44:26Z"
+      },
+      {
+        "detail": null,
+        "kind": "ci.watch_green",
+        "number": 6657,
+        "repo": "dashpay/platform",
+        "run_id": 18531,
+        "ts": "2026-12-07T13:44:17Z"
+      },
+      {
         "detail": "attempt 1 sha=ac4fd124",
         "kind": "run.spawned",
         "number": 8349,
@@ -721,30 +745,6 @@
         "repo": "dashpay/dashwallet-ios",
         "run_id": 18555,
         "ts": "2026-12-07T13:38:11Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 1559,
-        "repo": "dashpay/dashwallet-ios",
-        "run_id": 18555,
-        "ts": "2026-12-07T13:38:08Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 1559,
-        "repo": "dashpay/dashwallet-ios",
-        "run_id": 18555,
-        "ts": "2026-12-07T13:38:08Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 1559,
-        "repo": "dashpay/dashwallet-ios",
-        "run_id": 18555,
-        "ts": "2026-12-07T13:38:08Z"
       },
       {
         "detail": null,
@@ -1454,7 +1454,113 @@
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-07T19:44:10Z",
+        "deadline_in_seconds": 21540,
+        "degraded": false,
+        "elapsed_seconds": 60,
+        "findings": null,
+        "heartbeat_age_seconds": 14,
+        "heartbeat_at": "2026-12-07T13:44:56Z",
+        "id": 18560,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "xhigh",
+            "line_position": null,
+            "model": "muse-spark-1.3-contributor",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 44,
+            "state": "running"
+          }
+        ],
+        "number": 8349,
+        "overdue": false,
+        "phase": "phase1",
+        "pr_url": "https://github.com/dashpay/dash/pull/8349",
+        "priority": false,
+        "progress": 0.034,
+        "queue": "live",
+        "queued_at": "2026-12-07T13:13:13Z",
+        "remaining_seconds": 1705,
+        "repo": "dashpay/dash",
+        "sha": "ac4fd12469e19f8894a80402da36654c04596230",
+        "started_at": "2026-12-07T13:44:10Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 6,
+            "started_at": "2026-12-07T13:44:11Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "dash-core-commit-history"
+              ]
+            },
+            "name": "select",
+            "seconds": 4,
+            "started_at": "2026-12-07T13:44:17Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.2-sol",
+              "reasoning": "The change is contained, but reviewing quorum eligibility at two heights and refusal-cache invalidation on reorgs takes more than a straightforward check, while signature verification and message deserialization are unchanged.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 4,
+            "started_at": "2026-12-07T13:44:17Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 4,
+            "started_at": "2026-12-07T13:44:21Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 45,
+            "started_at": "2026-12-07T13:44:25Z",
+            "status": "running"
+          }
+        ],
+        "tier": "normal",
+        "title": "fix(net): accept platformban only from a recent Platform quorum",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1857
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1470,7 +1576,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 8,
       "priority_overflow": 2,
@@ -1481,14 +1587,14 @@
     },
     "ci_watches": {
       "queued": 0,
-      "watching": 5
+      "watching": 4
     },
     "degraded": {
       "active": false,
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-07T13:40:35Z",
+        "at": "2026-12-07T13:44:20Z",
         "quota_exhausted": false,
         "reason": "gpt-6.2-sol answered"
       },
@@ -1501,7 +1607,8 @@
       "closed": 1520,
       "done": 14889,
       "failed": 119,
-      "queued": 7,
+      "queued": 6,
+      "running": 1,
       "superseded": 5175
     },
     "ingest_error_streak": 0,
@@ -1539,46 +1646,27 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       }
     ],
     "last_run_done_at": "2026-12-07T13:40:07Z",
-    "last_run_started_at": "2026-12-07T13:38:33Z",
+    "last_run_started_at": "2026-12-07T13:44:10Z",
     "median_run_minutes": 7.316666666666666,
     "notify_last_at": "2026-12-07T13:43:48Z",
-    "oldest_queued_at": "2026-12-07T13:13:13Z",
+    "oldest_queued_at": "2026-12-07T13:18:40Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1857,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": true,
-        "eligible_at": "2026-12-07T13:43:13Z",
-        "eligible_in_seconds": 0,
-        "number": 8349,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/dash/pull/8349",
-        "prioritize_url": "https://github.com/dashpay/dash/issues/8349#issuecomment-7475178966",
-        "priority": false,
-        "queued_at": "2026-12-07T13:13:13Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/dash",
-        "sha": "ac4fd12469e19f8894a80402da36654c04596230",
-        "title": "fix(net): accept platformban only from a recent Platform quorum",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1530,
+        "age_seconds": 1590,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-07T13:48:40Z",
-        "eligible_in_seconds": 270,
+        "eligible_in_seconds": 210,
         "number": 6642,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/6642",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6642#issuecomment-7477746582",
         "priority": false,
@@ -1590,14 +1678,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1270,
+        "age_seconds": 1330,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-07T13:53:00Z",
-        "eligible_in_seconds": 530,
+        "eligible_in_seconds": 470,
         "number": 1081,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1081",
         "prioritize_url": "https://github.com/PastaPastaPasta/yappr/issues/1081#issuecomment-7481691231",
         "priority": false,
@@ -1609,14 +1697,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1270,
+        "age_seconds": 1330,
         "attempts": 0,
         "author": "Claudius-Maginificent",
         "eligible": false,
         "eligible_at": "2026-12-07T13:53:00Z",
-        "eligible_in_seconds": 530,
+        "eligible_in_seconds": 470,
         "number": 1662,
-        "position": 4,
+        "position": 3,
         "pr_url": "https://github.com/dashpay/tenderdash/pull/1662",
         "prioritize_url": "https://github.com/dashpay/tenderdash/issues/1662#issuecomment-7218055298",
         "priority": false,
@@ -1628,14 +1716,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1105,
+        "age_seconds": 1165,
         "attempts": 0,
         "author": "Claudius-Maginificent",
         "eligible": false,
         "eligible_at": "2026-12-07T13:55:45Z",
-        "eligible_in_seconds": 695,
+        "eligible_in_seconds": 635,
         "number": 5707,
-        "position": 5,
+        "position": 4,
         "pr_url": "https://github.com/dashpay/platform/pull/5707",
         "prioritize_url": "https://github.com/dashpay/platform/issues/5707#issuecomment-6557061036",
         "priority": false,
@@ -1647,14 +1735,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 345,
+        "age_seconds": 405,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-07T14:08:25Z",
-        "eligible_in_seconds": 1455,
+        "eligible_in_seconds": 1395,
         "number": 6304,
-        "position": 6,
+        "position": 5,
         "pr_url": "https://github.com/dashpay/platform/pull/6304",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6304#issuecomment-7172173506",
         "priority": false,
@@ -1666,14 +1754,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 345,
+        "age_seconds": 405,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-07T14:08:25Z",
-        "eligible_in_seconds": 1455,
+        "eligible_in_seconds": 1395,
         "number": 6662,
-        "position": 7,
+        "position": 6,
         "pr_url": "https://github.com/dashpay/platform/pull/6662",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6662#issuecomment-7483911597",
         "priority": false,
@@ -1692,7 +1780,7 @@
       "reviews": 264,
       "tokens": 1471452879
     },
-    "ts": "2026-12-07T13:44:10Z",
+    "ts": "2026-12-07T13:45:10Z",
     "typical_minutes_by_tier": {
       "critical": 24.4,
       "low": 18.6,
@@ -1701,9 +1789,9 @@
       "unknown": 0.7
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 5.616666666666666,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 1.0,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1711,7 +1799,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-07T13:44:10Z",
+    "generated_at": "2026-12-07T13:45:10Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
