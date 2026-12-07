@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-07T19:56:10Z",
-  "generated_at": "2026-12-07T19:56:12Z",
+  "data_as_of": "2026-12-07T19:57:10Z",
+  "generated_at": "2026-12-07T19:57:12Z",
   "history": {
     "daily": [
       {
@@ -505,8 +505,8 @@
           },
           "wait": {
             "median_seconds": 23,
-            "n": 711,
-            "p90_seconds": 172
+            "n": 712,
+            "p90_seconds": 180
           }
         }
       },
@@ -514,6 +514,46 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "b12b9fb9 trigger=new_pr priority=0",
+        "kind": "head.queued",
+        "number": 8358,
+        "repo": "dashpay/dash",
+        "run_id": null,
+        "ts": "2026-12-07T19:57:11Z"
+      },
+      {
+        "detail": null,
+        "kind": "ci.watch_dropped",
+        "number": 6678,
+        "repo": "dashpay/platform",
+        "run_id": 18678,
+        "ts": "2026-12-07T19:57:06Z"
+      },
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 6678,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-07T19:56:52Z"
+      },
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 8276,
+        "repo": "dashpay/dash",
+        "run_id": null,
+        "ts": "2026-12-07T19:56:51Z"
+      },
+      {
+        "detail": "attempt 1 sha=bb9c4a6b",
+        "kind": "run.spawned",
+        "number": 8276,
+        "repo": "dashpay/dash",
+        "run_id": 18682,
+        "ts": "2026-12-07T19:56:50Z"
+      },
       {
         "detail": "bb9c4a6b checkbox ticked by PastaPastaPasta",
         "kind": "head.priority_requested",
@@ -793,46 +833,6 @@
         "repo": "PastaPastaPasta/yappr",
         "run_id": null,
         "ts": "2026-12-07T19:44:46Z"
-      },
-      {
-        "detail": "c937ddc8 trigger=new_pr priority=0",
-        "kind": "head.queued",
-        "number": 2017,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": null,
-        "ts": "2026-12-07T19:44:24Z"
-      },
-      {
-        "detail": "03d09682 trigger=new_push priority=0",
-        "kind": "head.queued",
-        "number": 1083,
-        "repo": "PastaPastaPasta/yappr",
-        "run_id": null,
-        "ts": "2026-12-07T19:44:23Z"
-      },
-      {
-        "detail": "895eff89 trigger=new_push priority=1",
-        "kind": "head.queued",
-        "number": 6678,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-07T19:44:18Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 8355,
-        "repo": "dashpay/dash",
-        "run_id": null,
-        "ts": "2026-12-07T19:43:40Z"
-      },
-      {
-        "detail": "ok in 325s",
-        "kind": "run.done",
-        "number": 8355,
-        "repo": "dashpay/dash",
-        "run_id": 18676,
-        "ts": "2026-12-07T19:42:00Z"
       }
     ],
     "tokens_by_effort": [
@@ -896,11 +896,11 @@
         "tokens_out": 148022719
       },
       {
-        "avg_tokens_per_lane": 923411.0,
-        "lanes": 17813,
+        "avg_tokens_per_lane": 923389.0,
+        "lanes": 17814,
         "model": "gpt-6.2-sol",
-        "tokens_in": 16344468836,
-        "tokens_out": 104253786
+        "tokens_in": 16344989742,
+        "tokens_out": 104258251
       },
       {
         "avg_tokens_per_lane": 1019991.0,
@@ -1441,16 +1441,16 @@
       }
     ],
     "totals": {
-      "avg_tokens_per_completed_review": 11788536,
+      "avg_tokens_per_completed_review": 11788572,
       "completed_reviews": 14748,
       "findings": 192374,
       "findings_posted": 21406,
       "reviews": 15242,
       "reviews_imported": 2245,
-      "runs": 18681,
-      "tokens_in": 171957897975,
-      "tokens_out": 1899437966,
-      "tokens_total": 173857335941
+      "runs": 18682,
+      "tokens_in": 171958418881,
+      "tokens_out": 1899442431,
+      "tokens_total": 173857861312
     }
   },
   "live": {
@@ -1459,12 +1459,16 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-08T01:51:31Z",
-        "deadline_in_seconds": 21321,
+        "deadline_in_seconds": 21261,
         "degraded": false,
-        "elapsed_seconds": 279,
-        "findings": null,
+        "elapsed_seconds": 339,
+        "findings": {
+          "blocking": 0,
+          "nitpick": 0,
+          "suggestion": 5
+        },
         "heartbeat_age_seconds": 9,
-        "heartbeat_at": "2026-12-07T19:56:01Z",
+        "heartbeat_at": "2026-12-07T19:57:01Z",
         "id": 18680,
         "lanes": [
           {
@@ -1486,29 +1490,59 @@
             "status": "completed",
             "tokens_in": 806660,
             "tokens_out": 14877
+          },
+          {
+            "attempt": 1,
+            "effort": "medium",
+            "model": "gpt-6.2-sol",
+            "phase": "verify1",
+            "role": "verifier",
+            "status": "completed",
+            "tokens_in": 520906,
+            "tokens_out": 4465
           }
         ],
         "live_lanes": [
           {
-            "effort": "medium",
+            "effort": "high",
             "line_position": null,
             "model": "gpt-6.2-sol",
-            "phase": "verify1",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "verifier",
-            "since_seconds": 110,
+            "role": "general",
+            "since_seconds": 59,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.2-sol",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "rust-quality",
+            "since_seconds": 59,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.2-sol",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 59,
             "state": "running"
           }
         ],
         "number": 2011,
         "overdue": false,
-        "phase": "verify1",
+        "phase": "phase2",
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2011",
         "priority": false,
-        "progress": 0.412,
+        "progress": 0.493,
         "queue": "live",
         "queued_at": "2026-12-07T19:21:13Z",
-        "remaining_seconds": 398,
+        "remaining_seconds": 348,
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "sha": "12da66ec8af4edf951ebfa1fb70d6d55f7c13095",
         "started_at": "2026-12-07T19:51:31Z",
@@ -1567,21 +1601,54 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "blockers": 0,
+              "findings": 5
+            },
             "name": "verify1",
-            "seconds": 110,
+            "seconds": 111,
             "started_at": "2026-12-07T19:54:20Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "admit_phase2": true,
+              "blockers": 0,
+              "phase2_effort": "high",
+              "tier": "normal"
+            },
+            "name": "gate",
+            "seconds": 0,
+            "started_at": "2026-12-07T19:56:11Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality",
+              "security-auditor"
+            ],
+            "lanes_total": 3,
+            "name": "phase2",
+            "seconds": 59,
+            "started_at": "2026-12-07T19:56:11Z",
             "status": "running"
           }
         ],
         "tier": "normal",
         "title": "fix: batch of small Rust, CI, regtest, and M4 doc fixes",
-        "tokens_in": 1247409,
-        "tokens_out": 28918,
+        "tokens_in": 1768315,
+        "tokens_out": 33383,
         "trigger": "new_push",
         "upcoming": [
-          "gate",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1591,16 +1658,16 @@
         "attempt": 1,
         "author": "QuantumExplorer",
         "deadline_at": "2026-12-08T01:52:39Z",
-        "deadline_in_seconds": 21389,
+        "deadline_in_seconds": 21329,
         "degraded": false,
-        "elapsed_seconds": 211,
+        "elapsed_seconds": 271,
         "findings": {
           "blocking": 0,
           "nitpick": 0,
           "suggestion": 0
         },
         "heartbeat_age_seconds": 0,
-        "heartbeat_at": "2026-12-07T19:56:10Z",
+        "heartbeat_at": "2026-12-07T19:57:10Z",
         "id": 18681,
         "lanes": [
           {
@@ -1692,7 +1759,7 @@
             "phase": "verify2",
             "pool": "gpt",
             "role": "verifier",
-            "since_seconds": 6,
+            "since_seconds": 66,
             "state": "running"
           }
         ],
@@ -1701,10 +1768,10 @@
         "phase": "verify2",
         "pr_url": "https://github.com/dashpay/platform/pull/6678",
         "priority": true,
-        "progress": 0.503,
+        "progress": 0.646,
         "queue": "live",
         "queued_at": "2026-12-07T19:52:32Z",
-        "remaining_seconds": 208,
+        "remaining_seconds": 148,
         "repo": "dashpay/platform",
         "sha": "42b3f107f63de4ff7bf351454ead04a89d661a64",
         "started_at": "2026-12-07T19:52:39Z",
@@ -1808,7 +1875,7 @@
           {
             "info": {},
             "name": "verify2",
-            "seconds": 6,
+            "seconds": 66,
             "started_at": "2026-12-07T19:56:04Z",
             "status": "running"
           }
@@ -1822,6 +1889,86 @@
           "publish"
         ],
         "wait_seconds": 7
+      },
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-08T01:56:50Z",
+        "deadline_in_seconds": 21580,
+        "degraded": false,
+        "elapsed_seconds": 20,
+        "findings": null,
+        "heartbeat_age_seconds": 4,
+        "heartbeat_at": "2026-12-07T19:57:06Z",
+        "id": 18682,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 8276,
+        "overdue": false,
+        "phase": "context",
+        "pr_url": "https://github.com/dashpay/dash/pull/8276",
+        "priority": true,
+        "progress": 0.032,
+        "queue": "live",
+        "queued_at": "2026-12-07T19:49:19Z",
+        "remaining_seconds": 597,
+        "repo": "dashpay/dash",
+        "sha": "bb9c4a6b0931eb202bbb5442a35d3a2764862ca2",
+        "started_at": "2026-12-07T19:56:50Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 7,
+            "started_at": "2026-12-07T19:56:51Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "backport-reviewer",
+                "dash-core-commit-history"
+              ]
+            },
+            "name": "select",
+            "seconds": 8,
+            "started_at": "2026-12-07T19:56:58Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.2-sol",
+              "reasoning": "The diff enables snapshot loading on public networks and adjusts index and RPC behavior around unvalidated snapshots, but it does not introduce an intricate change to consensus rules or storage formats.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 8,
+            "started_at": "2026-12-07T19:56:58Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 4,
+            "started_at": "2026-12-07T19:57:06Z",
+            "status": "running"
+          }
+        ],
+        "tier": "normal",
+        "title": "feat: pin AssumeUTXO snapshots for mainnet and testnet",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "priority_request",
+        "upcoming": [
+          "phase1",
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 451
       }
     ],
     "audit": {
@@ -1839,7 +1986,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 2,
+      "live_in_flight": 3,
       "max_runs": 30,
       "maximum": 8,
       "priority_overflow": 2,
@@ -1850,7 +1997,7 @@
     },
     "ci_watches": {
       "queued": 0,
-      "watching": 4
+      "watching": 3
     },
     "degraded": {
       "active": false,
@@ -1870,8 +2017,8 @@
       "closed": 1527,
       "done": 14975,
       "failed": 119,
-      "queued": 4,
-      "running": 2,
+      "queued": 3,
+      "running": 3,
       "superseded": 5188
     },
     "ingest_error_streak": 0,
@@ -1897,7 +2044,7 @@
       },
       {
         "pool": "gpt",
-        "running": 2,
+        "running": 4,
         "slots": 8,
         "waiting": 0
       },
@@ -1915,40 +2062,21 @@
       }
     ],
     "last_run_done_at": "2026-12-07T19:50:37Z",
-    "last_run_started_at": "2026-12-07T19:52:39Z",
+    "last_run_started_at": "2026-12-07T19:56:50Z",
     "median_run_minutes": 6.25,
     "notify_last_at": "2026-12-07T19:54:45Z",
     "oldest_queued_at": "2026-12-07T19:31:29Z",
-    "priority_queued": 1,
+    "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 411,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": true,
-        "eligible_at": "2026-12-07T19:55:08Z",
-        "eligible_in_seconds": 0,
-        "number": 8276,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/dash/pull/8276",
-        "prioritize_url": "https://github.com/dashpay/dash/issues/8276#issuecomment-7235415787",
-        "priority": true,
-        "queued_at": "2026-12-07T19:49:19Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/dash",
-        "sha": "bb9c4a6b0931eb202bbb5442a35d3a2764862ca2",
-        "title": "feat: pin AssumeUTXO snapshots for mainnet and testnet",
-        "trigger": "priority_request"
-      },
-      {
-        "age_seconds": 1481,
+        "age_seconds": 1541,
         "attempts": 0,
         "author": "Claudius-Maginificent",
         "eligible": false,
         "eligible_at": "2026-12-07T20:01:29Z",
-        "eligible_in_seconds": 319,
+        "eligible_in_seconds": 259,
         "number": 5588,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/5588",
         "prioritize_url": "https://github.com/dashpay/platform/issues/5588#issuecomment-6421279017",
         "priority": false,
@@ -1960,14 +2088,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 707,
+        "age_seconds": 767,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-07T20:14:23Z",
-        "eligible_in_seconds": 1093,
+        "eligible_in_seconds": 1033,
         "number": 1083,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1083",
         "prioritize_url": "https://github.com/PastaPastaPasta/yappr/issues/1083#issuecomment-7489111110",
         "priority": false,
@@ -1979,14 +2107,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 706,
+        "age_seconds": 766,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-07T20:14:24Z",
-        "eligible_in_seconds": 1094,
+        "eligible_in_seconds": 1034,
         "number": 2017,
-        "position": 4,
+        "position": 3,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2017",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2017#issuecomment-7494080319",
         "priority": false,
@@ -2005,7 +2133,7 @@
       "reviews": 375,
       "tokens": 2026647508
     },
-    "ts": "2026-12-07T19:56:10Z",
+    "ts": "2026-12-07T19:57:10Z",
     "typical_minutes_by_tier": {
       "critical": 24.3,
       "low": 12.8,
@@ -2014,9 +2142,9 @@
       "unknown": 0.7
     },
     "watchdog": {
-      "active": 2,
-      "eligible": 1,
-      "idle_minutes": 3.5166666666666666,
+      "active": 3,
+      "eligible": 0,
+      "idle_minutes": 0.3333333333333333,
       "ingest_stale": false,
       "stuck": false
     }
@@ -2024,7 +2152,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-07T19:56:10Z",
+    "generated_at": "2026-12-07T19:57:10Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
