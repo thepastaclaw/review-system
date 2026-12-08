@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from reviewsys import audit, ci, labels, status, worker
+from reviewsys import audit, ci, labels, privacy, status, worker
 from reviewsys.db import fmt_ts, kv_get, kv_set, now, now_dt, parse_ts, tx
 from reviewsys.ingest import carried_from, enqueue_head
 from reviewsys.models import RunStatus, Trigger
@@ -319,6 +319,7 @@ def test_merged_carried_head_needs_no_audit(cfg, conn):
         size=10,
     )
     with tx(conn):
+        privacy.record(conn, REPO, False)
         assert audit.enqueue(conn, cfg, pr, source="sweep", rank=0) == "clean"
 
 

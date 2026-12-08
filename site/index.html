@@ -226,6 +226,8 @@ const $=s=>document.querySelector(s),
   // a run's path (runs.path, fixed as it started; its head's fields can change after it): a
   // post-merge audit, a priority review or a normal one
   pathOf=x=>x.path||(x.queue==='audit'?'audit':x.priority?'priority':'normal'),
+  // a private repository's PR is exported without its name, number or links (exporter.redact)
+  prLink=(x,href,cls='')=>x.private?'<span class=muted title="Pull requests of private repositories are not named here">private repository</span>':`<a${cls?` class=${cls}`:''} href="${esc(href)}" target=_blank rel=noopener>${esc(x.repo)} #${x.number}</a>`,
   sevTotal=f=>(f?.blocking||0)+(f?.suggestion||0)+(f?.nitpick||0),
   publishedDays=()=>(status?.history?.daily||[]).map(x=>x.day);
 
@@ -268,7 +270,7 @@ function activeCard(a,l){
   const liveRows=live.map(x=>`<span class="dot${x.state==='waiting'?' wait':''}"></span><span>${x.state==='waiting'?`waiting for a <b>${esc(x.pool)}</b> slot`:'<b>running</b>'}</span><span class=m>${esc(STEP_LABELS[x.phase]||x.phase)} · ${esc(x.role)} · ${esc(x.model)}${x.effort?' · '+esc(x.effort):''}${x.line_position?` · #${x.line_position} of ${x.line_length} in line`:''}</span><span class=r>${dur(x.since_seconds)}</span>`).join('');
   return `<div class="arun${focusRun===a.id?' focus':''}" id="run-${a.id}">
     <div class=arun-head><div>
-      <div class=repo><a href="${esc(a.pr_url)}" target=_blank rel=noopener>${esc(a.repo)} #${a.number}</a> ${tags}</div>
+      <div class=repo>${prLink(a,a.pr_url)} ${tags}</div>
       <div class=title title="${esc(a.title)}">${esc(a.title||a.sha.slice(0,10))}${a.author?` <span class=muted>· ${esc(a.author)}</span>`:''}</div>
     </div><div class=elapsed><strong>${dur(a.elapsed_seconds)}</strong><span>${a.overdue?'<span style="color:var(--amber)">longer than usual</span>':a.remaining_seconds!=null?(a.remaining_seconds<180?'finishing up':`~${dur(a.remaining_seconds)} left`):a.tier?`typical ≈ ${Math.round(typical||0)}m`:'estimating after triage'}</span></div></div>
     <div class="pbar${pct==null?' unknown':''}" title="Estimated from the step durations of recent ${esc(a.tier||'')} reviews"><i style="width:${pct??100}%"></i></div>
@@ -315,7 +317,7 @@ function renderOverview(d){
   const cs=[['Queued',h.queued||0,`${ready} ready · ${queued.length-ready} in debounce`],['Running',active.length,cap.max_runs?`cap ${cap.max_runs} · limited by model slots`:'limited by model slots'],['Reviewed today',td.reviews??'—',td.failed?`${td.failed} failed runs`:''],['Findings posted today',td.findings_posted??'—',''],['Tokens today',tok(td.tokens),td.reviews?`${tok(Math.round(td.tokens/td.reviews))}/review`:''],['Median review',`${Math.round(l.median_run_minutes||0)}m`,'last 20']];
   $('#cards').innerHTML=cs.map(x=>`<div class=card><div class=label>${x[0]}</div><div class=value>${typeof x[1]==='number'?x[1].toLocaleString():x[1]}</div><div class=csub title="${esc(x[2])}">${esc(x[2])||'&nbsp;'}</div></div>`).join('');
   $('#queue-count').textContent=`${h.queued||0} waiting · ${ready} ready`;
-  $('#queue').innerHTML=rows(queued,(q,i)=>`<div class=item><div><div class=repo><span class=muted>${q.position||i+1}.</span> <a href="${esc(q.pr_url)}">${esc(q.repo)} #${q.number}</a> <span class=pill>${esc((q.trigger||'').replace(/_/g,' '))}</span>${q.attempts?` <span class="pill warn">retry · attempt ${q.attempts+1}</span>`:''}</div><div class=title title="${esc(q.title)}">${esc(q.title||q.sha.slice(0,8))}${q.author?` <span class=muted>· ${esc(q.author)}</span>`:''}</div><div class=actions><a href="${esc(q.pr_url)}">Open PR</a> · <a href="${esc(q.prioritize_url)}">Prioritize</a></div></div><div class=time><strong>${age(q.age_seconds)}</strong><span class=muted>${q.eligible?q.priority?'<span class="pill priority">priority · next</span>':'ready · needs a slot':`<span class=pill title="${esc(q.reason)}">${q.attempts?'backoff':'debounce'} · starts in ${dur(q.eligible_in_seconds)}</span>`}</span></div></div>`);
+  $('#queue').innerHTML=rows(queued,(q,i)=>`<div class=item><div><div class=repo><span class=muted>${q.position||i+1}.</span> ${prLink(q,q.pr_url)} <span class=pill>${esc((q.trigger||'').replace(/_/g,' '))}</span>${q.attempts?` <span class="pill warn">retry · attempt ${q.attempts+1}</span>`:''}</div><div class=title title="${esc(q.title)}">${esc(q.title||q.sha.slice(0,8))}${q.author?` <span class=muted>· ${esc(q.author)}</span>`:''}</div>${q.private?'':`<div class=actions><a href="${esc(q.pr_url)}">Open PR</a> · <a href="${esc(q.prioritize_url)}">Prioritize</a></div>`}</div><div class=time><strong>${age(q.age_seconds)}</strong><span class=muted>${q.eligible?q.priority?'<span class="pill priority">priority · next</span>':'ready · needs a slot':`<span class=pill title="${esc(q.reason)}">${q.attempts?'backoff':'debounce'} · starts in ${dur(q.eligible_in_seconds)}</span>`}</span></div></div>`);
   $('#active-count').innerHTML=`${active.length} in flight · every ready PR starts; its lanes wait for model slots${cap.max_runs?` (safety cap ${cap.max_runs} runs)`:''}`;
   // the PR's progress link is written as the run starts; the snapshot can be a minute or two behind
   const gone=focusRun!=null&&!active.some(a=>a.id===focusRun),
@@ -330,7 +332,7 @@ function renderOverview(d){
     +`<div class=foot style="margin-top:8px">Every lane lines up in its pool: verifiers, triage and other short lanes first, then reviewers; priority before live, older runs first, audits last. A pool's top slot is kept for the short lanes.</div>`;
   $('#health').innerHTML=`<div class=metric><span>Mode</span><b>${dg.configured?dg.active?(dg.mode==='pause'?'paused':'degraded')+(dg.forced?' (forced '+esc(dg.forced)+')':''):'normal':'—'}</b></div>${dg.active?`${dg.mode==='pause'?'':`<div class=metric><span>Stand-ins</span><b>${esc(Object.entries(dg.substitutes||{}).map(([k,v])=>k+' → '+v).join(', '))}</b></div>`}<div class=metric><span>Reason</span><b>${esc((dg.last_probe||{}).reason||'')}</b></div>`:''}<div class=metric><span>gpt lane slots</span><b>${cap.maximum??'—'} (${esc(cap.reason||'')})</b></div><div class=metric><span>Ingest</span><b>${w.ingest_stale?'stale':'fresh'}</b></div><div class=metric><span>Ready to start</span><b>${w.eligible??0}</b></div><div class=metric><span>Median run</span><b>${Math.round(l.median_run_minutes||0)}m</b></div><div class=metric><span>All time</span><b>${(t.completed_reviews||0).toLocaleString()} reviews run · ${(t.findings_posted??0).toLocaleString()} findings posted</b></div>`;
   const asOf=Date.parse(d.generated_at);
-  $('#events').innerHTML=rows((d.history?.recent_events||[]).filter(e=>!EVENT_NOISE.has(e.kind)).slice(0,10),e=>`<div class=ev><span class=when title="${esc(e.ts)}">${dur(Math.max(0,Math.round((asOf-Date.parse(e.ts))/1000)))}</span><div class=what><b>${esc(EVENT_LABELS[e.kind]||e.kind)}</b> ${e.repo?`<a href="https://github.com/${esc(e.repo)}/pull/${e.number}">${esc(e.repo)} #${e.number}</a>`:'<span class=muted>system</span>'}${e.detail&&!/^[{\[]/.test(e.detail)?`<div class=d title="${esc(e.detail)}">${esc(e.detail)}</div>`:''}</div></div>`);
+  $('#events').innerHTML=rows((d.history?.recent_events||[]).filter(e=>!EVENT_NOISE.has(e.kind)).slice(0,10),e=>`<div class=ev><span class=when title="${esc(e.ts)}">${dur(Math.max(0,Math.round((asOf-Date.parse(e.ts))/1000)))}</span><div class=what><b>${esc(EVENT_LABELS[e.kind]||e.kind)}</b> ${e.private?prLink(e):e.repo?`<a href="https://github.com/${esc(e.repo)}/pull/${e.number}">${esc(e.repo)} #${e.number}</a>`:'<span class=muted>system</span>'}${e.detail&&!/^[{\[]/.test(e.detail)?`<div class=d title="${esc(e.detail)}">${esc(e.detail)}</div>`:''}</div></div>`);
   const models=d.history?.tokens_by_model||[],efforts=d.history?.tokens_by_effort||[],totalTok=t.tokens_total||0,
     share=n=>totalTok?((n/totalTok)*100).toFixed(1)+'%':'—',
     maxModel=Math.max(1,...models.map(x=>(x.tokens_in||0)+(x.tokens_out||0))),maxEffort=Math.max(1,...efforts.map(x=>(x.tokens_in||0)+(x.tokens_out||0)));
@@ -438,7 +440,7 @@ async function loadDay(day,force){
   for(const x of runs){
     x.tokens=(x.tokens_in||0)+(x.tokens_out||0);
     x.findings_total=sevTotal(x.findings);
-    x.search=[x.repo,'#'+x.number,x.title,x.tier,x.verdict,x.trigger,x.fail_kind,...(x.lanes||[]).map(l=>l.model+' '+l.role)].join(' ').toLowerCase();
+    x.search=[x.repo,x.private?'':'#'+x.number,x.title,x.tier,x.verdict,x.trigger,x.fail_kind,...(x.lanes||[]).map(l=>l.model+' '+l.role)].join(' ').toLowerCase();
   }
   // the newest day is still growing: never serve it from cache
   if(day!==publishedDays()[0])dayCache[day]=runs;
@@ -466,14 +468,14 @@ function renderDayTable(){
     const open=view.open.has(x.id),path=pathOf(x),tags=[path==='audit'?'<span class="pill priority">post-merge audit</span>':'',x.degraded?'<span class="pill warn">degraded</span>':'',x.attempt>1?`<span class=pill>attempt ${x.attempt}</span>`:'',path==='priority'?'<span class="pill priority">priority</span>':''].join(' ');
     return `<tr class="run${open?' open':''}${x.status!=='done'?' failed':''}" data-id="${x.id}">
       <td>${esc(x.finished_at.slice(11,16))}<span class=s>run ${x.id}</span></td>
-      <td><a class=pr href="${esc(x.review_url)}" target=_blank rel=noopener title="Open the review on GitHub">${esc(x.repo)} #${x.number}</a> ${tags}<div class=t title="${esc(x.title)}">${esc(x.title||x.sha.slice(0,8))}</div></td>
+      <td>${prLink(x,x.review_url,'pr')} ${tags}<div class=t title="${esc(x.title)}">${esc(x.title||x.sha.slice(0,8))}</div></td>
       <td>${x.tier?`<span class=pill>${esc(x.tier)}</span>`:'<span class=muted>—</span>'}<span class=s>${esc((x.trigger||'').replace(/_/g,' '))}</span></td>
       <td>${verdictPill(x)}</td>
       <td class=num>${dur(x.duration_seconds)}</td>
       <td class=num title="${x.slot_wait_seconds!=null?`queued ${age(x.wait_seconds)} total · ${age(x.slot_wait_seconds)} waiting for a slot after the debounce`:''}">${dur(x.wait_seconds)}${x.slot_wait_seconds!=null&&x.slot_wait_seconds!==x.wait_seconds?`<span class=s>${age(x.slot_wait_seconds)} for slot</span>`:''}</td>
       <td class=num title="${x.tokens_in.toLocaleString()} in · ${x.tokens_out.toLocaleString()} out">${tok(x.tokens)}<span class=s>${x.lanes.length} lanes</span></td>
       <td class=num>${x.status==='done'?sevCell(x):'<span class=muted>—</span>'}</td>
-      <td class=num><a href="${esc(x.review_url)}" target=_blank rel=noopener title="Open the review on GitHub">↗</a></td>
+      <td class=num>${x.private?'':`<a href="${esc(x.review_url)}" target=_blank rel=noopener title="Open the review on GitHub">↗</a>`}</td>
     </tr>${open?`<tr class=lanes><td colspan=9>${laneDetail(x)}</td></tr>`:''}`}).join(''):`<tr><td colspan=9 class=empty>No runs match</td></tr>`;
 }
 
@@ -481,7 +483,7 @@ function laneDetail(x){
   const lanes=x.lanes||[];
   return `<div class=lanegrid><span class=h>Phase</span><span class=h>Lane</span><span class=h>Model · effort</span><span class="h r">Input</span><span class="h r">Output</span><span class=h>Status</span>`
     +(lanes.length?lanes.map(l=>`<span>${esc(l.phase)}</span><span>${esc(l.role)}${l.attempt>1?` <span class=muted>#${l.attempt}</span>`:''}</span><span>${esc(l.model)}${l.effort?` <span class=muted>· ${esc(l.effort)}</span>`:''}</span><span class=r>${l.tokens_in.toLocaleString()}</span><span class=r>${l.tokens_out.toLocaleString()}</span><span class=${l.status==='completed'?'muted':''}>${esc(l.status)}</span>`).join(''):'<span class=muted style="grid-column:1/-1">No lanes recorded</span>')
-    +`</div><div class=lanemeta><span>Queued <b>${esc(x.queued_at?.slice(11,16)||'—')}</b></span><span>Started <b>${esc(x.started_at.slice(11,16))}</b></span><span>Finished <b>${esc(x.finished_at.slice(11,16))}</b></span><span>Commit <b><code>${esc(x.sha.slice(0,10))}</code></b></span>${x.blockers!=null?`<span>Blockers <b>${x.blockers}</b></span>`:''}<span><a href="${esc(x.pr_url)}" target=_blank rel=noopener>Pull request ↗</a></span><span><a href="${esc(x.review_url)}" target=_blank rel=noopener>Review ↗</a></span></div>`;
+    +`</div><div class=lanemeta><span>Queued <b>${esc(x.queued_at?.slice(11,16)||'—')}</b></span><span>Started <b>${esc(x.started_at.slice(11,16))}</b></span><span>Finished <b>${esc(x.finished_at.slice(11,16))}</b></span><span>Commit <b><code>${esc(x.sha.slice(0,10))}</code></b></span>${x.blockers!=null?`<span>Blockers <b>${x.blockers}</b></span>`:''}${x.private?'':`<span><a href="${esc(x.pr_url)}" target=_blank rel=noopener>Pull request ↗</a></span><span><a href="${esc(x.review_url)}" target=_blank rel=noopener>Review ↗</a></span>`}</div>`;
 }
 
 function renderDayHeader(){

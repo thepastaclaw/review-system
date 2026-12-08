@@ -44,6 +44,7 @@ from . import (
     lanepool,
     late,
     ledger,
+    privacy,
     publish,
     quota,
     rules,
@@ -6892,7 +6893,7 @@ def _file_tracking_issues(
         req = o.file_request
         if req is None:
             continue
-        url, filed, _ = _tracking_issue(ctx, h, req, threads[h])
+        url, filed, why = _tracking_issue(ctx, h, req, threads[h])
         if url:
             outcomes[h] = dataclasses.replace(
                 o, tracking_url=url, tracking_filed=filed, file_request=None
@@ -6902,7 +6903,9 @@ def _file_tracking_issues(
                 o,
                 status=converse.DEFERRAL_NEEDS_TRACKING,
                 reply=converse.filing_failed_reply(
-                    req.repo, allowed=ctx.cfg.deferral.may_file(req.repo), settled=h in settled
+                    req.repo,
+                    allowed=why != "not_allowed" and ctx.cfg.deferral.may_file(req.repo),
+                    settled=h in settled,
                 ),
                 file_request=None,
             )
@@ -7034,6 +7037,9 @@ def _tracking_issue(
         return "", False, "dry_run"
     if not ctx.cfg.deferral.may_file(req.repo):
         return fail("not_allowed", f"{req.repo} is not in [deferral] file_owners/file_repos")
+    if req.repo.lower() != ctx.repo.lower() and not privacy.is_public(ctx.conn, ctx.repo):
+        # a private PR's finding never leaves its repository (unknown counts as private)
+        return fail("not_allowed", f"{ctx.repo} is not known to be public: files only there")
     try:
         url, state = _matching_issue(ctx, req, auto=auto)
     except ReviewError as exc:

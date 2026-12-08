@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from . import lanepool, progress, rounds
+from . import lanepool, privacy, progress, rounds
 from .config import Config
 from .db import fmt_ts, now, now_dt, parse_ts
 from .queue_status import queued_order
@@ -743,6 +743,151 @@ def build_export(conn: sqlite3.Connection, cfg: Config) -> dict[str, Any]:
     }
 
 
+# A private repository's PR is on the public page only as these fields, an allowlist so a field
+# added later stays off until someone decides it is safe: when and how long, the review's tier,
+# lanes, tokens and finding counts. Never its repository, number, commit, title, author, links
+# or any free text (a step's triage reasoning or skip reason, an event's detail).
+_PRIVATE_QUEUED = (
+    "position",
+    "priority",
+    "trigger",
+    "queued_at",
+    "eligible_at",
+    "age_seconds",
+    "eligible",
+    "attempts",
+    "eligible_in_seconds",
+    "reason",
+)
+_PRIVATE_RUN = (
+    "id",
+    "status",
+    "phase",
+    "fail_kind",
+    "attempt",
+    "tier",
+    "degraded",
+    "queue",
+    "trigger",
+    "priority",
+    "path",
+    "queued_at",
+    "started_at",
+    "heartbeat_at",
+    "deadline_at",
+    "finished_at",
+    "elapsed_seconds",
+    "heartbeat_age_seconds",
+    "deadline_in_seconds",
+    "wait_seconds",
+    "slot_wait_seconds",
+    "duration_seconds",
+    "tokens_in",
+    "tokens_out",
+    "lanes",
+    "live_lanes",
+    "findings",
+    "new_findings",
+    "blockers",
+    "verdict",
+    "progress",
+    "remaining_seconds",
+    "upcoming",
+    "overdue",
+)
+_PRIVATE_STEP = (
+    "name",
+    "status",
+    "started_at",
+    "seconds",
+    "lanes_done",
+    "lanes_total",
+    "lanes_left",
+    "comparison_left",
+)
+# step details that are counts, ids from our own config or fixed words (`error` is already
+# `public_error`'s); not the triage `reasoning` or a skip's `reason`
+_PRIVATE_STEP_INFO = (
+    "roles",
+    "selection",
+    "tier",
+    "method",
+    "model",
+    "effort",
+    "admit_phase2",
+    "phase2_effort",
+    "blockers",
+    "findings",
+    "event",
+    "posted",
+    "fell_through",
+    "error",
+)
+_PRIVATE_EVENT = ("ts", "kind", "run_id")
+
+
+def _private(item: dict[str, Any], keep: tuple[str, ...]) -> dict[str, Any]:
+    out = {k: item[k] for k in keep if k in item}
+    out.update(
+        private=True,
+        repo=privacy.PRIVATE_REPO,
+        number=None,
+        sha="",
+        title="",
+        author="",
+        pr_url="",
+        review_url="",
+    )
+    return out
+
+
+def _private_run(run: dict[str, Any]) -> dict[str, Any]:
+    out = _private(run, _PRIVATE_RUN)
+    if "steps" in run:
+        out["steps"] = [
+            {
+                **{k: st[k] for k in _PRIVATE_STEP if k in st},
+                "info": {
+                    k: v for k, v in (st.get("info") or {}).items() if k in _PRIVATE_STEP_INFO
+                },
+            }
+            for st in run["steps"]
+        ]
+    return out
+
+
+def redact(export: dict[str, Any], public: frozenset[str]) -> dict[str, Any]:
+    """`export` with every PR of a repository that is not known to be public (`privacy`)
+    reduced to the allowlists above; the shadow's recent heads of one are left out."""
+
+    def hidden(item: dict[str, Any]) -> bool:
+        return str(item.get("repo") or "").lower() not in public
+
+    live = export["live"]
+    live["queued"] = [_private(q, _PRIVATE_QUEUED) if hidden(q) else q for q in live["queued"]]
+    live["active"] = [_private_run(r) if hidden(r) else r for r in live["active"]]
+    export["history"]["recent_events"] = [
+        {
+            **{k: e[k] for k in _PRIVATE_EVENT},
+            "private": True,
+            "repo": privacy.PRIVATE_REPO,
+            "number": None,
+            "detail": None,
+        }
+        if e.get("repo") and hidden(e)
+        else e
+        for e in export["history"]["recent_events"]
+    ]
+    shadow = export.get("shadow")
+    if isinstance(shadow, dict) and isinstance(shadow.get("recent"), list):
+        shadow["recent"] = [x for x in shadow["recent"] if not hidden(x)]
+    return export
+
+
+def redact_day(runs: list[dict[str, Any]], public: frozenset[str]) -> list[dict[str, Any]]:
+    return [r if str(r.get("repo") or "").lower() in public else _private_run(r) for r in runs]
+
+
 def _write_json(target: Path, text: str) -> None:
     tmp = target.with_suffix(".tmp")
     tmp.write_text(text + "\n")
@@ -755,10 +900,12 @@ def write_export(conn: sqlite3.Connection, cfg: Config, output: Path) -> Path:
     The day files hold nothing relative to now, so a finished day's file never changes again
     and the per-minute publish only re-commits today's; a day that aged out is deleted."""
     output.mkdir(parents=True, exist_ok=True)
+    public = privacy.public_repos(conn)
     export = build_export(conn, cfg)
     shadow_block = build_shadow()
     if shadow_block is not None:
         export["shadow"] = shadow_block
+    redact(export, public)
     target = output / "status.json"
     _write_json(target, json.dumps(export, indent=2, sort_keys=True))
     days_dir = output / "days"
@@ -766,7 +913,7 @@ def write_export(conn: sqlite3.Connection, cfg: Config, output: Path) -> Path:
     days = [d["day"] for d in export["history"]["daily"]]
     for day, runs in build_day_runs(conn, days).items():
         # compact: a busy day is ~100 runs of ~9 lanes each, 250 KB indented vs ~110 KB
-        body = {"schema_version": 1, "day": day, "runs": runs}
+        body = {"schema_version": 1, "day": day, "runs": redact_day(runs, public)}
         _write_json(
             days_dir / f"{day}.json", json.dumps(body, separators=(",", ":"), sort_keys=True)
         )
@@ -780,7 +927,9 @@ def write_export(conn: sqlite3.Connection, cfg: Config, output: Path) -> Path:
 def build_rounds(conn: sqlite3.Connection, cfg: Config, at: datetime) -> dict[str, Any] | None:
     """The rounds block; a failure is logged and leaves it null rather than breaking the export."""
     try:
-        return rounds.compute(conn, repos=cfg.enabled_repos, at=at)
+        public = privacy.public_repos(conn)
+        repos = [r for r in cfg.enabled_repos if r.lower() in public]
+        return rounds.compute(conn, repos=repos, at=at)
     except Exception:
         log.exception("rounds metric failed")
         return None

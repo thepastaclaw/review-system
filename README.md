@@ -38,6 +38,7 @@ tested, one daemon, one SQLite file, no lock files.
 | `sister.py` | sister Dash repos (Cargo.lock pins + configured `sister_repos`) checked out read-only for the lanes, shared across runs |
 | `drift.py` | base drift: base commits since the merge base that touch the PR's files, merge conflicts with the current base |
 | `status.py` | `reviewsys status --json` + watchdog predicate |
+| `privacy.py` | which repositories are public (GitHub's `private` flag, kept in kv): the only ones the public outputs may name |
 | `doctor.py` | gh auth, claude launcher, skills, proxy single-`stop_sequences` probe per model, quota per Phase-1 rung |
 
 State: `~/.reviewsys/review.db` (SQLite, WAL). Tables: `prs, heads, runs, steps, lanes, findings, posted_findings, reviews, inbox, events, kv, audits, audit_findings, issues, issue_events`.
@@ -1664,6 +1665,25 @@ discretionary specialist to the selector (always-run ones are repo-specific and 
 off), and discloses it: the provenance starts with "Ad hoc review: this repository has
 no PastaClaw review skill …" and the gate comment carries "ad hoc (no repo skill)".
 Open-PR polling still covers only enabled repos; ad hoc is mention-driven by design.
+
+## Private repositories
+
+A private repository is reviewed like any other, and its own PRs get the usual review,
+gate comment, labels and check run. Nothing outside it names them:
+
+- The daemon's `privacy` task asks GitHub (`GET repos/<owner>/<name>`, its `private` flag)
+  about every repository the database holds a PR or head of, and every enabled one, and keeps
+  the answer in kv (`repo.private:<owner/name>`), asked again after an hour. It fails closed:
+  a repository GitHub was never asked about, or did not answer for, counts as private.
+- The status page (`exporter.redact`) shows a PR of a repository not known to be public only
+  as an anonymous entry: "private repository", no number, commit, title, author, link,
+  triage reasoning or event detail; its timing, tier, lanes, tokens, finding counts and
+  verdict stay, from allowlists, so a field added later stays off until someone decides it
+  is safe. Its v12 shadow rows are left out, and the rounds block counts public enabled
+  repositories only.
+- A deferral's tracking issue for such a PR is filed only in its own repository; a
+  maintainer who asks for it elsewhere is asked to file it there.
+- Post-merge audits skip such repositories (their reports go to another repository).
 
 ## Review-now label (skip the push debounce)
 
