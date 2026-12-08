@@ -2280,7 +2280,9 @@ gpt reviewers at a time; each usable OpenAI account adds three more slots. (Each
 the line's order or format moves it to a new directory, `<pool>.wait` to `.line` to
 `.queue`: workers still on the old code during a deploy keep their own line, since two
 orders over one directory can each see the other's ticket at the head and idle the pool;
-both generations take the same slot files.)
+both generations take the same slot files. The `.queue` line also counts the live tickets
+of the old `.line` in its order (and prunes its dead ones): those runs started before the deploy, so they
+go first instead of a new run racing them for every free slot.)
 
 One lane failing for good (twice, and on every Phase-1 rung) fails the phase; its
 siblings are stopped (`lanes.status = cancelled`) instead of spending quota on an

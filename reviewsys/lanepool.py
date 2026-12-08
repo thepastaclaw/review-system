@@ -60,9 +60,11 @@ The directory is new (`.queue`, not the `.line` of the rank-first order it repla
 replaced the reviewer-only `.wait`): two generations sorting one directory differently can
 each see the other's ticket at the head and leave most of a pool idle (all of a one-slot
 pool). Workers still running the old code during a deploy keep their own line; both take
-the same slot files, so the pool bound holds and each line always uses a free slot. Until
-the old workers end, each generation's comparison admission and replay check see only its
-own line, and the status export counts the old generation's waiting lanes without a place.
+the same slot files, so the pool bound holds. The old code never looks at the new line, so
+it is never held up by it; the new line counts the old line's live tickets in its order
+(and prunes its dead ones): their runs started before the deploy, so they go first, as first come,
+first served by review says, instead of a new run racing the old line's head for every free
+slot. That also covers this code's comparison admission, replay check and status export.
 An eval venv (deploy/eval-run.sh) built before the change reads the old line: rebuild it.
 
 Comparison lanes (a second model beside Phase 2, see `ComparisonPolicy`) take slots in a
@@ -131,6 +133,13 @@ _RANKS = {
     ("audit", False): RANK_AUDIT_REVIEWER,
 }
 LINE_SUFFIX = ".queue"
+# the line of the rank-first order before it: workers still on that code wait there after a
+# deploy, and their runs are older than any run of this code, so this line counts their
+# tickets in its `_order` and prunes the dead ones as it does its own (a worker killed while
+# waiting leaves its ticket, and once the old workers are gone nobody else would). A ticket
+# older than LEGACY_MAX_AGE (past any run's deadline) is ignored.
+LEGACY_LINE_SUFFIX = ".line"
+LEGACY_MAX_AGE = timedelta(hours=24)
 REPLAY_SUFFIX = ".replay"
 # a stall that has gone on this long is credited to the run's deadline while it lasts, so a
 # run waiting for longer than its whole deadline is not reaped before the stall ends
@@ -247,16 +256,40 @@ def _order(name: str) -> tuple[int, int, int, str]:
     return _CLASS.get(int(rank), len(_CLASS)), int(run_id), int(int(rank) not in SIDE_RANKS), rest
 
 
+def _tickets(line_dir: Path) -> dict[str, tuple[int, int]]:
+    return {name: f for name in os.listdir(line_dir) if (f := _fields(name)) is not None}
+
+
+def _legacy_dir(line_dir: Path) -> Path | None:
+    """The previous code's line beside a production line (`.queue`); None for any other."""
+    if not line_dir.name.endswith(LINE_SUFFIX):
+        return None
+    return line_dir.with_name(line_dir.name[: -len(LINE_SUFFIX)] + LEGACY_LINE_SUFFIX)
+
+
+def _recent(name: str, oldest_ns: int) -> bool:
+    try:
+        return int(name.split("-")[2]) >= oldest_ns
+    except ValueError:
+        return False
+
+
 def _line(line_dir: Path, prune: bool = True) -> list[str]:
     """The waiting tickets in order (`_order`), skipping (and with `prune`, deleting) those
-    of processes that died waiting."""
+    of processes that died waiting. A production line also counts the previous code's
+    tickets (`LEGACY_LINE_SUFFIX`) younger than LEGACY_MAX_AGE, pruning its dead ones too."""
+    where = dict.fromkeys(_tickets(line_dir), line_dir)
+    legacy = _legacy_dir(line_dir)
+    if legacy is not None and legacy.is_dir():
+        oldest = time.time_ns() - int(LEGACY_MAX_AGE.total_seconds() * 1e9)
+        where |= {n: legacy for n in _tickets(legacy) if _recent(n, oldest)}
     line = []
-    tickets = {name: f for name in os.listdir(line_dir) if (f := _fields(name)) is not None}
-    for name in sorted(tickets, key=_order):
-        pid = tickets[name][1]
-        if pid != os.getpid() and not _alive(pid):
+    for name in sorted(where, key=_order):
+        fields = _fields(name)
+        assert fields is not None
+        if fields[1] != os.getpid() and not _alive(fields[1]):
             if prune:
-                (line_dir / name).unlink(missing_ok=True)
+                (where[name] / name).unlink(missing_ok=True)
             continue
         line.append(name)
     return line
