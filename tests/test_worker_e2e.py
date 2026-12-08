@@ -4052,22 +4052,21 @@ def test_conversation_links_an_open_issue_that_already_tracks_the_follow_up(cfg,
             "I tried to file the tracking issue in `dashpay/platform`, but could not confirm",
         ),
         ("bitcoin/bitcoin", "", "I can't file issues in `bitcoin/bitcoin`."),
-        # allowlisted, but this PR's repository is not known to be public: its finding never
-        # goes to another repository
-        ("dashpay/tenderdash", "", "I can't file issues in `dashpay/tenderdash`."),
     ],
 )
 def test_conversation_asks_the_maintainer_to_file_when_the_bot_cannot(
     cfg, conn, gh, lanes, repo, error, says
 ):
     bh = _deferral_thread(gh, conn)
+    with tx(conn):
+        privacy.record(conn, "dashpay/platform", False)
     gh.issue_create_error = error
     ask = {**FILE_IT, "tracking": {"file": {**FILE_IT["tracking"]["file"], "repo": repo}}}
     _converse(cfg, conn, gh, lanes, [{"finding_hash": bh, **ask}])
     reply = gh.replies[-1]["body"]
     assert says in reply and "link it here?" in reply
     assert reply.endswith("until then the finding stands._")
-    if repo != "dashpay/platform":  # not allowed: GitHub is never asked
+    if repo == "bitcoin/bitcoin":  # not allowlisted: GitHub is never asked
         assert not _issue_calls(gh, "list") and not _issue_calls(gh, "create")
     failed = conn.execute("SELECT detail FROM events WHERE kind='defer.file_failed'").fetchone()
     assert failed and bh in failed["detail"]
@@ -4077,17 +4076,32 @@ def test_conversation_asks_the_maintainer_to_file_when_the_bot_cannot(
     assert gh.gate_bodies[-1].splitlines()[1].startswith("⛔ Final review complete — 1 blocking")
 
 
-def test_conversation_files_in_another_repository_only_from_a_public_one(cfg, conn, gh, lanes):
+@pytest.mark.parametrize(
+    "pr_public, target_public, filed_in",
+    [
+        (True, True, "dashpay/tenderdash"),
+        # a private PR's finding never leaves its repository; nor does a public PR's go into
+        # (or search) a private one: the issue is filed in the PR's own repository instead
+        (None, True, "dashpay/platform"),
+        (True, False, "dashpay/platform"),
+    ],
+)
+def test_conversation_files_in_another_repository_only_between_public_ones(
+    cfg, conn, gh, lanes, pr_public, target_public, filed_in
+):
     bh = _deferral_thread(gh, conn)
-    with tx(conn):
-        privacy.record(conn, "dashpay/platform", False)
-    ask = {
-        **FILE_IT,
-        "tracking": {"file": {**FILE_IT["tracking"]["file"], "repo": "dashpay/tenderdash"}},
-    }
-    _converse(cfg, conn, gh, lanes, [{"finding_hash": bh, **ask}])
+    if pr_public:
+        with tx(conn):
+            privacy.record(conn, "dashpay/platform", False)
+    gh.routes["repos/dashpay/tenderdash"] = {"private": not target_public}
+    file = {**FILE_IT["tracking"]["file"], "repo": "dashpay/tenderdash"}
+    _converse(cfg, conn, gh, lanes, [{"finding_hash": bh, **FILE_IT, "tracking": {"file": file}}])
     (issue,) = gh.created_issues
-    assert issue["repo"] == "dashpay/tenderdash"
+    assert issue["repo"] == filed_in
+    searched = {c[c.index("-R") + 1] for c in _issue_calls(gh, "list")}
+    assert searched == {filed_in}
+    redirected = conn.execute("SELECT 1 FROM events WHERE kind='defer.file_redirected'").fetchone()
+    assert bool(redirected) == (filed_in != "dashpay/tenderdash")
 
 
 def test_conversation_deferral_without_tracking_keeps_the_blocker_and_asks(cfg, conn, gh, lanes):

@@ -287,7 +287,7 @@ function activeCard(a,l){
       <span>Started <b>${esc(a.started_at.slice(11,16))}</b> UTC</span>
       <span>Heartbeat <b>${dur(a.heartbeat_age_seconds)}</b> ago</span>
       ${a.deadline_in_seconds!=null?`<span>Deadline in <b>${dur(Math.max(0,a.deadline_in_seconds))}</b></span>`:''}
-      <span>Run <b>${a.id}</b> · <code>${esc(a.sha.slice(0,10))}</code></span>
+      <span>Run <b>${a.id}</b>${a.private?'':` · <code>${esc(a.sha.slice(0,10))}</code>`}</span>
     </div>
     ${lanes.length?`<details class=done-lanes data-run="${a.id}"${openLanes.has(a.id)?' open':''}><summary>${lanes.length} finished lanes</summary><div class=lanegrid><span class=h>Phase</span><span class=h>Lane</span><span class=h>Model · effort</span><span class="h r">Input</span><span class="h r">Output</span><span class=h>Status</span>${lanes.map(x=>`<span>${esc(x.phase)}</span><span>${esc(x.role)}${x.attempt>1?` <span class=muted>#${x.attempt}</span>`:''}</span><span>${esc(x.model)}${x.effort?` <span class=muted>· ${esc(x.effort)}</span>`:''}</span><span class=r>${x.tokens_in.toLocaleString()}</span><span class=r>${x.tokens_out.toLocaleString()}</span><span class=${x.status==='completed'?'muted':''}>${esc(x.status)}</span>`).join('')}</div></details>`:''}`:''}
   </div>`;
@@ -483,7 +483,7 @@ function laneDetail(x){
   const lanes=x.lanes||[];
   return `<div class=lanegrid><span class=h>Phase</span><span class=h>Lane</span><span class=h>Model · effort</span><span class="h r">Input</span><span class="h r">Output</span><span class=h>Status</span>`
     +(lanes.length?lanes.map(l=>`<span>${esc(l.phase)}</span><span>${esc(l.role)}${l.attempt>1?` <span class=muted>#${l.attempt}</span>`:''}</span><span>${esc(l.model)}${l.effort?` <span class=muted>· ${esc(l.effort)}</span>`:''}</span><span class=r>${l.tokens_in.toLocaleString()}</span><span class=r>${l.tokens_out.toLocaleString()}</span><span class=${l.status==='completed'?'muted':''}>${esc(l.status)}</span>`).join(''):'<span class=muted style="grid-column:1/-1">No lanes recorded</span>')
-    +`</div><div class=lanemeta><span>Queued <b>${esc(x.queued_at?.slice(11,16)||'—')}</b></span><span>Started <b>${esc(x.started_at.slice(11,16))}</b></span><span>Finished <b>${esc(x.finished_at.slice(11,16))}</b></span><span>Commit <b><code>${esc(x.sha.slice(0,10))}</code></b></span>${x.blockers!=null?`<span>Blockers <b>${x.blockers}</b></span>`:''}${x.private?'':`<span><a href="${esc(x.pr_url)}" target=_blank rel=noopener>Pull request ↗</a></span><span><a href="${esc(x.review_url)}" target=_blank rel=noopener>Review ↗</a></span>`}</div>`;
+    +`</div><div class=lanemeta><span>Queued <b>${esc(x.queued_at?.slice(11,16)||'—')}</b></span><span>Started <b>${esc(x.started_at.slice(11,16))}</b></span><span>Finished <b>${esc(x.finished_at.slice(11,16))}</b></span>${x.private?'':`<span>Commit <b><code>${esc(x.sha.slice(0,10))}</code></b></span>`}${x.blockers!=null?`<span>Blockers <b>${x.blockers}</b></span>`:''}${x.private?'':`<span><a href="${esc(x.pr_url)}" target=_blank rel=noopener>Pull request ↗</a></span><span><a href="${esc(x.review_url)}" target=_blank rel=noopener>Review ↗</a></span>`}</div>`;
 }
 
 function renderDayHeader(){

@@ -19,7 +19,7 @@ def test_refresh_asks_github_and_fails_closed(conn, gh):
     gh.routes["repos/acme/private-thing"] = {"private": True}
     gh.fail_next = ["gh: Not Found (HTTP 404)"]  # the first repository asked: acme/gone
     counts = privacy.refresh(conn, gh, ("acme/gone", "acme/private-thing"))
-    assert counts == {"public": 1, "private": 1, "unknown": 1}
+    assert counts == {"public": 1, "private": 1, "unknown": 1, "failed": 0}
     assert privacy.is_public(conn, "acme/thing") and privacy.is_public(conn, "ACME/Thing")
     assert not privacy.is_public(conn, "acme/private-thing")
     assert not privacy.is_public(conn, "acme/gone"), "no answer counts as private"
@@ -27,11 +27,34 @@ def test_refresh_asks_github_and_fails_closed(conn, gh):
     assert privacy.public_repos(conn) == frozenset({"acme/thing"})
 
     calls = len(gh.calls)
-    assert privacy.refresh(conn, gh, ("acme/gone",)) == {"public": 0, "private": 0, "unknown": 0}
+    assert privacy.refresh(conn, gh, ("acme/gone",)) == {
+        "public": 0,
+        "private": 0,
+        "unknown": 0,
+        "failed": 0,
+    }
     assert len(gh.calls) == calls, "fresh answers are not asked again"
     stale = fmt_ts(now_dt() - privacy.REFRESH_AFTER - timedelta(minutes=1))
     with tx(conn):
         kv_set(conn, "repo.private:acme/thing", json.dumps({"private": False, "checked_at": stale}))
+    gh.fail_next = ["HTTP 503: Service Unavailable"]  # transient: the answer stands
+    assert privacy.refresh(conn, gh)["failed"] == 1 and privacy.is_public(conn, "acme/thing")
     gh.routes["repos/acme/thing"] = {"private": True}  # made private since
     assert privacy.refresh(conn, gh)["private"] == 1
     assert privacy.public_repos(conn) == frozenset()
+
+
+def test_an_answer_too_old_counts_as_private(conn):
+    old = fmt_ts(now_dt() - privacy.EXPIRES_AFTER - timedelta(minutes=1))
+    with tx(conn):
+        kv_set(conn, "repo.private:acme/thing", json.dumps({"private": False, "checked_at": old}))
+        kv_set(conn, "repo.private:acme/garbled", "not json")
+    assert not privacy.is_public(conn, "acme/thing") and privacy.public_repos(conn) == frozenset()
+    assert not privacy.is_public(conn, "acme/garbled")
+
+
+def test_check_asks_about_a_repository_never_seen(conn, gh):
+    gh.routes["repos/acme/new"] = {"private": False}
+    assert privacy.check(conn, gh, "acme/New")
+    calls = len(gh.calls)
+    assert privacy.check(conn, gh, "acme/new") and len(gh.calls) == calls

@@ -6893,6 +6893,7 @@ def _file_tracking_issues(
         req = o.file_request
         if req is None:
             continue
+        req = _within_privacy(ctx, h, req)
         url, filed, why = _tracking_issue(ctx, h, req, threads[h])
         if url:
             outcomes[h] = dataclasses.replace(
@@ -6910,6 +6911,24 @@ def _file_tracking_issues(
                 file_request=None,
             )
     return converse.ConversationOutput(outcomes=outcomes)
+
+
+def _within_privacy(ctx: RunContext, h: str, req: converse.FileRequest) -> converse.FileRequest:
+    """`req`, or the same issue in this PR's own repository when it asks for another one and
+    either is not known to be public: a private PR's finding never leaves its repository, and
+    a public PR never searches or links issues of a private one."""
+    if ctx.dry_run or req.repo.lower() == ctx.repo.lower():
+        return req
+    if privacy.is_public(ctx.conn, ctx.repo) and (
+        not ctx.cfg.deferral.may_file(req.repo) or privacy.check(ctx.conn, ctx.gh, req.repo)
+    ):
+        return req  # one the bot may not file in is the maintainer's to file, as before
+    _defer_event(ctx, "defer.file_redirected", f"{h}: {req.repo} -> {ctx.repo}")
+    return dataclasses.replace(req, repo=ctx.repo)
+
+
+def _may_cross(ctx: RunContext, other: str) -> bool:
+    return privacy.is_public(ctx.conn, ctx.repo) and privacy.check(ctx.conn, ctx.gh, other)
 
 
 def _auto_deferral(
@@ -7037,9 +7056,8 @@ def _tracking_issue(
         return "", False, "dry_run"
     if not ctx.cfg.deferral.may_file(req.repo):
         return fail("not_allowed", f"{req.repo} is not in [deferral] file_owners/file_repos")
-    if req.repo.lower() != ctx.repo.lower() and not privacy.is_public(ctx.conn, ctx.repo):
-        # a private PR's finding never leaves its repository (unknown counts as private)
-        return fail("not_allowed", f"{ctx.repo} is not known to be public: files only there")
+    if req.repo.lower() != ctx.repo.lower() and not _may_cross(ctx, req.repo):
+        return fail("not_allowed", f"{ctx.repo} or {req.repo} is not known to be public")
     try:
         url, state = _matching_issue(ctx, req, auto=auto)
     except ReviewError as exc:

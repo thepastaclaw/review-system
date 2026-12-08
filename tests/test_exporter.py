@@ -25,6 +25,13 @@ from reviewsys.queue_status import queued_order
 from reviewsys.scheduler import eligible_heads
 
 
+@pytest.fixture(autouse=True)
+def public_platform(conn):
+    """GitHub said dashpay/platform is public (`privacy.refresh`): its PRs are named."""
+    with tx(conn):
+        privacy.record(conn, "dashpay/platform", False)
+
+
 def _queue(conn, cfg, number, *, queued_ago_min, eligible_in_min, trigger=Trigger.NEW_PR):
     at = now_dt()
     with tx(conn):
@@ -214,7 +221,6 @@ def test_day_runs_carry_timing_tokens_findings_and_links(conn):
 def test_write_export_writes_day_files_and_drops_aged_out_days(cfg, conn, tmp_path):
     with tx(conn):
         _finished_run(conn, 30)
-        privacy.record(conn, "dashpay/platform", False)
     out = tmp_path / "out"
     (out / "days").mkdir(parents=True)
     (out / "days" / "2020-01-01.json").write_text("{}")
@@ -686,6 +692,34 @@ def _private_pr(
         "VALUES (?,'triage','ok',?,?,?)",
         (run, start, start, json.dumps({"tier": "critical", "reasoning": "secret reasoning"})),
     )
+    conn.execute(
+        "INSERT INTO steps (run_id, name, status, started_at, detail) VALUES (?,'phase1',?,?,?)",
+        (
+            run,
+            "running" if finished is None else "ok",
+            start,
+            json.dumps({"roles": ["secret-specialist"]}),
+        ),
+    )
+    conn.execute(
+        "INSERT INTO lanes (run_id, phase, role, agent, model, effort, attempt, attempt_id, "
+        "status, tokens_in, tokens_out, started_at, finished_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        (
+            run,
+            "phase1",
+            "secret-specialist",
+            "a",
+            "glm",
+            "high",
+            1,
+            "x",
+            "completed",
+            10,
+            5,
+            start,
+            start,
+        ),
+    )
     return run
 
 
@@ -741,6 +775,11 @@ def test_export_names_no_pr_of_a_repository_not_known_to_be_public(
         and active["repo"] == "private repository"
     )
     assert active["steps"][0]["info"] == {"tier": "critical"}, "the triage reasoning is free text"
+    assert active["steps"][1]["info"] == {} and active["steps"][1]["lanes_total"] == 1
+    assert active["lanes"] == [
+        {"phase": "phase1", "model": "glm", "effort": "high", "status": "completed", "attempt": 1}
+        | {"tokens_in": 10, "tokens_out": 5}
+    ], "no role: a specialist names what the PR touches"
     events = export["history"]["recent_events"]
     assert [(e["repo"], e["number"], e["detail"]) for e in events] == [
         (public, 11, "ok in 60s"),

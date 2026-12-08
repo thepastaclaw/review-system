@@ -1673,16 +1673,22 @@ gate comment, labels and check run. Nothing outside it names them:
 
 - The daemon's `privacy` task asks GitHub (`GET repos/<owner>/<name>`, its `private` flag)
   about every repository the database holds a PR or head of, and every enabled one, and keeps
-  the answer in kv (`repo.private:<owner/name>`), asked again after an hour. It fails closed:
-  a repository GitHub was never asked about, or did not answer for, counts as private.
-- The status page (`exporter.redact`) shows a PR of a repository not known to be public only
-  as an anonymous entry: "private repository", no number, commit, title, author, link,
-  triage reasoning or event detail; its timing, tier, lanes, tokens, finding counts and
-  verdict stay, from allowlists, so a field added later stays off until someone decides it
-  is safe. Its v12 shadow rows are left out, and the rounds block counts public enabled
+  the answer in kv (`repo.private:<owner/name>`), asked again after an hour (at most 20
+  repositories a pass, the oldest answers first). It fails closed: a repository GitHub was
+  never asked about, says it cannot see, or last answered for more than a day ago counts as
+  private. A transient failure (rate limit, 5xx) keeps the previous answer and asks again on
+  the next pass.
+- The status page (`exporter.build_export`, `build_day_runs`) shows a PR of a repository not
+  known to be public only as an anonymous entry, "private repository", built from allowlists
+  so a field added later stays off until someone decides it is safe: its timing, tier, models,
+  tokens, finding counts and verdict. Never its number, commit, title, author, links, triage
+  reasoning, event details or the specialists that reviewed it (they name what the PR
+  touches). Its v12 shadow rows are left out, and the rounds block counts public enabled
   repositories only.
-- A deferral's tracking issue for such a PR is filed only in its own repository; a
-  maintainer who asks for it elsewhere is asked to file it there.
+- A deferral's tracking issue goes to another repository only when both are known public
+  (the target is asked about on the spot); otherwise it is filed in the PR's own repository
+  (`defer.file_redirected`), so a private PR's finding never leaves it and a public PR never
+  searches or links a private one's issues.
 - Post-merge audits skip such repositories (their reports go to another repository).
 
 To review a repository the public skills `config.json` must not name, map it on the box to
@@ -1692,9 +1698,12 @@ the skills repo it is reviewed exactly like (skill, enabled, specialists includi
     [review_like]
     "acme/private-thing" = "acme/thing"
 
-`doctor` lists it with its skill. An alias of a repository the skills config does not list is
-not reviewed at all (never ad hoc), and one the skills config lists itself keeps its own
-entry; both are logged.
+Write the alias as GitHub spells it: repository names are matched exactly. `doctor` lists it
+with its skill. Only the skills config's data is carried over; `config.toml` lists keyed by
+repository (`[checks] exclude_repos`, `[audit] exclude_repos`, `[deferral] file_repos`) name
+the alias on their own. An alias of a repository the skills config does not list is dropped
+(not polled; a mention is then an ad hoc review, as in any unlisted repository), and one the
+skills config lists itself keeps its own entry; both are logged.
 
 ## Review-now label (skip the push debounce)
 
