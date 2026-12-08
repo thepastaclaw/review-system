@@ -597,17 +597,28 @@ def test_parallel_lanes_on_a_dry_pool_flip_the_run_once(
     assert {r["model"] for r in done} == {td.MUSE}
 
 
-def test_an_old_generations_line_does_not_hold_up_the_new_one(tmp_path):
-    """During a deploy, workers on the rank-first code keep their tickets in `{pool}.line`. The
-    new line is another directory, so a reviewer at the head of the old one (which the new
-    order would put ahead of the new code's verifiers, and the old order behind them) never
-    leaves the new code without a head: a new reviewer still gets a free slot below the top."""
+def test_the_old_codes_waiting_lanes_go_first_after_a_deploy(tmp_path):
+    """After a deploy, workers on the rank-first code wait in `{pool}.line` and never look at
+    the new line. Their runs are older, so the new line counts their live tickets in its
+    order instead of racing them for every free slot (2026-12-08: a run started after the
+    deploy took 4 gpt lanes while 28 older runs waited). A dead worker's ticket, or one
+    older than LEGACY_MAX_AGE, is skipped and never deleted (the old code prunes its line)."""
+    import time as _time
+
     old = tmp_path / "gpt.line"
     old.mkdir()
-    _ticket(old, lanepool.RANK_LIVE_REVIEWER, 1, os.getpid(), 1)
-    fd = lanepool.acquire(
-        tmp_path, "gpt", lambda: 3, lambda: True, rank=lanepool.RANK_LIVE_REVIEWER, run_id=9
-    )
-    assert fd is not None
-    lanepool.release(fd)
+    new = lanepool.line_dir(tmp_path, "gpt")
+    new.mkdir()
+    pid, now_ns = os.getpid(), _time.time_ns()
+    older = _ticket(old, lanepool.RANK_LIVE_REVIEWER, 5, pid, 1, at=now_ns)
+    dead = old / f"4-{4:012d}-{now_ns:020d}-999999999-1"
+    dead.touch()
+    stale = _ticket(old, lanepool.RANK_LIVE_REVIEWER, 3, pid, 2, at=1)
+    mine = _ticket(new, lanepool.RANK_LIVE_REVIEWER, 9, pid, 3, at=now_ns)
+    priority = _ticket(new, lanepool.RANK_PRIORITY_REVIEWER, 10, pid, 4, at=now_ns)
+    expected = [priority.name, older.name, mine.name]
+    assert lanepool.waiting_line(tmp_path, "gpt") == expected
+    assert lanepool._line(new) == expected
+    assert dead.exists() and stale.exists(), "the old line is never pruned from here"
+    assert lanepool._may_take(expected, mine.name, 3, False) is None
     assert lanepool.line_dir(tmp_path, "gpt").name == "gpt.queue"
