@@ -62,7 +62,7 @@ each see the other's ticket at the head and leave most of a pool idle (all of a 
 pool). Workers still running the old code during a deploy keep their own line; both take
 the same slot files, so the pool bound holds. The old code never looks at the new line, so
 it is never held up by it; the new line counts the old line's live tickets in its order
-(`_legacy_tickets`): their runs started before the deploy, so they go first, as first come,
+(and prunes its dead ones): their runs started before the deploy, so they go first, as first come,
 first served by review says, instead of a new run racing the old line's head for every free
 slot. That also covers this code's comparison admission, replay check and status export.
 An eval venv (deploy/eval-run.sh) built before the change reads the old line: rebuild it.
@@ -135,8 +135,9 @@ _RANKS = {
 LINE_SUFFIX = ".queue"
 # the line of the rank-first order before it: workers still on that code wait there after a
 # deploy, and their runs are older than any run of this code, so this line counts their
-# tickets ahead of its own by `_order` (read only, never pruned: those workers prune it). A
-# ticket older than LEGACY_MAX_AGE is ignored (a killed worker's, its pid since reused).
+# tickets in its `_order` and prunes the dead ones as it does its own (a worker killed while
+# waiting leaves its ticket, and once the old workers are gone nobody else would). A ticket
+# older than LEGACY_MAX_AGE (past any run's deadline) is ignored.
 LEGACY_LINE_SUFFIX = ".line"
 LEGACY_MAX_AGE = timedelta(hours=24)
 REPLAY_SUFFIX = ".replay"
@@ -255,35 +256,40 @@ def _order(name: str) -> tuple[int, int, int, str]:
     return _CLASS.get(int(rank), len(_CLASS)), int(run_id), int(int(rank) not in SIDE_RANKS), rest
 
 
-def _legacy_tickets(line_dir: Path) -> dict[str, tuple[int, int]]:
-    """The live tickets of the previous code's line beside a production line (`.queue`)."""
+def _tickets(line_dir: Path) -> dict[str, tuple[int, int]]:
+    return {name: f for name in os.listdir(line_dir) if (f := _fields(name)) is not None}
+
+
+def _legacy_dir(line_dir: Path) -> Path | None:
+    """The previous code's line beside a production line (`.queue`); None for any other."""
     if not line_dir.name.endswith(LINE_SUFFIX):
-        return {}
-    legacy = line_dir.with_name(line_dir.name[: -len(LINE_SUFFIX)] + LEGACY_LINE_SUFFIX)
+        return None
+    return line_dir.with_name(line_dir.name[: -len(LINE_SUFFIX)] + LEGACY_LINE_SUFFIX)
+
+
+def _recent(name: str, oldest_ns: int) -> bool:
     try:
-        names = os.listdir(legacy)
-    except OSError:
-        return {}
-    oldest = time.time_ns() - int(LEGACY_MAX_AGE.total_seconds() * 1e9)
-    return {
-        name: f
-        for name in names
-        if (f := _fields(name)) is not None and int(name.split("-")[2]) >= oldest
-    }
+        return int(name.split("-")[2]) >= oldest_ns
+    except ValueError:
+        return False
 
 
 def _line(line_dir: Path, prune: bool = True) -> list[str]:
     """The waiting tickets in order (`_order`), skipping (and with `prune`, deleting) those
     of processes that died waiting. A production line also counts the previous code's
-    waiting tickets (`LEGACY_LINE_SUFFIX`), never pruning them."""
+    tickets (`LEGACY_LINE_SUFFIX`) younger than LEGACY_MAX_AGE, pruning its dead ones too."""
+    where = dict.fromkeys(_tickets(line_dir), line_dir)
+    legacy = _legacy_dir(line_dir)
+    if legacy is not None and legacy.is_dir():
+        oldest = time.time_ns() - int(LEGACY_MAX_AGE.total_seconds() * 1e9)
+        where |= {n: legacy for n in _tickets(legacy) if _recent(n, oldest)}
     line = []
-    tickets = {name: f for name in os.listdir(line_dir) if (f := _fields(name)) is not None}
-    legacy = _legacy_tickets(line_dir)
-    for name in sorted(tickets.keys() | legacy.keys(), key=_order):
-        pid = (tickets.get(name) or legacy[name])[1]
-        if pid != os.getpid() and not _alive(pid):
-            if prune and name in tickets:
-                (line_dir / name).unlink(missing_ok=True)
+    for name in sorted(where, key=_order):
+        fields = _fields(name)
+        assert fields is not None
+        if fields[1] != os.getpid() and not _alive(fields[1]):
+            if prune:
+                (where[name] / name).unlink(missing_ok=True)
             continue
         line.append(name)
     return line

@@ -601,8 +601,8 @@ def test_the_old_codes_waiting_lanes_go_first_after_a_deploy(tmp_path):
     """After a deploy, workers on the rank-first code wait in `{pool}.line` and never look at
     the new line. Their runs are older, so the new line counts their live tickets in its
     order instead of racing them for every free slot (2026-12-08: a run started after the
-    deploy took 4 gpt lanes while 28 older runs waited). A dead worker's ticket, or one
-    older than LEGACY_MAX_AGE, is skipped and never deleted (the old code prunes its line)."""
+    deploy took 4 gpt lanes while 28 older runs waited). A dead worker's ticket there is
+    pruned like one of its own; one older than LEGACY_MAX_AGE, or malformed, is skipped."""
     import time as _time
 
     old = tmp_path / "gpt.line"
@@ -614,11 +614,17 @@ def test_the_old_codes_waiting_lanes_go_first_after_a_deploy(tmp_path):
     dead = old / f"4-{4:012d}-{now_ns:020d}-999999999-1"
     dead.touch()
     stale = _ticket(old, lanepool.RANK_LIVE_REVIEWER, 3, pid, 2, at=1)
+    (old / f"4-{2:012d}-x-{pid}-9").touch()  # malformed time
     mine = _ticket(new, lanepool.RANK_LIVE_REVIEWER, 9, pid, 3, at=now_ns)
     priority = _ticket(new, lanepool.RANK_PRIORITY_REVIEWER, 10, pid, 4, at=now_ns)
     expected = [priority.name, older.name, mine.name]
     assert lanepool.waiting_line(tmp_path, "gpt") == expected
+    assert dead.exists(), "a reader does not prune"
     assert lanepool._line(new) == expected
-    assert dead.exists() and stale.exists(), "the old line is never pruned from here"
-    assert lanepool._may_take(expected, mine.name, 3, False) is None
+    assert not dead.exists() and stale.exists()
+    # the older run's reviewer holds back this one, which would otherwise be the head
+    priority.unlink()
+    assert lanepool._may_take([older.name, mine.name], mine.name, 3, False) is None
+    older.unlink()
+    assert list(lanepool._may_take(lanepool._line(new), mine.name, 3, False) or []) == [0, 1]
     assert lanepool.line_dir(tmp_path, "gpt").name == "gpt.queue"
