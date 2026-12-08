@@ -37,10 +37,16 @@ def test_refresh_asks_github_and_fails_closed(conn, gh):
     stale = fmt_ts(now_dt() - privacy.REFRESH_AFTER - timedelta(minutes=1))
     with tx(conn):
         kv_set(conn, "repo.private:acme/thing", json.dumps({"private": False, "checked_at": stale}))
+    with tx(conn):
+        kv_set(conn, "repo.private:acme/other", json.dumps({"private": False, "checked_at": stale}))
     gh.fail_next = ["HTTP 503: Service Unavailable"]  # transient: the answer stands
-    assert privacy.refresh(conn, gh)["failed"] == 1 and privacy.is_public(conn, "acme/thing")
+    calls = len(gh.calls)
+    assert privacy.refresh(conn, gh, ("acme/other",))["failed"] == 1
+    assert privacy.is_public(conn, "acme/thing") and privacy.is_public(conn, "acme/other")
+    assert len(gh.calls) == calls + 1, "the pass ends at the first transient failure"
     gh.routes["repos/acme/thing"] = {"private": True}  # made private since
-    assert privacy.refresh(conn, gh)["private"] == 1
+    gh.routes["repos/acme/other"] = {"private": True}
+    assert privacy.refresh(conn, gh, ("acme/other",))["private"] == 2
     assert privacy.public_repos(conn) == frozenset()
 
 

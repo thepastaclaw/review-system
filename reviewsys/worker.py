@@ -6914,15 +6914,11 @@ def _file_tracking_issues(
 
 
 def _within_privacy(ctx: RunContext, h: str, req: converse.FileRequest) -> converse.FileRequest:
-    """`req`, or the same issue in this PR's own repository when it asks for another one and
-    either is not known to be public: a private PR's finding never leaves its repository, and
-    a public PR never searches or links issues of a private one."""
-    if ctx.dry_run or req.repo.lower() == ctx.repo.lower():
+    """`req`, or for a PR of a repository not known to be public the same issue in its own
+    repository: its finding never leaves it. A public PR's request for a repository not known
+    to be public is refused in `_tracking_issue` (the maintainer files it), never moved."""
+    if ctx.dry_run or req.repo.lower() == ctx.repo.lower() or privacy.is_public(ctx.conn, ctx.repo):
         return req
-    if privacy.is_public(ctx.conn, ctx.repo) and (
-        not ctx.cfg.deferral.may_file(req.repo) or privacy.check(ctx.conn, ctx.gh, req.repo)
-    ):
-        return req  # one the bot may not file in is the maintainer's to file, as before
     _defer_event(ctx, "defer.file_redirected", f"{h}: {req.repo} -> {ctx.repo}")
     return dataclasses.replace(req, repo=ctx.repo)
 

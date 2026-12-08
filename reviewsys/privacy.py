@@ -116,7 +116,7 @@ def refresh(conn: sqlite3.Connection, gh: Gh, repos: tuple[str, ...] = ()) -> di
     """Ask GitHub (`GET repos/<repo>`, its `private` flag) about the repositories in `repos`
     and the database that have no answer younger than REFRESH_AFTER, the oldest answers
     first, at most MAX_ASKS_PER_PASS. Gone or inaccessible: recorded as unknown (private);
-    a transient failure records nothing, so the next pass asks again."""
+    a transient failure records nothing and ends the pass, so the next one asks again."""
     stale_before = now_dt() - REFRESH_AFTER
     due: list[tuple[str, str]] = []
     for repo in dict.fromkeys(r.lower() for r in (*repos, *known_repos(conn))):
@@ -127,10 +127,10 @@ def refresh(conn: sqlite3.Connection, gh: Gh, repos: tuple[str, ...] = ()) -> di
     for _, repo in sorted(due)[:MAX_ASKS_PER_PASS]:
         try:
             private = _ask(gh, repo)
-        except ReviewError as exc:
+        except ReviewError as exc:  # GitHub is down or limiting: the next pass asks again
             log.warning("visibility of %s not refreshed: %s", repo, exc)
             counts["failed"] += 1
-            continue
+            break
         with tx(conn):
             record(conn, repo, private)
         counts["unknown" if private is None else "private" if private else "public"] += 1

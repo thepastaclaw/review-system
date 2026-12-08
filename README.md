@@ -1686,9 +1686,10 @@ gate comment, labels and check run. Nothing outside it names them:
   touches). Its v12 shadow rows are left out, and the rounds block counts public enabled
   repositories only.
 - A deferral's tracking issue goes to another repository only when both are known public
-  (the target is asked about on the spot); otherwise it is filed in the PR's own repository
-  (`defer.file_redirected`), so a private PR's finding never leaves it and a public PR never
-  searches or links a private one's issues.
+  (the target is asked about on the spot). A private PR's is filed in its own repository
+  instead (`defer.file_redirected`), so its finding never leaves it; a public PR's request for
+  a repository not known to be public is the maintainer's to file, and the bot never searches
+  or links that repository's issues.
 - Post-merge audits skip such repositories (their reports go to another repository).
 
 To review a repository the public skills `config.json` must not name, map it on the box to

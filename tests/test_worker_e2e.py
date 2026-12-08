@@ -4080,10 +4080,10 @@ def test_conversation_asks_the_maintainer_to_file_when_the_bot_cannot(
     "pr_public, target_public, filed_in",
     [
         (True, True, "dashpay/tenderdash"),
-        # a private PR's finding never leaves its repository; nor does a public PR's go into
-        # (or search) a private one: the issue is filed in the PR's own repository instead
+        # a private PR's finding never leaves its repository: filed there instead
         (None, True, "dashpay/platform"),
-        (True, False, "dashpay/platform"),
+        # a public PR's request for a private repository is the maintainer's to file
+        (True, False, None),
     ],
 )
 def test_conversation_files_in_another_repository_only_between_public_ones(
@@ -4096,12 +4096,13 @@ def test_conversation_files_in_another_repository_only_between_public_ones(
     gh.routes["repos/dashpay/tenderdash"] = {"private": not target_public}
     file = {**FILE_IT["tracking"]["file"], "repo": "dashpay/tenderdash"}
     _converse(cfg, conn, gh, lanes, [{"finding_hash": bh, **FILE_IT, "tracking": {"file": file}}])
-    (issue,) = gh.created_issues
-    assert issue["repo"] == filed_in
+    assert [i["repo"] for i in gh.created_issues] == ([filed_in] if filed_in else [])
     searched = {c[c.index("-R") + 1] for c in _issue_calls(gh, "list")}
-    assert searched == {filed_in}
+    assert searched == ({filed_in} if filed_in else set())
     redirected = conn.execute("SELECT 1 FROM events WHERE kind='defer.file_redirected'").fetchone()
-    assert bool(redirected) == (filed_in != "dashpay/tenderdash")
+    assert bool(redirected) == (filed_in == "dashpay/platform")
+    if filed_in is None:
+        assert "I can't file issues in `dashpay/tenderdash`." in gh.replies[-1]["body"]
 
 
 def test_conversation_deferral_without_tracking_keeps_the_blocker_and_asks(cfg, conn, gh, lanes):
