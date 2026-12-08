@@ -21,18 +21,21 @@ other pools take their bound from `[scheduling] lane_pools`; a family with no en
 gated.
 
 Every lane that takes a slot lines up first: one ticket file per waiter in
-`{pool}.line/`, named `{rank}-{run_id:012d}-{time_ns:020d}-{pid}-{tid}`, so the lexical
-order is the rank, then the older run, then arrival. The ranks:
+`{pool}.queue/`, named `{rank}-{run_id:012d}-{time_ns:020d}-{pid}-{tid}`. The ranks:
 
   1 priority-run side lane   2 live-run side lane     (verifiers, selector, triage,
   3 priority-run reviewer    4 live-run reviewer       repair, conversation: `parallel`
   5 audit side lane          6 audit reviewer          False; reviewers: True)
 
-Side lanes are short and on some run's critical path (a verifier finishes a review a
-reviewer has already paid for), so they go first; audits only ever use what live review
-leaves idle. Older runs first means a run that has started finishes before a newer one
-starts more lanes on the same model. The take rules (n = the pool's slot count; its top
-slot, index n-1, is kept for side lanes when n > 1):
+The line is first come, first served by review, not by lane (`_order`): priority runs, then
+live, then audits; within each, the older run first; within a run, its side lanes before its
+reviewers; then arrival. So a PR that started finishes before a newer one gets further: an
+older run's Phase 2 goes ahead of a newer run's verifier (a verifier first, rank before run,
+let every new PR's verify1 pass every older PR's Phase 2 while the gpt pool was short,
+2026-12-08). Side lanes are short and on their run's critical path; with only reviewers
+ahead of them they still have the express lane below. Audits only ever use what live review
+leaves idle. The take rules (n = the pool's slot count; its top slot, index n-1, is kept
+for side lanes when n > 1):
 - The head of the line may take any slot its kind allows: a side lane the top slot first,
   then any other; a reviewer only one below the top.
 - A side lane that is not the head, with no other side lane ahead of it (only reviewers
@@ -44,19 +47,23 @@ for its next lane before any other run's waiter woke up. A ticket whose process 
 pruned by the next waiter that reads the line.
 
 Replay lanes (`reviewsys replay` / `replay-judge`, policy evals; rank 7, `RANK_REPLAY`) never
-enter the line: they wait in `{pool}.replay/`, a directory no production reader looks at (the
-v0.24 code included: its comparison-lane admission and the status export read `{pool}.line`
-only), so production behaves exactly as if no replay were waiting. A replay lane at the head
-of its own line takes a slot only while `{pool}.line` holds no live production ticket, never
+enter the line: they wait in `{pool}.replay/`, a directory no production reader looks at
+(production code since v0.24 reads only its own line: `{pool}.line`, now `{pool}.queue`), so
+production behaves exactly as if no replay were waiting. A replay lane at the head of its own
+line takes a slot only while `{pool}.queue` holds no live production ticket, never
 the top (side-lane) slot, and only among `replay_slots` of the slots just below it, counting
 down: floor((n - 1) * `replay_pool_share`), or `replay_pool_slots[pool]` when set. A pool
 whose share is 0 (n <= 2 at the default 0.5) is not open to replays. A replay lane holding a
 slot is not preempted: the share bounds what production can lose.
 
-The directory is new (`.line`, not the `.wait` of the reviewer-only line it replaces):
-workers still running the old code during a deploy parse every ticket name in `.wait` as
-`rank-time-pid-tid` and must never meet this format. Both generations take the same slot
-files, so the pool bound holds across a deploy; only the ordering between them is loose.
+The directory is new (`.queue`, not the `.line` of the rank-first order it replaces, which
+replaced the reviewer-only `.wait`): two generations sorting one directory differently can
+each see the other's ticket at the head and leave most of a pool idle (all of a one-slot
+pool). Workers still running the old code during a deploy keep their own line; both take
+the same slot files, so the pool bound holds and each line always uses a free slot. Until
+the old workers end, each generation's comparison admission and replay check see only its
+own line, and the status export counts the old generation's waiting lanes without a place.
+An eval venv (deploy/eval-run.sh) built before the change reads the old line: rebuild it.
 
 Comparison lanes (a second model beside Phase 2, see `ComparisonPolicy`) take slots in a
 pool of their own, `compare`, never the model family's: a slot is held for the whole lane
@@ -123,7 +130,7 @@ _RANKS = {
     ("audit", True): RANK_AUDIT_SIDE,
     ("audit", False): RANK_AUDIT_REVIEWER,
 }
-LINE_SUFFIX = ".line"
+LINE_SUFFIX = ".queue"
 REPLAY_SUFFIX = ".replay"
 # a stall that has gone on this long is credited to the run's deadline while it lasts, so a
 # run waiting for longer than its whole deadline is not reaped before the stall ends
@@ -216,20 +223,37 @@ def _fields(name: str) -> tuple[int, int] | None:
     if len(parts) != 5:
         return None
     try:
+        int(parts[1])  # the run id `_order` sorts on
         return int(parts[0]), int(parts[3])
     except ValueError:
         return None
 
 
+# a rank's class: priority, live, audit (RANK_REPLAY never meets the production line)
+_CLASS = {
+    RANK_PRIORITY_SIDE: 0,
+    RANK_PRIORITY_REVIEWER: 0,
+    RANK_LIVE_SIDE: 1,
+    RANK_LIVE_REVIEWER: 1,
+    RANK_AUDIT_SIDE: 2,
+    RANK_AUDIT_REVIEWER: 2,
+}
+
+
+def _order(name: str) -> tuple[int, int, int, str]:
+    """A ticket's place in line: its run's class, the older run, side lanes before reviewers,
+    then arrival (see the module docstring)."""
+    rank, run_id, rest = name.split("-", 2)
+    return _CLASS.get(int(rank), len(_CLASS)), int(run_id), int(int(rank) not in SIDE_RANKS), rest
+
+
 def _line(line_dir: Path, prune: bool = True) -> list[str]:
-    """The waiting tickets in order, skipping (and with `prune`, deleting) those of processes
-    that died waiting."""
+    """The waiting tickets in order (`_order`), skipping (and with `prune`, deleting) those
+    of processes that died waiting."""
     line = []
-    for name in sorted(os.listdir(line_dir)):
-        fields = _fields(name)
-        if fields is None:
-            continue
-        pid = fields[1]
+    tickets = {name: f for name in os.listdir(line_dir) if (f := _fields(name)) is not None}
+    for name in sorted(tickets, key=_order):
+        pid = tickets[name][1]
         if pid != os.getpid() and not _alive(pid):
             if prune:
                 (line_dir / name).unlink(missing_ok=True)
@@ -265,7 +289,7 @@ def _acquire_replay(
 ) -> tuple[int, int] | None:
     """A replay lane's `acquire`: its ticket in `{pool}.replay/`, never the production line;
     it takes a slot (from `indexes()`) only at the head of the replay line and while
-    `{pool}.line` holds no live production ticket (read without pruning: a replay never
+    `{pool}.queue` holds no live production ticket (read without pruning: a replay never
     changes the production line). (fd, slot index), or None once stopped. The share is read
     again once the slot is locked (the pool may have shrunk meanwhile: the box parks OpenAI
     accounts daily): a slot outside it is let go and the lane waits on."""

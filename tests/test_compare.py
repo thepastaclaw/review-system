@@ -522,9 +522,9 @@ def test_twins_wait_while_production_reviewers_are_in_line(cfg, conn, tmp_path):
     from reviewsys import lanepool
 
     slot_dir = cfg.work_dir / "lane-slots"
-    (slot_dir / "gpt.line").mkdir(parents=True)
+    (slot_dir / "gpt.queue").mkdir(parents=True)
     # any production lane in the gpt line holds comparison lanes back, a verifier included
-    ticket = slot_dir / "gpt.line" / f"{lanepool.RANK_LIVE_SIDE}-{1:012d}-{0:020d}-{os.getpid()}-1"
+    ticket = slot_dir / "gpt.queue" / f"{lanepool.RANK_LIVE_SIDE}-{1:012d}-{0:020d}-{os.getpid()}-1"
     ticket.touch()
     ran = []
 

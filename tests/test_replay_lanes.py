@@ -200,7 +200,7 @@ def test_a_replay_lane_runs_through_gated_in_its_own_directory(cfg, conn, tmp_pa
 
     gated = lanepool.gated(runner, lambda: conn, cfg, lambda: False, "replay", 1)
     assert gated(_spec(tmp_path, "glm-5.3-flash"), tmp_path / "art", tmp_path).ok
-    assert "glm.replay" in seen[0] and "glm.line" not in seen[0]
+    assert "glm.replay" in seen[0] and "glm.queue" not in seen[0]
 
 
 def test_the_gpt_pool_is_sized_from_the_capacity_database(cfg, tmp_path):
@@ -220,11 +220,12 @@ def test_the_gpt_pool_is_sized_from_the_capacity_database(cfg, tmp_path):
 
 
 def test_production_lanepool_is_v024_apart_from_the_replay_path():
-    """The production take rules, line and status export are v0.24.0's, unchanged."""
+    """The production take rules and status export are v0.24.0's, unchanged. The line's
+    order is not: it became first come, first served by run (2026-12-08)."""
     import inspect
 
     src = V024.read_text()
-    for fn in (lanepool._may_take, lanepool.acquire, lanepool.waiting_line, lanepool._line):
+    for fn in (lanepool._may_take, lanepool.acquire, lanepool.waiting_line):
         assert inspect.getsource(fn) in src, fn.__name__
 
 
