@@ -17,7 +17,10 @@ priority or normal), since a priority run's lanes go ahead of normal ones in eve
 pool's line and so spend less of each step waiting for a slot; a path with fewer than
 `MIN_PROFILE_RUNS` recent reviews of the tier borrows the tier's profile of both paths. A
 running step well past its typical duration marks the estimate `overdue` ("longer than
-usual") instead of letting the time left sit at the same figure for as long as it overruns.
+usual") instead of letting the time left sit at the same figure for as long as it overruns,
+and its progress then counts the typical durations of the steps reached (a running one as
+half done), not the clock: on the clock a run whose lanes wait hours for a model slot read
+97-99% while it had most of a review left.
 """
 
 from __future__ import annotations
@@ -196,7 +199,16 @@ def estimate(
     remaining = max([0.0, *running_left]) + sum(
         prof[n].median_seconds * prof[n].share for n in later
     )
-    progress = min(0.99, elapsed / (elapsed + remaining)) if elapsed + remaining > 0 else 0.0
+    if overdue:
+        # the clock says nothing about a step that overran (its lanes may wait hours for a
+        # model slot): count the work typical runs put into the steps reached instead
+        done = sum(prof[n].median_seconds for n in seen if n in prof and n not in in_step)
+        going = sum(prof[n].median_seconds for n in in_step) / 2
+        left = going + sum(prof[n].median_seconds * prof[n].share for n in later)
+        progress = (done + going) / (done + going + left) if done + going + left > 0 else 0.0
+    else:
+        progress = elapsed / (elapsed + remaining) if elapsed + remaining > 0 else 0.0
+    progress = min(0.99, progress)
     return Estimate(
         elapsed_seconds=elapsed,
         remaining_seconds=int(remaining),

@@ -413,3 +413,31 @@ def test_an_audit_without_a_tier_is_not_estimated(conn):
         _step(conn, run, "phase1", at - timedelta(minutes=1), status="running")
     est = progress.estimate(conn, run, at)
     assert est is not None and est.progress is None and est.basis is None
+
+
+def test_an_overdue_run_is_not_shown_almost_done(conn):
+    """A run whose Phase 2 lanes waited hours for a gpt slot read 97-98% on the clock
+    (lklimek, 2026-12-08): its progress counts the steps reached, not the time spent."""
+    at = now_dt()
+    t0 = at - timedelta(days=1)
+    with tx(conn):
+        for i in range(6):
+            done = _run(conn, _head(conn, 500 + i), status="done", tier="normal", started=t0)
+            _step(conn, done, "phase1", t0, 600)
+            _step(conn, done, "phase2", t0, 1200)
+            _step(conn, done, "verify2", t0, 300)
+            _step(conn, done, "publish", t0, 60)
+        run = _run(
+            conn,
+            _head(conn, 12, "running"),
+            status="running",
+            tier="normal",
+            started=at - timedelta(hours=3),
+        )
+        _step(conn, run, "phase1", at - timedelta(hours=3), 600)
+        _step(conn, run, "phase2", at - timedelta(hours=2, minutes=50), status="running")
+    est = progress.estimate(conn, run, at)
+    assert est is not None and est.overdue
+    # Phase 1 done (600) + half of Phase 2 (600) of 600 + 1200 + 300 + 60
+    assert est.progress == round(1200 / 2160, 3)
+    assert est.remaining_seconds == 360
