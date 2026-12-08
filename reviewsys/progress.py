@@ -19,8 +19,8 @@ pool's line and so spend less of each step waiting for a slot; a path with fewer
 running step well past its typical duration marks the estimate `overdue` ("longer than
 usual") instead of letting the time left sit at the same figure for as long as it overruns.
 Progress is work, not the clock: the typical durations of the steps finished, plus each
-running step's time so far up to RUNNING_CAP of its typical duration, over the typical
-duration of the whole run. On the clock (elapsed / (elapsed + time left)) a run whose lanes
+running step's time so far (up to its typical duration) times RUNNING_CAP, over the typical
+duration of the run's remaining and finished steps. On the clock (elapsed / (elapsed + time left)) a run whose lanes
 waited hours for a model slot read 97-99% with most of a review left (2026-12-08).
 """
 
@@ -202,11 +202,11 @@ def estimate(
         prof[n].median_seconds * prof[n].share for n in later
     )
     # work, not the clock: a typical run's time for each step finished (`ok`; a skipped
-    # Phase 1 did none), the running ones as far as their typical time (never past
-    # RUNNING_CAP of it), against those plus the later steps' weighted time
+    # Phase 1 did none), and RUNNING_CAP of each running step's time so far, up to its
+    # typical time, against those plus the later steps' weighted time
     done = sum(prof[s[0]].median_seconds for s in steps if s[1] == "ok" and s[0] in prof)
     going = sum(prof[n].median_seconds for n in in_step)
-    credit = sum(min(t, RUNNING_CAP * prof[n].median_seconds) for n, t in in_step.items())
+    credit = sum(RUNNING_CAP * min(t, prof[n].median_seconds) for n, t in in_step.items())
     left = sum(prof[n].median_seconds * prof[n].share for n in later)
     total = done + going + left
     progress = min(0.99, (done + credit) / total) if total > 0 else 0.0
