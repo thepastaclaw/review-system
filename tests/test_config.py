@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -116,4 +117,46 @@ def test_tracking_cutoff_is_normalized_and_validated(tmp_path, skills_dir):
         base.replace("file_repos = []", 'file_repos = []\ntracking_required_since = "soon"')
     )
     with pytest.raises(ValueError, match="tracking_required_since"):
+        cfg_mod.load(p)
+
+
+def test_review_like_reviews_a_box_only_repo_exactly_like_its_skills_repo(tmp_path, skills_dir):
+    raw = json.loads((skills_dir / "config.json").read_text())
+    raw["repos"][0].update(upstream_repos=["acme/upstream"], sister_repos=["acme/sister"])
+    raw["specialists"][0]["phase2_exclude_repos"] = ["dashpay/platform"]
+    raw["review_model_policy"]["phase1"]["specialists"] = ["security-auditor"]
+    (skills_dir / "config.json").write_text(json.dumps(raw))
+    p = _write(tmp_path, skills_dir, "max_concurrent = 2")
+    text = p.read_text().replace(
+        "[context]\n", '[context]\nbackport_tracker = { "dashpay/platform" = "https://t" }\n', 1
+    )
+    p.write_text(text)
+    plain = cfg_mod.load(p)
+    assert plain.repo("acme/private-thing") is None
+    p.write_text(
+        text
+        + '\n[review_like]\n"acme/private-thing" = "DashPay/Platform"\n'
+        + '"acme/no-base" = "dashpay/nope"\n"dashpay/grovedb" = "dashpay/platform"\n'
+    )
+    c = cfg_mod.load(p)
+    alias, base = c.repo("acme/private-thing"), c.repo("dashpay/platform")
+    assert alias is not None and base is not None
+    assert (alias.skill_path, alias.enabled, alias.upstream_repos, alias.sister_repos) == (
+        base.skill_path,
+        True,
+        ("acme/upstream",),
+        ("acme/sister",),
+    )
+    assert "acme/private-thing" in c.enabled_repos
+    assert [s.id for s in c.specialists_for("acme/private-thing")] == [
+        s.id for s in c.specialists_for("dashpay/platform")
+    ]
+    assert c.phase2_excluded_specialists("acme/private-thing") == frozenset({"security-auditor"})
+    assert c.context.backport_tracker["acme/private-thing"] == "https://t"
+    # a base the skills config does not list is not reviewed at all (never ad hoc), and a
+    # repository with a skills entry of its own keeps it
+    assert c.repo("acme/no-base") is None and "acme/no-base" not in c.enabled_repos
+    assert c.repo("dashpay/grovedb") == plain.repo("dashpay/grovedb")
+    p.write_text(text + '\n[review_like]\n"acme/private-thing" = "platform"\n')
+    with pytest.raises(ValueError, match="owner/name"):
         cfg_mod.load(p)

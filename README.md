@@ -1685,6 +1685,17 @@ gate comment, labels and check run. Nothing outside it names them:
   maintainer who asks for it elsewhere is asked to file it there.
 - Post-merge audits skip such repositories (their reports go to another repository).
 
+To review a repository the public skills `config.json` must not name, map it on the box to
+the skills repo it is reviewed exactly like (skill, enabled, specialists including
+`phase2_exclude_repos`, sister and upstream repos, backport tracker):
+
+    [review_like]
+    "acme/private-thing" = "acme/thing"
+
+`doctor` lists it with its skill. An alias of a repository the skills config does not list is
+not reviewed at all (never ad hoc), and one the skills config lists itself keeps its own
+entry; both are logged.
+
 ## Review-now label (skip the push debounce)
 
 A PR carrying `pastaclaw:review-now` (`ingest.REVIEW_NOW_LABEL`, matched case-insensitively)
