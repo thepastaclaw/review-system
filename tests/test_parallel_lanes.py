@@ -394,28 +394,34 @@ def _ticket(line: Path, rank: int, run_id: int, pid: int, tid: int, at: int = 0)
     return t
 
 
-def test_every_lane_lines_up_side_lanes_first_priority_first_older_run_first(tmp_path):
-    """One line per pool for every lane: side lanes (verifiers, triage, ...) before reviewers,
-    priority before live, an older run before a newer one, then arrival; audits last."""
+def test_the_line_is_first_come_first_served_by_run_not_by_lane(tmp_path):
+    """Priority runs before live before audits; within each, the older run first; within a
+    run, side lanes before reviewers; then arrival. An older run's Phase 2 reviewer goes ahead
+    of a newer run's verifier: on 2026-12-08, with the gpt pool short, every new PR's verify1
+    passed every older PR's Phase 2 (side lanes ranked before every reviewer)."""
     assert [lanepool.rank_of(q, side=True) for q in ("priority", "live", "audit")] == [1, 2, 5]
     assert [lanepool.rank_of(q, side=False) for q in ("priority", "live", "audit")] == [3, 4, 6]
-    line = tmp_path / "glm.line"
+    line = tmp_path / "glm.queue"
     line.mkdir()
     pid = os.getpid()
     expected = [
+        _ticket(line, lanepool.RANK_PRIORITY_REVIEWER, 70, pid, 3, at=7),  # older priority run
         _ticket(line, lanepool.RANK_PRIORITY_SIDE, 99, pid, 1, at=9),
-        _ticket(line, lanepool.RANK_LIVE_SIDE, 50, pid, 2, at=8),
-        _ticket(line, lanepool.RANK_PRIORITY_REVIEWER, 70, pid, 3, at=7),
-        _ticket(line, lanepool.RANK_LIVE_REVIEWER, 3, pid, 4, at=6),  # older run first ...
-        _ticket(line, lanepool.RANK_LIVE_REVIEWER, 9, pid, 5, at=1),  # ... then arrival
-        _ticket(line, lanepool.RANK_LIVE_REVIEWER, 9, pid, 6, at=2),
-        _ticket(line, lanepool.RANK_AUDIT_SIDE, 1, pid, 7, at=0),
+        _ticket(line, lanepool.RANK_LIVE_SIDE, 3, pid, 10, at=8),  # a run's side lane first
+        _ticket(line, lanepool.RANK_LIVE_REVIEWER, 3, pid, 4, at=6),
+        _ticket(line, lanepool.RANK_LIVE_REVIEWER, 9, pid, 5, at=1),  # older Phase 2 ...
+        _ticket(line, lanepool.RANK_LIVE_REVIEWER, 9, pid, 6, at=2),  # (then arrival)
+        _ticket(line, lanepool.RANK_LIVE_SIDE, 50, pid, 2, at=0),  # ... before newer verify1
         _ticket(line, lanepool.RANK_AUDIT_REVIEWER, 0, pid, 8, at=0),
+        _ticket(line, lanepool.RANK_AUDIT_SIDE, 1, pid, 7, at=0),
     ]
     (line / "2-00000000001-1234-1").touch()  # not a ticket of this format: ignored
+    (line / "2-x-00000000000000000001-1-1").touch()  # nor one without a run id
     assert lanepool.waiting_line(tmp_path, "glm") == [t.name for t in expected]
-    # a fresh ticket sorts by the same rules
-    assert lanepool.ticket_name(lanepool.RANK_LIVE_SIDE, 7) < expected[2].name
+    # a newer run's verifier waits behind the older runs' reviewers, so it only has the
+    # express lane (the top slot) while they hold the rest
+    may = lanepool._may_take
+    assert list(may([t.name for t in expected[4:7]], expected[6].name, 4, True) or []) == [3]
 
 
 def test_take_rules_head_any_express_top_only(tmp_path):
@@ -437,7 +443,7 @@ def test_take_rules_head_any_express_top_only(tmp_path):
 def test_a_verifier_passes_a_head_reviewer_stuck_waiting(tmp_path):
     """The head of the gpt line is another worker's reviewer, waiting because every reviewer
     slot is taken; a verifier behind it takes the free top slot, a reviewer behind it waits."""
-    line = tmp_path / "gpt.line"
+    line = tmp_path / "gpt.queue"
     line.mkdir()
     sleeper = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
     try:
@@ -468,7 +474,7 @@ def test_a_verifier_passes_a_head_reviewer_stuck_waiting(tmp_path):
 
 
 def test_a_ticket_left_by_a_dead_process_is_pruned(tmp_path):
-    line = tmp_path / "glm.line"
+    line = tmp_path / "glm.queue"
     line.mkdir()
     gone = subprocess.Popen([sys.executable, "-c", "pass"])
     gone.wait()
@@ -589,3 +595,19 @@ def test_parallel_lanes_on_a_dry_pool_flip_the_run_once(
     # Phase 2 and its second pass, every lane of both on the stand-in
     assert sorted(r["role"] for r in done) == sorted([*REVIEWER_ROLES] * 2)
     assert {r["model"] for r in done} == {td.MUSE}
+
+
+def test_an_old_generations_line_does_not_hold_up_the_new_one(tmp_path):
+    """During a deploy, workers on the rank-first code keep their tickets in `{pool}.line`. The
+    new line is another directory, so a reviewer at the head of the old one (which the new
+    order would put ahead of the new code's verifiers, and the old order behind them) never
+    leaves the new code without a head: a new reviewer still gets a free slot below the top."""
+    old = tmp_path / "gpt.line"
+    old.mkdir()
+    _ticket(old, lanepool.RANK_LIVE_REVIEWER, 1, os.getpid(), 1)
+    fd = lanepool.acquire(
+        tmp_path, "gpt", lambda: 3, lambda: True, rank=lanepool.RANK_LIVE_REVIEWER, run_id=9
+    )
+    assert fd is not None
+    lanepool.release(fd)
+    assert lanepool.line_dir(tmp_path, "gpt").name == "gpt.queue"

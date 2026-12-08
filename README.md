@@ -667,8 +667,9 @@ beside the production daemon (below); never against the box's database itself.
     recorded (`gate.would_publish_note` says why).
   - Lanes take slots in the configured work dir's pools but wait in `<pool>.replay/`,
     which production never reads (v0.24 through v0.28 included), so a waiting replay changes nothing for
-    production (its comparison-lane admission and status export read `<pool>.line`). A
-    replay lane takes a slot only while `<pool>.line` holds no production ticket, never the
+    production (its comparison-lane admission and status export read its own line,
+    `<pool>.queue`). A replay lane takes a slot only while `<pool>.queue` holds no production
+    ticket (an eval venv built before `.queue` reads the old `<pool>.line`: rebuild it), never the
     side-lane slot, and at most floor((n - 1) * `[scheduling] replay_pool_share`) (0.5)
     of a pool, or `replay_pool_slots.<pool>`; a pool of 1 or 2 slots is closed to replays
     by default (on the box: gpt 5 of 12, gemini and glm 2 of 6, muse 9 of 20, compare 0);
@@ -2263,19 +2264,23 @@ req/min per lane, peak 11 in flight with no 429s). A lane waiting for a slot sim
 starts later.
 
 Every lane waits in its pool's line: a ticket file per waiter under
-`lane-slots/<pool>.line`, named `rank-run_id-time-pid-thread`, so the line is ordered by
-rank, then the older run, then arrival. Ranks: 1 priority-run side lane, 2 live-run side
-lane, 3 priority-run reviewer, 4 live-run reviewer, 5 audit side lane, 6 audit reviewer;
-a side lane is anything that is not a parallel reviewer (verifiers, triage, selector,
-repair, conversation), short and on some run's critical path ("prioritize verify over
-finder jobs"). The head of the line may take any slot its kind allows; the top slot of
+`lane-slots/<pool>.queue`, named `rank-run_id-time-pid-thread`. Ranks: 1 priority-run
+side lane, 2 live-run side lane, 3 priority-run reviewer, 4 live-run reviewer, 5 audit side
+lane, 6 audit reviewer; a side lane is anything that is not a parallel reviewer (verifiers,
+triage, selector, repair, conversation). The line is first come, first served by review,
+not by lane: priority runs, then live, then audits; within each the older run first; within
+a run its side lanes before its reviewers; then arrival. So an older PR's Phase 2 goes ahead
+of a newer PR's verify1 (2026-12-08: ranked side lanes first, every new PR's verify1 passed
+every older PR's Phase 2 while the gpt pool was short). The head of the line may take any slot its kind allows; the top slot of
 a pool with more than one is kept for side lanes, so reviewers never take it. A side lane
 with only reviewers ahead of it may take the top slot (and only that one) without being
 the head, so a verifier never waits behind a reviewer queue. A ticket left by a dead
 worker is pruned by the next waiter. So at the static 2 + 1 budget a Phase-2 run gets two
-gpt reviewers at a time; each usable OpenAI account adds three more slots. (The line
-replaced the reviewer-only `<pool>.wait` line in a new directory, so workers still on the
-old code during a deploy never read the new ticket format; both take the same slot files.)
+gpt reviewers at a time; each usable OpenAI account adds three more slots. (Each change of
+the line's order or format moves it to a new directory, `<pool>.wait` to `.line` to
+`.queue`: workers still on the old code during a deploy keep their own line, since two
+orders over one directory can each see the other's ticket at the head and idle the pool;
+both generations take the same slot files.)
 
 One lane failing for good (twice, and on every Phase-1 rung) fails the phase; its
 siblings are stopped (`lanes.status = cancelled`) instead of spending quota on an

@@ -334,14 +334,14 @@ def test_active_runs_carry_steps_lanes_and_live_lane_state(cfg, conn, tmp_path):
             (run, "triage", "triage", "a", "gpt-6.1-sol", "low", 1, "x", "completed", 900, 100, ts),
         )
     slot_dir = cfg.work_dir / "lane-slots"
-    (slot_dir / "glm.line").mkdir(parents=True)
+    (slot_dir / "glm.queue").mkdir(parents=True)
     me, verifier = f"{os.getpid()}-7", f"{os.getpid()}-8"
     for name in (
         f"2-{run:012d}-{1:020d}-{verifier}",  # a side lane lines up before the reviewers
         f"4-{run:012d}-{2:020d}-{os.getpid()}-1",
         f"4-{run:012d}-{3:020d}-{me}",
     ):
-        (slot_dir / "glm.line" / name).touch()
+        (slot_dir / "glm.queue" / name).touch()
 
     def lane(dirname, **state):
         d = run_dir / "attempts" / dirname
