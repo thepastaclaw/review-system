@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from . import lanepool, progress, rounds
+from . import lanepool, privacy, progress, rounds
 from .config import Config
 from .db import fmt_ts, now, now_dt, parse_ts
 from .queue_status import queued_order
@@ -132,9 +132,11 @@ def build_day_runs(conn: sqlite3.Connection, days: list[str]) -> dict[str, list[
     """Every finished run of each UTC day in `days`, newest first, for the dashboard drill-down.
 
     Only public-safe fields: `runs.reason` is left out because failure text can carry proxy
-    and account details, and findings are counted, never quoted."""
+    and account details, and findings are counted, never quoted. A run of a repository not
+    known to be public is an anonymous entry."""
     if not days:
         return {}
+    public = privacy.public_repos(conn)
     scope = (
         f"r.status IN ({','.join('?' * len(_DAY_STATUSES))}) AND r.finished_at IS NOT NULL "
         f"AND substr(r.finished_at,1,10) IN ({','.join('?' * len(days))})"
@@ -165,39 +167,38 @@ def build_day_runs(conn: sqlite3.Connection, days: list[str]) -> dict[str, list[
         waited_from = max(filter(None, (row["queued_at"], row["prev_end"])), default=None)
         # the debounce/backoff ends at eligible_at; a run that starts later waited for a slot
         slot_wait = _span(row["eligible_at"], row["started_at"]) if row["newest"] else None
-        out[row["finished_at"][:10]].append(
-            {
-                "id": row["id"],
-                "status": row["status"],
-                "fail_kind": row["fail_kind"],
-                "attempt": row["attempt"],
-                "tier": row["tier"],
-                "degraded": bool(row["degraded"]),
-                "repo": row["repo"],
-                "number": row["number"],
-                "sha": row["sha"],
-                "title": row["title"],
-                "queue": row["queue"],
-                "trigger": row["trigger"],
-                "priority": bool(row["priority"]),
-                "path": row["path"],  # the run's own; the head's fields can change after it
-                "queued_at": row["queued_at"],
-                "started_at": row["started_at"],
-                "finished_at": row["finished_at"],
-                "wait_seconds": _span(waited_from, row["started_at"]),
-                "slot_wait_seconds": slot_wait,
-                "duration_seconds": _span(row["started_at"], row["finished_at"]),
-                "tokens_in": sum(x["tokens_in"] for x in run_lanes),
-                "tokens_out": sum(x["tokens_out"] for x in run_lanes),
-                "lanes": run_lanes,
-                "findings": findings,
-                "new_findings": new_findings,
-                "blockers": row["blocker_count"],
-                "verdict": verdicts.get(row["id"]),
-                "pr_url": pr_url,
-                "review_url": row["review_url"] or row["audit_url"] or pr_url,
-            }
-        )
+        run = {
+            "id": row["id"],
+            "status": row["status"],
+            "fail_kind": row["fail_kind"],
+            "attempt": row["attempt"],
+            "tier": row["tier"],
+            "degraded": bool(row["degraded"]),
+            "repo": row["repo"],
+            "number": row["number"],
+            "sha": row["sha"],
+            "title": row["title"],
+            "queue": row["queue"],
+            "trigger": row["trigger"],
+            "priority": bool(row["priority"]),
+            "path": row["path"],  # the run's own; the head's fields can change after it
+            "queued_at": row["queued_at"],
+            "started_at": row["started_at"],
+            "finished_at": row["finished_at"],
+            "wait_seconds": _span(waited_from, row["started_at"]),
+            "slot_wait_seconds": slot_wait,
+            "duration_seconds": _span(row["started_at"], row["finished_at"]),
+            "tokens_in": sum(x["tokens_in"] for x in run_lanes),
+            "tokens_out": sum(x["tokens_out"] for x in run_lanes),
+            "lanes": run_lanes,
+            "findings": findings,
+            "new_findings": new_findings,
+            "blockers": row["blocker_count"],
+            "verdict": verdicts.get(row["id"]),
+            "pr_url": pr_url,
+            "review_url": row["review_url"] or row["audit_url"] or pr_url,
+        }
+        out[row["finished_at"][:10]].append(run if _shown(public, run) else _private_run(run))
     return out
 
 
@@ -572,7 +573,10 @@ def _queue_reason(head: sqlite3.Row, ts: str) -> str:
 
 
 def build_export(conn: sqlite3.Connection, cfg: Config) -> dict[str, Any]:
+    """The public status: every PR of a repository not known to be public (`privacy`) only as
+    an anonymous entry (the `_PRIVATE_*` allowlists)."""
     at = now_dt()
+    public = privacy.public_repos(conn)
     live = snapshot(conn, cfg)
     queued = []
     # the order the scheduler will actually pick them (shared with the queue comments): eligible
@@ -590,31 +594,28 @@ def build_export(conn: sqlite3.Connection, cfg: Config) -> dict[str, Any]:
         comment = conn.execute(
             "SELECT value FROM kv WHERE key=?", (f"queue.comment_id:{row['repo']}#{row['number']}",)
         ).fetchone()
-        queued.append(
-            {
-                "position": pos,
-                "repo": row["repo"],
-                "number": row["number"],
-                "sha": row["sha"],
-                "title": row["title"] or "",
-                "author": row["author"] or "",
-                "priority": bool(row["priority"]),
-                "trigger": row["trigger"],
-                "queued_at": row["queued_at"],
-                "eligible_at": row["eligible_at"],
-                "age_seconds": _age(row["queued_at"], at),
-                "eligible": row["eligible_at"] <= ts,
-                "attempts": row["attempts"],
-                "eligible_in_seconds": max(
-                    0, int((parse_ts(row["eligible_at"]) - at).total_seconds())
-                ),
-                "reason": _queue_reason(row, ts),
-                "pr_url": f"https://github.com/{row['repo']}/pull/{row['number']}",
-                "prioritize_url": f"https://github.com/{row['repo']}/issues/{row['number']}#issuecomment-{comment[0]}"
-                if comment
-                else f"https://github.com/{row['repo']}/pull/{row['number']}#issuecomment-new",
-            }
-        )
+        entry = {
+            "position": pos,
+            "repo": row["repo"],
+            "number": row["number"],
+            "sha": row["sha"],
+            "title": row["title"] or "",
+            "author": row["author"] or "",
+            "priority": bool(row["priority"]),
+            "trigger": row["trigger"],
+            "queued_at": row["queued_at"],
+            "eligible_at": row["eligible_at"],
+            "age_seconds": _age(row["queued_at"], at),
+            "eligible": row["eligible_at"] <= ts,
+            "attempts": row["attempts"],
+            "eligible_in_seconds": max(0, int((parse_ts(row["eligible_at"]) - at).total_seconds())),
+            "reason": _queue_reason(row, ts),
+            "pr_url": f"https://github.com/{row['repo']}/pull/{row['number']}",
+            "prioritize_url": f"https://github.com/{row['repo']}/issues/{row['number']}#issuecomment-{comment[0]}"
+            if comment
+            else f"https://github.com/{row['repo']}/pull/{row['number']}#issuecomment-new",
+        }
+        queued.append(entry if _shown(public, entry) else _private(entry, _PRIVATE_QUEUED))
     runs = build_active_runs(conn, cfg, at)
     today = ts[:10]
     today_row = conn.execute(
@@ -674,6 +675,8 @@ def build_export(conn: sqlite3.Connection, cfg: Config) -> dict[str, Any]:
         event = dict(r)
         if event["kind"] not in _PUBLIC_EVENT_DETAIL:
             event["detail"] = None
+        if event["repo"] and not _shown(public, event):
+            event = {**_private(event, _PRIVATE_EVENT), "detail": None}
         recent.append(event)
     cap = live.pop("capacity")
     # `typical`/`priority_overflow`/`maximum` are the gpt lane pool's stream budget now (runs
@@ -704,7 +707,11 @@ def build_export(conn: sqlite3.Connection, cfg: Config) -> dict[str, Any]:
         "schema_version": 1,
         "generated_at": now(),
         "data_as_of": live["ts"],
-        "live": {**live, "queued": queued, "active": runs},
+        "live": {
+            **live,
+            "queued": queued,
+            "active": [r if _shown(public, r) else _private_run(r) for r in runs],
+        },
         "history": {
             "daily": daily,
             "findings_by_severity": findings,
@@ -739,8 +746,136 @@ def build_export(conn: sqlite3.Connection, cfg: Config) -> dict[str, Any]:
             "tokens_by_run": tokens_by_run,
             "path_timing": build_path_timing(conn, cfg, at),
         },
-        "rounds": build_rounds(conn, cfg, at),
+        "rounds": build_rounds(conn, cfg, at, public),
     }
+
+
+# A private repository's PR is on the public page only as these fields, an allowlist so a field
+# added later stays off until someone decides it is safe: when and how long, the review's tier,
+# models, tokens, finding counts and verdict. Never its repository, number, commit, title,
+# author, links, any free text (a step's triage reasoning or skip reason, an event's detail) or
+# the specialists that reviewed it (they name what the PR touches).
+_PRIVATE_QUEUED = (
+    "position",
+    "priority",
+    "trigger",
+    "queued_at",
+    "eligible_at",
+    "age_seconds",
+    "eligible",
+    "attempts",
+    "eligible_in_seconds",
+    "reason",
+)
+_PRIVATE_RUN = (
+    "id",
+    "status",
+    "phase",
+    "fail_kind",
+    "attempt",
+    "tier",
+    "degraded",
+    "queue",
+    "trigger",
+    "priority",
+    "path",
+    "queued_at",
+    "started_at",
+    "heartbeat_at",
+    "deadline_at",
+    "finished_at",
+    "elapsed_seconds",
+    "heartbeat_age_seconds",
+    "deadline_in_seconds",
+    "wait_seconds",
+    "slot_wait_seconds",
+    "duration_seconds",
+    "tokens_in",
+    "tokens_out",
+    "findings",
+    "new_findings",
+    "blockers",
+    "verdict",
+    "progress",
+    "remaining_seconds",
+    "upcoming",
+    "overdue",
+)
+# a finished or live lane, without its role (a specialist id)
+_PRIVATE_LANE = (
+    "phase",
+    "model",
+    "effort",
+    "status",
+    "attempt",
+    "tokens_in",
+    "tokens_out",
+    "pool",
+    "state",
+    "since_seconds",
+    "line_position",
+    "line_length",
+)
+_PRIVATE_STEP = ("name", "status", "started_at", "seconds", "lanes_done", "lanes_total")
+# step details that are counts or fixed words (`error` is already `public_error`'s)
+_PRIVATE_STEP_INFO = (
+    "tier",
+    "method",
+    "model",
+    "effort",
+    "admit_phase2",
+    "phase2_effort",
+    "blockers",
+    "findings",
+    "event",
+    "posted",
+    "fell_through",
+    "error",
+)
+_PRIVATE_EVENT = ("ts", "kind", "run_id")
+
+
+def _shown(public: frozenset[str], item: dict[str, Any]) -> bool:
+    """Whether the public page may name `item`'s PR: its repository is known to be public."""
+    return str(item.get("repo") or "").lower() in public
+
+
+def _keep(item: dict[str, Any], keys: tuple[str, ...]) -> dict[str, Any]:
+    return {k: item[k] for k in keys if k in item}
+
+
+def _private(item: dict[str, Any], keys: tuple[str, ...]) -> dict[str, Any]:
+    return {
+        **_keep(item, keys),
+        "private": True,
+        "repo": privacy.PRIVATE_REPO,
+        "number": None,
+        "sha": "",
+        "title": "",
+        "author": "",
+        "pr_url": "",
+        "review_url": "",
+    }
+
+
+def _private_run(run: dict[str, Any]) -> dict[str, Any]:
+    out = _private(run, _PRIVATE_RUN)
+    for lanes in ("lanes", "live_lanes"):
+        if lanes in run:
+            out[lanes] = [_keep(x, _PRIVATE_LANE) for x in run[lanes]]
+    if "steps" in run:
+        out["steps"] = [
+            {**_keep(st, _PRIVATE_STEP), "info": _keep(st.get("info") or {}, _PRIVATE_STEP_INFO)}
+            for st in run["steps"]
+        ]
+    return out
+
+
+def redact_shadow(block: dict[str, Any], public: frozenset[str]) -> dict[str, Any]:
+    """The shadow block without the recent heads of a repository not known to be public."""
+    if isinstance(block.get("recent"), list):
+        block["recent"] = [x for x in block["recent"] if _shown(public, x)]
+    return block
 
 
 def _write_json(target: Path, text: str) -> None:
@@ -758,7 +893,7 @@ def write_export(conn: sqlite3.Connection, cfg: Config, output: Path) -> Path:
     export = build_export(conn, cfg)
     shadow_block = build_shadow()
     if shadow_block is not None:
-        export["shadow"] = shadow_block
+        export["shadow"] = redact_shadow(shadow_block, privacy.public_repos(conn))
     target = output / "status.json"
     _write_json(target, json.dumps(export, indent=2, sort_keys=True))
     days_dir = output / "days"
@@ -777,10 +912,14 @@ def write_export(conn: sqlite3.Connection, cfg: Config, output: Path) -> Path:
     return target
 
 
-def build_rounds(conn: sqlite3.Connection, cfg: Config, at: datetime) -> dict[str, Any] | None:
-    """The rounds block; a failure is logged and leaves it null rather than breaking the export."""
+def build_rounds(
+    conn: sqlite3.Connection, cfg: Config, at: datetime, public: frozenset[str]
+) -> dict[str, Any] | None:
+    """The rounds block over the public enabled repositories; a failure is logged and leaves
+    it null rather than breaking the export."""
     try:
-        return rounds.compute(conn, repos=cfg.enabled_repos, at=at)
+        repos = [r for r in cfg.enabled_repos if r.lower() in public]
+        return rounds.compute(conn, repos=repos, at=at)
     except Exception:
         log.exception("rounds metric failed")
         return None

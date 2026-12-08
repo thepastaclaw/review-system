@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import IO
 
-from . import audit, checks, ci, converse, degraded, hook, labels, slots, watch
+from . import audit, checks, ci, converse, degraded, hook, labels, privacy, slots, watch
 from . import gc as gc_mod
 from .config import Config
 from .db import event, kv_get, kv_set, now, now_dt, parse_ts, tx
@@ -40,6 +40,7 @@ KV_PAGED_AT = "degraded.paged_at"  # last delivered @-mention page
 KV_PAGE_OPEN = "degraded.page_open"  # "1" while #claw has a page with no all-clear yet
 AUDIT_SWEEP_S = 600  # look for merges this often (GitHub search, one query per repo)
 AUDIT_INDEX_S = 900  # regenerate the audit index at most this often
+PRIVACY_S = 300  # refresh which repositories are public (privacy.REFRESH_AFTER per repository)
 SLOW_TASK_S = 10  # a task that holds the tick loop longer is logged (and delays watch hits)
 
 
@@ -106,6 +107,7 @@ class Daemon:
             Task("ingest", cfg.ingest_interval_seconds, self.t_ingest),
             Task("notify", cfg.notify_interval_seconds, self.t_notify),
             Task("route", 30, self.t_route),
+            Task("privacy", PRIVACY_S, self.t_privacy),
         ]
         if spawn:
             # shadow mode (spawn=False) observes ingest/routing only: no runs are created,
@@ -151,6 +153,9 @@ class Daemon:
         if released:
             stats["review_now_released"] = released
         return stats
+
+    def t_privacy(self) -> object:
+        return privacy.refresh(self.conn, self.gh, self.cfg.enabled_repos)
 
     def t_notify(self) -> object:
         added = ingest_notifications(self.conn, self.cfg, self.gh)

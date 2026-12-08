@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from reviewsys import labels, publish, worker
+from reviewsys import labels, privacy, publish, worker
 from reviewsys import lane as lane_mod
 from reviewsys.contract import Finding
 from reviewsys.daemon import Daemon
@@ -4058,6 +4058,8 @@ def test_conversation_asks_the_maintainer_to_file_when_the_bot_cannot(
     cfg, conn, gh, lanes, repo, error, says
 ):
     bh = _deferral_thread(gh, conn)
+    with tx(conn):
+        privacy.record(conn, "dashpay/platform", False)
     gh.issue_create_error = error
     ask = {**FILE_IT, "tracking": {"file": {**FILE_IT["tracking"]["file"], "repo": repo}}}
     _converse(cfg, conn, gh, lanes, [{"finding_hash": bh, **ask}])
@@ -4072,6 +4074,35 @@ def test_conversation_asks_the_maintainer_to_file_when_the_bot_cannot(
     assert not conn.execute("SELECT 1 FROM findings WHERE stage='conceded'").fetchone()
     assert len(gh.posted_reviews) == 1
     assert gh.gate_bodies[-1].splitlines()[1].startswith("⛔ Final review complete — 1 blocking")
+
+
+@pytest.mark.parametrize(
+    "pr_public, target_public, filed_in",
+    [
+        (True, True, "dashpay/tenderdash"),
+        # a private PR's finding never leaves its repository: filed there instead
+        (None, True, "dashpay/platform"),
+        # a public PR's request for a private repository is the maintainer's to file
+        (True, False, None),
+    ],
+)
+def test_conversation_files_in_another_repository_only_between_public_ones(
+    cfg, conn, gh, lanes, pr_public, target_public, filed_in
+):
+    bh = _deferral_thread(gh, conn)
+    if pr_public:
+        with tx(conn):
+            privacy.record(conn, "dashpay/platform", False)
+    gh.routes["repos/dashpay/tenderdash"] = {"private": not target_public}
+    file = {**FILE_IT["tracking"]["file"], "repo": "dashpay/tenderdash"}
+    _converse(cfg, conn, gh, lanes, [{"finding_hash": bh, **FILE_IT, "tracking": {"file": file}}])
+    assert [i["repo"] for i in gh.created_issues] == ([filed_in] if filed_in else [])
+    searched = {c[c.index("-R") + 1] for c in _issue_calls(gh, "list")}
+    assert searched == ({filed_in} if filed_in else set())
+    redirected = conn.execute("SELECT 1 FROM events WHERE kind='defer.file_redirected'").fetchone()
+    assert bool(redirected) == (filed_in == "dashpay/platform")
+    if filed_in is None:
+        assert "I can't file issues in `dashpay/tenderdash`." in gh.replies[-1]["body"]
 
 
 def test_conversation_deferral_without_tracking_keeps_the_blocker_and_asks(cfg, conn, gh, lanes):

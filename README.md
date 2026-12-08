@@ -38,6 +38,7 @@ tested, one daemon, one SQLite file, no lock files.
 | `sister.py` | sister Dash repos (Cargo.lock pins + configured `sister_repos`) checked out read-only for the lanes, shared across runs |
 | `drift.py` | base drift: base commits since the merge base that touch the PR's files, merge conflicts with the current base |
 | `status.py` | `reviewsys status --json` + watchdog predicate |
+| `privacy.py` | which repositories are public (GitHub's `private` flag, kept in kv): the only ones the public outputs may name |
 | `doctor.py` | gh auth, claude launcher, skills, proxy single-`stop_sequences` probe per model, quota per Phase-1 rung |
 
 State: `~/.reviewsys/review.db` (SQLite, WAL). Tables: `prs, heads, runs, steps, lanes, findings, posted_findings, reviews, inbox, events, kv, audits, audit_findings, issues, issue_events`.
@@ -1664,6 +1665,46 @@ discretionary specialist to the selector (always-run ones are repo-specific and 
 off), and discloses it: the provenance starts with "Ad hoc review: this repository has
 no PastaClaw review skill …" and the gate comment carries "ad hoc (no repo skill)".
 Open-PR polling still covers only enabled repos; ad hoc is mention-driven by design.
+
+## Private repositories
+
+A private repository is reviewed like any other, and its own PRs get the usual review,
+gate comment, labels and check run. Nothing outside it names them:
+
+- The daemon's `privacy` task asks GitHub (`GET repos/<owner>/<name>`, its `private` flag)
+  about every repository the database holds a PR or head of, and every enabled one, and keeps
+  the answer in kv (`repo.private:<owner/name>`), asked again after an hour (at most 20
+  repositories a pass, the oldest answers first). It fails closed: a repository GitHub was
+  never asked about, says it cannot see, or last answered for more than a day ago counts as
+  private. A transient failure (rate limit, 5xx) keeps the previous answer and asks again on
+  the next pass.
+- The status page (`exporter.build_export`, `build_day_runs`) shows a PR of a repository not
+  known to be public only as an anonymous entry, "private repository", built from allowlists
+  so a field added later stays off until someone decides it is safe: its timing, tier, models,
+  tokens, finding counts and verdict. Never its number, commit, title, author, links, triage
+  reasoning, event details or the specialists that reviewed it (they name what the PR
+  touches). Its v12 shadow rows are left out, and the rounds block counts public enabled
+  repositories only.
+- A deferral's tracking issue goes to another repository only when both are known public
+  (the target is asked about on the spot). A private PR's is filed in its own repository
+  instead (`defer.file_redirected`), so its finding never leaves it; a public PR's request for
+  a repository not known to be public is the maintainer's to file, and the bot never searches
+  or links that repository's issues.
+- Post-merge audits skip such repositories (their reports go to another repository).
+
+To review a repository the public skills `config.json` must not name, map it on the box to
+the skills repo it is reviewed exactly like (skill, enabled, specialists including
+`phase2_exclude_repos`, sister and upstream repos, backport tracker):
+
+    [review_like]
+    "acme/private-thing" = "acme/thing"
+
+Write the alias as GitHub spells it: repository names are matched exactly. `doctor` lists it
+with its skill. Only the skills config's data is carried over; `config.toml` lists keyed by
+repository (`[checks] exclude_repos`, `[audit] exclude_repos`, `[deferral] file_repos`) name
+the alias on their own. An alias of a repository the skills config does not list is dropped
+(not polled; a mention is then an ad hoc review, as in any unlisted repository), and one the
+skills config lists itself keeps its own entry; both are logged.
 
 ## Review-now label (skip the push debounce)
 

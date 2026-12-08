@@ -759,6 +759,11 @@ openclaw = "openclaw"
 [scheduling]
 # Additional automation-owned forks to poll and review (without a skills entry).
 additional_repos = []
+# A repository reviewed exactly like one the skills config.json lists (its skill,
+# specialists, sister and upstream repos, backport tracker), for one the public skills repo
+# must not name. A top-level table, on the box only:
+#   [review_like]
+#   "acme/private-thing" = "acme/thing"
 # safety cap on reviews in flight (live + audit runs); 0 = no cap. Reviews are not limited
 # by a run count otherwise: every eligible PR starts, and each lane waits for a slot in its
 # model's pool (lane_pools below, gpt from the three keys after this one)
@@ -1360,6 +1365,17 @@ def load(path: Path | None = None, *, skills_override: Path | None = None) -> Co
     p, s, i, r = t["paths"], t["scheduling"], t["identity"], t["retention"]
     skills_dir = (skills_override or Path(p["skills"])).expanduser()
     repos, specialists, policy, settings = load_skills_config(skills_dir)
+    aliases = _review_like(t.get("review_like"), repos)
+    repos, specialists = _with_aliases(aliases, repos, specialists)
+    context = _context(t.get("context") or {})
+    tracker = context.backport_tracker
+    context = dataclasses.replace(
+        context,
+        backport_tracker={
+            **{a: tracker[b] for a, b in aliases.items() if b in tracker},
+            **tracker,
+        },
+    )
     return Config(
         db_path=Path(p["db"]).expanduser(),
         skills_dir=skills_dir,
@@ -1435,7 +1451,7 @@ def load(path: Path | None = None, *, skills_override: Path | None = None) -> Co
         audit=_audit(t.get("audit") or {}),
         replay_pool_share=_replay_share(s.get("replay_pool_share", 0.5)),
         replay_pool_slots=_replay_slots(s.get("replay_pool_slots")),
-        context=_context(t.get("context") or {}),
+        context=context,
         ci=_ci(t.get("ci") or {}),
         deferral=_deferral(t.get("deferral") or {}),
         checks=_checks(t.get("checks") or {}),
@@ -1514,6 +1530,53 @@ def _repo_names(value: Any, key: str) -> tuple[str, ...]:
         if not _REPO_NAME.match(r):
             raise ValueError(f"{key} entry {r!r}: need owner/name")
     return repos
+
+
+def _review_like(value: Any, repos: tuple[RepoConfig, ...]) -> dict[str, str]:
+    """`[review_like]`: alias -> the skills repo it is reviewed exactly like, for a repository
+    the public skills config.json must not name. An alias the skills config already lists, or
+    of a repository it does not list, is dropped with a warning (that alias is then not
+    reviewed at all, rather than ad hoc): the skills repo is re-read on every load."""
+    if value is None:
+        return {}
+    if not isinstance(value, dict):
+        raise ValueError('[review_like] must be a table: { "owner/name" = "owner/name" }')
+    by_name = {r.repo.lower(): r.repo for r in repos}
+    out: dict[str, str] = {}
+    for alias, base in value.items():
+        alias, base = str(alias).strip(), str(base).strip()
+        if not _REPO_NAME.match(alias) or not _REPO_NAME.match(base):
+            raise ValueError(f"[review_like] {alias!r} = {base!r}: need owner/name on both sides")
+        if alias.lower() in by_name:
+            log.warning("[review_like] %s has a skills entry of its own: alias ignored", alias)
+        elif base.lower() not in by_name:
+            log.warning("[review_like] %s: %s has no skills entry, not reviewed", alias, base)
+        else:
+            out[alias] = by_name[base.lower()]
+    return out
+
+
+def _with_aliases(
+    aliases: dict[str, str], repos: tuple[RepoConfig, ...], specialists: tuple[Specialist, ...]
+) -> tuple[tuple[RepoConfig, ...], tuple[Specialist, ...]]:
+    """Each alias as a copy of its base's skills entry (skill, enabled, phase 1, sister and
+    upstream repos), and in every specialist's repo lists its base is in."""
+    if not aliases:
+        return repos, specialists
+    by_name = {r.repo: r for r in repos}
+
+    def plus(names: tuple[str, ...]) -> tuple[str, ...]:
+        return names + tuple(a for a, b in aliases.items() if b in names)
+
+    return (
+        repos + tuple(dataclasses.replace(by_name[b], repo=a) for a, b in aliases.items()),
+        tuple(
+            dataclasses.replace(
+                s, repos=plus(s.repos), phase2_exclude_repos=plus(s.phase2_exclude_repos)
+            )
+            for s in specialists
+        ),
+    )
 
 
 def _context(c: dict[str, Any]) -> ContextConfig:

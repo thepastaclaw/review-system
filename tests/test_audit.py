@@ -7,7 +7,7 @@ import json
 
 import pytest
 
-from reviewsys import audit, worker
+from reviewsys import audit, privacy, worker
 from reviewsys.db import tx
 from reviewsys.ingest import close_pr_heads, enqueue_head, ingest_repo
 from reviewsys.models import RunStatus, Trigger
@@ -123,6 +123,11 @@ def test_enqueue_creates_audit_head_and_is_idempotent(cfg, conn):
             audit.enqueue(conn, cfg, _pr(11, labels=["Tag:Skip-Review"]), source="seed", rank=1)
             == "excluded"
         )
+        # not known to be public: its findings never go to the report repository
+        assert (
+            audit.enqueue(conn, cfg, _pr(12, repo="acme/private-thing"), source="seed", rank=1)
+            == "excluded"
+        )
         assert (
             audit.enqueue(
                 conn, cfg, _pr(10, title="Merge/v4.2 dev into 4.3 dev"), source="seed", rank=1
@@ -135,6 +140,14 @@ def test_enqueue_creates_audit_head_and_is_idempotent(cfg, conn):
     assert row["head_id"] == head["id"] and row["coverage"] == "none"
     assert conn.execute("SELECT verdict FROM audits WHERE number=10").fetchone()[0] == "SKIPPED"
     assert conn.execute("SELECT COUNT(*) FROM heads WHERE number=10").fetchone()[0] == 0
+
+
+def test_sweep_waits_on_a_repository_not_known_to_be_public(cfg, conn, gh):
+    cfg = dataclasses.replace(cfg, audit=dataclasses.replace(cfg.audit, enabled=True))
+    with tx(conn):
+        privacy.record(conn, "dashpay/platform", True)
+    assert audit.sweep(conn, cfg, gh) == {} and gh.calls == []
+    assert conn.execute("SELECT 1 FROM kv WHERE key LIKE 'audit.sweep_cursor:%'").fetchone() is None
 
 
 def test_enqueue_adopts_the_live_head_ingest_closed_and_cancels_its_run(cfg, conn):
@@ -283,6 +296,14 @@ def test_persistence_parse_defaults_to_unknown_and_never_fixed():
 
 
 # ---- worker: the audit path end to end ----
+
+
+@pytest.fixture(autouse=True)
+def public_repos(conn):
+    """GitHub said these are public (`privacy.refresh`); audits skip any other repository."""
+    with tx(conn):
+        for repo in ("dashpay/platform", "dashpay/grovedb"):
+            privacy.record(conn, repo, False)
 
 
 @pytest.fixture(autouse=True)

@@ -37,6 +37,7 @@ from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
+from . import privacy
 from .config import Config
 from .contract import Finding, parse_json_object
 from .db import event, fmt_ts, kv_get, kv_set, now, now_dt, tx
@@ -287,7 +288,8 @@ def enqueue(
     """Queue an audit of `pr`'s merged head unless one exists or a clean review stands.
     Caller holds a transaction. Returns created | clean | exists | skipped | excluded."""
     ts = ts or now()
-    if _excluded(cfg, pr):
+    if _excluded(cfg, pr) or not privacy.is_public(conn, pr.repo):
+        # a private repository's findings never go to the report repo (another audience)
         return "excluded"
     if conn.execute(
         "SELECT 1 FROM audits WHERE repo=? AND number=?", (pr.repo, pr.number)
@@ -369,8 +371,8 @@ def sweep(conn: sqlite3.Connection, cfg: Config, gh: Gh) -> dict[str, dict[str, 
         return {}
     results: dict[str, dict[str, int]] = {}
     for repo in cfg.enabled_repos:
-        if repo in cfg.audit.exclude_repos:
-            continue
+        if repo in cfg.audit.exclude_repos or not privacy.is_public(conn, repo):
+            continue  # the cursor waits: a repository not yet known to be public resumes later
         key = f"audit.sweep_cursor:{repo}"
         start = now_dt()
         since = kv_get(conn, key) or fmt_ts(start - SWEEP_FIRST_LOOKBACK)

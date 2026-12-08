@@ -8,7 +8,7 @@ from datetime import timedelta
 
 import pytest
 
-from reviewsys import degraded, lanepool
+from reviewsys import degraded, exporter, lanepool, privacy
 from reviewsys.db import MIGRATIONS, event, fmt_ts, now_dt, parse_ts, tx
 from reviewsys.exporter import (
     _live_lanes,
@@ -23,6 +23,13 @@ from reviewsys.models import Trigger
 from reviewsys.progress import path_of
 from reviewsys.queue_status import queued_order
 from reviewsys.scheduler import eligible_heads
+
+
+@pytest.fixture(autouse=True)
+def public_platform(conn):
+    """GitHub said dashpay/platform is public (`privacy.refresh`): its PRs are named."""
+    with tx(conn):
+        privacy.record(conn, "dashpay/platform", False)
 
 
 def _queue(conn, cfg, number, *, queued_ago_min, eligible_in_min, trigger=Trigger.NEW_PR):
@@ -647,3 +654,138 @@ def test_runs_from_before_the_path_column_take_it_from_their_head_when_it_is_kno
 )
 def test_public_step_error_is_rebuilt_from_known_words_only(text, public):
     assert public_error(text) == public
+
+
+def _private_pr(
+    conn, repo, number, *, status, title, run_status=None, finished=None, author="secret-author"
+):
+    conn.execute(
+        "INSERT INTO prs (repo, number, head_sha, title, author, updated_at) VALUES (?,?,?,?,?,?)",
+        (repo, number, f"{number:040x}", title, author, "2026-09-30T09:00:00Z"),
+    )
+    hid = conn.execute(
+        "INSERT INTO heads (repo, number, sha, trigger, status, queued_at, eligible_at) "
+        "VALUES (?,?,?,'new_push',?,?,?)",
+        (repo, number, f"{number:040x}", status, fmt_ts(now_dt()), fmt_ts(now_dt())),
+    ).lastrowid
+    if run_status is None:
+        return None
+    start = fmt_ts(now_dt() - timedelta(minutes=20))
+    run = conn.execute(
+        "INSERT INTO runs (head_id, attempt, status, token, started_at, heartbeat_at, "
+        "deadline_at, finished_at, phase, tier, review_url) VALUES (?,1,?,?,?,?,?,?,?,?,?)",
+        (
+            hid,
+            run_status,
+            f"t{number}",
+            start,
+            start,
+            fmt_ts(now_dt() + timedelta(hours=5)),
+            finished,
+            "phase1",
+            "critical",
+            f"https://github.com/{repo}/pull/{number}#pullrequestreview-1",
+        ),
+    ).lastrowid
+    conn.execute(
+        "INSERT INTO steps (run_id, name, status, started_at, finished_at, detail) "
+        "VALUES (?,'triage','ok',?,?,?)",
+        (run, start, start, json.dumps({"tier": "critical", "reasoning": "secret reasoning"})),
+    )
+    conn.execute(
+        "INSERT INTO steps (run_id, name, status, started_at, detail) VALUES (?,'phase1',?,?,?)",
+        (
+            run,
+            "running" if finished is None else "ok",
+            start,
+            json.dumps({"roles": ["secret-specialist"]}),
+        ),
+    )
+    conn.execute(
+        "INSERT INTO lanes (run_id, phase, role, agent, model, effort, attempt, attempt_id, "
+        "status, tokens_in, tokens_out, started_at, finished_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        (
+            run,
+            "phase1",
+            "secret-specialist",
+            "a",
+            "glm",
+            "high",
+            1,
+            "x",
+            "completed",
+            10,
+            5,
+            start,
+            start,
+        ),
+    )
+    return run
+
+
+def test_export_names_no_pr_of_a_repository_not_known_to_be_public(
+    cfg, conn, tmp_path, monkeypatch
+):
+    """A private repository, and one GitHub never answered for, show up on the public page
+    only as anonymous entries: timing, tier and counts, never a name, number, commit, title,
+    author, link or free text. Public repositories are shown as before."""
+    private, unknown, public = "acme/private-thing", "acme/never-asked", "dashpay/platform"
+    with tx(conn):
+        privacy.record(conn, private, True)
+        privacy.record(conn, public, False)
+        _private_pr(
+            conn, private, 7, status="running", title="fix: embargoed", run_status="running"
+        )
+        _private_pr(
+            conn,
+            private,
+            8,
+            status="done",
+            title="fix: also embargoed",
+            run_status="done",
+            finished="2026-09-30T11:00:00Z",
+        )
+        _private_pr(conn, private, 9, status="queued", title="fix: queued embargo")
+        _private_pr(conn, unknown, 10, status="queued", title="fix: unknown visibility")
+        _private_pr(conn, public, 11, status="queued", title="feat: public work", author="alice")
+        event(conn, "run.done", repo=private, number=8, detail="ok in 970s")
+        event(conn, "head.priority_requested", repo=private, number=9, detail="by secret-author")
+        event(conn, "run.done", repo=public, number=11, detail="ok in 60s")
+    shadow_rows = [
+        {"repo": private, "number": 8, "sha": "8" * 40, "title": "fix: also embargoed"},
+        {"repo": public, "number": 11, "sha": "b" * 40, "title": "feat: public work"},
+    ]
+    monkeypatch.setattr(exporter, "build_shadow", lambda: {"recent": shadow_rows, "summary": {}})
+    out = tmp_path / "out"
+    write_export(conn, cfg, out)
+    text = "".join(p.read_text() for p in sorted(out.rglob("*.json")))
+    for secret in ("private-thing", "never-asked", "embargo", "unknown visibility", "secret"):
+        assert secret not in text
+    assert "feat: public work" in text and public in text
+
+    export = json.loads((out / "status.json").read_text())
+    queued = export["live"]["queued"]
+    assert [q.get("private", False) for q in queued] == [True, True, False]
+    assert [q["position"] for q in queued] == [1, 2, 3]
+    assert queued[0]["number"] is None and queued[0]["pr_url"] == "" and queued[0]["sha"] == ""
+    (active,) = export["live"]["active"]
+    assert (
+        active["private"]
+        and active["tier"] == "critical"
+        and active["repo"] == "private repository"
+    )
+    assert active["steps"][0]["info"] == {"tier": "critical"}, "the triage reasoning is free text"
+    assert active["steps"][1]["info"] == {} and active["steps"][1]["lanes_total"] == 1
+    assert active["lanes"] == [
+        {"phase": "phase1", "model": "glm", "effort": "high", "status": "completed", "attempt": 1}
+        | {"tokens_in": 10, "tokens_out": 5}
+    ], "no role: a specialist names what the PR touches"
+    events = export["history"]["recent_events"]
+    assert [(e["repo"], e["number"], e["detail"]) for e in events] == [
+        (public, 11, "ok in 60s"),
+        ("private repository", None, None),
+        ("private repository", None, None),
+    ]
+    assert [x["repo"] for x in export["shadow"]["recent"]] == [public]
+    (day,) = json.loads((out / "days" / "2026-09-30.json").read_text())["runs"]
+    assert day["private"] and day["tier"] == "critical" and day["review_url"] == ""

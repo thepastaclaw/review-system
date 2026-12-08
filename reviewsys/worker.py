@@ -44,6 +44,7 @@ from . import (
     lanepool,
     late,
     ledger,
+    privacy,
     publish,
     quota,
     rules,
@@ -6892,7 +6893,8 @@ def _file_tracking_issues(
         req = o.file_request
         if req is None:
             continue
-        url, filed, _ = _tracking_issue(ctx, h, req, threads[h])
+        req = _within_privacy(ctx, h, req)
+        url, filed, why = _tracking_issue(ctx, h, req, threads[h])
         if url:
             outcomes[h] = dataclasses.replace(
                 o, tracking_url=url, tracking_filed=filed, file_request=None
@@ -6902,11 +6904,27 @@ def _file_tracking_issues(
                 o,
                 status=converse.DEFERRAL_NEEDS_TRACKING,
                 reply=converse.filing_failed_reply(
-                    req.repo, allowed=ctx.cfg.deferral.may_file(req.repo), settled=h in settled
+                    req.repo,
+                    allowed=why != "not_allowed" and ctx.cfg.deferral.may_file(req.repo),
+                    settled=h in settled,
                 ),
                 file_request=None,
             )
     return converse.ConversationOutput(outcomes=outcomes)
+
+
+def _within_privacy(ctx: RunContext, h: str, req: converse.FileRequest) -> converse.FileRequest:
+    """`req`, or for a PR of a repository not known to be public the same issue in its own
+    repository: its finding never leaves it. A public PR's request for a repository not known
+    to be public is refused in `_tracking_issue` (the maintainer files it), never moved."""
+    if ctx.dry_run or req.repo.lower() == ctx.repo.lower() or privacy.is_public(ctx.conn, ctx.repo):
+        return req
+    _defer_event(ctx, "defer.file_redirected", f"{h}: {req.repo} -> {ctx.repo}")
+    return dataclasses.replace(req, repo=ctx.repo)
+
+
+def _may_cross(ctx: RunContext, other: str) -> bool:
+    return privacy.is_public(ctx.conn, ctx.repo) and privacy.check(ctx.conn, ctx.gh, other)
 
 
 def _auto_deferral(
@@ -7034,6 +7052,8 @@ def _tracking_issue(
         return "", False, "dry_run"
     if not ctx.cfg.deferral.may_file(req.repo):
         return fail("not_allowed", f"{req.repo} is not in [deferral] file_owners/file_repos")
+    if req.repo.lower() != ctx.repo.lower() and not _may_cross(ctx, req.repo):
+        return fail("not_allowed", f"{ctx.repo} or {req.repo} is not known to be public")
     try:
         url, state = _matching_issue(ctx, req, auto=auto)
     except ReviewError as exc:

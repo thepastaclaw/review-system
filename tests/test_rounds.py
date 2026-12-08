@@ -3,8 +3,8 @@ from __future__ import annotations
 import json
 from datetime import UTC, datetime, timedelta
 
-from reviewsys import cli, exporter, rounds
-from reviewsys.db import fmt_ts
+from reviewsys import cli, exporter, privacy, rounds
+from reviewsys.db import fmt_ts, tx
 from reviewsys.exporter import build_export
 
 AT = datetime(2026, 11, 9, 12, 0, 0, tzinfo=UTC)
@@ -225,6 +225,9 @@ def test_disabled_repos_are_left_out(conn, cfg, capsys, tmp_path, monkeypatch):
     _pr_with_rounds(conn, 3, 9, repo="dashpay/grovedb", state="open")
     only = rounds.compute(conn, repos=cfg.enabled_repos, at=AT)
     assert [r["repo"] for r in only["repos"]] == [REPO] and only["watch"] == []
+    assert build_export(conn, cfg)["rounds"]["overall"]["n"] == 0, "not known to be public"
+    with tx(conn):
+        privacy.record(conn, REPO, False)
     assert build_export(conn, cfg)["rounds"]["overall"]["n"] == 1
     args = [*_cfg_args(tmp_path), "rounds", "--db", str(cfg.db_path), "--days", "3650", "--json"]
     assert cli.main(args) == 0
