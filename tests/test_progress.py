@@ -76,7 +76,9 @@ def test_estimate_weighs_steps_by_how_often_they_run(conn):
     assert est is not None and est.elapsed_seconds == 360
     # Phase 1 still needs ~300 s, then verify 60 + half a fresh Phase 2 (450) + publish 10
     assert est.remaining_seconds == 300 + 60 + 450 + 10
-    assert est.progress == round(360 / (360 + 820), 3)
+    # work: half of Phase 1's 300 s so far, against 600 + 60 + 450 + 10 (triage is not in the
+    # profile)
+    assert est.progress == 0.134
     assert est.upcoming == ["verify1", "fresh_phase2", "publish"]
 
 
@@ -413,3 +415,63 @@ def test_an_audit_without_a_tier_is_not_estimated(conn):
         _step(conn, run, "phase1", at - timedelta(minutes=1), status="running")
     est = progress.estimate(conn, run, at)
     assert est is not None and est.progress is None and est.basis is None
+
+
+def _phases_history(conn, n=6):
+    """n normal-tier reviews: Phase 1 600 s, Phase 2 1200 s, verify 300 s, publish 60 s."""
+    t0 = now_dt() - timedelta(days=1)
+    for i in range(n):
+        done = _run(conn, _head(conn, 500 + i), status="done", tier="normal", started=t0)
+        _step(conn, done, "phase1", t0, 600)
+        _step(conn, done, "phase2", t0, 1200)
+        _step(conn, done, "verify2", t0, 300)
+        _step(conn, done, "publish", t0, 60)
+
+
+def _late_run(conn, at, phase1_status, phase2_minutes, number=12):
+    run = _run(
+        conn,
+        _head(conn, number, "running"),
+        status="running",
+        tier="normal",
+        started=at - timedelta(hours=3),
+    )
+    _step(conn, run, "phase1", at - timedelta(hours=3), 600, status=phase1_status)
+    _step(conn, run, "phase2", at - timedelta(minutes=phase2_minutes), status="running")
+    return run
+
+
+def test_a_run_waiting_for_slots_is_not_shown_almost_done(conn):
+    """Runs whose Phase 2 lanes waited hours for a gpt slot read 97-98% on the clock
+    (lklimek, 2026-12-08): progress counts the work done, not the time spent."""
+    at = now_dt()
+    with tx(conn):
+        _phases_history(conn)
+        waiting = _late_run(conn, at, "ok", 170)
+        late_before = _late_run(conn, at, "ok", 5, number=13)  # Phase 1 overran, Phase 2 not
+        skipped = _late_run(conn, at, "skipped", 170, number=14)
+    est = progress.estimate(conn, waiting, at)
+    assert est is not None and est.overdue
+    # Phase 1 600 + half of Phase 2 1200, of 600 + 1200 + 300 + 60
+    assert est.progress == 0.556
+    assert est.remaining_seconds == 360
+    # a run late before this step is measured by its work too, not the hours behind it
+    est = progress.estimate(conn, late_before, at)
+    assert est is not None and not est.overdue and est.progress == 0.347  # 750 of 2160
+    # a skipped Phase 1 did no work: 600 of 1200 + 300 + 60
+    assert progress.estimate(conn, skipped, at).progress == 0.385
+
+
+def test_progress_never_jumps_at_the_overdue_line(conn):
+    at = now_dt()
+    with tx(conn):
+        _phases_history(conn)
+        before = _late_run(conn, at, "ok", 29, number=15)
+        after = _late_run(conn, at, "ok", 31, number=16)
+        early = _late_run(conn, at, "ok", 5, number=17)
+        mid = _late_run(conn, at, "ok", 15, number=18)
+    a, b = progress.estimate(conn, before, at), progress.estimate(conn, after, at)
+    assert not a.overdue and b.overdue
+    assert a.progress == b.progress == 0.556
+    # the bar moves through a step's typical duration, then holds while it overruns
+    assert progress.estimate(conn, early, at).progress < progress.estimate(conn, mid, at).progress

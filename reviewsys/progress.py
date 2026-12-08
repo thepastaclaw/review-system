@@ -18,6 +18,10 @@ pool's line and so spend less of each step waiting for a slot; a path with fewer
 `MIN_PROFILE_RUNS` recent reviews of the tier borrows the tier's profile of both paths. A
 running step well past its typical duration marks the estimate `overdue` ("longer than
 usual") instead of letting the time left sit at the same figure for as long as it overruns.
+Progress is work, not the clock: the typical durations of the steps finished, plus each
+running step's time so far (up to its typical duration) times RUNNING_CAP, over the typical
+duration of the run's remaining and finished steps. On the clock (elapsed / (elapsed + time left)) a run whose lanes
+waited hours for a model slot read 97-99% with most of a review left (2026-12-08).
 """
 
 from __future__ import annotations
@@ -56,6 +60,7 @@ PROFILE_RUNS = 40
 MIN_PROFILE_RUNS = 5  # below this a tier borrows the all-tier profile
 UPCOMING_SHARE = 0.5  # a step shown as upcoming runs on at least half of the tier's reviews
 OVERDUE_FACTOR = 1.5  # a running step this far past its median makes the estimate overdue
+RUNNING_CAP = 0.5  # a running step counts as at most half done, however long it runs
 CONVERSATION = "conversation"  # the profile key of conversation runs
 ALL_TIERS = "*"  # the profile key of a review whose tier is not known yet: reviews of every tier
 # the review paths, as the dashboard's badges name them: a live head with `priority` set (a
@@ -196,7 +201,15 @@ def estimate(
     remaining = max([0.0, *running_left]) + sum(
         prof[n].median_seconds * prof[n].share for n in later
     )
-    progress = min(0.99, elapsed / (elapsed + remaining)) if elapsed + remaining > 0 else 0.0
+    # work, not the clock: a typical run's time for each step finished (`ok`; a skipped
+    # Phase 1 did none), and RUNNING_CAP of each running step's time so far, up to its
+    # typical time, against those plus the later steps' weighted time
+    done = sum(prof[s[0]].median_seconds for s in steps if s[1] == "ok" and s[0] in prof)
+    going = sum(prof[n].median_seconds for n in in_step)
+    credit = sum(RUNNING_CAP * min(t, prof[n].median_seconds) for n, t in in_step.items())
+    left = sum(prof[n].median_seconds * prof[n].share for n in later)
+    total = done + going + left
+    progress = min(0.99, (done + credit) / total) if total > 0 else 0.0
     return Estimate(
         elapsed_seconds=elapsed,
         remaining_seconds=int(remaining),
