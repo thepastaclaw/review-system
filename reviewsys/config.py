@@ -805,8 +805,9 @@ skip_labels = ["tag:skip-review"]
 priority_authors = ["QuantumExplorer"]
 # priority reviews run their gpt lanes in fast mode (OpenAI's priority service tier, which
 # spends plan quota faster): every lane of a priority run sends X-Reviewsys-Tier: priority,
-# and a CLIProxyAPI payload rule on that header sets `service_tier: priority`
-fast_priority = true
+# and a CLIProxyAPI payload rule on that header sets `service_tier: priority`. Off since
+# 2026-12-09 (Pasta: "not worth it"; the OpenAI accounts ran out of weekly quota)
+fast_priority = false
 # a clean final re-review (no blocking finding open or disputed) dismisses the bot's own
 # earlier CHANGES_REQUESTED review, linking the re-review. With disputed blockers left it
 # only says in the re-review that a maintainer can dismiss it, unless this is true
@@ -1417,7 +1418,7 @@ def load(path: Path | None = None, *, skills_override: Path | None = None) -> Co
         priority_authors=tuple(
             str(a).lower() for a in s.get("priority_authors", DEFAULT_PRIORITY_AUTHORS)
         ),
-        fast_priority=bool(s.get("fast_priority", True)),
+        fast_priority=bool(s.get("fast_priority", False)),
         dismiss_stale_when_disputed=bool(s.get("dismiss_stale_when_disputed", False)),
         watch_interval_seconds=max(0, int(s.get("watch_interval_seconds", 10))),
         phase_parallelism=max(0, int(s.get("phase_parallelism", 0))),

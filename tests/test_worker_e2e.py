@@ -4517,7 +4517,8 @@ def _lane_envs(cfg, conn, gh, lanes, trigger):
     return [dict(s.env) for s in lanes.calls]
 
 
-def test_priority_run_lanes_ask_for_the_fast_tier(cfg, conn, gh, lanes):
+def test_priority_run_lanes_ask_for_the_fast_tier_when_on(cfg, conn, gh, lanes):
+    cfg = dataclasses.replace(cfg, fast_priority=True)
     envs = _lane_envs(cfg, conn, gh, lanes, Trigger.MENTION)
     assert all(e.items() >= FAST_TIER_ENV.items() for e in envs)
 
@@ -4538,6 +4539,7 @@ def test_a_normal_review_upgraded_mid_run_takes_priority_from_its_next_lane(cfg,
     restarts; the lanes after the upgrade take the fast tier (and line up ahead)."""
     import sqlite3
 
+    cfg = dataclasses.replace(cfg, fast_priority=True)
     tier = next(iter(FAST_TIER_ENV.items()))
     seen = []
 
@@ -4755,3 +4757,9 @@ def test_a_backport_review_sees_the_tracker(cfg, conn, gh, lanes, tmp_path):
     for prompt in (reviewer, verifier):
         assert "Dash has only 97a965d98f via dashpay/dash#6240" in prompt
         assert "not a missing hunk, never blocking" in prompt
+
+
+def test_fast_priority_is_off_by_default():
+    from reviewsys import config as cfg_mod
+
+    assert "\nfast_priority = false\n" in cfg_mod.DEFAULT_TOML
