@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-09T04:05:10Z",
-  "generated_at": "2026-12-09T04:05:11Z",
+  "data_as_of": "2026-12-09T04:06:01Z",
+  "generated_at": "2026-12-09T04:06:02Z",
   "history": {
     "daily": [
       {
@@ -515,7 +515,7 @@
           },
           "wait": {
             "median_seconds": 23,
-            "n": 804,
+            "n": 805,
             "p90_seconds": 162
           }
         }
@@ -524,6 +524,46 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 1 sha=f6cce97a",
+        "kind": "run.spawned",
+        "number": 6784,
+        "repo": "dashpay/platform",
+        "run_id": 19166,
+        "ts": "2026-12-09T04:05:24Z"
+      },
+      {
+        "detail": null,
+        "kind": "head.review_reply",
+        "number": 6784,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-09T04:05:24Z"
+      },
+      {
+        "detail": null,
+        "kind": "head.review_reply",
+        "number": 6784,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-09T04:05:24Z"
+      },
+      {
+        "detail": null,
+        "kind": "head.review_reply",
+        "number": 6784,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-09T04:05:23Z"
+      },
+      {
+        "detail": "f6cce97a trigger=new_push priority=1",
+        "kind": "head.queued",
+        "number": 6784,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-09T04:05:23Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -803,46 +843,6 @@
         "repo": "dashpay/platform",
         "run_id": null,
         "ts": "2026-12-09T03:47:51Z"
-      },
-      {
-        "detail": null,
-        "kind": "phase1.model_selected",
-        "number": 6770,
-        "repo": "dashpay/platform",
-        "run_id": 19163,
-        "ts": "2026-12-09T03:43:33Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 6770,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-09T03:43:29Z"
-      },
-      {
-        "detail": "attempt 1 sha=9e64def2",
-        "kind": "run.spawned",
-        "number": 6770,
-        "repo": "dashpay/platform",
-        "run_id": 19163,
-        "ts": "2026-12-09T03:43:07Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 6769,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-09T03:42:09Z"
-      },
-      {
-        "detail": "ok in 715s",
-        "kind": "run.done",
-        "number": 6769,
-        "repo": "dashpay/platform",
-        "run_id": 19162,
-        "ts": "2026-12-09T03:39:54Z"
       }
     ],
     "tokens_by_effort": [
@@ -1457,14 +1457,95 @@
       "findings_posted": 22163,
       "reviews": 15605,
       "reviews_imported": 2245,
-      "runs": 19165,
+      "runs": 19166,
       "tokens_in": 174392974460,
       "tokens_out": 1914587040,
       "tokens_total": 176307561500
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "QuantumExplorer",
+        "deadline_at": "2026-12-09T10:05:24Z",
+        "deadline_in_seconds": 21563,
+        "degraded": false,
+        "elapsed_seconds": 37,
+        "findings": null,
+        "heartbeat_age_seconds": 6,
+        "heartbeat_at": "2026-12-09T04:05:55Z",
+        "id": 19166,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 6784,
+        "overdue": false,
+        "phase": "context",
+        "pr_url": "https://github.com/dashpay/platform/pull/6784",
+        "priority": true,
+        "progress": 0.045,
+        "queue": "live",
+        "queued_at": "2026-12-09T04:05:21Z",
+        "remaining_seconds": 1119,
+        "repo": "dashpay/platform",
+        "sha": "f6cce97a72c3e664dad45a10b05a32518d889818",
+        "started_at": "2026-12-09T04:05:24Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 11,
+            "started_at": "2026-12-09T04:05:25Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "platform-versioning",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 16,
+            "started_at": "2026-12-09T04:05:36Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.2-sol",
+              "reasoning": "The diff adds intricate key-selection and proof-verification logic in `verify_identity_with_keys` and new peer-facing protobuf request variants in `platform.proto`, changing how clients authenticate selected identity keys and distinguish a page from a complete identity.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 16,
+            "started_at": "2026-12-09T04:05:36Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 9,
+            "started_at": "2026-12-09T04:05:52Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "feat(platform): identity requests that say which keys they want, and whole identities read in pages",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "phase1",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 3
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1480,7 +1561,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 8,
       "priority_overflow": 2,
@@ -1512,6 +1593,7 @@
       "done": 15328,
       "failed": 120,
       "queued": 1,
+      "running": 1,
       "superseded": 5318
     },
     "ingest_error_streak": 0,
@@ -1555,19 +1637,19 @@
       }
     ],
     "last_run_done_at": "2026-12-09T03:56:37Z",
-    "last_run_started_at": "2026-12-09T03:48:22Z",
+    "last_run_started_at": "2026-12-09T04:05:24Z",
     "median_run_minutes": 37.13333333333333,
     "notify_last_at": "2026-12-09T04:05:07Z",
     "oldest_queued_at": "2026-12-09T03:37:36Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1654,
+        "age_seconds": 1705,
         "attempts": 0,
         "author": "",
         "eligible": false,
         "eligible_at": "2026-12-09T04:07:36Z",
-        "eligible_in_seconds": 146,
+        "eligible_in_seconds": 95,
         "number": null,
         "position": 1,
         "pr_url": "",
@@ -1589,7 +1671,7 @@
       "reviews": 64,
       "tokens": 322229290
     },
-    "ts": "2026-12-09T04:05:10Z",
+    "ts": "2026-12-09T04:06:01Z",
     "typical_minutes_by_tier": {
       "critical": 23.8,
       "low": 9.8,
@@ -1598,9 +1680,9 @@
       "unknown": 0.7
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 16.8,
+      "idle_minutes": 0.6166666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1608,7 +1690,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-09T04:05:10Z",
+    "generated_at": "2026-12-09T04:06:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
