@@ -163,6 +163,7 @@ def _review(lanes) -> None:
 def test_v11_lanes_start_exactly_as_v028(cfg, conn, gh, lanes, monkeypatch, _claude_config_dir):
     _review(lanes)
     procs = ClaudeProcesses(monkeypatch, lanes)
+    cfg = dataclasses.replace(cfg, fast_priority=True)  # the environment with the fast tier
     _, status = _run(cfg, conn, gh, procs)
     assert status == RunStatus.DONE
     roles = {s.role for s, _, _ in procs.started}
@@ -198,6 +199,7 @@ def test_v12_isolation_reaches_every_lane_and_correction_turn(
     """The correction turn resumes the lane's session under the same CLAUDE_CONFIG_DIR, with
     the same isolated environment, and nothing else about the command line changes."""
     cfg = load_with(cfg, skills_dir, {"version": "v12", "lane_env_isolation": True})
+    cfg = dataclasses.replace(cfg, fast_priority=True)  # the environment with the fast tier
     _review(lanes)
     procs = ClaudeProcesses(monkeypatch, lanes)
     _, status = _run(cfg, conn, gh, procs)
@@ -217,6 +219,7 @@ def test_v12_without_isolation_keeps_the_v11_environment(
     cfg, conn, gh, lanes, monkeypatch, skills_dir, _claude_config_dir
 ):
     cfg = load_with(cfg, skills_dir, {"version": "v12"})
+    cfg = dataclasses.replace(cfg, fast_priority=True)  # the environment with the fast tier
     _review(lanes)
     procs = ClaudeProcesses(monkeypatch, lanes)
     _, status = _run(cfg, conn, gh, procs)

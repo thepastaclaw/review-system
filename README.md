@@ -2111,7 +2111,8 @@ on a skip-labelled PR, including a labelled draft whose ticked review failed and
 back; and, on a draft or labelled PR, on a commit whose head a force-push back to it left superseded.
 Unticked drafts and other skipped heads stay skipped.
 
-A priority run's gpt lanes also run in fast mode (`[scheduling] fast_priority`, on by default): every
+A priority run's gpt lanes can also run in fast mode (`[scheduling] fast_priority`, off by default
+since 2026-12-09, when the OpenAI accounts ran out of weekly quota: "not worth it"): every
 lane of the run sends `X-Reviewsys-Tier: priority` (Claude Code's `ANTHROPIC_CUSTOM_HEADERS`), and a
 CLIProxyAPI `payload.override` rule matching that header sets OpenAI's `service_tier: priority`, the
 tier Codex's fast mode uses, which spends plan quota faster. Without the proxy rule the header does
