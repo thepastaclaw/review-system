@@ -1,12 +1,21 @@
 """Normal reviews never starve behind a steady stream of priority work (2026-12-09)."""
 
 import dataclasses
+import os
 from datetime import timedelta
 
+import pytest
+
+from reviewsys import lanepool
 from reviewsys.db import fmt_ts, now_dt, tx
 from reviewsys.scheduler import age_heads, eligible_heads, schedule
 
 REPO = "dashpay/dash"
+
+
+@pytest.fixture
+def cfg(cfg):
+    return dataclasses.replace(cfg, priority_after_hours=4)
 
 
 def _pr(conn, number, author):
@@ -103,7 +112,59 @@ def test_a_mention_on_a_promoted_automatic_head_still_asks_for_its_own_review(co
         old = _head(conn, 10, hours_ago=10)
     age_heads(conn, cfg, ts=fmt_ts(now_dt()))
     with tx(conn):
-        assert enqueue_head(conn, cfg, REPO, 10, f"{10:040x}", Trigger.MENTION) == "promoted"
-    assert conn.execute("SELECT trigger FROM heads WHERE id=?", (old,)).fetchone()[0] == "mention"
-    with tx(conn):
+        # a repeated notification alone asks nothing
         assert enqueue_head(conn, cfg, REPO, 10, f"{10:040x}", Trigger.MENTION) == "noop"
+        assert (
+            enqueue_head(conn, cfg, REPO, 10, f"{10:040x}", Trigger.MENTION, rereview=True)
+            == "promoted"
+        )
+    assert conn.execute("SELECT trigger FROM heads WHERE id=?", (old,)).fetchone()[0] == "mention"
+
+
+def test_a_priority_authors_head_in_its_debounce_starts_now(conn, cfg):
+    cfg = dataclasses.replace(cfg, priority_authors=("pastapastapasta",))
+    later = fmt_ts(now_dt() + timedelta(minutes=30))
+    with tx(conn):
+        _pr(conn, 11, "PastaPastaPasta")
+        head = _head(conn, 11, hours_ago=0)
+        conn.execute("UPDATE heads SET eligible_at=? WHERE id=?", (later, head))
+    ts = fmt_ts(now_dt())
+    age_heads(conn, cfg, ts=ts)
+    assert conn.execute("SELECT eligible_at FROM heads WHERE id=?", (head,)).fetchone()[0] == ts
+
+
+def test_a_waiting_lane_moves_up_when_its_run_is_promoted(tmp_path):
+    """A lane's place is fixed in its ticket; a promotion while it waits renames it, so a run
+    waiting hours for a slot is not left behind every later priority run (review of #120)."""
+    line = lanepool.line_dir(tmp_path, "gpt")
+    line.mkdir(parents=True)
+    rival = line / f"3-{50:012d}-{1:020d}-{os.getpid()}-7"
+    rival.touch()  # a newer priority run's reviewer
+    held = [lanepool._try_slots(tmp_path, "gpt", range(i, i + 1)) for i in (0, 1, 2)]
+    queue = {"now": "live"}
+    polls = iter(range(lanepool.RANK_REREAD_POLLS * 2 + 1))
+    seen = []
+
+    def stop() -> bool:
+        seen.append(lanepool._line(line))
+        if len(seen) == 2:
+            queue["now"] = "priority"
+        return next(polls, None) is None
+
+    lanepool.POLL_SECONDS, old = 0.0, lanepool.POLL_SECONDS
+    try:
+        got = lanepool.acquire(
+            tmp_path,
+            "gpt",
+            lambda: 3,
+            stop,
+            rank=lambda: lanepool.rank_of(queue["now"], side=False),
+            run_id=9,
+        )
+    finally:
+        lanepool.POLL_SECONDS = old
+    assert got is None  # every slot held: it only waited
+    assert seen[0][0] == rival.name and seen[0][1].startswith("4-")
+    assert seen[-1][0].startswith(f"3-{9:012d}-") and seen[-1][1] == rival.name
+    for fd in held:
+        lanepool.release(fd)

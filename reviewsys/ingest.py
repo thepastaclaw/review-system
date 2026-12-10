@@ -305,8 +305,9 @@ def enqueue_head(
             and (
                 not existing["priority"]
                 # already priority (a priority author's, or promoted for waiting long,
-                # scheduler.age_heads) but automatic: an ask still makes it a review of its own
-                or (trigger in ASKING and existing["trigger"] in AUTOMATIC_TRIGGERS)
+                # scheduler.age_heads) but automatic: a fresh ask (the router's `rereview`;
+                # a repeated notification alone asks nothing) still makes it a review of its own
+                or (rereview and trigger in ASKING and existing["trigger"] in AUTOMATIC_TRIGGERS)
             )
             # a running head is already reviewed: the author alone asks for nothing more
             and not (by_priority_author and existing["status"] == HeadStatus.RUNNING)
