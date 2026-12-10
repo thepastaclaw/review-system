@@ -343,13 +343,32 @@ def retire_obsolete_head(
 
 # attempts a CI check (ci.py) gets before its head goes back to the review it re-opened
 CI_CHECK_ATTEMPTS = 2
+# provider failures of one head (degraded.looks_like_provider_failure) that do not count
+# against its attempts; past them they count, so a head failing on one forever is still
+# parked (and alerted on) instead of retried for good
+PROVIDER_RETRIES = 6
 
 
 def _requeue_or_fail(
     conn: sqlite3.Connection, cfg: Config, head_id: int, kind: FailKind, reason: str
 ) -> None:
     head = conn.execute("SELECT * FROM heads WHERE id=?", (head_id,)).fetchone()
-    attempts = int(head["attempts"])
+    # the provider's outages are not the review's failures (2026-12-10: runs used their
+    # attempts on 503 auth_unavailable in minutes and waited for a maintainer): up to
+    # PROVIDER_RETRIES of them do not count against the attempts, so the head is retried, and
+    # `attempts` itself stays as it is (a retry is shown as one, not as a fresh head)
+    # only the runs since `attempts` was last reset (an operator retry, a re-open): each of
+    # them added one
+    provider = sum(
+        1
+        for (text,) in conn.execute(
+            "SELECT reason FROM runs WHERE head_id=? AND status='failed' AND fail_kind=? "
+            "AND id IN (SELECT id FROM runs WHERE head_id=? ORDER BY id DESC LIMIT ?)",
+            (head_id, FailKind.INFRA.value, head_id, int(head["attempts"])),
+        )
+        if degraded.looks_like_provider_failure(str(text or ""))
+    )
+    attempts = int(head["attempts"]) - min(provider, PROVIDER_RETRIES)
     if head["trigger"] == Trigger.CI_FAILED.value and (
         kind == FailKind.FATAL or attempts >= CI_CHECK_ATTEMPTS
     ):
@@ -365,7 +384,7 @@ def _requeue_or_fail(
             "ci.check_failed",
             repo=head["repo"],
             number=head["number"],
-            detail=f"{head['sha'][:8]} after {attempts} attempt(s): {reason[:300]}",
+            detail=f"{head['sha'][:8]} after {head['attempts']} attempt(s): {reason[:300]}",
         )
         return
     # A push raced with the worker's initial metadata read.  The assigned SHA is obsolete;
@@ -409,7 +428,7 @@ def _requeue_or_fail(
     ts = now()
     if attempts < max_attempts:
         backoff = (
-            cfg.retry_backoff_minutes[min(attempts - 1, len(cfg.retry_backoff_minutes) - 1)]
+            cfg.retry_backoff_minutes[max(0, min(attempts - 1, len(cfg.retry_backoff_minutes) - 1))]
             if cfg.retry_backoff_minutes
             else 5
         )
@@ -423,7 +442,13 @@ def _requeue_or_fail(
             "head.requeued",
             repo=head["repo"],
             number=head["number"],
-            detail=f"attempt {attempts} failed ({kind}); retry in {backoff}m",
+            detail=f"attempt {head['attempts']} failed ({kind}"
+            + (
+                f", {min(provider, PROVIDER_RETRIES)} provider failure(s) not counted"
+                if provider
+                else ""
+            )
+            + f"); retry in {backoff}m",
         )
     else:
         conn.execute(
@@ -435,7 +460,7 @@ def _requeue_or_fail(
             "head.failed",
             repo=head["repo"],
             number=head["number"],
-            detail=f"after {attempts} attempt(s): {reason[:300]}",
+            detail=f"after {head['attempts']} attempt(s): {reason[:300]}",
         )
 
 

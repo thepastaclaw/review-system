@@ -170,6 +170,13 @@ def test_probe_only_treats_quota_errors_as_exhausted(monkeypatch):
     calls["raise"] = _http_error(429, "The usage limit has been reached")
     assert degraded.probe("gpt-6-astra")[0]
     # a broken proxy or upstream is not "out of quota": swapping models would not help
+    # CLIProxyAPI with no credential left for the model answers 503 auth_unavailable at once
+    calls["raise"] = lambda: _http_error(
+        503, json.dumps({"error": {"message": "auth_unavailable: no auth available"}})
+    )
+    assert degraded.probe("gpt-6-astra")[0]
+    calls["raise"] = lambda: _http_error(503, "Our servers are currently overloaded")
+    assert not degraded.probe("gpt-6-astra")[0]
     calls["raise"] = _http_error(502, "bad gateway")
     exhausted, reason = degraded.probe("gpt-6-astra")
     assert not exhausted and "not a quota failure" in reason
