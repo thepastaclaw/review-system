@@ -108,8 +108,31 @@ QUOTA_PATTERNS = tuple(
         r"request rejected \(429\)",
         r"api error:? 429\b",
         r"\b(?:http|status|error) 429\b",
+        # CLIProxyAPI with no credential to send the request on (every account spent or in
+        # a cooldown): it answers at once, so lanes died in seconds and runs used up their
+        # attempts (2026-12-10: 816 lanes in 30 min)
+        r"auth_unavailable",
+        r"no auth available",
     )
 )
+# an infrastructure failure on the provider's side, not the review's: the pool or proxy out
+# (QUOTA_PATTERNS), the upstream overloaded or failing, or GitHub's API rate limit. A run
+# that ends on one is queued again without counting an attempt (scheduler._requeue_or_fail)
+PROVIDER_PATTERNS = QUOTA_PATTERNS + tuple(
+    re.compile(p, re.IGNORECASE)
+    for p in (
+        r"server_is_overloaded",
+        r"servers are currently overloaded",
+        r"api error:? 50[234]\b",
+        r"api rate limit exceeded",
+    )
+)
+
+
+def looks_like_provider_failure(text: str) -> bool:
+    """An infrastructure error text that blames the provider or proxy, not the review (same
+    caveat as `looks_like_quota_failure`: never model output)."""
+    return any(p.search(text) for p in PROVIDER_PATTERNS)
 
 
 def says_spent(text: str) -> bool:

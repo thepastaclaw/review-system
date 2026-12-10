@@ -400,6 +400,23 @@ def _requeue_or_fail(
             detail=f"obsolete assigned head {head['sha'][:8]}: {reason[:300]}",
         )
         return
+    if kind == FailKind.INFRA and degraded.looks_like_provider_failure(reason):
+        # the provider's outage, not the review's: no attempt counted, never parked for a
+        # maintainer (2026-12-10: runs used their attempts on 503 auth_unavailable in minutes)
+        backoff = cfg.retry_backoff_minutes[0] if cfg.retry_backoff_minutes else 5
+        conn.execute(
+            "UPDATE heads SET status='queued', attempts=MAX(0, attempts-1), eligible_at=?, "
+            "reason=? WHERE id=?",
+            (fmt_ts(parse_ts(now()) + timedelta(minutes=backoff)), reason[:500], head_id),
+        )
+        event(
+            conn,
+            "head.requeued",
+            repo=head["repo"],
+            number=head["number"],
+            detail=f"provider failure, attempt not counted; retry in {backoff}m: {reason[:200]}",
+        )
+        return
     max_attempts = {
         FailKind.INFRA: cfg.max_attempts,
         FailKind.REFUSED: cfg.max_attempts,  # the filter is probabilistic: a later run may pass

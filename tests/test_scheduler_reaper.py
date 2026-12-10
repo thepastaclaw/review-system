@@ -321,3 +321,37 @@ def test_a_refused_run_is_retried_like_an_infra_failure(cfg, conn):
     assert (head["status"], head["attempts"]) == ("queued", 1)
     run = conn.execute("SELECT fail_kind FROM runs WHERE id=?", (rid,)).fetchone()
     assert run["fail_kind"] == "refused"
+
+
+def test_a_provider_failure_is_retried_without_counting_an_attempt(cfg, conn):
+    """2026-12-10: CLIProxyAPI answered 503 auth_unavailable at once while every OpenAI
+    account was out; runs used up their attempts in minutes and waited for a maintainer."""
+    (hid,) = queue(conn, cfg, 1)
+    reasons = [
+        "phase2/general lane failed twice: [infra] lane exit 1: API Error: 503 auth_unavailable:"
+        " no auth available (providers=codex, model=gpt-6.2-sol; last upstream error:"
+        " server_is_overloaded: Our servers are currently overloaded.)",
+        "[infra] lane exit 1: API Error: 503 Our servers are currently overloaded.",
+        "gh api repos/dashpay/dash/pulls/8383 --method rc=1: gh: API rate limit exceeded for user",
+    ] * 2
+    for reason in reasons:
+        (rid,) = schedule(conn, cfg, spawn=False)
+        finish_run(conn, cfg, rid, RunStatus.FAILED, reason=reason, fail_kind=FailKind.INFRA)
+        head = conn.execute("SELECT * FROM heads WHERE id=?", (hid,)).fetchone()
+        assert head["status"] == "queued" and head["attempts"] == 0
+        with tx(conn):
+            conn.execute("UPDATE heads SET eligible_at=? WHERE id=?", (now(), hid))
+    assert not conn.execute("SELECT 1 FROM events WHERE kind='head.failed'").fetchone()
+    # a failure of the review itself still counts
+    (rid,) = schedule(conn, cfg, spawn=False)
+    finish_run(conn, cfg, rid, RunStatus.FAILED, reason="boom", fail_kind=FailKind.INFRA)
+    assert conn.execute("SELECT attempts FROM heads WHERE id=?", (hid,)).fetchone()[0] == 1
+
+
+def test_auth_unavailable_pauses_like_a_spent_pool():
+    from reviewsys import degraded
+
+    text = "API Error: 503 auth_unavailable: no auth available (providers=codex, model=gpt-6.2-sol)"
+    assert degraded.looks_like_quota_failure(text) and not degraded.says_spent(text)
+    assert not degraded.looks_like_quota_failure("API Error: 503 Our servers are overloaded")
+    assert degraded.looks_like_provider_failure("API Error: 503 Our servers are overloaded")
