@@ -326,6 +326,8 @@ def test_a_refused_run_is_retried_like_an_infra_failure(cfg, conn):
 def test_a_provider_failure_is_retried_without_counting_an_attempt(cfg, conn):
     """2026-12-10: CLIProxyAPI answered 503 auth_unavailable at once while every OpenAI
     account was out; runs used up their attempts in minutes and waited for a maintainer."""
+    from reviewsys.scheduler import PROVIDER_RETRIES
+
     (hid,) = queue(conn, cfg, 1)
     reasons = [
         "phase2/general lane failed twice: [infra] lane exit 1: API Error: 503 auth_unavailable:"
@@ -333,22 +335,39 @@ def test_a_provider_failure_is_retried_without_counting_an_attempt(cfg, conn):
         " server_is_overloaded: Our servers are currently overloaded.)",
         "[infra] lane exit 1: API Error: 503 Our servers are currently overloaded.",
         "gh api repos/dashpay/dash/pulls/8383 --method rc=1: gh: API rate limit exceeded for user",
-    ] * 2
-    for reason in reasons:
+    ]
+
+    def fail(reason):
         (rid,) = schedule(conn, cfg, spawn=False)
         finish_run(conn, cfg, rid, RunStatus.FAILED, reason=reason, fail_kind=FailKind.INFRA)
         head = conn.execute("SELECT * FROM heads WHERE id=?", (hid,)).fetchone()
-        assert head["status"] == "queued" and head["attempts"] == 0
         with tx(conn):
             conn.execute("UPDATE heads SET eligible_at=? WHERE id=?", (now(), hid))
+        return head
+
+    for n in range(1, PROVIDER_RETRIES + 1):
+        head = fail(reasons[n % len(reasons)])
+        # retried, and shown as a retry: attempts keeps counting runs
+        assert head["status"] == "queued" and head["attempts"] == n
     assert not conn.execute("SELECT 1 FROM events WHERE kind='head.failed'").fetchone()
-    # a failure of the review itself still counts
-    (rid,) = schedule(conn, cfg, spawn=False)
-    finish_run(conn, cfg, rid, RunStatus.FAILED, reason="boom", fail_kind=FailKind.INFRA)
-    assert conn.execute("SELECT attempts FROM heads WHERE id=?", (hid,)).fetchone()[0] == 1
+    # past PROVIDER_RETRIES they count again, so one failing for good is still parked
+    for _ in range(cfg.max_attempts - 1):
+        assert fail(reasons[0])["status"] == "queued"
+    assert fail(reasons[0])["status"] == "failed"
 
 
-def test_auth_unavailable_pauses_like_a_spent_pool():
+def test_a_review_failure_still_counts_after_provider_failures(cfg, conn):
+    (hid,) = queue(conn, cfg, 1)
+    for reason in ("API Error: 503 auth_unavailable", "boom", "boom", "boom"):
+        (rid,) = schedule(conn, cfg, spawn=False)
+        finish_run(conn, cfg, rid, RunStatus.FAILED, reason=reason, fail_kind=FailKind.INFRA)
+        with tx(conn):
+            conn.execute("UPDATE heads SET eligible_at=? WHERE id=?", (now(), hid))
+    status = conn.execute("SELECT status FROM heads WHERE id=?", (hid,)).fetchone()[0]
+    assert status == ("failed" if cfg.max_attempts <= 3 else "queued")
+
+
+def test_auth_unavailable_means_the_pool_is_out_but_not_spent():
     from reviewsys import degraded
 
     text = "API Error: 503 auth_unavailable: no auth available (providers=codex, model=gpt-6.2-sol)"

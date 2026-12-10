@@ -343,13 +343,29 @@ def retire_obsolete_head(
 
 # attempts a CI check (ci.py) gets before its head goes back to the review it re-opened
 CI_CHECK_ATTEMPTS = 2
+# provider failures of one head (degraded.looks_like_provider_failure) that do not count
+# against its attempts; past them they count, so a head failing on one forever is still
+# parked (and alerted on) instead of retried for good
+PROVIDER_RETRIES = 6
 
 
 def _requeue_or_fail(
     conn: sqlite3.Connection, cfg: Config, head_id: int, kind: FailKind, reason: str
 ) -> None:
     head = conn.execute("SELECT * FROM heads WHERE id=?", (head_id,)).fetchone()
-    attempts = int(head["attempts"])
+    # the provider's outages are not the review's failures (2026-12-10: runs used their
+    # attempts on 503 auth_unavailable in minutes and waited for a maintainer): up to
+    # PROVIDER_RETRIES of them do not count against the attempts, so the head is retried, and
+    # `attempts` itself stays as it is (a retry is shown as one, not as a fresh head)
+    provider = sum(
+        1
+        for (text,) in conn.execute(
+            "SELECT reason FROM runs WHERE head_id=? AND status='failed' AND fail_kind=?",
+            (head_id, FailKind.INFRA.value),
+        )
+        if degraded.looks_like_provider_failure(str(text or ""))
+    )
+    attempts = int(head["attempts"]) - min(provider, PROVIDER_RETRIES)
     if head["trigger"] == Trigger.CI_FAILED.value and (
         kind == FailKind.FATAL or attempts >= CI_CHECK_ATTEMPTS
     ):
@@ -400,23 +416,6 @@ def _requeue_or_fail(
             detail=f"obsolete assigned head {head['sha'][:8]}: {reason[:300]}",
         )
         return
-    if kind == FailKind.INFRA and degraded.looks_like_provider_failure(reason):
-        # the provider's outage, not the review's: no attempt counted, never parked for a
-        # maintainer (2026-12-10: runs used their attempts on 503 auth_unavailable in minutes)
-        backoff = cfg.retry_backoff_minutes[0] if cfg.retry_backoff_minutes else 5
-        conn.execute(
-            "UPDATE heads SET status='queued', attempts=MAX(0, attempts-1), eligible_at=?, "
-            "reason=? WHERE id=?",
-            (fmt_ts(parse_ts(now()) + timedelta(minutes=backoff)), reason[:500], head_id),
-        )
-        event(
-            conn,
-            "head.requeued",
-            repo=head["repo"],
-            number=head["number"],
-            detail=f"provider failure, attempt not counted; retry in {backoff}m: {reason[:200]}",
-        )
-        return
     max_attempts = {
         FailKind.INFRA: cfg.max_attempts,
         FailKind.REFUSED: cfg.max_attempts,  # the filter is probabilistic: a later run may pass
@@ -426,7 +425,7 @@ def _requeue_or_fail(
     ts = now()
     if attempts < max_attempts:
         backoff = (
-            cfg.retry_backoff_minutes[min(attempts - 1, len(cfg.retry_backoff_minutes) - 1)]
+            cfg.retry_backoff_minutes[max(0, min(attempts - 1, len(cfg.retry_backoff_minutes) - 1))]
             if cfg.retry_backoff_minutes
             else 5
         )

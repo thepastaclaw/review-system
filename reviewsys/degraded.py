@@ -207,7 +207,8 @@ def probe(
 ) -> tuple[bool, str]:
     """(quota_exhausted, reason). One 1-token request through the proxy's Claude-protocol
     endpoint, exactly what a lane sends. Only a quota-shaped failure counts as exhausted: a
-    dead proxy, a timeout or a 5xx is not a reason to swap models (nothing would work). A
+    dead proxy, a timeout or a 5xx is not a reason to swap models (nothing would work), except a
+    proxy 503 that says no credential is left (`auth_unavailable`, a quota pattern). A
     quota-shaped failure that does not say the quota is spent is a short rate limit until
     it survives the retries in `PROBE_RETRY_DELAYS_S`."""
     key = key or client_key()
