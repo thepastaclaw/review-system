@@ -65,7 +65,8 @@ def age_heads(conn: sqlite3.Connection, cfg: Config, *, ts: str) -> int:
     `priority_after_hours` ago. Priority heads start first and their lanes line up ahead, so
     without this a steady stream of priority work starves every normal review (2026-12-09:
     Pasta's PRs waited 10-18 h while other authors' mentions kept starting). A running head's
-    later lanes pick it up as they start (worker.main's lane_queue); its trigger stays, so its
+    lanes pick it up, those already waiting within RANK_REREAD_POLLS polls (lanepool.acquire);
+    its trigger stays, so its
     end asks for no other review. Returns the heads promoted."""
     cutoff = (
         fmt_ts(parse_ts(ts) - timedelta(hours=cfg.priority_after_hours))
