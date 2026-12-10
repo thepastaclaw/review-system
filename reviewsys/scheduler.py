@@ -384,7 +384,7 @@ def _requeue_or_fail(
             "ci.check_failed",
             repo=head["repo"],
             number=head["number"],
-            detail=f"{head['sha'][:8]} after {attempts} attempt(s): {reason[:300]}",
+            detail=f"{head['sha'][:8]} after {head['attempts']} attempt(s): {reason[:300]}",
         )
         return
     # A push raced with the worker's initial metadata read.  The assigned SHA is obsolete;
@@ -460,7 +460,7 @@ def _requeue_or_fail(
             "head.failed",
             repo=head["repo"],
             number=head["number"],
-            detail=f"after {attempts} attempt(s): {reason[:300]}",
+            detail=f"after {head['attempts']} attempt(s): {reason[:300]}",
         )
 
 
