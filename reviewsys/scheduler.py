@@ -59,6 +59,58 @@ def live_queued_count(conn: sqlite3.Connection) -> int:
     )
 
 
+def age_heads(conn: sqlite3.Connection, cfg: Config, *, ts: str) -> int:
+    """Promote live normal heads, queued or running, to priority: a priority author's (one
+    queued before the author was listed included) and any queued more than
+    `priority_after_hours` ago. Priority heads start first and their lanes line up ahead, so
+    without this a steady stream of priority work starves every normal review (2026-12-09:
+    Pasta's PRs waited 10-18 h while other authors' mentions kept starting). A running head's
+    lanes pick it up, those already waiting within RANK_REREAD_POLLS polls (lanepool.acquire);
+    its trigger stays, so its
+    end asks for no other review. Returns the heads promoted."""
+    cutoff = (
+        fmt_ts(parse_ts(ts) - timedelta(hours=cfg.priority_after_hours))
+        if cfg.priority_after_hours > 0
+        else None
+    )
+    rows = [
+        h
+        for h in conn.execute(
+            "SELECT h.id, h.repo, h.number, h.sha, h.status, h.queued_at, p.author FROM heads h "
+            "LEFT JOIN prs p ON p.repo=h.repo AND p.number=h.number WHERE h.queue='live' "
+            "AND h.priority=0 AND h.status IN ('queued','running') AND h.trigger<>?",
+            (Trigger.CI_FAILED.value,),
+        )
+        if str(h["author"] or "").lower() in cfg.priority_authors
+        or (cutoff is not None and h["queued_at"] <= cutoff)
+    ]
+    if not rows:
+        return 0
+    promoted = 0
+    with tx(conn):
+        for h in rows:
+            by_author = str(h["author"] or "").lower() in cfg.priority_authors
+            # a priority author's head skips the push debounce, as ingest gives a new one
+            n = conn.execute(
+                "UPDATE heads SET priority=1, eligible_at=CASE WHEN ? AND eligible_at>? THEN ? "
+                "ELSE eligible_at END WHERE id=? AND priority=0 AND queue='live' "
+                "AND status IN ('queued','running')",
+                (int(by_author), ts, ts, h["id"]),
+            ).rowcount
+            if not n:
+                continue
+            promoted += 1
+            why = "priority author" if by_author else f"waiting since {h['queued_at']}"
+            event(
+                conn,
+                "head.priority_aged",
+                repo=h["repo"],
+                number=h["number"],
+                detail=f"{h['sha'][:8]} {h['status']}: {why}",
+            )
+    return promoted
+
+
 def worker_argv(run_id: int) -> list[str]:
     return [sys.executable, "-m", "reviewsys.cli", "worker", "--run-id", str(run_id)]
 
@@ -83,6 +135,7 @@ def schedule(conn: sqlite3.Connection, cfg: Config, *, spawn: bool = True) -> li
     gate (lanepool.py)."""
     ts = now()
     started: list[int] = []
+    age_heads(conn, cfg, ts=ts)
     if _held(conn, cfg, ts):
         return started
     active = active_runs(conn)

@@ -221,11 +221,12 @@ def test_the_gpt_pool_is_sized_from_the_capacity_database(cfg, tmp_path):
 
 def test_production_lanepool_is_v024_apart_from_the_replay_path():
     """The production take rules and status export are v0.24.0's, unchanged. The line's
-    order is not: it became first come, first served by run (2026-12-08)."""
+    order is not: it became first come, first served by run (2026-12-08), and a waiting
+    lane moves up when its run is promoted (`acquire` re-reads its rank, 2026-12-10)."""
     import inspect
 
     src = V024.read_text()
-    for fn in (lanepool._may_take, lanepool.acquire, lanepool.waiting_line):
+    for fn in (lanepool._may_take, lanepool.waiting_line):
         assert inspect.getsource(fn) in src, fn.__name__
 
 

@@ -116,6 +116,7 @@ from .models import FailKind, ReviewError
 log = logging.getLogger(__name__)
 
 POLL_SECONDS = 1.0
+RANK_REREAD_POLLS = 15  # a waiting lane re-reads its run's class this often (a promotion)
 PAUSE_READ_SECONDS = 10.0  # a lane waiting for a paused pool reads the stored state this often
 
 # a lane's place in its pool's line (see the module docstring)
@@ -393,7 +394,7 @@ def acquire(
     pool: str,
     count: Callable[[], int],
     should_stop: Callable[[], bool],
-    rank: int = RANK_LIVE_SIDE,
+    rank: int | Callable[[], int] = RANK_LIVE_SIDE,
     run_id: int = 0,
     admit: Callable[[], bool] | None = None,
     on_wait: Callable[[], None] | None = None,
@@ -402,15 +403,23 @@ def acquire(
     let this lane have a slot and return its locked fd, or None once `should_stop()` says it
     is no longer wanted. `admit`, when given, must also say yes before it tries; `on_wait` is
     called on every pass that did not get a slot. `count` is re-read on every pass, so a
-    capacity change applies to lanes still waiting. The ticket is removed on every way out."""
+    capacity change applies to lanes still waiting; a callable `rank` every RANK_REREAD_POLLS
+    passes, so a run promoted to priority while its lane waits moves up the line
+    (`_rerank`). The ticket is removed on every way out."""
     slot_dir.mkdir(parents=True, exist_ok=True)
     wait_dir = line_dir(slot_dir, pool)
     wait_dir.mkdir(exist_ok=True)
-    side = rank in SIDE_RANKS
-    ticket = wait_dir / ticket_name(rank, run_id)
+    rank_now = rank if callable(rank) else (lambda: rank)
+    first = rank_now()
+    side = first in SIDE_RANKS
+    ticket = wait_dir / ticket_name(first, run_id)
     ticket.touch()
+    polls = 0
     try:
         while True:
+            polls += 1
+            if callable(rank) and polls % RANK_REREAD_POLLS == 0:
+                ticket = _rerank(ticket, rank_now())
             line = _line(wait_dir)
             if ticket.name not in line:
                 ticket.touch()  # removed under us (an operator clearing the dir): line up again
@@ -427,6 +436,20 @@ def acquire(
             time.sleep(POLL_SECONDS)
     finally:
         ticket.unlink(missing_ok=True)
+
+
+def _rerank(ticket: Path, rank: int) -> Path:
+    """The waiting ticket at `rank`: renamed when its class changed (same run, arrival and
+    waiter), else unchanged. Best effort: a failed rename keeps the old place."""
+    old, rest = ticket.name.split("-", 1)
+    if int(old) == rank:
+        return ticket
+    moved = ticket.with_name(f"{rank}-{rest}")
+    try:
+        ticket.rename(moved)
+    except OSError:
+        return ticket
+    return moved
 
 
 def _mark(artifact_dir: Path, spec: LaneSpec, pool: str, state: str | None) -> None:
@@ -741,7 +764,11 @@ def gated(
                     pool,
                     lambda: limit(conn(), cfg, pool) or 1,
                     stop,
-                    rank=rank_of(queue() if callable(queue) else queue, side=not spec.parallel),
+                    rank=(
+                        (lambda: rank_of(queue(), side=not spec.parallel))
+                        if callable(queue)
+                        else rank_of(queue, side=not spec.parallel)
+                    ),
                     run_id=run_id,
                     admit=gpt_idle if pool == COMPARE_POOL else None,
                     on_wait=lambda: credit(stall.flush()),

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import re
 import subprocess
@@ -153,7 +154,9 @@ def cfg(tmp_path: Path, skills_dir: Path) -> cfg_mod.Config:
     )
     p = tmp_path / "config.toml"
     p.write_text(toml)
-    return cfg_mod.load(p)
+    # ageing (scheduler.age_heads) off: tests queue heads long in the past; its own tests
+    # turn it on
+    return dataclasses.replace(cfg_mod.load(p), priority_after_hours=0)
 
 
 @pytest.fixture
