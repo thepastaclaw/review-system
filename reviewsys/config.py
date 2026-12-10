@@ -576,6 +576,9 @@ class Config:
     skip_labels: tuple[str, ...]
     # PR authors (lower-cased) whose PRs are always priority: no push debounce, front of line
     priority_authors: tuple[str, ...]
+    # a live normal head waiting (queued or running) this many hours since it was queued is
+    # promoted to priority, so priority work never starves it (scheduler.age_heads); 0 = never
+    priority_after_hours: float
     # priority runs' lanes ask the proxy for the provider's fast tier (lane.FAST_TIER_HEADER;
     # the proxy maps it to OpenAI's `service_tier: priority`, Codex's fast mode, on gpt lanes)
     fast_priority: bool
@@ -803,6 +806,10 @@ skip_labels = ["tag:skip-review"]
 # every new PR and push by one of these authors is a priority review: no push debounce,
 # at the front of the line
 priority_authors = ["QuantumExplorer"]
+# a normal review waiting this many hours since it was queued (not started, or started and
+# waiting for model slots) becomes priority: a steady stream of priority work never starves
+# it (2026-12-09: Pasta's own PRs waited 10-18 h behind other authors' mentions); 0 = never
+priority_after_hours = 4
 # priority reviews run their gpt lanes in fast mode (OpenAI's priority service tier, which
 # spends plan quota faster): every lane of a priority run sends X-Reviewsys-Tier: priority,
 # and a CLIProxyAPI payload rule on that header sets `service_tier: priority`. Off since
@@ -1418,6 +1425,7 @@ def load(path: Path | None = None, *, skills_override: Path | None = None) -> Co
         priority_authors=tuple(
             str(a).lower() for a in s.get("priority_authors", DEFAULT_PRIORITY_AUTHORS)
         ),
+        priority_after_hours=max(0.0, float(s.get("priority_after_hours", 4))),
         fast_priority=bool(s.get("fast_priority", False)),
         dismiss_stale_when_disputed=bool(s.get("dismiss_stale_when_disputed", False)),
         watch_interval_seconds=max(0, int(s.get("watch_interval_seconds", 10))),
