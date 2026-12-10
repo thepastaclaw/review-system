@@ -358,13 +358,23 @@ def test_a_provider_failure_is_retried_without_counting_an_attempt(cfg, conn):
 
 def test_a_review_failure_still_counts_after_provider_failures(cfg, conn):
     (hid,) = queue(conn, cfg, 1)
-    for reason in ("API Error: 503 auth_unavailable", "boom", "boom", "boom"):
+
+    def fail(reason):
         (rid,) = schedule(conn, cfg, spawn=False)
         finish_run(conn, cfg, rid, RunStatus.FAILED, reason=reason, fail_kind=FailKind.INFRA)
         with tx(conn):
             conn.execute("UPDATE heads SET eligible_at=? WHERE id=?", (now(), hid))
-    status = conn.execute("SELECT status FROM heads WHERE id=?", (hid,)).fetchone()[0]
-    assert status == ("failed" if cfg.max_attempts <= 3 else "queued")
+        return conn.execute("SELECT status FROM heads WHERE id=?", (hid,)).fetchone()[0]
+
+    assert fail("API Error: 503 auth_unavailable") == "queued"
+    statuses = [fail("boom") for _ in range(cfg.max_attempts)]
+    assert statuses[-1] == "failed" and set(statuses[:-1]) <= {"queued"}
+    # an operator retry resets attempts: the provider failures before it are not counted again
+    for _ in range(3):
+        with tx(conn):
+            conn.execute("UPDATE heads SET status='queued', attempts=0 WHERE id=?", (hid,))
+        statuses = [fail("boom") for _ in range(cfg.max_attempts)]
+        assert statuses[-1] == "failed" and set(statuses[:-1]) <= {"queued"}
 
 
 def test_auth_unavailable_means_the_pool_is_out_but_not_spent():

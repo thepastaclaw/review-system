@@ -357,11 +357,14 @@ def _requeue_or_fail(
     # attempts on 503 auth_unavailable in minutes and waited for a maintainer): up to
     # PROVIDER_RETRIES of them do not count against the attempts, so the head is retried, and
     # `attempts` itself stays as it is (a retry is shown as one, not as a fresh head)
+    # only the runs since `attempts` was last reset (an operator retry, a re-open): each of
+    # them added one
     provider = sum(
         1
         for (text,) in conn.execute(
-            "SELECT reason FROM runs WHERE head_id=? AND status='failed' AND fail_kind=?",
-            (head_id, FailKind.INFRA.value),
+            "SELECT reason FROM runs WHERE head_id=? AND status='failed' AND fail_kind=? "
+            "AND id IN (SELECT id FROM runs WHERE head_id=? ORDER BY id DESC LIMIT ?)",
+            (head_id, FailKind.INFRA.value, head_id, int(head["attempts"])),
         )
         if degraded.looks_like_provider_failure(str(text or ""))
     )
@@ -439,7 +442,13 @@ def _requeue_or_fail(
             "head.requeued",
             repo=head["repo"],
             number=head["number"],
-            detail=f"attempt {attempts} failed ({kind}); retry in {backoff}m",
+            detail=f"attempt {head['attempts']} failed ({kind}"
+            + (
+                f", {min(provider, PROVIDER_RETRIES)} provider failure(s) not counted"
+                if provider
+                else ""
+            )
+            + f"); retry in {backoff}m",
         )
     else:
         conn.execute(
