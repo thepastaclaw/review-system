@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import dataclasses
+import gzip
 import json
 import logging
 import os
@@ -14,6 +15,7 @@ from pathlib import Path
 import pytest
 
 from reviewsys import author_lanes, degraded, exporter, lanepool, privacy, status, worker
+from reviewsys import lane as lane_mod
 from reviewsys.db import kv_get, tx
 from reviewsys.ingest import enqueue_head
 from reviewsys.lane import LaneResult, LaneSpec, lane_env, run_claude_lane
@@ -197,6 +199,8 @@ def test_a_broken_file_is_reported_without_quoting_it(cfg, tmp_path):
         ({"headers": {"Authorization": "x"}}, "not allowed"),
         ({"headers": {"bad header": "x"}}, "not allowed"),
         ({"models": {"glm-5": "x"}}, "models"),
+        ({"base_url": "https://user:pw@sub2api.example/v1"}, "credentials"),
+        ({"enabled": "no"}, "enabled"),
     ],
 )
 def test_an_invalid_owner_is_skipped_with_the_reason(cfg, tmp_path, fields, why):
@@ -492,6 +496,27 @@ def test_a_cleared_cooldown_uses_the_owner_again(owned, conn):
             ),
             False,
         ),
+        (
+            LaneResult(exit_code=1, stdout="", stderr="", duration_s=1, subtype="error_max_turns"),
+            False,
+        ),
+        (
+            LaneResult(
+                exit_code=1, stdout="", stderr="", duration_s=1, subtype="error_during_execution"
+            ),
+            True,
+        ),
+        (
+            LaneResult(
+                exit_code=1,
+                stdout="",
+                stderr="",
+                duration_s=1,
+                subtype="error_during_execution",
+                result_text="API Error: 502 Bad Gateway",
+            ),
+            True,
+        ),
     ],
 )
 def test_what_counts_as_the_owner_endpoint_failing(res, failed):
@@ -587,3 +612,123 @@ def test_the_dashboard_shows_own_key_use(owned, conn, gh, lanes):
     (active,) = exporter.build_active_runs(conn, owned, now_dt())
     assert active["own_key"] == row["own_key"]
     assert "own_key_owner" not in active
+
+
+def _scheduled_run(cfg, conn):
+    _pr(conn)
+    with tx(conn):
+        enqueue_head(conn, cfg, "dashpay/platform", 1, HEAD, Trigger.PRIORITY_REQUEST)
+    (rid,) = schedule(conn, cfg, spawn=False)
+    owner = author_lanes.owner_for_run(cfg, conn, "dashpay/platform", 1)
+    assert owner is not None
+    return rid, owner
+
+
+def _spec(tmp_path, model="gpt-6-astra"):
+    return LaneSpec(
+        role="general",
+        agent="phase2-reviewer",
+        model=model,
+        effort="high",
+        prompt="review",
+        cwd=tmp_path,
+        add_dir=tmp_path,
+        timeout_seconds=60,
+        claude_bin="claude",
+    )
+
+
+def test_a_failed_correction_turn_reruns_the_whole_lane_on_the_shared_pool(owned, conn, tmp_path):
+    """The owner's error in a correction turn never reaches the caller (whose quota check
+    would pause the shared pool): the lane runs again on the shared pool."""
+    rid, owner = _scheduled_run(owned, conn)
+    calls = []
+
+    def runner(spec, artifact_dir, worktree):
+        calls.append(spec)
+        if spec.pool == owner.pool:
+            quota = LaneResult(
+                exit_code=1,
+                stdout="",
+                stderr="",
+                duration_s=1,
+                result_text="API Error: 429 You exceeded your current quota",
+            )
+            return LaneResult(exit_code=0, stdout="{}", stderr="", duration_s=1, followups=[quota])
+        return LaneResult(exit_code=0, stdout="{}", stderr="", duration_s=1)
+
+    art = tmp_path / "art"
+    art.mkdir()
+    (art / "stdout.json").write_text("{}")
+    routed = author_lanes.routed(runner, lambda: conn, owned, rid, owner, eligible=lambda: True)
+    res = routed(_spec(tmp_path), art, tmp_path)
+    assert [s.pool for s in calls] == [owner.pool, None]
+    assert res.ok and not res.followups
+    assert (art / author_lanes.OWN_ATTEMPT_DIR / "stdout.json").exists()
+    assert author_lanes.down_until(conn, "lklimek")
+    run = conn.execute("SELECT * FROM runs WHERE id=?", (rid,)).fetchone()
+    assert (run["own_key_lanes"], run["own_key_fallbacks"]) == (0, 1)
+    assert not conn.execute("SELECT 1 FROM events WHERE kind='author_lanes.used'").fetchone()
+    fell = conn.execute("SELECT detail FROM events WHERE kind='author_lanes.fallback'").fetchone()
+    assert "429" in fell[0]
+
+
+def test_a_rereview_of_a_head_whose_box_was_ticked_stays_on_the_shared_pool(owned, conn):
+    _pr(conn)
+    with tx(conn):
+        enqueue_head(conn, owned, "dashpay/platform", 1, HEAD, Trigger.NORMAL_REQUEST)
+        conn.execute("UPDATE heads SET priority=1, priority_box=1, status='done'")
+    (head_id,) = conn.execute("SELECT id FROM heads").fetchone()
+    assert author_lanes.box_ticked(conn, head_id)
+    with tx(conn):
+        got = enqueue_head(conn, owned, "dashpay/platform", 1, HEAD, Trigger.MANUAL)
+    assert got == "requeued"
+    assert not author_lanes.box_ticked(conn, head_id)
+
+
+def test_an_owner_lane_counts_in_its_own_pool_and_hides_its_owner_in_a_private_run(
+    owned, conn, tmp_path
+):
+    lane_dir = tmp_path / "run" / "attempts" / "phase2-general-x"
+    lane_dir.mkdir(parents=True)
+    (lane_dir / lanepool.LANE_STATE).write_text(
+        json.dumps(
+            {
+                "state": "running",
+                "since": "2026-12-11T00:00:00Z",
+                "pool": "author-lklimek",
+                "role": "general",
+                "model": "lklimek/gpt-6-astra",
+                "effort": "high",
+            }
+        )
+    )
+    from reviewsys.db import now_dt
+
+    cfg = dataclasses.replace(owned, lane_pools={**owned.lane_pools, "author-lklimek": 3})
+    live = exporter._live_lanes(str(tmp_path / "run"), tmp_path / "slots", now_dt())
+    pools = {
+        p["pool"]: p["running"]
+        for p in exporter.build_lane_pools(conn, cfg, [{"live_lanes": live}])
+    }
+    assert (pools["author-lklimek"], pools["gpt"]) == (1, 0)
+    private = exporter._private_run({"live_lanes": live})
+    (lane,) = private["live_lanes"]
+    assert (lane["pool"], lane["model"]) == ("gpt", "gpt-6-astra")
+    assert "lklimek" not in json.dumps(private)
+
+
+def test_a_saved_transcript_keeps_no_secret(tmp_path, monkeypatch):
+    sid = "0b3c5f8e-3a7e-4d0c-9a59-6f3a8f1e2d10"
+    projects = tmp_path / "projects"
+    (projects / "slug" / sid / "subagents").mkdir(parents=True)
+    line = json.dumps({"type": "user", "message": f"env says ANTHROPIC_API_KEY={KEY}"}) + "\n"
+    (projects / "slug" / f"{sid}.jsonl").write_text(line)
+    (projects / "slug" / sid / "subagents" / "a.jsonl").write_text(line)
+    monkeypatch.setattr(lane_mod, "claude_projects_dir", lambda: projects)
+    art = tmp_path / "art"
+    art.mkdir()
+    lane_mod.save_transcript(sid, art, (KEY,))
+    for path in (art / lane_mod.TRANSCRIPT, art / lane_mod.SUBAGENT_TRANSCRIPTS / "a.jsonl.gz"):
+        text = gzip.decompress(path.read_bytes()).decode()
+        assert KEY not in text and lane_mod.REDACTED in text

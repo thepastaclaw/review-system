@@ -2182,17 +2182,24 @@ mid-review counts from the next lane on (`heads.priority_box`, set by both box p
   and every value the lane writes (`stdout.json`, `stderr.txt`, its result) has them cut out
   (`[redacted]`), should an upstream error ever quote one.
 - **Fallback.** An owner lane that fails (exits non-zero: the key refused or out of quota, the
-  relay down, the launcher rejecting it; not a timeout, a stop or a content refusal, which
-  the worker handles as before) reruns at once on the shared pool in the same lane, its
+  relay down, the launcher rejecting it; not a timeout, a stop, a content refusal or the
+  model running out of turns or budget, which the worker handles as before), or whose
+  correction turn fails so, reruns at once, whole, on the shared pool in the same lane, its
   attempt's files moved to `own-key-attempt/`. The owner is then skipped for
   `[author_lanes] cooldown_minutes` (15; kv `author_lanes.down:<owner>`), so the run's other
   lanes and other runs go straight to the shared pool. The worker only sees the shared rerun,
   so an owner's 429 never flips the system into degraded mode. Event
-  `author_lanes.fallback` says why (the error's first line, keys cut out).
+  `author_lanes.fallback` says why (the error's first line, keys cut out). While the system is
+  degraded, its stand-ins replace the GPT lanes before they are routed, so no owner endpoint
+  is used until it ends; in pause mode owner lanes keep running (only the shared family
+  waits).
+  A later review of the same commit (a reply, a CI failure, a manual re-review) is no box
+  tick: it runs on the shared pool.
 - **Capacity.** Owner lanes take slots in a pool of their own, `author-<owner>`
   (`[scheduling] lane_pools."author-lklimek"`, default 3), never the shared `gpt` pool's.
 - **Recorded** on the run: `runs.own_key_owner`, `own_key_lanes` (lanes the owner's endpoint
-  ran) and `own_key_fallbacks`; event `author_lanes.used` on the first. The dashboard shows an
+  ran) and `own_key_fallbacks`; event `author_lanes.used` on the first lane it ran. A running
+  lane of a private repository shows as the GPT lane it stands in for. The dashboard shows an
   "own key: lklimek · N lanes" pill on the run (live and in the day table), for public
   repositories only.
 - `reviewsys author-lanes` lists the owners (never their keys or header values), their

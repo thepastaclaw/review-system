@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from . import lanepool, privacy, progress, rounds
+from . import author_lanes, lanepool, privacy, progress, rounds
 from .config import Config
 from .db import fmt_ts, now, now_dt, parse_ts
 from .queue_status import queued_order
@@ -875,11 +875,20 @@ def _private(item: dict[str, Any], keys: tuple[str, ...]) -> dict[str, Any]:
     }
 
 
+def _unowned(lane: dict[str, Any]) -> dict[str, Any]:
+    """An owner's lane as the GPT lane it stands in for: no owner name in a private run."""
+    pool, model = lane.get("pool"), lane.get("model")
+    if isinstance(pool, str) and isinstance(model, str):
+        pool, model = author_lanes.public_lane(pool, model)
+        return {**lane, "pool": pool, "model": model}
+    return lane
+
+
 def _private_run(run: dict[str, Any]) -> dict[str, Any]:
     out = _private(run, _PRIVATE_RUN)
     for lanes in ("lanes", "live_lanes"):
         if lanes in run:
-            out[lanes] = [_keep(x, _PRIVATE_LANE) for x in run[lanes]]
+            out[lanes] = [_keep(_unowned(x), _PRIVATE_LANE) for x in run[lanes]]
     if "steps" in run:
         out["steps"] = [
             {**_keep(st, _PRIVATE_STEP), "info": _keep(st.get("info") or {}, _PRIVATE_STEP_INFO)}

@@ -422,7 +422,7 @@ def _requeue(
 ) -> str:
     """Re-open a finished head, by default at the front of the line."""
     conn.execute(
-        "UPDATE heads SET status='queued', priority=?, trigger=?, queued_at=?, eligible_at=?, finished_at=NULL, superseded_at=NULL, reason=NULL, attempts=0 WHERE id=?",
+        "UPDATE heads SET status='queued', priority=?, priority_box=0, trigger=?, queued_at=?, eligible_at=?, finished_at=NULL, superseded_at=NULL, reason=NULL, attempts=0 WHERE id=?",
         (priority, trigger.value, ts, eligible or ts, head_id),
     )
     event(

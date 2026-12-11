@@ -65,6 +65,7 @@ import stat
 import subprocess
 import tomllib
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
@@ -113,6 +114,8 @@ PROBE_TIMEOUT_S = 180
 # Claude Code retries an API error 10 times with backoff (minutes for a refused key); an owner
 # lane has the shared pool behind it, so it gives up after a few and falls back
 MAX_RETRIES = "3"
+# Claude Code's result subtypes for a lane that hit its own limits, not an endpoint failure
+MODEL_LIMITS = ("error_max_turns", "error_max_budget_usd")
 
 
 def transport_header(name: str) -> str:
@@ -203,6 +206,8 @@ def _url(data: dict[str, Any], key: str, default: str = "") -> str:
     value = data.get(key, default)
     if not isinstance(value, str) or not value.startswith(("http://", "https://")):
         raise ValueError(f"{key} must be an http(s) URL")
+    if "@" in urllib.parse.urlsplit(value).netloc:
+        raise ValueError(f"{key} must not carry credentials; use bearer_token or headers")
     return value.rstrip("/")
 
 
@@ -332,7 +337,10 @@ def load(directory: Path, *, relay_url: str = "", relay_key: str = "") -> Owners
                 raise ValueError("others can read it (chmod 600)")
             with path.open("rb") as f:
                 data = tomllib.load(f)
-            if not data.get("enabled", True):
+            enabled = data.get("enabled", True)
+            if not isinstance(enabled, bool):
+                raise ValueError("enabled must be true or false")
+            if not enabled:
                 continue
             owner = _parse(path, name, data, (relay_url, relay_key))
         except tomllib.TOMLDecodeError:
@@ -485,6 +493,8 @@ def owner_failed(res: LaneResult) -> bool:
     A lane stopped, timed out or never started is none of the endpoint's doing."""
     if not res.started or res.cancelled or res.timed_out or res.answered or res.refused:
         return False
+    if res.subtype in MODEL_LIMITS and not res.api_error:
+        return False  # the model ran out of turns or budget: the endpoint answered
     return res.exit_code != 0
 
 
@@ -493,26 +503,38 @@ def _is_gpt(model: str) -> bool:
 
 
 def _keep_attempt(artifact_dir: Path) -> None:
-    """Move the failed owner attempt's files aside, so the shared rerun starts clean."""
+    """Move the failed owner attempt's files aside, so the shared rerun starts clean. Best
+    effort: the rerun overwrites what could not be moved."""
     if not artifact_dir.is_dir():
         return
     dest = artifact_dir / OWN_ATTEMPT_DIR
-    shutil.rmtree(dest, ignore_errors=True)
-    dest.mkdir()
-    for entry in list(artifact_dir.iterdir()):
-        if entry.name != OWN_ATTEMPT_DIR:
-            shutil.move(str(entry), dest / entry.name)
+    try:
+        shutil.rmtree(dest, ignore_errors=True)
+        dest.mkdir()
+        for entry in list(artifact_dir.iterdir()):
+            if entry.name != OWN_ATTEMPT_DIR:
+                shutil.move(str(entry), dest / entry.name)
+    except OSError as exc:
+        log.warning("owner attempt in %s not kept aside: %s", artifact_dir, exc)
+
+
+def public_lane(pool: str, model: str) -> tuple[str, str]:
+    """`pool` and `model`, with an owner's lane shown as the GPT lane it stands in for."""
+    if not pool.startswith(POOL_PREFIX):
+        return pool, model
+    return "gpt", model.split("/", 1)[-1]
 
 
 def _record(conn: sqlite3.Connection, run_id: int, owner: Owner, *, fallback: bool) -> None:
     column = "own_key_fallbacks" if fallback else "own_key_lanes"
     with tx(conn):
-        first = conn.execute(
-            "UPDATE runs SET own_key_owner=? WHERE id=? AND own_key_owner IS NULL",
+        conn.execute(
+            f"UPDATE runs SET own_key_owner=COALESCE(own_key_owner, ?), {column}={column}+1 "
+            "WHERE id=?",
             (owner.name, run_id),
-        ).rowcount
-        conn.execute(f"UPDATE runs SET {column}={column}+1 WHERE id=?", (run_id,))
-        if first:
+        )
+        row = conn.execute("SELECT own_key_lanes FROM runs WHERE id=?", (run_id,)).fetchone()
+        if not fallback and row and row["own_key_lanes"] == 1:
             event(
                 conn,
                 "author_lanes.used",
@@ -556,16 +578,19 @@ def routed(
         res = runner(own, artifact_dir, worktree)
         if not res.started:
             return res
-        followup_failed = any(owner_failed(f) for f in res.followups)
-        if not owner_failed(res):
+        # a correction turn the endpoint failed would hand the owner's error to the caller,
+        # whose quota check could pause the shared pool: the whole lane reruns instead
+        failed = next((t for t in (res, *res.followups) if owner_failed(t)), None)
+        if failed is None:
             try:
                 _record(conn(), run_id, owner, fallback=False)
-                if followup_failed:
-                    _cool(conn(), cfg, owner.name)
             except sqlite3.Error as exc:
                 log.warning("run %s: could not record the author lane: %s", run_id, exc)
             return res
-        why = redact(res.first_stderr_line or f"exit {res.exit_code}", owner.secrets)[:300]
+        why = redact(
+            failed.api_error or failed.first_stderr_line or f"exit {failed.exit_code}",
+            owner.secrets,
+        )[:300]
         log.warning(
             "run %s: %s's endpoint failed %s (%s); shared pool", run_id, owner.name, spec.role, why
         )
