@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-11T03:33:09Z",
-  "generated_at": "2026-12-11T03:33:10Z",
+  "data_as_of": "2026-12-11T03:34:09Z",
+  "generated_at": "2026-12-11T03:34:11Z",
   "history": {
     "daily": [
       {
@@ -508,7 +508,7 @@
           },
           "wait": {
             "median_seconds": 1828,
-            "n": 1107,
+            "n": 1108,
             "p90_seconds": 2125
           }
         },
@@ -534,6 +534,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 6788,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-11T03:33:33Z"
+      },
+      {
+        "detail": "attempt 1 sha=c8befd7d",
+        "kind": "run.spawned",
+        "number": 6788,
+        "repo": "dashpay/platform",
+        "run_id": 19721,
+        "ts": "2026-12-11T03:33:33Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -915,22 +931,6 @@
         "repo": "dashpay/platform",
         "run_id": null,
         "ts": "2026-12-11T03:03:28Z"
-      },
-      {
-        "detail": null,
-        "kind": "gc.run",
-        "number": null,
-        "repo": null,
-        "run_id": null,
-        "ts": "2026-12-11T03:03:06Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 6855,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-11T02:59:53Z"
       }
     ],
     "tokens_by_effort": [
@@ -1552,14 +1552,95 @@
       "findings_posted": 22612,
       "reviews": 15811,
       "reviews_imported": 2245,
-      "runs": 19720,
+      "runs": 19721,
       "tokens_in": 175928005413,
       "tokens_out": 1922296943,
       "tokens_total": 177850302356
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "shumkov",
+        "deadline_at": "2026-12-11T09:33:33Z",
+        "deadline_in_seconds": 21564,
+        "degraded": false,
+        "elapsed_seconds": 36,
+        "findings": null,
+        "heartbeat_age_seconds": 6,
+        "heartbeat_at": "2026-12-11T03:34:03Z",
+        "id": 19721,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 6788,
+        "overdue": false,
+        "phase": "context",
+        "pr_url": "https://github.com/dashpay/platform/pull/6788",
+        "priority": false,
+        "progress": 0.013,
+        "queue": "live",
+        "queued_at": "2026-12-11T03:03:28Z",
+        "remaining_seconds": 5978,
+        "repo": "dashpay/platform",
+        "sha": "c8befd7d559501fbf0e9f2b28c40250c57687d8a",
+        "started_at": "2026-12-11T03:33:33Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 11,
+            "started_at": "2026-12-11T03:33:33Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "platform-versioning",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 20,
+            "started_at": "2026-12-11T03:33:44Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.2-sol",
+              "reasoning": "This large cross-layer change modifies protocol-version dispatch, consensus validation and document-permission registration, persisted contract serialization/storage compatibility, and wallet contract handling, including files such as packages/rs-platform-version/src/version/v16.rs and packages/rs-dpp/src/data_contract/v1/serialization/mod.rs.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 19,
+            "started_at": "2026-12-11T03:33:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 5,
+            "started_at": "2026-12-11T03:34:04Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "feat(platform)!: register document permissions at protocol version 16",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "phase1",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1805
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1575,14 +1656,14 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
-      "maximum": 3,
-      "priority_overflow": 1,
-      "reason": "1 of 5 OpenAI accounts usable",
-      "scale": 1,
-      "typical": 2,
-      "usable_accounts": 1
+      "maximum": 9,
+      "priority_overflow": 3,
+      "reason": "3 of 5 OpenAI accounts usable",
+      "scale": 3,
+      "typical": 6,
+      "usable_accounts": 3
     },
     "ci_watches": {
       "queued": 0,
@@ -1593,7 +1674,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-11T03:31:10Z",
+        "at": "2026-12-11T03:33:12Z",
         "quota_exhausted": false,
         "reason": "gpt-6.2-sol answered"
       },
@@ -1606,7 +1687,8 @@
       "closed": 1634,
       "done": 15526,
       "failed": 120,
-      "queued": 2,
+      "queued": 1,
+      "running": 1,
       "superseded": 5473
     },
     "ingest_error_streak": 0,
@@ -1633,7 +1715,7 @@
       {
         "pool": "gpt",
         "running": 0,
-        "slots": 3,
+        "slots": 9,
         "waiting": 0
       },
       {
@@ -1650,40 +1732,21 @@
       }
     ],
     "last_run_done_at": "2026-12-11T03:31:37Z",
-    "last_run_started_at": "2026-12-11T03:19:49Z",
+    "last_run_started_at": "2026-12-11T03:33:33Z",
     "median_run_minutes": 11.8,
     "notify_last_at": "2026-12-11T03:32:06Z",
-    "oldest_queued_at": "2026-12-11T03:03:28Z",
+    "oldest_queued_at": "2026-12-11T03:11:21Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1781,
-        "attempts": 0,
-        "author": "shumkov",
-        "eligible": false,
-        "eligible_at": "2026-12-11T03:33:28Z",
-        "eligible_in_seconds": 19,
-        "number": 6788,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/6788",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/6788#issuecomment-7541199923",
-        "priority": false,
-        "queued_at": "2026-12-11T03:03:28Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/platform",
-        "sha": "c8befd7d559501fbf0e9f2b28c40250c57687d8a",
-        "title": "feat(platform)!: register document permissions at protocol version 16",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1308,
+        "age_seconds": 1368,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-11T03:41:21Z",
-        "eligible_in_seconds": 492,
+        "eligible_in_seconds": 432,
         "number": 6855,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/6855",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6855#issuecomment-7607747298",
         "priority": false,
@@ -1702,7 +1765,7 @@
       "reviews": 49,
       "tokens": 313048527
     },
-    "ts": "2026-12-11T03:33:09Z",
+    "ts": "2026-12-11T03:34:09Z",
     "typical_minutes_by_tier": {
       "critical": 24.6,
       "low": 10.4,
@@ -1711,9 +1774,9 @@
       "unknown": 0.7
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 13.35,
+      "idle_minutes": 0.6166666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1721,7 +1784,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-11T03:33:09Z",
+    "generated_at": "2026-12-11T03:34:09Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
