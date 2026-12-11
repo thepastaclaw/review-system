@@ -47,6 +47,24 @@ KV_PARKED = "slots.parked"  # {auth file name: {"email", "until"}} disabled by r
 UNKNOWN_RESET_RETRY = timedelta(hours=6)
 # three missed daemon refreshes: after that the reading no longer says anything about now
 READING_MAX_AGE = timedelta(minutes=20)
+# a brief non-quota transient cooldown (e.g. a few minutes of server_is_overloaded) is not a
+# spent seat: keep counting the account as usable while still gating on its quota and weight
+SHORT_TRANSIENT_COOLDOWN = timedelta(minutes=10)
+TRANSIENT_COOLDOWN_MARKERS = (
+    "transient",
+    "overload",
+    "service_unavailable",
+    "bad_gateway",
+    "timeout",
+    "5xx",
+    "502",
+    "503",
+    "504",
+)
+# Allow slight WRR pacing skew across healthy seats (quotabal writes with a 10% deadband and
+# paces by hours-to-reset, so healthy seats rarely share identical integer weights) while still
+# protecting a single healthy seat next to derated/overloaded or spent weight-1 seats.
+WEIGHT_SKEW_TOLERANCE = 1.15
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,6 +74,9 @@ class Account:
     reason: str  # why not usable, or its quota headroom
     used_pct: int | None = None  # highest used percent over the reported windows
     reset_at: str | None = None  # when an unusable account is expected back
+    weight: int | None = (
+        None  # WRR weight from the proxy, used to avoid concentrating lanes on one seat
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -143,26 +164,65 @@ def at_floor(f: dict[str, Any], reserve: float, at_iso: str) -> tuple[int, str |
     return max(u for u, _ in hit), (max(resets) if len(resets) == len(hit) else None)
 
 
+def _weight(f: dict[str, Any]) -> int | None:
+    raw = f.get("weight")
+    if isinstance(raw, bool) or raw is None:
+        return None
+    try:
+        return int(raw)
+    except (TypeError, ValueError):
+        return None
+
+
+def _is_short_transient(reason: Any, until_iso: str, at_iso: str) -> bool:
+    text = str(reason or "").strip().lower()
+    if not text or not any(m in text for m in TRANSIENT_COOLDOWN_MARKERS):
+        return False
+    try:
+        until = parse_ts(until_iso)
+        at = parse_ts(at_iso)
+    except ValueError:
+        return False
+    if until.tzinfo is None:
+        until = until.replace(tzinfo=UTC)
+    if at.tzinfo is None:
+        at = at.replace(tzinfo=UTC)
+    return until - at <= SHORT_TRANSIENT_COOLDOWN
+
+
 def classify(f: dict[str, Any], *, model: str, reserve: float, at_iso: str) -> Account:
-    """One proxy credential: usable when enabled, not parked by the proxy, not cooling down
-    for the credential or for `model`, and every quota window it reported has at least
-    `reserve` left (0 for all but the reserved accounts: those are spent to the end). A
-    credential the proxy has not seen quota headers for yet is usable."""
+    """One proxy credential: usable when enabled, not parked at weight 0, not in a quota or long
+    cooldown for the credential or for `model`, and every quota window it reported has at least
+    `reserve` left (0 for all but the reserved accounts: those are spent to the end). A brief
+    non-quota transient cooldown leaves the account usable so overload retries do not report the
+    pool as empty. A credential the proxy has not seen quota headers for yet is usable."""
     name = _email(f)
+    w = _weight(f)
+    if w is not None and w <= 0:
+        return Account(name, False, "parked at weight 0", weight=w)
+    brief_note: str | None = None
     for cd in f.get("cooldowns") or []:
         if not isinstance(cd, dict):
             continue
         if cd.get("scope") == "credential" or cd.get("model_key") == model:
             until = _future(cd.get("retry_at"), at_iso)
             if until:
-                return Account(name, False, f"cooling down ({cd.get('reason')})", reset_at=until)
+                if _is_short_transient(cd.get("reason"), until, at_iso):
+                    brief_note = f"brief cooldown ({cd.get('reason')})"
+                    continue
+                return Account(
+                    name, False, f"cooling down ({cd.get('reason')})", reset_at=until, weight=w
+                )
     if f.get("unavailable"):
-        return Account(
-            name, False, "unavailable", reset_at=_future(f.get("next_retry_after"), at_iso)
-        )
+        until = _future(f.get("next_retry_after"), at_iso)
+        if not (
+            brief_note and until is not None and _is_short_transient("transient", until, at_iso)
+        ):
+            return Account(name, False, "unavailable", reset_at=until, weight=w)
+    suffix = f"; {brief_note}" if brief_note else ""
     used = [u for u, _ in _used(_signals(f), at_iso)]
     if not used:
-        return Account(name, True, "no quota reading yet")
+        return Account(name, True, f"no quota reading yet{suffix}", weight=w)
     worst = max(used)
     floor = at_floor(f, reserve, at_iso)
     if floor is not None:
@@ -172,8 +232,9 @@ def classify(f: dict[str, Any], *, model: str, reserve: float, at_iso: str) -> A
             f"{worst}% used, at its {round(reserve * 100)}% reserve",
             used_pct=worst,
             reset_at=floor[1],
+            weight=w,
         )
-    return Account(name, True, f"{worst}% of quota used", used_pct=worst)
+    return Account(name, True, f"{worst}% of quota used{suffix}", used_pct=worst, weight=w)
 
 
 def _codex_files(mgmt: Management) -> list[dict[str, Any]]:
@@ -314,8 +375,11 @@ def stored_accounts(conn: sqlite3.Connection) -> tuple[str, list[Account]] | Non
         return None
     try:
         blob = json.loads(raw)
-        return str(blob["at"]), [Account(**a) for a in blob["accounts"]]
-    except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+        fields = set(Account.__slots__)
+        return str(blob["at"]), [
+            Account(**{k: v for k, v in a.items() if k in fields}) for a in blob["accounts"]
+        ]
+    except (KeyError, TypeError, ValueError, AttributeError, json.JSONDecodeError):
         return None
 
 
@@ -330,9 +394,24 @@ def capacity(conn: sqlite3.Connection, cfg: Config) -> Capacity:
     at, accounts = stored
     if now_dt() - parse_ts(at) > READING_MAX_AGE:
         return Capacity(base_n, base_p, 1, None, f"account reading from {at} is stale")
-    usable = sum(1 for a in accounts if a.usable)
-    scale = max(1, min(usable, cfg.account_scale_max))
+    usable_accounts = [a for a in accounts if a.usable]
+    usable = len(usable_accounts)
+    # Weight-adjusted effective account count: under WRR the busiest seat receives
+    # `max(w) / sum(w)` of streams, so `sum(w) * WEIGHT_SKEW_TOLERANCE // max(w)` keeps no single
+    # account far above one unit (`max_concurrent + priority_overflow`) when weights are skewed by
+    # plan size, overload back-off, or weight-1 spent seats after a proxy restart, while tolerating
+    # normal pacing skew across healthy seats.
+    if usable > 1 and any(a.weight is not None for a in usable_accounts):
+        weighted = [
+            a.weight if a.weight is not None and a.weight > 0 else 1 for a in usable_accounts
+        ]
+        effective = min(usable, max(1, int(sum(weighted) * WEIGHT_SKEW_TOLERANCE // max(weighted))))
+    else:
+        effective = usable
+    scale = max(1, min(effective, cfg.account_scale_max))
     reason = f"{usable} of {len(accounts)} OpenAI accounts usable"
-    if usable > cfg.account_scale_max:
+    if effective != usable:
+        reason += f" (effective {effective} by weight)"
+    if effective > cfg.account_scale_max:
         reason += f", capped at {cfg.account_scale_max}"
     return Capacity(base_n * scale, base_p * scale, scale, usable, reason)

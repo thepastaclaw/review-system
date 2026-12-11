@@ -4814,7 +4814,13 @@ def _flip_to_degraded(
         if ctx.is_degraded:
             return already_counts
         reason = degraded.publishable_reason(model, upstream)
-        degraded.record_probe(ctx.conn, quota_exhausted=True, reason=reason, hold=True)
+        degraded.record_probe(
+            ctx.conn,
+            quota_exhausted=True,
+            reason=reason,
+            hold=True,
+            cause=degraded.failure_cause(error),
+        )
         _enter_degraded(
             ctx,
             degraded.State(True, reason, "lane", since=now()),
@@ -4841,7 +4847,13 @@ def _pause_on_quota_failure(
         return False
     reason = degraded.publishable_reason(model, upstream)
     spent = degraded.says_spent(error)
-    degraded.record_probe(ctx.conn, quota_exhausted=True, reason=reason, hold=spent)
+    degraded.record_probe(
+        ctx.conn,
+        quota_exhausted=True,
+        reason=reason,
+        hold=spent,
+        cause=degraded.failure_cause(error),
+    )
     _lane_event(ctx, "degraded.paused_midrun", detail)
     log.warning("lane on %s hit a quota failure; pausing until the pool answers", model)
     return True

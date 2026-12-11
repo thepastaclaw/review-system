@@ -237,6 +237,42 @@ def test_quota_failure_classifier():
     )
     assert not degraded.looks_like_quota_failure("The PR adds insufficient quota checks")
     assert not degraded.looks_like_quota_failure("returns HTTP 4290 for oversize")
+    assert degraded.failure_cause("The usage limit has been reached") == "quota"
+    assert (
+        degraded.failure_cause(
+            "auth_unavailable: no auth available (last upstream error: server_is_overloaded: Our servers are currently overloaded)"
+        )
+        == "overload"
+    )
+    assert (
+        degraded.failure_cause("All credentials for model gpt-6-astra are cooling down")
+        == "cooldown"
+    )
+    assert degraded.failure_cause("Selected model is at capacity") == "overload"
+    assert (
+        degraded.failure_cause(
+            degraded._publishable("gpt-6-astra", 429, "The usage limit has been reached")
+        )
+        == "quota"
+    )
+
+
+def test_record_probe_stores_overload_cause_in_snapshot(conn, skills_dir, tmp_path):
+    c = _cfg_with(skills_dir, tmp_path)
+    degraded.record_probe(
+        conn,
+        quota_exhausted=True,
+        reason="`gpt-6.2-astra` unavailable: auth_unavailable (last upstream error: server_is_overloaded)",
+    )
+    snap = degraded.snapshot(conn, c)
+    assert snap["active"] and snap["last_probe"]["cause"] == "overload"
+    degraded.record_probe(
+        conn,
+        quota_exhausted=True,
+        reason="`gpt-6.2-astra` unavailable: usage limit has been reached",
+        hold=True,
+    )
+    assert degraded.snapshot(conn, c)["last_probe"]["cause"] == "quota"
 
 
 def test_publishable_reason_strips_accounts_paths_and_urls():
