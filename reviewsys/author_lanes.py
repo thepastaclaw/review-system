@@ -4,26 +4,40 @@ logins. Every other lane and every other review stays on the shared pool.
 
 Owners live in host-only files, one TOML file per owner under `[author_lanes] dir`
 (`~/.reviewsys/author-lanes`), never in config.toml or the repository. The directory must be
-0700 and each file 0600, or nothing in it is used. A file:
+0700 and each file 0600, or nothing in it is used. The file's name is the owner's name. Two
+kinds, `responses` (the default) and `cliproxy`:
 
+    # ~/.reviewsys/author-lanes/lklimek.toml: the owner's own Responses-API endpoint
     logins = ["lklimek", "Claudius-Maginificent"]   # PR authors whose priority reviews use it
-    kind = "cliproxy"                              # or "openai"
-    base_url = "http://127.0.0.1:8329"             # the endpoint Claude Code talks to
-    api_key = "..."                                # cliproxy: its client key; openai: sk-...
-    proxy_key = "..."                              # openai only: the relay's client key
-    model_prefix = "lklimek"                       # optional: "<prefix>/gpt-..." on the wire
-    enabled = true                                 # optional
+    base_url = "https://sub2api.manago.cloud/v1"     # default https://api.openai.com/v1
+    model_catalog_url = "https://sub2api.manago.cloud/v1/models"   # optional, for --probe
+    wire_api = "responses"                          # the only wire API supported
+    requires_openai_auth = false                    # no ChatGPT login: the bearer token is it
+    bearer_token = "..."                            # the secret
+    [headers]                                       # optional, sent on every request
+    x-openai-actor-authorization = "local-image-extension"
+    [models]                                        # optional: policy model -> upstream model
+    "gpt-6.2-sol" = "gpt-6.2-sol"
 
-`cliproxy`: a CLIProxyAPI the owner's credentials sit in. CLIProxyAPI binds no client key to
-particular accounts; it routes by model prefix (a credential's `prefix: lklimek` takes
-`lklimek/gpt-6.2-sol`), so `model_prefix` names the owner's credentials. Without
-`force-model-prefix: true` unprefixed requests may use a prefixed credential too, so an
-owner's credential belongs on a proxy the shared pool does not use.
+    # a credential that lives in a CLIProxyAPI instead
+    kind = "cliproxy"
+    base_url = "http://127.0.0.1:8329"              # the proxy's Anthropic endpoint
+    api_key = "..."                                 # its client key
+    model_prefix = "lklimek"                        # the credential's prefix
 
-`openai`: the owner's own OpenAI API key, which no proxy stores: it travels on each request
-as the `X-Reviewsys-Openai-Authorization` header, which the relay's Codex API-key entry copies
-into the upstream `Authorization` (`headers: {Authorization: "$X-Reviewsys-Openai-Authorization"}`).
-Claude Code speaks the Anthropic Messages API only, so a direct key always needs that relay.
+`responses`: Claude Code speaks the Anthropic Messages API only, so a Responses endpoint is
+reached through the author relay, a CLIProxyAPI on the production host (`[author_lanes]
+relay_url`, client key in `relay_key_file`). `reviewsys author-lanes --sync-relay` writes its
+config (`relay_config`) from the owner files: one Codex API-key entry per owner, `prefix:
+<owner>`, `base-url` the owner's, whose `Authorization` and extra headers are copied from the
+request (`$X-Reviewsys-Owner-Authorization`, `$X-Reviewsys-Hdr-<name>-Authorization`). The
+relay stores no token or header value: each lane sends them, from its environment, on every
+request. The transport names all contain "authorization", which CLIProxyAPI masks in its logs.
+
+`cliproxy`: CLIProxyAPI binds no client key to particular accounts; it routes by model prefix
+(a credential's `prefix: lklimek` takes `lklimek/gpt-6.2-sol`), so `model_prefix` names the
+owner's credentials. Without `force-model-prefix: true` unprefixed requests may use a prefixed
+credential too, so an owner's credential belongs on a proxy the shared pool does not use.
 
 Keys reach a lane only through its environment (`ANTHROPIC_API_KEY` / `ANTHROPIC_AUTH_TOKEN`,
 `ANTHROPIC_CUSTOM_HEADERS`), with `REVIEWSYS_AUTHOR_LANE=1` telling a launcher that sets its
@@ -41,13 +55,17 @@ owner and its lane and fallback counts (`runs.own_key_*`), shown on the dashboar
 from __future__ import annotations
 
 import dataclasses
+import json
 import logging
 import os
+import re
 import shutil
 import sqlite3
 import stat
 import subprocess
 import tomllib
+import urllib.error
+import urllib.request
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from datetime import timedelta
@@ -66,16 +84,28 @@ from .lane import (
 )
 
 if TYPE_CHECKING:
-    from .config import Config
+    from .config import AuthorLanesConfig, Config
     from .lane import LaneRunner
 
 log = logging.getLogger(__name__)
 
-KINDS = ("cliproxy", "openai")
+KINDS = ("responses", "cliproxy")
+WIRE_APIS = ("responses",)
+DEFAULT_BASE_URL = "https://api.openai.com/v1"
 POOL_PREFIX = "author-"
 POOL_SLOTS = 3
 MARKER_ENV = "REVIEWSYS_AUTHOR_LANE"
-OPENAI_KEY_HEADER = "X-Reviewsys-Openai-Authorization"
+# what a lane sends the relay, which copies it upstream; "authorization" in every name makes
+# CLIProxyAPI mask the value in any log it writes
+OWNER_AUTH_HEADER = "X-Reviewsys-Owner-Authorization"
+HEADER_TRANSPORT = "X-Reviewsys-Hdr-{}-Authorization"
+# extra headers an owner may not set: the relay owns these
+RESERVED_HEADERS = frozenset(
+    {"authorization", "host", "content-length", "content-type", "transfer-encoding", "connection"}
+)
+_NAME = re.compile(r"^[a-z0-9][a-z0-9_-]{0,39}$")
+_HEADER = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,63}$")
+RELAY_PLACEHOLDER_KEY = "reviewsys-owner-key-arrives-per-request"
 DOWN_KEY = "author_lanes.down:"
 # where an owner attempt's files go when its lane reruns on the shared pool in the same dir
 OWN_ATTEMPT_DIR = "own-key-attempt"
@@ -85,16 +115,26 @@ PROBE_TIMEOUT_S = 180
 MAX_RETRIES = "3"
 
 
+def transport_header(name: str) -> str:
+    return HEADER_TRANSPORT.format(name)
+
+
 @dataclass(frozen=True, slots=True)
 class Owner:
     name: str
     logins: frozenset[str]  # lower case
     kind: str
-    base_url: str
+    base_url: str  # responses: the upstream; cliproxy: the proxy Claude Code talks to
     model_prefix: str
     path: Path
-    api_key: str = field(repr=False)
-    proxy_key: str = field(default="", repr=False)
+    api_key: str = field(repr=False)  # responses: the bearer token; cliproxy: the client key
+    relay_url: str = ""  # responses: where lanes send it
+    relay_key: str = field(default="", repr=False)  # responses: the relay's client key
+    headers: tuple[tuple[str, str], ...] = field(default=(), repr=False)
+    models: tuple[tuple[str, str], ...] = ()  # policy model -> upstream model
+    model_catalog_url: str = ""
+    wire_api: str = "responses"
+    requires_openai_auth: bool = False
 
     @property
     def pool(self) -> str:
@@ -102,29 +142,45 @@ class Owner:
 
     @property
     def secrets(self) -> tuple[str, ...]:
-        return tuple(x for x in (self.api_key, self.proxy_key) if x)
+        values = (self.api_key, self.relay_key, *(v for _, v in self.headers))
+        return tuple(dict.fromkeys(x for x in values if x))
 
     def model(self, model: str) -> str:
         return f"{self.model_prefix}/{model}" if self.model_prefix else model
 
     def env(self) -> tuple[tuple[str, str], ...]:
-        key = self.api_key if self.kind == "cliproxy" else self.proxy_key
+        if self.kind == "cliproxy":
+            url, key, headers = self.base_url, self.api_key, []
+        else:
+            url, key = self.relay_url, self.relay_key
+            headers = [f"{OWNER_AUTH_HEADER}: Bearer {self.api_key}"]
+            headers += [f"{transport_header(k)}: {v}" for k, v in self.headers]
         pairs = [
             (MARKER_ENV, "1"),
-            ("ANTHROPIC_BASE_URL", self.base_url),
+            ("ANTHROPIC_BASE_URL", url),
             ("ANTHROPIC_API_KEY", key),
             ("ANTHROPIC_AUTH_TOKEN", key),
             ("CLAUDE_CODE_MAX_RETRIES", MAX_RETRIES),
         ]
-        if self.kind == "openai":
-            pairs.append((CUSTOM_HEADERS, f"{OPENAI_KEY_HEADER}: Bearer {self.api_key}"))
+        if headers:
+            pairs.append((CUSTOM_HEADERS, "\n".join(headers)))
         return tuple(pairs)
 
+    def upstream_headers(self) -> dict[str, str]:
+        """What the upstream gets on every request (the catalog read sends the same)."""
+        return {"Authorization": f"Bearer {self.api_key}", **dict(self.headers)}
+
     def describe(self) -> str:
-        """One line with no secret in it."""
-        prefix = f", model prefix {self.model_prefix}" if self.model_prefix else ""
+        """One line with no secret in it (header names, never their values)."""
         logins = ", ".join(sorted(self.logins))
-        return f"{self.name}: {self.kind} at {self.base_url}{prefix}; PRs by {logins}"
+        if self.kind == "cliproxy":
+            prefix = f", model prefix {self.model_prefix}" if self.model_prefix else ""
+            return f"{self.name}: cliproxy at {self.base_url}{prefix}; PRs by {logins}"
+        extra = f", headers {', '.join(k for k, _ in self.headers)}" if self.headers else ""
+        return (
+            f"{self.name}: {self.wire_api} API at {self.base_url} via the relay as "
+            f"{self.model_prefix}/*{extra}; PRs by {logins}"
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -143,40 +199,113 @@ def _private(st: os.stat_result) -> bool:
     return not st.st_mode & (stat.S_IRWXG | stat.S_IRWXO)
 
 
-def _parse(path: Path, name: str, data: dict[str, Any]) -> Owner:
+def _url(data: dict[str, Any], key: str, default: str = "") -> str:
+    value = data.get(key, default)
+    if not isinstance(value, str) or not value.startswith(("http://", "https://")):
+        raise ValueError(f"{key} must be an http(s) URL")
+    return value.rstrip("/")
+
+
+def _secret(data: dict[str, Any], *keys: str) -> str:
+    for key in keys:
+        value = data.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    raise ValueError(f"{keys[0]} is missing")
+
+
+def _str_table(data: dict[str, Any], key: str) -> dict[str, str]:
+    table = data.get(key, {})
+    if not isinstance(table, dict) or not all(
+        isinstance(k, str) and isinstance(v, str) for k, v in table.items()
+    ):
+        raise ValueError(f"{key} must be a table of strings")
+    return dict(table)
+
+
+def _parse(path: Path, name: str, data: dict[str, Any], relay: tuple[str, str]) -> Owner:
+    if not _NAME.match(name):
+        raise ValueError("the file name must be a lower-case owner name (a-z, 0-9, -, _)")
     logins = data.get("logins")
     if not isinstance(logins, list) or not logins or not all(isinstance(x, str) for x in logins):
         raise ValueError("logins must be a non-empty list of GitHub logins")
-    kind = data.get("kind")
+    kind = data.get("kind", "responses")
     if kind not in KINDS:
         raise ValueError(f"kind must be one of {', '.join(KINDS)}")
-    base_url = data.get("base_url")
-    if not isinstance(base_url, str) or not base_url.startswith(("http://", "https://")):
-        raise ValueError("base_url must be an http(s) URL")
-    api_key = data.get("api_key")
-    if not isinstance(api_key, str) or not api_key.strip():
-        raise ValueError("api_key is missing")
-    proxy_key = data.get("proxy_key", "")
-    if not isinstance(proxy_key, str):
-        raise ValueError("proxy_key must be a string")
-    if kind == "openai" and not proxy_key.strip():
-        raise ValueError("kind openai needs proxy_key, the relay's client key")
-    prefix = data.get("model_prefix", "")
-    if not isinstance(prefix, str) or "/" in prefix or any(c.isspace() for c in prefix):
-        raise ValueError("model_prefix must be one word")
+    logins_set = frozenset(x.strip().lower() for x in logins if x.strip())
+    if kind == "cliproxy":
+        prefix = data.get("model_prefix", "")
+        if not isinstance(prefix, str) or "/" in prefix or any(c.isspace() for c in prefix):
+            raise ValueError("model_prefix must be one word")
+        return Owner(
+            name=name,
+            logins=logins_set,
+            kind=kind,
+            base_url=_url(data, "base_url"),
+            model_prefix=prefix.strip(),
+            path=path,
+            api_key=_secret(data, "api_key"),
+        )
+    wire = data.get("wire_api", "responses")
+    if wire not in WIRE_APIS:
+        raise ValueError(f"wire_api must be one of {', '.join(WIRE_APIS)}")
+    auth = data.get("requires_openai_auth", False)
+    if not isinstance(auth, bool):
+        raise ValueError("requires_openai_auth must be true or false")
+    headers = _str_table(data, "headers")
+    for k, v in headers.items():
+        if not _HEADER.match(k) or k.lower() in RESERVED_HEADERS:
+            raise ValueError(f"header {k!r} is not allowed")
+        if "\r" in v or "\n" in v or not v.strip():
+            raise ValueError(f"header {k} needs a one-line value")
+    models = _str_table(data, "models")
+    if any(not k.startswith("gpt-") or not v.strip() for k, v in models.items()):
+        raise ValueError("models maps a policy gpt-* model to an upstream model name")
+    relay_url, relay_key = relay
+    if not relay_url or not relay_key:
+        raise ValueError("no author relay: [author_lanes] relay_url and relay_key_file")
+    catalog = _url(data, "model_catalog_url") if "model_catalog_url" in data else ""
     return Owner(
         name=name,
-        logins=frozenset(x.strip().lower() for x in logins if x.strip()),
+        logins=logins_set,
         kind=kind,
-        base_url=base_url.rstrip("/"),
-        model_prefix=prefix.strip(),
+        base_url=_url(data, "base_url", DEFAULT_BASE_URL),
+        model_prefix=name,
         path=path,
-        api_key=api_key.strip(),
-        proxy_key=proxy_key.strip(),
+        api_key=_secret(data, "bearer_token", "api_key"),
+        relay_url=relay_url,
+        relay_key=relay_key,
+        headers=tuple(sorted((k, v.strip()) for k, v in headers.items())),
+        models=tuple(sorted(models.items())),
+        model_catalog_url=catalog,
+        wire_api=wire,
+        requires_openai_auth=auth,
     )
 
 
-def load(directory: Path) -> Owners:
+def relay_key(path: Path) -> tuple[str, str]:
+    """The relay's client key from `path` (0600), and a problem ("" when none)."""
+    try:
+        st = path.stat()
+        if not _private(st):
+            return "", f"{path}: others can read it (chmod 600)"
+        return path.read_text().strip(), ""
+    except FileNotFoundError:
+        return "", ""
+    except OSError as exc:
+        return "", f"{path}: {exc.strerror}"
+
+
+def load_config(settings: AuthorLanesConfig) -> Owners:
+    """`load` with the configured relay."""
+    key, problem = relay_key(settings.relay_key_file)
+    owners = load(settings.dir, relay_url=settings.relay_url, relay_key=key)
+    if problem:
+        return dataclasses.replace(owners, problems=(problem, *owners.problems))
+    return owners
+
+
+def load(directory: Path, *, relay_url: str = "", relay_key: str = "") -> Owners:
     """Every enabled owner in `directory`. A directory others can read is not used at all; a
     file others can read, or one that does not parse, is skipped. A login claimed by two
     owners stays with the first (by file name)."""
@@ -205,7 +334,7 @@ def load(directory: Path) -> Owners:
                 data = tomllib.load(f)
             if not data.get("enabled", True):
                 continue
-            owner = _parse(path, name, data)
+            owner = _parse(path, name, data, (relay_url, relay_key))
         except tomllib.TOMLDecodeError:
             problems.append(f"{path.name}: not valid TOML; skipped")
             continue
@@ -224,6 +353,93 @@ def load(directory: Path) -> Owners:
     return Owners(owners=tuple(owners), problems=tuple(problems))
 
 
+def relay_config(owners: Owners, settings: AuthorLanesConfig, key: str) -> dict[str, Any]:
+    """The relay's whole CLIProxyAPI config (JSON is YAML): its client key, and one Codex
+    API-key entry per `responses` owner that copies the token and the owner's headers from
+    each request. No owner secret is in it."""
+    host, _, port = settings.relay_url.split("://", 1)[-1].partition(":")
+    entries = []
+    for o in owners.owners:
+        if o.kind != "responses":
+            continue
+        entry: dict[str, Any] = {
+            "api-key": RELAY_PLACEHOLDER_KEY,
+            "prefix": o.name,
+            "base-url": o.base_url,
+            # the credential is whatever key each request carries: one refused key must not
+            # bench the entry for the next request
+            "disable-cooling": True,
+            "headers": {
+                "Authorization": "$" + OWNER_AUTH_HEADER,
+                **{k: "$" + transport_header(k) for k, _ in o.headers},
+            },
+        }
+        if o.models:
+            entry["models"] = [{"name": up, "alias": ours} for ours, up in o.models]
+        entries.append(entry)
+    return {
+        "host": host or "127.0.0.1",
+        "port": int(port.split("/")[0] or 8329),
+        "tls": {"enable": False},
+        "remote-management": {
+            "allow-remote": False,
+            "secret-key": "",
+            "disable-control-panel": True,
+        },
+        "auth-dir": str(settings.relay_config.parent / "auth"),
+        "api-keys": [key],
+        "debug": False,
+        "logging-to-file": True,
+        "logs-max-total-size-mb": 200,
+        "request-log": False,
+        "usage-statistics-enabled": False,
+        "force-model-prefix": True,
+        "request-retry": 1,
+        "max-retry-interval": 5,
+        "disable-image-generation": True,
+        "routing": {"strategy": "round-robin"},
+        "codex-api-key": entries,
+    }
+
+
+def write_relay_config(owners: Owners, settings: AuthorLanesConfig) -> Path:
+    """Write the relay's config (0600, atomically); the relay picks it up by itself."""
+    key, problem = relay_key(settings.relay_key_file)
+    if not key:
+        raise ValueError(problem or f"no relay key in {settings.relay_key_file}")
+    path = settings.relay_config
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    body = (
+        "# written by `reviewsys author-lanes --sync-relay` from ~/.reviewsys/author-lanes;"
+        " do not edit\n" + json.dumps(relay_config(owners, settings, key), indent=1) + "\n"
+    )
+    tmp = path.with_name(path.name + ".tmp")
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        f.write(body)
+    os.replace(tmp, path)
+    return path
+
+
+def catalog(owner: Owner, timeout: float = 20) -> tuple[list[str] | None, str]:
+    """The model ids the owner's `model_catalog_url` lists, read with the owner's token and
+    headers (None and why when it cannot be read; never the token)."""
+    if not owner.model_catalog_url:
+        return None, "no model_catalog_url"
+    req = urllib.request.Request(owner.model_catalog_url, headers=owner.upstream_headers())
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.loads(r.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as exc:
+        return None, f"HTTP {exc.code}"
+    except (OSError, ValueError) as exc:
+        return None, redact(type(exc).__name__ + ": " + str(exc), owner.secrets)[:160]
+    items = data.get("data") if isinstance(data, dict) else data
+    if not isinstance(items, list):
+        return None, "no model list in the answer"
+    return [str(x.get("id")) for x in items if isinstance(x, dict) and x.get("id")], ""
+
+
 def owner_for_run(cfg: Config, conn: sqlite3.Connection, repo: str, number: int) -> Owner | None:
     """The owner whose endpoint may run this PR's priority lanes, or None."""
     row = conn.execute(
@@ -232,7 +448,7 @@ def owner_for_run(cfg: Config, conn: sqlite3.Connection, repo: str, number: int)
     author = str(row["author"] or "") if row else ""
     if not author:
         return None
-    owners = load(cfg.author_lanes.dir)
+    owners = load_config(cfg.author_lanes)
     for problem in owners.problems:
         log.warning("author lanes: %s", problem)
     return owners.for_author(author)
@@ -301,7 +517,7 @@ def _record(conn: sqlite3.Connection, run_id: int, owner: Owner, *, fallback: bo
                 conn,
                 "author_lanes.used",
                 run_id=run_id,
-                detail=f"GPT lanes on {owner.name}'s {owner.kind} endpoint",
+                detail=f"GPT lanes on {owner.name}'s own endpoint ({owner.kind})",
             )
 
 

@@ -2132,39 +2132,48 @@ mid-review counts from the next lane on (`heads.priority_box`, set by both box p
 
 - **Owners** are host-only TOML files, one per owner, in `[author_lanes] dir`
   (`~/.reviewsys/author-lanes`, mode 0700; each file 0600, or it is skipped; a directory others
-  can read is not used at all). `logins` maps the owner to PR authors (case-insensitive; a
-  login two files claim stays with the first by file name):
+  can read is not used at all). The file name is the owner's name. `logins` maps the owner to
+  PR authors (case-insensitive; a login two files claim stays with the first by file name).
+  The default kind, `responses`, is the owner's own OpenAI Responses-API endpoint (Codex's
+  `model_providers` fields):
 
   ```toml
   # ~/.reviewsys/author-lanes/lklimek.toml
   logins = ["lklimek", "Claudius-Maginificent"]
-  kind = "openai"                      # the owner's own OpenAI API key, held by reviewsys only
-  base_url = "http://127.0.0.1:8329"   # the author relay (below)
-  proxy_key = "cpa_reviewsys_author_relay_..."  # the relay's client key
-  api_key = "sk-proj-..."              # the owner's key
-  model_prefix = "byok"
+  base_url = "https://sub2api.manago.cloud/v1"        # default https://api.openai.com/v1
+  model_catalog_url = "https://sub2api.manago.cloud/v1/models"   # optional; --probe reads it
+  wire_api = "responses"                               # the only one supported
+  requires_openai_auth = false                         # the bearer token is the auth
+  bearer_token = "..."                                 # the secret
+  [headers]                                            # optional, on every upstream request
+  x-openai-actor-authorization = "local-image-extension"
+  # [models]                                           # optional: policy model -> upstream
+  # "gpt-6.2-sol" = "gpt-6.2-sol"
   ```
 
-  `kind = "cliproxy"` is for a credential that lives in a CLIProxyAPI instead (the owner's
-  Codex login, or their key added to the relay as a Codex API key): `api_key` is that proxy's
-  client key and `model_prefix` the credential's `prefix`. CLIProxyAPI cannot bind a client key
-  to particular accounts; it routes by model prefix (`lklimek/gpt-6.2-sol` goes only to
-  credentials with `prefix: lklimek`), and only with `force-model-prefix: true` are prefixed
-  credentials kept out of unprefixed requests. The shared pool's proxy runs without it, so an
-  owner's credential never goes there: it would serve every review.
-- **The author relay** is a CLIProxyAPI on `127.0.0.1:8329` on the production host
-  (`deploy/author-relay.sh`, kept alive by the reviewsys user's cron; config
-  `~/.reviewsys/author-relay/config.yaml`, 0600). It runs with `force-model-prefix: true` and
-  request logs off, and has one `byok` Codex API-key entry (`base-url:
-  https://api.openai.com/v1`, `disable-cooling: true`) whose `Authorization` is copied from the
-  request's `X-Reviewsys-Openai-Authorization` header. A `kind = "openai"` lane sends the
-  owner's key there, so no proxy stores it; Claude Code speaks the Anthropic Messages API
-  only, so a direct key always goes through a relay. CLIProxyAPI masks any header with
-  "authorization" in its name in the logs it does write.
+  `kind = "cliproxy"` is for a credential that lives in a CLIProxyAPI instead (`base_url` that
+  proxy's Anthropic endpoint, `api_key` its client key, `model_prefix` the credential's
+  `prefix`). CLIProxyAPI cannot bind a client key to particular accounts; it routes by model
+  prefix (`lklimek/gpt-6.2-sol` goes only to credentials with `prefix: lklimek`), and only with
+  `force-model-prefix: true` are prefixed credentials kept out of unprefixed requests. The
+  shared pool's proxy runs without it, so an owner's credential never goes there: it would
+  serve every review.
+- **The author relay.** Claude Code speaks the Anthropic Messages API only, so a `responses`
+  owner's lanes go through a CLIProxyAPI on `127.0.0.1:8329` on the production host
+  (`[author_lanes] relay_url`; `deploy/author-relay.sh`, kept alive by the reviewsys user's
+  cron; client key in `relay_key_file`, 0600). `reviewsys author-lanes --sync-relay` writes its
+  whole config (`relay_config`, 0600; the relay reloads it by itself) from the owner files:
+  `force-model-prefix: true`, request logs off, and per owner one Codex API-key entry,
+  `prefix: <owner>`, `base-url` the owner's, `disable-cooling`, the owner's `models` as aliases,
+  and headers copied from each request: `Authorization` from
+  `X-Reviewsys-Owner-Authorization`, each extra header from
+  `X-Reviewsys-Hdr-<name>-Authorization`. The relay stores no token and no header value; the
+  lane sends them on every request. Every transport name contains "authorization", which
+  CLIProxyAPI masks in the logs it writes. Run `--sync-relay` after adding or changing an owner.
 - **Keys reach a lane only through its environment**: `ANTHROPIC_BASE_URL`,
   `ANTHROPIC_API_KEY` / `ANTHROPIC_AUTH_TOKEN` (the endpoint's client key),
-  `ANTHROPIC_CUSTOM_HEADERS` (the direct key; merged with the fast tier's header, one per
-  line), `CLAUDE_CODE_MAX_RETRIES=3` and `REVIEWSYS_AUTHOR_LANE=1`, which tells the box's
+  `ANTHROPIC_CUSTOM_HEADERS` (the bearer token and extra headers; merged with the fast tier's
+  header, one per line), `CLAUDE_CODE_MAX_RETRIES=3` and `REVIEWSYS_AUTHOR_LANE=1`, which tells the box's
   launcher (`~/.openclaw/bin/claude`) to keep that endpoint instead of setting the shared one;
   the launcher also accepts `<prefix>/gpt-*` models. A launcher without that change sends the
   lane to the shared proxy, which rejects the prefixed model, so the lane falls back rather
@@ -2186,9 +2195,11 @@ mid-review counts from the next lane on (`heads.priority_box`, set by both box p
   ran) and `own_key_fallbacks`; event `author_lanes.used` on the first. The dashboard shows an
   "own key: lklimek · N lanes" pill on the run (live and in the day table), for public
   repositories only.
-- `reviewsys author-lanes` lists the owners (never their keys), their cooldowns and what is
-  wrong with any file; `--probe` sends one real one-word lane to each endpoint through the
-  launcher, as a review lane would; `--clear-cooldown OWNER` uses an owner again at once.
+- `reviewsys author-lanes` lists the owners (never their keys or header values), their
+  cooldowns and what is wrong with any file; `--sync-relay` writes the relay's config;
+  `--probe` reads each owner's model catalog (with its token and headers) and sends one real
+  one-word lane to each endpoint through the launcher, as a review lane would;
+  `--clear-cooldown OWNER` uses an owner again at once.
 
 ### Live progress in the dashboard
 

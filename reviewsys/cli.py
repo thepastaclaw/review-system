@@ -364,8 +364,15 @@ def cmd_author_lanes(args: argparse.Namespace) -> int:
     """The key owners whose endpoints run priority lanes, never their keys; `--probe` sends
     one real one-word lane to each through the launcher."""
     cfg = _cfg(args)
-    owners = author_lanes_mod.load(cfg.author_lanes.dir)
+    owners = author_lanes_mod.load_config(cfg.author_lanes)
     conn = db_mod.connect(cfg.db_path)
+    if args.sync_relay:
+        try:
+            path = author_lanes_mod.write_relay_config(owners, cfg.author_lanes)
+        except (OSError, ValueError) as exc:
+            print(f"relay config not written: {exc}", file=sys.stderr)
+            return 1
+        print(f"relay config written: {path}")
     if args.clear_cooldown:
         if not any(o.name == args.clear_cooldown for o in owners.owners):
             print(f"no owner {args.clear_cooldown}", file=sys.stderr)
@@ -377,6 +384,14 @@ def cmd_author_lanes(args: argparse.Namespace) -> int:
     if args.probe:
         model = args.model or cfg.policy.phase2_reviewer.model
         for o in owners.owners:
+            if o.model_catalog_url:
+                ids, why = author_lanes_mod.catalog(o)
+                if ids is None:
+                    print(f"  catalog {o.name}: unreadable ({why})")
+                else:
+                    wanted = dict(o.models).get(model, model)
+                    has = "lists" if wanted in ids else "does NOT list"
+                    print(f"  catalog {o.name}: {len(ids)} models; {has} {wanted}")
             good, detail = author_lanes_mod.probe(o, cfg.claude_bin, model)
             print(f"  probe {o.name} ({o.model(model)}): {'ok' if good else 'FAILED'} {detail}")
             ok = ok and good
@@ -822,6 +837,9 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--probe", action="store_true", help="send one real lane to each endpoint")
     s.add_argument("--model", help="model to probe with (default: the Phase-2 reviewer's)")
     s.add_argument("--clear-cooldown", metavar="OWNER", help="use OWNER's endpoint again now")
+    s.add_argument(
+        "--sync-relay", action="store_true", help="write the author relay's config from the owners"
+    )
     s.set_defaults(fn=cmd_author_lanes)
     s = sub.add_parser("checks", help="show the check run each PR head should carry")
     s.add_argument(

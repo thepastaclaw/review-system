@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # The author-lane relay (reviewsys/author_lanes.py): a CLIProxyAPI on 127.0.0.1:8329, run as
 # the reviewsys user and kept alive by cron (`* * * * * .../author-relay.sh start`), since that
-# user has no systemd rights on the production host. Its config.yaml is host-only (0600): the
-# relay's client key, the `byok` passthrough entry for direct OpenAI keys, and any owner
-# credential with its prefix. Request logs stay off.
+# user has no systemd rights on the production host. Its config.yaml (0600) is written by
+# `reviewsys author-lanes --sync-relay` from the owner files: the relay's client key and one
+# entry per owner endpoint, which copies the owner's token and headers from each request (it
+# stores none). Request logs stay off.
 #
 # Usage: author-relay.sh start|stop|status
 set -euo pipefail

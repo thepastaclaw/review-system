@@ -43,33 +43,61 @@ def fake_git(monkeypatch, tmp_path):
     monkeypatch.setattr(wt, "fetch_commit", lambda mirror, url, sha: True)
 
 
+HDR_VALUE = "local-image-extension"
+
+
 def _owner_file(directory: Path, name: str = "lklimek", **fields: object) -> Path:
+    """lklimek's sub2api endpoint (a Responses API behind a bearer token and a header)."""
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
     os.chmod(directory, 0o700)
     data: dict[str, object] = {
         "logins": ["lklimek", "Claudius-Maginificent"],
-        "kind": "openai",
-        "base_url": "http://127.0.0.1:8329",
-        "api_key": KEY,
-        "proxy_key": RELAY_KEY,
-        "model_prefix": "byok",
+        "base_url": "https://sub2api.manago.cloud/v1",
+        "model_catalog_url": "https://sub2api.manago.cloud/v1/models",
+        "wire_api": "responses",
+        "requires_openai_auth": False,
+        "bearer_token": KEY,
     }
     data.update(fields)
-    lines = [f"{k} = {json.dumps(v)}" for k, v in data.items()]
+    headers = data.pop("headers", {"x-openai-actor-authorization": HDR_VALUE})
+    models = data.pop("models", {})
+    lines = [f"{k} = {json.dumps(v)}" for k, v in data.items() if v is not None]
+    for table, values in (("headers", headers), ("models", models)):
+        if values:
+            lines.append(f"[{table}]")
+            lines += [f"{json.dumps(k)} = {json.dumps(v)}" for k, v in dict(values).items()]
     p = directory / f"{name}.toml"
     p.write_text("\n".join(lines) + "\n")
     os.chmod(p, 0o600)
     return p
 
 
+def _settings(cfg, tmp_path):
+    relay = tmp_path / "relay"
+    relay.mkdir(mode=0o700, exist_ok=True)
+    key = relay / "client-key"
+    key.write_text(RELAY_KEY + "\n")
+    os.chmod(key, 0o600)
+    return dataclasses.replace(
+        cfg.author_lanes,
+        dir=tmp_path / "author-lanes",
+        cooldown_minutes=15,
+        relay_url="http://127.0.0.1:8329",
+        relay_key_file=key,
+        relay_config=relay / "config.yaml",
+    )
+
+
+def _load(tmp_path, cfg):
+    return author_lanes.load_config(_settings(cfg, tmp_path))
+
+
 @pytest.fixture
 def owned(cfg, tmp_path):
-    """A config whose author-lanes dir holds lklimek's file (openai kind, relay `byok/`)."""
-    d = tmp_path / "author-lanes"
-    _owner_file(d)
-    return dataclasses.replace(
-        cfg, author_lanes=dataclasses.replace(cfg.author_lanes, dir=d, cooldown_minutes=15)
-    )
+    """A config whose author-lanes dir holds lklimek's file (his sub2api endpoint)."""
+    settings = _settings(cfg, tmp_path)
+    _owner_file(settings.dir)
+    return dataclasses.replace(cfg, author_lanes=settings)
 
 
 def _verifier():
@@ -112,44 +140,46 @@ def _owned_lanes(calls):
 # --- the owner files -----------------------------------------------------------------------
 
 
-def test_owner_file_loads_logins_case_insensitively_and_hides_its_keys(tmp_path):
-    d = tmp_path / "al"
-    _owner_file(d)
-    owners = author_lanes.load(d)
+def test_owner_file_loads_logins_case_insensitively_and_hides_its_keys(cfg, tmp_path):
+    _owner_file(tmp_path / "author-lanes")
+    owners = _load(tmp_path, cfg)
     assert owners.problems == ()
     (o,) = owners.owners
     assert owners.for_author("claudius-maginificent") is o
     assert owners.for_author("LKLIMEK") is o
     assert owners.for_author("someone-else") is None
-    assert o.pool == "author-lklimek" and o.model("gpt-6.2-sol") == "byok/gpt-6.2-sol"
+    assert o.pool == "author-lklimek" and o.model("gpt-6.2-sol") == "lklimek/gpt-6.2-sol"
+    assert (o.kind, o.wire_api, o.requires_openai_auth) == ("responses", "responses", False)
+    assert o.base_url == "https://sub2api.manago.cloud/v1"
+    assert o.model_catalog_url == "https://sub2api.manago.cloud/v1/models"
+    assert "x-openai-actor-authorization" in o.describe()
     for text in (repr(o), o.describe(), repr(owners)):
-        assert KEY not in text and RELAY_KEY not in text
+        assert KEY not in text and RELAY_KEY not in text and HDR_VALUE not in text
 
 
-def test_a_directory_others_can_read_is_not_used(tmp_path):
-    d = tmp_path / "al"
+def test_a_directory_others_can_read_is_not_used(cfg, tmp_path):
+    d = tmp_path / "author-lanes"
     _owner_file(d)
     os.chmod(d, 0o755)
-    owners = author_lanes.load(d)
+    owners = _load(tmp_path, cfg)
     assert owners.owners == ()
     assert "chmod 700" in owners.problems[0]
 
 
-def test_a_file_others_can_read_is_skipped(tmp_path):
-    d = tmp_path / "al"
-    p = _owner_file(d)
+def test_a_file_others_can_read_is_skipped(cfg, tmp_path):
+    p = _owner_file(tmp_path / "author-lanes")
     os.chmod(p, 0o644)
-    owners = author_lanes.load(d)
+    owners = _load(tmp_path, cfg)
     assert owners.owners == () and "chmod 600" in owners.problems[0]
 
 
-def test_a_broken_file_is_reported_without_quoting_it(tmp_path):
-    d = tmp_path / "al"
+def test_a_broken_file_is_reported_without_quoting_it(cfg, tmp_path):
+    d = tmp_path / "author-lanes"
     _owner_file(d)
     bad = d / "broken.toml"
-    bad.write_text(f'api_key = "{KEY}\nlogins = [\n')
+    bad.write_text(f'bearer_token = "{KEY}\nlogins = [\n')
     os.chmod(bad, 0o600)
-    owners = author_lanes.load(d)
+    owners = _load(tmp_path, cfg)
     assert [o.name for o in owners.owners] == ["lklimek"]
     assert owners.problems and all(KEY not in p for p in owners.problems)
 
@@ -159,53 +189,154 @@ def test_a_broken_file_is_reported_without_quoting_it(tmp_path):
     [
         ({"kind": "anthropic"}, "kind"),
         ({"logins": []}, "logins"),
-        ({"base_url": "127.0.0.1:8329"}, "base_url"),
-        ({"api_key": ""}, "api_key"),
-        ({"proxy_key": ""}, "proxy_key"),
-        ({"model_prefix": "a/b"}, "model_prefix"),
+        ({"base_url": "sub2api.manago.cloud/v1"}, "base_url"),
+        ({"model_catalog_url": "nope"}, "model_catalog_url"),
+        ({"bearer_token": ""}, "bearer_token"),
+        ({"wire_api": "chat"}, "wire_api"),
+        ({"requires_openai_auth": "no"}, "requires_openai_auth"),
+        ({"headers": {"Authorization": "x"}}, "not allowed"),
+        ({"headers": {"bad header": "x"}}, "not allowed"),
+        ({"models": {"glm-5": "x"}}, "models"),
     ],
 )
-def test_an_invalid_owner_is_skipped_with_the_reason(tmp_path, fields, why):
-    d = tmp_path / "al"
-    _owner_file(d, **fields)
-    owners = author_lanes.load(d)
+def test_an_invalid_owner_is_skipped_with_the_reason(cfg, tmp_path, fields, why):
+    _owner_file(tmp_path / "author-lanes", **fields)
+    owners = _load(tmp_path, cfg)
     assert owners.owners == () and why in owners.problems[0]
+    assert all(KEY not in p for p in owners.problems)
 
 
-def test_a_login_two_owners_claim_stays_with_the_first(tmp_path):
-    d = tmp_path / "al"
+def test_defaults_are_openai_with_a_bearer_and_no_extras(cfg, tmp_path):
+    _owner_file(
+        tmp_path / "author-lanes",
+        base_url=None,
+        model_catalog_url=None,
+        wire_api=None,
+        requires_openai_auth=None,
+        headers={},
+    )
+    (o,) = _load(tmp_path, cfg).owners
+    assert o.base_url == "https://api.openai.com/v1" and o.headers == ()
+    assert o.wire_api == "responses" and not o.requires_openai_auth
+
+
+def test_a_responses_owner_needs_the_relay_key(cfg, tmp_path):
+    settings = _settings(cfg, tmp_path)
+    _owner_file(settings.dir)
+    settings.relay_key_file.unlink()
+    owners = author_lanes.load_config(settings)
+    assert owners.owners == () and "relay" in owners.problems[0]
+    settings.relay_key_file.write_text(RELAY_KEY)
+    os.chmod(settings.relay_key_file, 0o644)
+    owners = author_lanes.load_config(settings)
+    assert any("chmod 600" in p for p in owners.problems)
+
+
+def test_an_owner_name_must_be_a_prefix(cfg, tmp_path):
+    _owner_file(tmp_path / "author-lanes", name="L Klimek")
+    owners = _load(tmp_path, cfg)
+    assert owners.owners == () and "file name" in owners.problems[0]
+
+
+def test_a_login_two_owners_claim_stays_with_the_first(cfg, tmp_path):
+    d = tmp_path / "author-lanes"
     _owner_file(d, "a-owner")
-    _owner_file(d, "b-owner", logins=["lklimek", "other"], kind="cliproxy", proxy_key="")
-    owners = author_lanes.load(d)
+    _owner_file(
+        d,
+        "b-owner",
+        logins=["lklimek", "other"],
+        kind="cliproxy",
+        base_url="http://127.0.0.1:9",
+        api_key="cpa_b",
+        bearer_token=None,
+        headers={},
+    )
+    owners = _load(tmp_path, cfg)
     assert owners.for_author("lklimek").name == "a-owner"
     assert owners.for_author("other").name == "b-owner"
     assert any("already belongs to a-owner" in p for p in owners.problems)
 
 
-def test_a_disabled_owner_and_a_missing_directory_are_no_owners(tmp_path):
-    assert author_lanes.load(tmp_path / "nope") == author_lanes.Owners()
-    d = tmp_path / "al"
-    _owner_file(d, enabled=False)
-    assert author_lanes.load(d).owners == ()
+def test_a_disabled_owner_and_a_missing_directory_are_no_owners(cfg, tmp_path):
+    assert _load(tmp_path, cfg) == author_lanes.Owners()
+    _owner_file(tmp_path / "author-lanes", enabled=False)
+    assert _load(tmp_path, cfg).owners == ()
 
 
-def test_the_lane_environment_carries_each_kind_of_key():
-    base = dict(
+def test_the_lane_environment_carries_each_kind_of_key(cfg, tmp_path):
+    proxy = author_lanes.Owner(
         name="x",
         logins=frozenset({"x"}),
-        base_url="http://relay",
+        kind="cliproxy",
+        base_url="http://proxy",
         model_prefix="",
         path=Path("x.toml"),
+        api_key="cpa_x",
     )
-    proxy = author_lanes.Owner(kind="cliproxy", api_key="cpa_x", **base)
     env = dict(proxy.env())
     assert env["ANTHROPIC_API_KEY"] == env["ANTHROPIC_AUTH_TOKEN"] == "cpa_x"
-    assert env["ANTHROPIC_BASE_URL"] == "http://relay" and "ANTHROPIC_CUSTOM_HEADERS" not in env
+    assert env["ANTHROPIC_BASE_URL"] == "http://proxy" and "ANTHROPIC_CUSTOM_HEADERS" not in env
     assert env["CLAUDE_CODE_MAX_RETRIES"] == author_lanes.MAX_RETRIES
-    direct = author_lanes.Owner(kind="openai", api_key=KEY, proxy_key=RELAY_KEY, **base)
-    env = dict(direct.env())
+    _owner_file(tmp_path / "author-lanes")
+    (o,) = _load(tmp_path, cfg).owners
+    env = dict(o.env())
+    assert env["ANTHROPIC_BASE_URL"] == "http://127.0.0.1:8329"
     assert env["ANTHROPIC_API_KEY"] == RELAY_KEY
-    assert env["ANTHROPIC_CUSTOM_HEADERS"] == f"X-Reviewsys-Openai-Authorization: Bearer {KEY}"
+    assert env["ANTHROPIC_CUSTOM_HEADERS"].splitlines() == [
+        f"X-Reviewsys-Owner-Authorization: Bearer {KEY}",
+        f"X-Reviewsys-Hdr-x-openai-actor-authorization-Authorization: {HDR_VALUE}",
+    ]
+    assert set(o.secrets) == {KEY, RELAY_KEY, HDR_VALUE}
+
+
+def test_the_relay_config_routes_each_owner_and_holds_no_owner_secret(cfg, tmp_path):
+    settings = _settings(cfg, tmp_path)
+    _owner_file(settings.dir, models={"gpt-6.2-sol": "gpt-5.5-codex"})
+    owners = author_lanes.load_config(settings)
+    path = author_lanes.write_relay_config(owners, settings)
+    assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    text = path.read_text()
+    assert KEY not in text and HDR_VALUE not in text
+    conf = json.loads(text.split("\n", 1)[1])  # JSON is YAML: the relay reads it as is
+    assert conf["api-keys"] == [RELAY_KEY] and conf["force-model-prefix"] is True
+    assert conf["request-log"] is False and (conf["host"], conf["port"]) == ("127.0.0.1", 8329)
+    (entry,) = conf["codex-api-key"]
+    assert entry["prefix"] == "lklimek"
+    assert entry["base-url"] == "https://sub2api.manago.cloud/v1"
+    assert entry["headers"] == {
+        "Authorization": "$X-Reviewsys-Owner-Authorization",
+        "x-openai-actor-authorization": "$X-Reviewsys-Hdr-x-openai-actor-authorization-Authorization",
+    }
+    assert entry["models"] == [{"name": "gpt-5.5-codex", "alias": "gpt-6.2-sol"}]
+    assert entry["disable-cooling"] is True
+
+
+def test_the_catalog_is_read_with_the_owners_token_and_headers(cfg, tmp_path, monkeypatch):
+    _owner_file(tmp_path / "author-lanes")
+    (o,) = _load(tmp_path, cfg).owners
+    seen = {}
+
+    class Answer:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return json.dumps({"data": [{"id": "gpt-6.2-sol"}, {"id": "gpt-6.2-astra"}]}).encode()
+
+    def fake_urlopen(req, timeout):
+        seen["url"] = req.full_url
+        seen["headers"] = {k.lower(): v for k, v in req.header_items()}
+        return Answer()
+
+    monkeypatch.setattr(author_lanes.urllib.request, "urlopen", fake_urlopen)
+    ids, why = author_lanes.catalog(o)
+    assert ids == ["gpt-6.2-sol", "gpt-6.2-astra"] and why == ""
+    assert seen["url"] == "https://sub2api.manago.cloud/v1/models"
+    assert seen["headers"]["authorization"] == f"Bearer {KEY}"
+    assert seen["headers"]["x-openai-actor-authorization"] == HDR_VALUE
 
 
 def test_the_fast_tier_header_and_the_owner_header_both_go_out():
@@ -246,7 +377,7 @@ def test_a_ticked_box_on_an_owner_login_pr_runs_every_gpt_lane_on_the_owner(owne
     assert got == RunStatus.DONE
     gpt = [s for s in lanes.calls if s.model.split("/")[-1].startswith("gpt-")]
     assert gpt and _owned_lanes(lanes.calls) == gpt
-    assert all(s.model.startswith("byok/") and s.pool == "author-lklimek" for s in gpt)
+    assert all(s.model.startswith("lklimek/") and s.pool == "author-lklimek" for s in gpt)
     others = [s for s in lanes.calls if s not in gpt]
     assert others and all(author_lanes.MARKER_ENV not in dict(s.env) for s in others)
     run = conn.execute("SELECT * FROM runs WHERE id=?", (rid,)).fetchone()
@@ -257,7 +388,7 @@ def test_a_ticked_box_on_an_owner_login_pr_runs_every_gpt_lane_on_the_owner(owne
         == 1
     )
     # the lane rows keep the policy's model name
-    assert not conn.execute("SELECT 1 FROM lanes WHERE model LIKE 'byok/%'").fetchone()
+    assert not conn.execute("SELECT 1 FROM lanes WHERE model LIKE 'lklimek/%'").fetchone()
 
 
 @pytest.mark.parametrize("trigger", [Trigger.NORMAL_REQUEST, Trigger.MENTION, Trigger.MANUAL])
@@ -308,7 +439,7 @@ def test_a_box_ticked_mid_review_moves_the_later_gpt_lanes_to_the_owner(owned, c
 
 def test_an_owner_key_out_of_quota_falls_back_without_degrading_the_system(owned, conn, gh, lanes):
     _pr(conn)
-    lanes.dead_models = {"byok/gpt-6-astra", "byok/gpt-5.6-sol"}
+    lanes.dead_models = {"lklimek/gpt-6-astra", "lklimek/gpt-5.6-sol"}
     lanes.dead_stderr = "API Error: 429 You exceeded your current quota"
     rid, got = _run(owned, conn, gh, lanes, Trigger.PRIORITY_REQUEST)
     assert got == RunStatus.DONE
@@ -328,7 +459,7 @@ def test_an_owner_key_out_of_quota_falls_back_without_degrading_the_system(owned
 
 def test_a_dead_relay_falls_back_and_the_owner_cools_down(owned, conn, gh, lanes):
     _pr(conn)
-    lanes.dead_models = {"byok/gpt-6-astra"}
+    lanes.dead_models = {"lklimek/gpt-6-astra"}
     lanes.dead_stderr = "API Error: Connection error."
     _, got = _run(owned, conn, gh, lanes, Trigger.PRIORITY_REQUEST)
     assert got == RunStatus.DONE
@@ -423,7 +554,7 @@ def test_owner_keys_never_reach_run_files_logs_events_or_status(owned, conn, tmp
     assert (art / author_lanes.OWN_ATTEMPT_DIR / "stderr.txt").exists()
     owned_stderr = (art / author_lanes.OWN_ATTEMPT_DIR / "stderr.txt").read_text()
     assert "Incorrect API key provided" in owned_stderr  # the error was kept, the key cut out
-    secrets = (KEY, RELAY_KEY)
+    secrets = (KEY, RELAY_KEY, HDR_VALUE)
     for path in owned.work_dir.rglob("*"):
         if path.is_file():
             data = path.read_bytes()

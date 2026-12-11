@@ -468,6 +468,7 @@ class WebhookConfig:
 
 
 DEFAULT_AUTHOR_LANES_DIR = Path("~/.reviewsys/author-lanes").expanduser()
+DEFAULT_AUTHOR_RELAY_DIR = Path("~/.reviewsys/author-relay").expanduser()
 
 
 @dataclass(frozen=True, slots=True)
@@ -478,6 +479,12 @@ class AuthorLanesConfig:
 
     dir: Path = DEFAULT_AUTHOR_LANES_DIR
     cooldown_minutes: int = 15
+    # the author relay (deploy/author-relay.sh): the CLIProxyAPI that turns a lane's Anthropic
+    # requests into an owner endpoint's Responses API ones; its client key file (0600) and the
+    # config `reviewsys author-lanes --sync-relay` writes for it
+    relay_url: str = "http://127.0.0.1:8329"
+    relay_key_file: Path = DEFAULT_AUTHOR_RELAY_DIR / "client-key"
+    relay_config: Path = DEFAULT_AUTHOR_RELAY_DIR / "config.yaml"
 
 
 DEFAULT_BACKPORT_TRACKER = (
@@ -954,6 +961,10 @@ secret_file = "~/.reviewsys/webhook-secret"
 # the shared pool
 dir = "~/.reviewsys/author-lanes"
 cooldown_minutes = 15
+# the author relay a `responses` owner's lanes go through (deploy/author-relay.sh)
+relay_url = "http://127.0.0.1:8329"
+relay_key_file = "~/.reviewsys/author-relay/client-key"
+relay_config = "~/.reviewsys/author-relay/config.yaml"
 
 [deferral]
 # a maintainer who defers a finding can ask the bot to file the follow-up's tracking issue;
@@ -1694,6 +1705,9 @@ def _author_lanes(c: dict[str, Any]) -> AuthorLanesConfig:
     return AuthorLanesConfig(
         dir=Path(str(c.get("dir") or d.dir)).expanduser(),
         cooldown_minutes=max(1, int(c.get("cooldown_minutes", d.cooldown_minutes))),
+        relay_url=str(c.get("relay_url") or d.relay_url).strip().rstrip("/"),
+        relay_key_file=Path(str(c.get("relay_key_file") or d.relay_key_file)).expanduser(),
+        relay_config=Path(str(c.get("relay_config") or d.relay_config)).expanduser(),
     )
 
 
