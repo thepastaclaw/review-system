@@ -325,3 +325,174 @@ def test_reserve_emails_match_case_insensitively(tmp_path, skills_dir):
         )
     )
     assert cfg_mod.load(p).account_reserves == RESERVED
+
+
+def test_brief_transient_cooldown_stays_usable_but_quota_and_long_cooldowns_block():
+    brief = _classify(
+        _file(
+            "brief",
+            quota=_quota(35),
+            unavailable=True,
+            next_retry_after="2026-09-24T18:05:30Z",
+            cooldowns=[
+                {
+                    "scope": "model",
+                    "model_key": MODEL,
+                    "reason": "transient",
+                    "retry_at": "2026-09-24T18:05:30Z",
+                }
+            ],
+        )
+    )
+    assert brief.usable and "brief cooldown (transient)" in brief.reason and brief.used_pct == 35
+
+    short_quota = _classify(
+        _file(
+            "short-quota",
+            quota=_quota(99),
+            cooldowns=[
+                {
+                    "scope": "credential",
+                    "reason": "quota",
+                    "retry_at": "2026-09-24T18:05:30Z",
+                }
+            ],
+        )
+    )
+    assert not short_quota.usable and "cooling down (quota)" in short_quota.reason
+
+    long_transient = _classify(
+        _file(
+            "long-transient",
+            quota=_quota(20),
+            cooldowns=[
+                {
+                    "scope": "model",
+                    "model_key": MODEL,
+                    "reason": "transient",
+                    "retry_at": "2026-09-24T18:30:00Z",
+                }
+            ],
+        )
+    )
+    assert not long_transient.usable
+
+    parked = _classify(_file("zero", quota=_quota(10), weight=0))
+    assert not parked.usable and parked.weight == 0 and "weight 0" in parked.reason
+
+    neg = _classify(_file("neg", quota=_quota(10), weight=-5))
+    assert not neg.usable
+
+    auth_cd = _classify(
+        _file(
+            "auth-cd",
+            quota=_quota(10),
+            cooldowns=[
+                {
+                    "scope": "credential",
+                    "reason": "unauthorized",
+                    "retry_at": "2026-09-24T18:05:30Z",
+                }
+            ],
+        )
+    )
+    assert not auth_cd.usable, "unknown/auth cooldown reasons must fail closed"
+
+    dead_unavail = _classify(
+        _file(
+            "dead",
+            quota=_quota(10),
+            unavailable=True,
+            cooldowns=[
+                {
+                    "scope": "model",
+                    "model_key": MODEL,
+                    "reason": "transient",
+                    "retry_at": "2026-09-24T18:05:30Z",
+                }
+            ],
+        )
+    )
+    assert not dead_unavail.usable, "unavailable with no next_retry_after must stay unusable"
+
+
+def test_capacity_scales_by_effective_weight_to_protect_single_healthy_seat(cfg, conn):
+    # 1 healthy seat + 2 overloaded/derated seats: effective = 1
+    cap = _refresh(
+        conn,
+        cfg,
+        _Mgmt(
+            [
+                _file("healthy", quota=_quota(13), weight=218),
+                _file("ov1", quota=_quota(35), weight=55),
+                _file("ov2", quota=_quota(8), weight=33),
+            ]
+        ),
+    )
+    assert (cap.usable, cap.scale, cap.ceiling) == (3, 1, 3)
+    assert "3 of 3 OpenAI accounts usable (effective 1 by weight)" in cap.reason
+
+    # 1 healthy seat (200) + 2 overloaded seats (50, 50): still effective 1
+    cap_ov = _refresh(
+        conn,
+        cfg,
+        _Mgmt(
+            [
+                _file("healthy", quota=_quota(10), weight=200),
+                _file("ov1", quota=_quota(35), weight=50),
+                _file("ov2", quota=_quota(35), weight=50),
+            ]
+        ),
+    )
+    assert (cap_ov.usable, cap_ov.scale, cap_ov.ceiling) == (3, 1, 3)
+
+    # 1 healthy seat + 2 post-restart weight-1 spent seats (or one missing weight)
+    cap2 = _refresh(
+        conn,
+        cfg,
+        _Mgmt(
+            [
+                _file("healthy", quota=_quota(10), weight=218),
+                _file("spent1", quota={"signals": {}}, weight=1),
+                _file("spent2", quota={"signals": {}}),
+            ]
+        ),
+    )
+    assert (cap2.usable, cap2.scale, cap2.ceiling) == (3, 1, 3)
+
+    # 2 healthy skewed seats: normal pacing skew keeps full scale=2
+    cap_skew2 = _refresh(
+        conn,
+        cfg,
+        _Mgmt(
+            [
+                _file("h1", quota=_quota(10), weight=210),
+                _file("h2", quota=_quota(15), weight=190),
+            ]
+        ),
+    )
+    assert (cap_skew2.usable, cap_skew2.scale, cap_skew2.ceiling) == (2, 2, 6)
+
+    # 3 healthy skewed seats (including at quotabal's max_share=0.35): keeps full scale=3
+    for weights in ((220, 200, 180), (350, 325, 325), (200, 200, 200)):
+        cap_skew3 = _refresh(
+            conn,
+            cfg,
+            _Mgmt([_file(f"h{i}", quota=_quota(10), weight=w) for i, w in enumerate(weights)]),
+        )
+        assert (cap_skew3.usable, cap_skew3.scale, cap_skew3.ceiling) == (3, 3, 9), weights
+        assert "by weight" not in cap_skew3.reason
+
+    # 2 healthy seats + 1 overloaded seat: effective = 2
+    cap3 = _refresh(
+        conn,
+        cfg,
+        _Mgmt(
+            [
+                _file("h1", quota=_quota(10), weight=200),
+                _file("h2", quota=_quota(10), weight=200),
+                _file("ov", quota=_quota(35), weight=50),
+            ]
+        ),
+    )
+    assert (cap3.usable, cap3.scale, cap3.ceiling) == (3, 2, 6)

@@ -118,15 +118,34 @@ QUOTA_PATTERNS = tuple(
 # an infrastructure failure on the provider's side, not the review's: the pool or proxy out
 # (QUOTA_PATTERNS), the upstream overloaded or failing, or GitHub's API rate limit. A run
 # that ends on one is queued again without counting an attempt (scheduler._requeue_or_fail)
-PROVIDER_PATTERNS = QUOTA_PATTERNS + tuple(
+OVERLOAD_PATTERNS = tuple(
     re.compile(p, re.IGNORECASE)
     for p in (
         r"server_is_overloaded",
         r"servers are currently overloaded",
-        r"api error:? 50[234]\b",
-        r"api rate limit exceeded",
+        r"at capacity",
     )
 )
+PROVIDER_PATTERNS = (
+    QUOTA_PATTERNS
+    + OVERLOAD_PATTERNS
+    + tuple(
+        re.compile(p, re.IGNORECASE)
+        for p in (
+            r"api error:? 50[234]\b",
+            r"api rate limit exceeded",
+        )
+    )
+)
+
+
+def failure_cause(text: str) -> str:
+    """Classify an unavailable/exhausted error text as 'quota', 'overload', or 'cooldown'."""
+    if says_spent(text):
+        return "quota"
+    if any(p.search(text) for p in OVERLOAD_PATTERNS):
+        return "overload"
+    return "cooldown"
 
 
 def looks_like_provider_failure(text: str) -> bool:
@@ -248,9 +267,11 @@ def _publishable(model: str, code: int, body: str) -> str:
     try:
         obj = json.loads(body)
         err = obj.get("error") or {}
-        msg = str(err.get("message") or obj.get("message") or obj.get("detail") or "")
+        msg = str(
+            err.get("message") or err.get("code") or obj.get("message") or obj.get("detail") or ""
+        )
     except (json.JSONDecodeError, AttributeError):
-        msg = ""
+        msg = body.strip()
     return publishable_reason(model, msg.strip() or f"HTTP {code}")
 
 
@@ -287,7 +308,12 @@ def _cached_probe(
 
 
 def record_probe(
-    conn: sqlite3.Connection, *, quota_exhausted: bool, reason: str, hold: bool = False
+    conn: sqlite3.Connection,
+    *,
+    quota_exhausted: bool,
+    reason: str,
+    hold: bool = False,
+    cause: str | None = None,
 ) -> None:
     """Store a probe result. `hold=True` for a lane's quota failure: the mode then stays on
     for `LANE_HOLD` regardless of what the sentinel probe says. An exhausted reading without
@@ -298,6 +324,8 @@ def record_probe(
         "quota_exhausted": quota_exhausted,
         "reason": reason,
     }
+    if quota_exhausted:
+        blob["cause"] = cause or failure_cause(reason)
     if hold:
         blob["hold_until"] = fmt_ts(at + LANE_HOLD)
     with tx(conn):
