@@ -39,6 +39,7 @@ tested, one daemon, one SQLite file, no lock files.
 | `drift.py` | base drift: base commits since the merge base that touch the PR's files, merge conflicts with the current base |
 | `status.py` | `reviewsys status --json` + watchdog predicate |
 | `privacy.py` | which repositories are public (GitHub's `private` flag, kept in kv): the only ones the public outputs may name |
+| `author_lanes.py` | per-author priority lanes: a key owner's own OpenAI/Codex endpoint runs the GPT lanes of a box-ticked priority review of a PR by one of the owner's logins; falls back to the shared pool |
 | `doctor.py` | gh auth, claude launcher, skills, proxy single-`stop_sequences` probe per model, quota per Phase-1 rung |
 
 State: `~/.reviewsys/review.db` (SQLite, WAL). Tables: `prs, heads, runs, steps, lanes, findings, posted_findings, reviews, inbox, events, kv, audits, audit_findings, issues, issue_events`.
@@ -2118,6 +2119,95 @@ CLIProxyAPI `payload.override` rule matching that header sets OpenAI's `service_
 tier Codex's fast mode uses, which spends plan quota faster. Without the proxy rule the header does
 nothing.
 
+### Per-author priority lanes: a contributor's own key
+
+A contributor may lend their own OpenAI/Codex key to the reviews they care about: when the
+**Request priority review** box is ticked on a PR whose author is one of the key owner's
+GitHub logins, every GPT lane of that review (prep, verifiers, Phase-2 reviewers, repair)
+runs on the owner's endpoint instead of the shared pool (`author_lanes.py`).
+Everything else stays on the shared pool: normal reviews, priority reviews asked for any other
+way (a mention, a review request, `enqueue`, a reply), other authors' PRs, non-GPT lanes
+(Phase-1 ladder rungs, stand-ins, the refusal fallback) and comparison lanes. A box ticked
+mid-review counts from the next lane on (`heads.priority_box`, set by both box paths).
+
+- **Owners** are host-only TOML files, one per owner, in `[author_lanes] dir`
+  (`~/.reviewsys/author-lanes`, mode 0700; each file 0600, or it is skipped; a directory others
+  can read is not used at all). The file name is the owner's name. `logins` maps the owner to
+  PR authors (case-insensitive; a login two files claim stays with the first by file name).
+  The default kind, `responses`, is the owner's own OpenAI Responses-API endpoint (Codex's
+  `model_providers` fields):
+
+  ```toml
+  # ~/.reviewsys/author-lanes/lklimek.toml
+  logins = ["lklimek", "Claudius-Maginificent"]
+  base_url = "https://sub2api.manago.cloud/v1"        # default https://api.openai.com/v1
+  model_catalog_url = "https://sub2api.manago.cloud/v1/models"   # optional; --probe reads it
+  wire_api = "responses"                               # the only one supported
+  requires_openai_auth = false                         # the bearer token is the auth
+  bearer_token = "..."                                 # the secret
+  [headers]                                            # optional, on every upstream request
+  x-openai-actor-authorization = "local-image-extension"
+  # [models]                                           # optional: policy model -> upstream
+  # "gpt-6.2-sol" = "gpt-6.2-sol"
+  ```
+
+  `kind = "cliproxy"` is for a credential that lives in a CLIProxyAPI instead (`base_url` that
+  proxy's Anthropic endpoint, `api_key` its client key, `model_prefix` the credential's
+  `prefix`). CLIProxyAPI cannot bind a client key to particular accounts; it routes by model
+  prefix (`lklimek/gpt-6.2-sol` goes only to credentials with `prefix: lklimek`), and only with
+  `force-model-prefix: true` are prefixed credentials kept out of unprefixed requests. The
+  shared pool's proxy runs without it, so an owner's credential never goes there: it would
+  serve every review.
+- **The author relay.** Claude Code speaks the Anthropic Messages API only, so a `responses`
+  owner's lanes go through a CLIProxyAPI on `127.0.0.1:8329` on the production host
+  (`[author_lanes] relay_url`; `deploy/author-relay.sh`, kept alive by the reviewsys user's
+  cron; client key in `relay_key_file`, 0600). `reviewsys author-lanes --sync-relay` writes its
+  whole config (`relay_config`, 0600; the relay reloads it by itself) from the owner files:
+  `force-model-prefix: true`, request logs off, and per owner one Codex API-key entry,
+  `prefix: <owner>`, `base-url` the owner's, `disable-cooling`, the owner's `models` as aliases,
+  and headers copied from each request: `Authorization` from
+  `X-Reviewsys-Owner-Authorization`, each extra header from
+  `X-Reviewsys-Hdr-<name>-Authorization`. The relay stores no token and no header value; the
+  lane sends them on every request. Every transport name contains "authorization", which
+  CLIProxyAPI masks in the logs it writes. Run `--sync-relay` after adding or changing an owner.
+- **Keys reach a lane only through its environment**: `ANTHROPIC_BASE_URL`,
+  `ANTHROPIC_API_KEY` / `ANTHROPIC_AUTH_TOKEN` (the endpoint's client key),
+  `ANTHROPIC_CUSTOM_HEADERS` (the bearer token and extra headers; merged with the fast tier's
+  header, one per line), `CLAUDE_CODE_MAX_RETRIES=3` and `REVIEWSYS_AUTHOR_LANE=1`, which tells the box's
+  launcher (`~/.openclaw/bin/claude`) to keep that endpoint instead of setting the shared one;
+  the launcher also accepts `<prefix>/gpt-*` models. A launcher without that change sends the
+  lane to the shared proxy, which rejects the prefixed model, so the lane falls back rather
+  than running on the shared pool while counted as the owner's. Keys are never in a lane
+  spec's repr, the lane's argv, config.toml, the database, events, logs or the status export,
+  and every value the lane writes (`stdout.json`, `stderr.txt`, its result) has them cut out
+  (`[redacted]`), should an upstream error ever quote one.
+- **Fallback.** An owner lane that fails (exits non-zero: the key refused or out of quota, the
+  relay down, the launcher rejecting it; not a timeout, a stop, a content refusal or the
+  model running out of turns or budget, which the worker handles as before), or whose
+  correction turn fails so, reruns at once, whole, on the shared pool in the same lane, its
+  attempt's files moved to `own-key-attempt/`. The owner is then skipped for
+  `[author_lanes] cooldown_minutes` (15; kv `author_lanes.down:<owner>`), so the run's other
+  lanes and other runs go straight to the shared pool. The worker only sees the shared rerun,
+  so an owner's 429 never flips the system into degraded mode. Event
+  `author_lanes.fallback` says why (the error's first line, keys cut out). While the system is
+  degraded, its stand-ins replace the GPT lanes before they are routed, so no owner endpoint
+  is used until it ends; in pause mode owner lanes keep running (only the shared family
+  waits).
+  A later review of the same commit (a reply, a CI failure, a manual re-review) is no box
+  tick: it runs on the shared pool.
+- **Capacity.** Owner lanes take slots in a pool of their own, `author-<owner>`
+  (`[scheduling] lane_pools."author-lklimek"`, default 3), never the shared `gpt` pool's.
+- **Recorded** on the run: `runs.own_key_owner`, `own_key_lanes` (lanes the owner's endpoint
+  ran) and `own_key_fallbacks`; event `author_lanes.used` on the first lane it ran. A running
+  lane of a private repository shows as the GPT lane it stands in for. The dashboard shows an
+  "own key: lklimek · N lanes" pill on the run (live and in the day table), for public
+  repositories only.
+- `reviewsys author-lanes` lists the owners (never their keys or header values), their
+  cooldowns and what is wrong with any file; `--sync-relay` writes the relay's config;
+  `--probe` reads each owner's model catalog (with its token and headers) and sends one real
+  one-word lane to each endpoint through the launcher, as a review lane would;
+  `--clear-cooldown OWNER` uses an owner again at once.
+
 ### Live progress in the dashboard
 
 While a run is in progress the gate comment has one static line with the commit and a link to the dashboard
@@ -2363,6 +2453,7 @@ records live/shadow for the watchdog.
     $R cancel --run-id N          # cooperative cancel of an active run
     $R retry OWNER/REPO N         # re-queue a PR whose head ended `failed`
     $R degraded [on|off|auto]     # show / force the stand-in-models mode (see above)
+    $R author-lanes [--probe]     # key owners' endpoints for priority lanes (no keys shown)
     $R import-legacy PATH         # one-off: mark legacy queue.json `done` rows as reviewed
     $R ledger backfill [--repo R --number N] [--github]  # replay history into the ledger
     $R ledger reconcile [--repo R --number N]            # policy v12: one-shot, before the flip

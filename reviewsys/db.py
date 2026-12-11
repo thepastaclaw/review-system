@@ -10,7 +10,7 @@ from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
-SCHEMA_VERSION = 12
+SCHEMA_VERSION = 13
 
 MIGRATIONS: dict[int, str] = {
     1: """
@@ -186,6 +186,15 @@ MIGRATIONS: dict[int, str] = {
     # that restates a carried finding's file, category or title gives it a new hash
     12: """
     ALTER TABLE findings ADD COLUMN prior_hash TEXT;
+    """,
+    # per-author priority lanes (author_lanes.py): a head made priority by its gate comment's
+    # box (the trigger says so for a queued head; a running one keeps its trigger), and the
+    # GPT lanes of a run that ran on a key owner's own endpoint or fell back to the shared pool
+    13: """
+    ALTER TABLE heads ADD COLUMN priority_box INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE runs ADD COLUMN own_key_owner TEXT;
+    ALTER TABLE runs ADD COLUMN own_key_lanes INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE runs ADD COLUMN own_key_fallbacks INTEGER NOT NULL DEFAULT 0;
     """,
 }
 

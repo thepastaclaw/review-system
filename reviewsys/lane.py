@@ -98,8 +98,12 @@ class LaneSpec:
     sandbox_profile: str = ""
     # set in the lane's environment on top of the worker's own, and Claude Code tools the
     # lane may not use (see `with_overrides`)
-    env: tuple[tuple[str, str], ...] = ()
+    # (an author lane's endpoint key is in it: never in the spec's repr)
+    env: tuple[tuple[str, str], ...] = field(default=(), repr=False)
     disallowed_tools: tuple[str, ...] = ()
+    # values cut out of everything the lane leaves behind (stdout.json, stderr.txt, the
+    # result): an author lane's keys, should an upstream error ever quote one
+    secrets: tuple[str, ...] = field(default=(), repr=False)
     # more directories the lane may read beside `cwd` and `add_dir` (sister repo checkouts)
     extra_dirs: tuple[Path, ...] = ()
     # Correction turns (see `run_with_corrections`). `session_id` (a UUID) makes the lane keep
@@ -285,16 +289,33 @@ def with_overrides(
     return run
 
 
+CUSTOM_HEADERS = "ANTHROPIC_CUSTOM_HEADERS"
+REDACTED = "[redacted]"
+
+
 def lane_env(spec: LaneSpec) -> dict[str, str]:
     """The environment a lane runs in: the worker's own (CLAUDE_CONFIG_DIR included, so a
     correction turn resumes its session where the first turn saved it) plus BASE_LANE_ENV,
-    plus LANE_ENV for an isolated lane, plus the lane's own `env` (replay's pinned PATH)."""
-    return {
-        **os.environ,
-        **BASE_LANE_ENV,
-        **(LANE_ENV if spec.isolate_env else {}),
-        **dict(spec.env),
-    }
+    plus LANE_ENV for an isolated lane, plus the lane's own `env` (replay's pinned PATH, an
+    author lane's endpoint). Later pairs win, except ANTHROPIC_CUSTOM_HEADERS: Claude Code
+    sends one header per line, so the fast tier's and an author lane's both go out."""
+    env = {**os.environ, **BASE_LANE_ENV, **(LANE_ENV if spec.isolate_env else {})}
+    headers: list[str] = []
+    for k, v in spec.env:
+        if k == CUSTOM_HEADERS:
+            headers += [line for line in v.splitlines() if line.strip()]
+        else:
+            env[k] = v
+    if headers:
+        env[CUSTOM_HEADERS] = "\n".join(dict.fromkeys(headers))
+    return env
+
+
+def redact(text: str, secrets: tuple[str, ...]) -> str:
+    for secret in secrets:
+        if secret:
+            text = text.replace(secret, REDACTED)
+    return text
 
 
 def session_args(spec: LaneSpec) -> list[str]:
@@ -355,13 +376,13 @@ def forget_session(session_id: str) -> None:
                 p.unlink()
 
 
-def save_transcript(session_id: str, artifact_dir: Path) -> None:
+def save_transcript(session_id: str, artifact_dir: Path, secrets: tuple[str, ...] = ()) -> None:
     """Keep a lane's session as `artifact_dir/TRANSCRIPT`, before `forget_session` deletes
     it: every turn, tool call and tool result once, in order, correction turns included (they
     resume the same session). Subagent sessions (`<id>/subagents/*.jsonl`) go to
     `SUBAGENT_TRANSCRIPTS/`. The encrypted reasoning `signature` on thinking blocks (three
     quarters of a review's transcript, unreadable and incompressible) is replaced by its
-    length. Tool output Claude Code spilled to `<id>/tool-results/` is not kept: the
+    length, and every one of `secrets` (a lane's own key) by REDACTED. Tool output Claude Code spilled to `<id>/tool-results/` is not kept: the
     transcript holds what the model was shown. Never fails the lane."""
     files = session_files(session_id)
     copies = [(p, artifact_dir / TRANSCRIPT) for p in files if p.suffix == ".jsonl"][:1]
@@ -376,7 +397,7 @@ def save_transcript(session_id: str, artifact_dir: Path) -> None:
             dest.parent.mkdir(parents=True, exist_ok=True)
             with src.open(encoding="utf-8", errors="replace") as fin, _gzip_to(dest, "wt") as out:
                 for line in fin:
-                    out.write(_without_signatures(line))
+                    out.write(redact(_without_signatures(line), secrets))
         except OSError as exc:
             log.warning("lane transcript %s not saved to %s: %s", session_id, dest, exc)
 
@@ -538,7 +559,7 @@ def run_with_corrections(
             res.followups.append(turn)
     finally:
         if spec.session_id:
-            save_transcript(spec.session_id, artifact_dir)
+            save_transcript(spec.session_id, artifact_dir, spec.secrets)
             forget_session(spec.session_id)
     return res
 
@@ -599,7 +620,7 @@ def run_claude_lane(spec: LaneSpec, artifact_dir: Path, _unused: Path) -> LaneRe
         if first is not None:
             first.close()
         if own:
-            save_transcript(spec.session_id, artifact_dir)
+            save_transcript(spec.session_id, artifact_dir, spec.secrets)
             forget_session(spec.session_id)
 
 
@@ -649,6 +670,7 @@ def _run_turn(spec: LaneSpec, artifact_dir: Path, first: FirstRequest | None) ->
                 out, err = _terminate(proc, exc)
                 break
     dur = time.monotonic() - t0
+    out, err = redact(out or "", spec.secrets), redact(err or "", spec.secrets)
     (artifact_dir / "stdout.json").write_text(out or "", encoding="utf-8")
     (artifact_dir / "stderr.txt").write_text(err or "", encoding="utf-8")
     res = LaneResult(

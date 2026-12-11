@@ -136,7 +136,8 @@ def promote_running(conn: sqlite3.Connection, head: sqlite3.Row, actor: str) -> 
     priority or stopped running."""
     with tx(conn):
         n = conn.execute(
-            "UPDATE heads SET priority=1 WHERE id=? AND status='running' AND priority=0",
+            "UPDATE heads SET priority=1, priority_box=1 WHERE id=? AND status='running' "
+            "AND priority=0",
             (head["id"],),
         ).rowcount
         if not n:
@@ -154,7 +155,8 @@ def promote_running(conn: sqlite3.Connection, head: sqlite3.Row, actor: str) -> 
 def _promote(conn: sqlite3.Connection, head: sqlite3.Row, actor: str) -> bool:
     with tx(conn):
         n = conn.execute(
-            "UPDATE heads SET priority=1, trigger=?, eligible_at=? WHERE id=? AND status='queued' AND priority=0",
+            "UPDATE heads SET priority=1, priority_box=1, trigger=?, eligible_at=? "
+            "WHERE id=? AND status='queued' AND priority=0",
             (Trigger.PRIORITY_REQUEST.value, now(), head["id"]),
         ).rowcount
         if n:

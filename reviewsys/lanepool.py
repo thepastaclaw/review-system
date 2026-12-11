@@ -107,7 +107,7 @@ from collections.abc import Callable
 from datetime import timedelta
 from pathlib import Path
 
-from . import degraded, slots
+from . import author_lanes, degraded, slots
 from .config import Config
 from .db import fmt_ts, now, parse_ts, tx
 from .lane import LaneResult, LaneRunner, LaneSpec, run_with_corrections
@@ -202,6 +202,8 @@ def limit(conn: sqlite3.Connection, cfg: Config, pool: str) -> int | None:
             return cfg.max_concurrent + cfg.priority_overflow
     if pool == COMPARE_POOL:  # always bounded, even when config.toml lists other pools only
         return cfg.lane_pools.get(pool, COMPARE_POOL_SLOTS)
+    if pool.startswith(author_lanes.POOL_PREFIX):  # a key owner's endpoint: bounded too
+        return author_lanes.pool_limit(cfg, pool)
     return cfg.lane_pools.get(pool)
 
 

@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from . import lanepool, privacy, progress, rounds
+from . import author_lanes, lanepool, privacy, progress, rounds
 from .config import Config
 from .db import fmt_ts, now, now_dt, parse_ts
 from .queue_status import queued_order
@@ -27,6 +27,20 @@ def _age(ts: str | None, at: datetime) -> int | None:
 # runs a day's drill-down lists; a cancelled run is almost always a head superseded by a newer
 # push, and hundreds of those would bury the reviews that actually happened
 _DAY_STATUSES = ("done", "failed", "timed_out")
+# runs.own_key_*: the GPT lanes a key owner's own endpoint ran (author_lanes.py)
+OWN_KEY_COLUMNS = ("own_key_owner", "own_key_lanes", "own_key_fallbacks")
+
+
+def own_key(row: sqlite3.Row) -> dict[str, Any] | None:
+    """Whose own key ran the run's GPT lanes, how many, and how many fell back to the shared
+    pool; None for a run on the shared pool alone."""
+    if not row["own_key_owner"]:
+        return None
+    return {
+        "owner": row["own_key_owner"],
+        "lanes": int(row["own_key_lanes"] or 0),
+        "fallbacks": int(row["own_key_fallbacks"] or 0),
+    }
 
 
 def _span(start: str | None, end: str | None) -> int | None:
@@ -146,7 +160,8 @@ def build_day_runs(conn: sqlite3.Connection, days: list[str]) -> dict[str, list[
     out: dict[str, list[dict[str, Any]]] = {day: [] for day in days}
     for row in conn.execute(
         "SELECT r.id,r.status,r.fail_kind,r.attempt,r.tier,r.degraded,r.blocker_count,r.review_url,"
-        "r.started_at,r.finished_at,r.path,h.repo,h.number,h.sha,h.queue,h.trigger,h.priority,"
+        "r.started_at,r.finished_at,r.path,r.own_key_owner,r.own_key_lanes,r.own_key_fallbacks,"
+        "h.repo,h.number,h.sha,h.queue,h.trigger,h.priority,"
         "h.queued_at,h.eligible_at,COALESCE(p.title,a.title,'') title,a.comment_url audit_url,"
         # the head's queued_at/eligible_at are not reset by a retry, a backoff or an audit
         # escalation, so a later run waited from its predecessor's end, and only the head's
@@ -174,6 +189,7 @@ def build_day_runs(conn: sqlite3.Connection, days: list[str]) -> dict[str, list[
             "attempt": row["attempt"],
             "tier": row["tier"],
             "degraded": bool(row["degraded"]),
+            "own_key": own_key(row),
             "repo": row["repo"],
             "number": row["number"],
             "sha": row["sha"],
@@ -493,7 +509,7 @@ def build_active_runs(conn: sqlite3.Connection, cfg: Config, at: datetime) -> li
     # review; without it an audit reads as a review stuck on a PR that closed hours ago
     for row in conn.execute(
         "SELECT r.id,r.status,r.phase,r.attempt,r.tier,r.degraded,r.started_at,r.heartbeat_at,"
-        "r.deadline_at,r.run_dir,h.repo,h.number,h.sha,h.queue,h.trigger,h.priority,h.queued_at,"
+        "r.deadline_at,r.run_dir,r.own_key_owner,r.own_key_lanes,r.own_key_fallbacks,h.repo,h.number,h.sha,h.queue,h.trigger,h.priority,h.queued_at,"
         "p.title,p.author,"
         "(SELECT MAX(o.finished_at) FROM runs o WHERE o.head_id=r.head_id AND o.id<r.id) prev_end "
         "FROM runs r JOIN heads h ON h.id=r.head_id "
@@ -504,11 +520,12 @@ def build_active_runs(conn: sqlite3.Connection, cfg: Config, at: datetime) -> li
         findings, _ = _review_findings(passes.get(row["id"], {}), last_verify.get(row["id"]))
         waited_from = max(filter(None, (row["queued_at"], row["prev_end"])), default=None)
         run = dict(row)
-        for internal in ("run_dir", "prev_end"):
+        for internal in ("run_dir", "prev_end", *OWN_KEY_COLUMNS):
             del run[internal]
         run.update(
             {
                 "degraded": bool(row["degraded"]),
+                "own_key": own_key(row),
                 "priority": bool(row["priority"]),
                 "pr_url": f"https://github.com/{row['repo']}/pull/{row['number']}",
                 "elapsed_seconds": _age(row["started_at"], at),
@@ -858,11 +875,20 @@ def _private(item: dict[str, Any], keys: tuple[str, ...]) -> dict[str, Any]:
     }
 
 
+def _unowned(lane: dict[str, Any]) -> dict[str, Any]:
+    """An owner's lane as the GPT lane it stands in for: no owner name in a private run."""
+    pool, model = lane.get("pool"), lane.get("model")
+    if isinstance(pool, str) and isinstance(model, str):
+        pool, model = author_lanes.public_lane(pool, model)
+        return {**lane, "pool": pool, "model": model}
+    return lane
+
+
 def _private_run(run: dict[str, Any]) -> dict[str, Any]:
     out = _private(run, _PRIVATE_RUN)
     for lanes in ("lanes", "live_lanes"):
         if lanes in run:
-            out[lanes] = [_keep(x, _PRIVATE_LANE) for x in run[lanes]]
+            out[lanes] = [_keep(_unowned(x), _PRIVATE_LANE) for x in run[lanes]]
     if "steps" in run:
         out["steps"] = [
             {**_keep(st, _PRIVATE_STEP), "info": _keep(st.get("info") or {}, _PRIVATE_STEP_INFO)}
