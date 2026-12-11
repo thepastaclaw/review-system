@@ -434,7 +434,8 @@ def catalog(owner: Owner, timeout: float = 20) -> tuple[list[str] | None, str]:
     headers (None and why when it cannot be read; never the token)."""
     if not owner.model_catalog_url:
         return None, "no model_catalog_url"
-    req = urllib.request.Request(owner.model_catalog_url, headers=owner.upstream_headers())
+    headers = {"User-Agent": "reviewsys-author-lanes", **owner.upstream_headers()}
+    req = urllib.request.Request(owner.model_catalog_url, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             data = json.loads(r.read().decode("utf-8", "replace"))
