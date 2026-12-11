@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-11T02:59:10Z",
-  "generated_at": "2026-12-11T02:59:11Z",
+  "data_as_of": "2026-12-11T03:00:05Z",
+  "generated_at": "2026-12-11T03:00:06Z",
   "history": {
     "daily": [
       {
@@ -508,7 +508,7 @@
           },
           "wait": {
             "median_seconds": 1828,
-            "n": 1107,
+            "n": 1108,
             "p90_seconds": 2125
           }
         },
@@ -534,6 +534,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 6855,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-11T02:59:53Z"
+      },
+      {
+        "detail": "attempt 1 sha=76c0bee8",
+        "kind": "run.spawned",
+        "number": 6855,
+        "repo": "dashpay/platform",
+        "run_id": 19718,
+        "ts": "2026-12-11T02:59:30Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -885,22 +901,6 @@
         "repo": "dashpay/dash",
         "run_id": 19716,
         "ts": "2026-12-11T02:18:42Z"
-      },
-      {
-        "detail": null,
-        "kind": "gc.run",
-        "number": null,
-        "repo": null,
-        "run_id": null,
-        "ts": "2026-12-11T02:00:39Z"
-      },
-      {
-        "detail": null,
-        "kind": "run.cancelled",
-        "number": 8389,
-        "repo": "dashpay/dash",
-        "run_id": 19715,
-        "ts": "2026-12-11T01:55:19Z"
       }
     ],
     "tokens_by_effort": [
@@ -1522,14 +1522,130 @@
       "findings_posted": 22598,
       "reviews": 15808,
       "reviews_imported": 2245,
-      "runs": 19717,
+      "runs": 19718,
       "tokens_in": 175897888772,
       "tokens_out": 1922143757,
       "tokens_total": 177820032529
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-11T08:59:30Z",
+        "deadline_in_seconds": 21565,
+        "degraded": false,
+        "elapsed_seconds": 35,
+        "findings": null,
+        "heartbeat_age_seconds": 4,
+        "heartbeat_at": "2026-12-11T03:00:01Z",
+        "id": 19718,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 9,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 9,
+            "state": "running"
+          }
+        ],
+        "number": 6855,
+        "overdue": false,
+        "phase": "phase1",
+        "pr_url": "https://github.com/dashpay/platform/pull/6855",
+        "priority": false,
+        "progress": 0.033,
+        "queue": "live",
+        "queued_at": "2026-12-11T02:28:41Z",
+        "remaining_seconds": 1464,
+        "repo": "dashpay/platform",
+        "sha": "76c0bee81c4d03866512a0c5d02cb00cce37eba5",
+        "started_at": "2026-12-11T02:59:30Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 9,
+            "started_at": "2026-12-11T02:59:31Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "rust-quality"
+              ]
+            },
+            "name": "select",
+            "seconds": 9,
+            "started_at": "2026-12-11T02:59:40Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.2-sol",
+              "reasoning": "The production change is confined to automatic withdrawals in withdrawal.rs: it reuses the planner\u2019s nonces with a checked increment and leaves input selection, explicit withdrawals, and signing logic unchanged.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 9,
+            "started_at": "2026-12-11T02:59:40Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 7,
+            "started_at": "2026-12-11T02:59:49Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 9,
+            "started_at": "2026-12-11T02:59:56Z",
+            "status": "running"
+          }
+        ],
+        "tier": "low",
+        "title": "fix(platform-wallet): sign an automatic withdrawal with the planner's nonces",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_pr",
+        "upcoming": [
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1849
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1545,7 +1661,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 9,
       "priority_overflow": 3,
@@ -1563,7 +1679,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-11T02:56:14Z",
+        "at": "2026-12-11T02:59:32Z",
         "quota_exhausted": false,
         "reason": "gpt-6.2-sol answered"
       },
@@ -1576,11 +1692,12 @@
       "closed": 1634,
       "done": 15523,
       "failed": 120,
-      "queued": 3,
+      "queued": 2,
+      "running": 1,
       "superseded": 5473
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-11T02:54:16Z",
+    "ingest_last_at": "2026-12-11T02:59:17Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1614,46 +1731,27 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       }
     ],
     "last_run_done_at": "2026-12-11T02:33:34Z",
-    "last_run_started_at": "2026-12-11T02:23:43Z",
+    "last_run_started_at": "2026-12-11T02:59:30Z",
     "median_run_minutes": 12.616666666666667,
-    "notify_last_at": "2026-12-11T02:56:34Z",
-    "oldest_queued_at": "2026-12-11T02:28:41Z",
+    "notify_last_at": "2026-12-11T02:59:17Z",
+    "oldest_queued_at": "2026-12-11T02:37:05Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1829,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": true,
-        "eligible_at": "2026-12-11T02:58:41Z",
-        "eligible_in_seconds": 0,
-        "number": 6855,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/6855",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/6855#issuecomment-7607747298",
-        "priority": false,
-        "queued_at": "2026-12-11T02:28:41Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "76c0bee81c4d03866512a0c5d02cb00cce37eba5",
-        "title": "fix(platform-wallet): sign an automatic withdrawal with the planner's nonces",
-        "trigger": "new_pr"
-      },
-      {
-        "age_seconds": 1325,
+        "age_seconds": 1380,
         "attempts": 0,
         "author": "",
         "eligible": false,
         "eligible_at": "2026-12-11T03:07:05Z",
-        "eligible_in_seconds": 475,
+        "eligible_in_seconds": 420,
         "number": null,
-        "position": 2,
+        "position": 1,
         "pr_url": "",
         "priority": false,
         "private": true,
@@ -1666,14 +1764,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 593,
+        "age_seconds": 648,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-11T03:19:17Z",
-        "eligible_in_seconds": 1207,
+        "eligible_in_seconds": 1152,
         "number": 6834,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/6834",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6834#issuecomment-7562999763",
         "priority": false,
@@ -1692,7 +1790,7 @@
       "reviews": 46,
       "tokens": 282778700
     },
-    "ts": "2026-12-11T02:59:10Z",
+    "ts": "2026-12-11T03:00:05Z",
     "typical_minutes_by_tier": {
       "critical": 24.6,
       "low": 10.5,
@@ -1701,17 +1799,17 @@
       "unknown": 0.7
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 35.45,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 0.5833333333333334,
       "ingest_stale": false,
-      "stuck": true
+      "stuck": false
     }
   },
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-11T02:59:10Z",
+    "generated_at": "2026-12-11T03:00:05Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
