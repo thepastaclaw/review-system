@@ -14,6 +14,7 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
 from . import audit as audit_mod
+from . import author_lanes as author_lanes_mod
 from . import checks as checks_mod
 from . import compare as compare_mod
 from . import config as cfg_mod
@@ -356,6 +357,29 @@ def cmd_retry(args: argparse.Namespace) -> int:
 def cmd_doctor(args: argparse.Namespace) -> int:
     cfg = _cfg(args)
     ok = doctor_mod.run(cfg, probe_models=not args.no_models)
+    return 0 if ok else 1
+
+
+def cmd_author_lanes(args: argparse.Namespace) -> int:
+    """The key owners whose endpoints run priority lanes, never their keys; `--probe` sends
+    one real one-word lane to each through the launcher."""
+    cfg = _cfg(args)
+    owners = author_lanes_mod.load(cfg.author_lanes.dir)
+    conn = db_mod.connect(cfg.db_path)
+    if args.clear_cooldown:
+        if not any(o.name == args.clear_cooldown for o in owners.owners):
+            print(f"no owner {args.clear_cooldown}", file=sys.stderr)
+            return 2
+        author_lanes_mod.clear_cooldown(conn, args.clear_cooldown)
+    for line in author_lanes_mod.report(cfg, conn, owners):
+        print(line)
+    ok = not owners.problems
+    if args.probe:
+        model = args.model or cfg.policy.phase2_reviewer.model
+        for o in owners.owners:
+            good, detail = author_lanes_mod.probe(o, cfg.claude_bin, model)
+            print(f"  probe {o.name} ({o.model(model)}): {'ok' if good else 'FAILED'} {detail}")
+            ok = ok and good
     return 0 if ok else 1
 
 
@@ -792,6 +816,13 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("doctor", help="check gh, claude, proxy, models")
     s.add_argument("--no-models", action="store_true")
     s.set_defaults(fn=cmd_doctor)
+    s = sub.add_parser(
+        "author-lanes", help="key owners whose endpoints run priority GPT lanes (no keys shown)"
+    )
+    s.add_argument("--probe", action="store_true", help="send one real lane to each endpoint")
+    s.add_argument("--model", help="model to probe with (default: the Phase-2 reviewer's)")
+    s.add_argument("--clear-cooldown", metavar="OWNER", help="use OWNER's endpoint again now")
+    s.set_defaults(fn=cmd_author_lanes)
     s = sub.add_parser("checks", help="show the check run each PR head should carry")
     s.add_argument(
         "--app", action="store_true", help="authenticate as the App and list its installations"

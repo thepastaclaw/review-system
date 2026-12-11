@@ -467,6 +467,19 @@ class WebhookConfig:
     secret_file: Path = DEFAULT_WEBHOOK_SECRET
 
 
+DEFAULT_AUTHOR_LANES_DIR = Path("~/.reviewsys/author-lanes").expanduser()
+
+
+@dataclass(frozen=True, slots=True)
+class AuthorLanesConfig:
+    """Per-author priority lanes (author_lanes.py): where the key owners' files are (host
+    only, 0600 in a 0700 directory; never in this config, which holds no secret), and how
+    long an owner's endpoint is left alone after it failed a lane."""
+
+    dir: Path = DEFAULT_AUTHOR_LANES_DIR
+    cooldown_minutes: int = 15
+
+
 DEFAULT_BACKPORT_TRACKER = (
     "https://raw.githubusercontent.com/thepastaclaw/backport-status/main/data/map.json"
 )
@@ -632,6 +645,7 @@ class Config:
     checks: ChecksConfig = field(default_factory=ChecksConfig)
     stepback: StepbackConfig = field(default_factory=StepbackConfig)
     webhook: WebhookConfig = field(default_factory=WebhookConfig)
+    author_lanes: AuthorLanesConfig = field(default_factory=AuthorLanesConfig)
     # a clean final re-review dismisses the bot's own stale CHANGES_REQUESTED review
     # (worker._settle_stale_request); with disputed blockers left it only says a maintainer
     # can dismiss it, unless this is on (pending Pasta's call, 2026-11-27)
@@ -932,6 +946,14 @@ enabled = false
 listen = "127.0.0.1:8787"
 path = "/github/webhook"
 secret_file = "~/.reviewsys/webhook-secret"
+
+[author_lanes]
+# a key owner's own OpenAI/Codex endpoint runs the GPT lanes of a priority review (box ticked)
+# of a PR by one of the owner's GitHub logins: one 0600 TOML file per owner in `dir` (0700).
+# An owner endpoint that fails a lane is skipped for `cooldown_minutes`; the lane reruns on
+# the shared pool
+dir = "~/.reviewsys/author-lanes"
+cooldown_minutes = 15
 
 [deferral]
 # a maintainer who defers a finding can ask the bot to file the follow-up's tracking issue;
@@ -1466,6 +1488,7 @@ def load(path: Path | None = None, *, skills_override: Path | None = None) -> Co
         checks=_checks(t.get("checks") or {}),
         stepback=_stepback(t.get("stepback") or {}),
         webhook=_webhook(t.get("webhook") or {}),
+        author_lanes=_author_lanes(t.get("author_lanes") or {}),
     )
 
 
@@ -1664,6 +1687,14 @@ def _webhook(c: dict[str, Any]) -> WebhookConfig:
     if not out.path.startswith("/"):
         raise ValueError("[webhook] path must start with /")
     return out
+
+
+def _author_lanes(c: dict[str, Any]) -> AuthorLanesConfig:
+    d = AuthorLanesConfig()
+    return AuthorLanesConfig(
+        dir=Path(str(c.get("dir") or d.dir)).expanduser(),
+        cooldown_minutes=max(1, int(c.get("cooldown_minutes", d.cooldown_minutes))),
+    )
 
 
 def _stepback(c: dict[str, Any]) -> StepbackConfig:

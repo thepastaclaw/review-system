@@ -35,6 +35,7 @@ from typing import Any, cast
 
 from . import (
     audit,
+    author_lanes,
     ci,
     converse,
     degraded,
@@ -9488,7 +9489,7 @@ def main(
     def runner(spec: LaneSpec, artifact_dir: Path, worktree: Path) -> LaneResult:
         return (fast if lane_queue() == "priority" else base)(spec, artifact_dir, worktree)
 
-    ctx.lane_runner = lanepool.gated(
+    gated = lanepool.gated(
         sandboxed(
             isolated(runner, cfg.policy.isolates_lane_env),
             exec_deny_profile(cfg.lane_deny_exec),
@@ -9498,6 +9499,23 @@ def main(
         run_stopped=ctx.cancel_flag.is_set,
         queue=lane_queue if queue == "live" else queue,
         run_id=run_id,
+    )
+    # a priority review (box ticked) of a PR by a key owner's login: its GPT lanes run on the
+    # owner's own endpoint, falling back to the shared pool (author_lanes.py)
+    owner = (
+        author_lanes.owner_for_run(cfg, conn, ctx.repo, ctx.number)
+        if queue in ("live", "priority")
+        else None
+    )
+    ctx.lane_runner = author_lanes.routed(
+        gated,
+        lambda: ctx.conn,
+        cfg,
+        run_id,
+        owner,
+        eligible=lambda: (
+            lane_queue() == "priority" and author_lanes.box_ticked(ctx.conn, ctx.head_id)
+        ),
     )
     ctx.quota_reader = quota_reader
     ctx.prober = prober
