@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-12T19:36:02Z",
-  "generated_at": "2026-12-12T19:36:03Z",
+  "data_as_of": "2026-12-12T19:37:02Z",
+  "generated_at": "2026-12-12T19:37:03Z",
   "history": {
     "daily": [
       {
@@ -540,6 +540,22 @@
     },
     "recent_events": [
       {
+        "detail": "309ee41b trigger=new_push priority=0",
+        "kind": "head.queued",
+        "number": 2227,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "run_id": null,
+        "ts": "2026-12-12T19:37:02Z"
+      },
+      {
+        "detail": null,
+        "kind": "ci.watch_dropped",
+        "number": 2226,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "run_id": 20173,
+        "ts": "2026-12-12T19:36:33Z"
+      },
+      {
         "detail": "pr_closed",
         "kind": "head.closed",
         "number": 2226,
@@ -826,22 +842,6 @@
         "repo": "dashpay/platform",
         "run_id": 20174,
         "ts": "2026-12-12T19:14:23Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 5931,
-        "repo": "dashpay/platform",
-        "run_id": 20174,
-        "ts": "2026-12-12T19:14:21Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 5931,
-        "repo": "dashpay/platform",
-        "run_id": 20174,
-        "ts": "2026-12-12T19:14:21Z"
       },
       {
         "detail": null,
@@ -1498,12 +1498,12 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-13T01:22:07Z",
-        "deadline_in_seconds": 20765,
+        "deadline_in_seconds": 20705,
         "degraded": false,
-        "elapsed_seconds": 835,
+        "elapsed_seconds": 895,
         "findings": null,
         "heartbeat_age_seconds": 9,
-        "heartbeat_at": "2026-12-12T19:35:53Z",
+        "heartbeat_at": "2026-12-12T19:36:53Z",
         "id": 20178,
         "lanes": [
           {
@@ -1545,7 +1545,7 @@
             "phase": "phase1",
             "pool": "muse",
             "role": "general",
-            "since_seconds": 755,
+            "since_seconds": 815,
             "state": "running"
           },
           {
@@ -1555,7 +1555,7 @@
             "phase": "phase1",
             "pool": "muse",
             "role": "rust-quality",
-            "since_seconds": 755,
+            "since_seconds": 815,
             "state": "running"
           }
         ],
@@ -1642,7 +1642,7 @@
             ],
             "lanes_total": 2,
             "name": "phase1",
-            "seconds": 755,
+            "seconds": 815,
             "started_at": "2026-12-12T19:23:27Z",
             "status": "running"
           }
@@ -1684,7 +1684,7 @@
       "usable_accounts": 6
     },
     "ci_watches": {
-      "queued": 1,
+      "queued": 0,
       "watching": 1
     },
     "degraded": {
@@ -1757,7 +1757,7 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1847,
+        "age_seconds": 1907,
         "attempts": 0,
         "author": "thepastaclaw",
         "eligible": true,
@@ -1774,6 +1774,25 @@
         "sha": "a842f904a1f917714013c4499a6169ff5a06dd41",
         "title": "feat(platform): add proof-backed asset lock outpoint query",
         "trigger": "new_push"
+      },
+      {
+        "age_seconds": 0,
+        "attempts": 0,
+        "author": "PastaPastaPasta",
+        "eligible": false,
+        "eligible_at": "2026-12-12T20:07:02Z",
+        "eligible_in_seconds": 1800,
+        "number": 2227,
+        "position": 2,
+        "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2227",
+        "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2227#issuecomment-7657546485",
+        "priority": false,
+        "queued_at": "2026-12-12T19:37:02Z",
+        "reason": "debounce (more pushes may follow)",
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "sha": "309ee41b060056073cd64c0558ebd4449fcf9bf1",
+        "title": "feat(desktop): give the lock screen one primary unlock action",
+        "trigger": "new_push"
       }
     ],
     "today": {
@@ -1783,7 +1802,7 @@
       "reviews": 157,
       "tokens": 998538953
     },
-    "ts": "2026-12-12T19:36:02Z",
+    "ts": "2026-12-12T19:37:02Z",
     "typical_minutes_by_tier": {
       "critical": 21.3,
       "low": 7.5,
@@ -1794,7 +1813,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 1,
-      "idle_minutes": 13.916666666666666,
+      "idle_minutes": 14.916666666666666,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1802,7 +1821,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-12T19:36:02Z",
+    "generated_at": "2026-12-12T19:37:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
