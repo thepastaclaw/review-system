@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-12T12:59:02Z",
-  "generated_at": "2026-12-12T12:59:03Z",
+  "data_as_of": "2026-12-12T13:00:00Z",
+  "generated_at": "2026-12-12T13:00:01Z",
   "history": {
     "daily": [
       {
@@ -512,8 +512,8 @@
             "p90_seconds": 7807
           },
           "wait": {
-            "median_seconds": 1832,
-            "n": 1066,
+            "median_seconds": 1833,
+            "n": 1067,
             "p90_seconds": 2534
           }
         },
@@ -539,6 +539,38 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 6862,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-12T12:59:56Z"
+      },
+      {
+        "detail": null,
+        "kind": "ci.watch_green",
+        "number": 8334,
+        "repo": "dashpay/dash",
+        "run_id": 20126,
+        "ts": "2026-12-12T12:59:35Z"
+      },
+      {
+        "detail": "attempt 1 sha=17d23e2e",
+        "kind": "run.spawned",
+        "number": 6862,
+        "repo": "dashpay/platform",
+        "run_id": 20130,
+        "ts": "2026-12-12T12:59:33Z"
+      },
+      {
+        "detail": "1eab8bc3 trigger=new_pr priority=0",
+        "kind": "head.queued",
+        "number": 2211,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "run_id": null,
+        "ts": "2026-12-12T12:59:18Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -794,38 +826,6 @@
         "repo": "dashpay/platform",
         "run_id": 20128,
         "ts": "2026-12-12T12:32:59Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 6851,
-        "repo": "dashpay/platform",
-        "run_id": 20128,
-        "ts": "2026-12-12T12:32:58Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 6851,
-        "repo": "dashpay/platform",
-        "run_id": 20128,
-        "ts": "2026-12-12T12:32:58Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 6851,
-        "repo": "dashpay/platform",
-        "run_id": 20128,
-        "ts": "2026-12-12T12:32:58Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 6851,
-        "repo": "dashpay/platform",
-        "run_id": 20128,
-        "ts": "2026-12-12T12:32:58Z"
       },
       {
         "detail": null,
@@ -1486,14 +1486,95 @@
       "findings_posted": 23097,
       "reviews": 16059,
       "reviews_imported": 2245,
-      "runs": 20129,
+      "runs": 20130,
       "tokens_in": 178311408877,
       "tokens_out": 1935597816,
       "tokens_total": 180247006693
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "llbartekll",
+        "deadline_at": "2026-12-12T18:59:33Z",
+        "deadline_in_seconds": 21573,
+        "degraded": false,
+        "elapsed_seconds": 27,
+        "findings": null,
+        "heartbeat_age_seconds": 12,
+        "heartbeat_at": "2026-12-12T12:59:48Z",
+        "id": 20130,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 6862,
+        "overdue": false,
+        "own_key": null,
+        "phase": "context",
+        "pr_url": "https://github.com/dashpay/platform/pull/6862",
+        "priority": false,
+        "progress": 0.041,
+        "queue": "live",
+        "queued_at": "2026-12-12T12:27:31Z",
+        "remaining_seconds": 979,
+        "repo": "dashpay/platform",
+        "sha": "17d23e2ef425136166bbcf1033c3f73e5a7cd1b2",
+        "started_at": "2026-12-12T12:59:33Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 11,
+            "started_at": "2026-12-12T12:59:33Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "platform-versioning",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 11,
+            "started_at": "2026-12-12T12:59:44Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "PlatformWallet::top_up_identity_from_account_addresses introduces an intricate funds-movement path combining automatic input selection, fee reservation, witness-size estimation, structural validation, and signing for identity top-ups.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 11,
+            "started_at": "2026-12-12T12:59:44Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 5,
+            "started_at": "2026-12-12T12:59:55Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "feat(platform-wallet): top up an identity from automatically selected addresses",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "phase1",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1922
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1509,7 +1590,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 9,
       "priority_overflow": 3,
@@ -1520,7 +1601,7 @@
     },
     "ci_watches": {
       "queued": 0,
-      "watching": 2
+      "watching": 1
     },
     "degraded": {
       "active": false,
@@ -1541,10 +1622,11 @@
       "done": 15787,
       "failed": 120,
       "queued": 5,
+      "running": 1,
       "superseded": 5594
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-12T12:53:51Z",
+    "ingest_last_at": "2026-12-12T12:59:19Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1584,40 +1666,21 @@
       }
     ],
     "last_run_done_at": "2026-12-12T12:45:52Z",
-    "last_run_started_at": "2026-12-12T12:43:26Z",
+    "last_run_started_at": "2026-12-12T12:59:33Z",
     "median_run_minutes": 9.233333333333333,
-    "notify_last_at": "2026-12-12T12:56:14Z",
-    "oldest_queued_at": "2026-12-12T12:27:31Z",
+    "notify_last_at": "2026-12-12T12:59:19Z",
+    "oldest_queued_at": "2026-12-12T12:32:43Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1891,
-        "attempts": 0,
-        "author": "llbartekll",
-        "eligible": true,
-        "eligible_at": "2026-12-12T12:57:31Z",
-        "eligible_in_seconds": 0,
-        "number": 6862,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/6862",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/6862#issuecomment-7614193278",
-        "priority": false,
-        "queued_at": "2026-12-12T12:27:31Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "17d23e2ef425136166bbcf1033c3f73e5a7cd1b2",
-        "title": "feat(platform-wallet): top up an identity from automatically selected addresses",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1579,
+        "age_seconds": 1637,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-12T13:02:43Z",
-        "eligible_in_seconds": 221,
+        "eligible_in_seconds": 163,
         "number": 6894,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/6894",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6894#issuecomment-7650889411",
         "priority": false,
@@ -1629,14 +1692,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1250,
+        "age_seconds": 1308,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-12T13:08:12Z",
-        "eligible_in_seconds": 550,
+        "eligible_in_seconds": 492,
         "number": 6851,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/6851",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6851#issuecomment-7588083934",
         "priority": false,
@@ -1648,14 +1711,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1250,
+        "age_seconds": 1308,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-12T13:08:12Z",
-        "eligible_in_seconds": 550,
+        "eligible_in_seconds": 492,
         "number": 6800,
-        "position": 4,
+        "position": 3,
         "pr_url": "https://github.com/dashpay/platform/pull/6800",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6800#issuecomment-7547368655",
         "priority": false,
@@ -1667,14 +1730,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1250,
+        "age_seconds": 1308,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-12T13:08:12Z",
-        "eligible_in_seconds": 550,
+        "eligible_in_seconds": 492,
         "number": 6810,
-        "position": 5,
+        "position": 4,
         "pr_url": "https://github.com/dashpay/platform/pull/6810",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6810#issuecomment-7552336354",
         "priority": false,
@@ -1684,6 +1747,25 @@
         "sha": "8d2c41b56b545ce0f0ce7f2a922b0f4afc39d3ce",
         "title": "feat(platform)!: enforce document permissions on create, replace, delete and erase at protocol version 16",
         "trigger": "new_push"
+      },
+      {
+        "age_seconds": 42,
+        "attempts": 0,
+        "author": "PastaPastaPasta",
+        "eligible": false,
+        "eligible_at": "2026-12-12T13:29:18Z",
+        "eligible_in_seconds": 1758,
+        "number": 2211,
+        "position": 5,
+        "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2211",
+        "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2211#issuecomment-new",
+        "priority": false,
+        "queued_at": "2026-12-12T12:59:18Z",
+        "reason": "debounce (more pushes may follow)",
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "sha": "1eab8bc3579a7125b9723a38540781a194fcabfe",
+        "title": "feat(engine): verify Platform proofs only with quorum keys SPV verified",
+        "trigger": "new_pr"
       }
     ],
     "today": {
@@ -1693,7 +1775,7 @@
       "reviews": 112,
       "tokens": 655475886
     },
-    "ts": "2026-12-12T12:59:02Z",
+    "ts": "2026-12-12T13:00:00Z",
     "typical_minutes_by_tier": {
       "critical": 22.5,
       "low": 7.5,
@@ -1702,9 +1784,9 @@
       "unknown": 0.6
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 15.6,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 0.45,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1712,7 +1794,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-12T12:59:02Z",
+    "generated_at": "2026-12-12T13:00:00Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
