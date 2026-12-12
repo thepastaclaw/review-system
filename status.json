@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-12T15:25:01Z",
-  "generated_at": "2026-12-12T15:25:02Z",
+  "data_as_of": "2026-12-12T15:26:00Z",
+  "generated_at": "2026-12-12T15:26:02Z",
   "history": {
     "daily": [
       {
@@ -513,8 +513,8 @@
           },
           "wait": {
             "median_seconds": 1834,
-            "n": 1068,
-            "p90_seconds": 2534
+            "n": 1070,
+            "p90_seconds": 2533
           }
         },
         "priority": {
@@ -539,6 +539,38 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 6821,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-12T15:25:34Z"
+      },
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 6830,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-12T15:25:33Z"
+      },
+      {
+        "detail": "attempt 1 sha=55e56cec",
+        "kind": "run.spawned",
+        "number": 6821,
+        "repo": "dashpay/platform",
+        "run_id": 20146,
+        "ts": "2026-12-12T15:25:32Z"
+      },
+      {
+        "detail": "attempt 1 sha=81d9cb68",
+        "kind": "run.spawned",
+        "number": 6830,
+        "repo": "dashpay/platform",
+        "run_id": 20145,
+        "ts": "2026-12-12T15:25:32Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -826,38 +858,6 @@
         "repo": "dashpay/platform",
         "run_id": null,
         "ts": "2026-12-12T14:37:21Z"
-      },
-      {
-        "detail": null,
-        "kind": "head.review_reply",
-        "number": 6896,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-12T14:37:08Z"
-      },
-      {
-        "detail": "258be520 trigger=new_push priority=0",
-        "kind": "head.queued",
-        "number": 6896,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-12T14:37:08Z"
-      },
-      {
-        "detail": "head 24119 superseded by 258be520",
-        "kind": "head.superseded",
-        "number": 6896,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-12T14:37:08Z"
-      },
-      {
-        "detail": null,
-        "kind": "head.review_reply",
-        "number": 6834,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-12T14:34:11Z"
       }
     ],
     "tokens_by_effort": [
@@ -1486,14 +1486,238 @@
       "findings_posted": 23116,
       "reviews": 16072,
       "reviews_imported": 2245,
-      "runs": 20144,
+      "runs": 20146,
       "tokens_in": 178400760179,
       "tokens_out": 1936236618,
       "tokens_total": 180336996797
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "shumkov",
+        "deadline_at": "2026-12-12T21:25:32Z",
+        "deadline_in_seconds": 21572,
+        "degraded": false,
+        "elapsed_seconds": 28,
+        "findings": null,
+        "heartbeat_age_seconds": 12,
+        "heartbeat_at": "2026-12-12T15:25:48Z",
+        "id": 20145,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 6830,
+        "overdue": false,
+        "own_key": null,
+        "phase": "context",
+        "pr_url": "https://github.com/dashpay/platform/pull/6830",
+        "priority": false,
+        "progress": 0.054,
+        "queue": "live",
+        "queued_at": "2026-12-12T14:53:22Z",
+        "remaining_seconds": 721,
+        "repo": "dashpay/platform",
+        "sha": "81d9cb68fb4c49a1f9c2a076894720ec20ccda78",
+        "started_at": "2026-12-12T15:25:32Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 12,
+            "started_at": "2026-12-12T15:25:33Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "ffi-engineer",
+                "platform-versioning",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 14,
+            "started_at": "2026-12-12T15:25:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The change intricately modifies consensus-critical document state construction in document_from_replace_transition_action generation 2 and the ABCI batch transformer, persisted serialization in rs-dpp/src/document/v0/serialize/v3.rs, and state-transition proof verification across protocol versions.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 14,
+            "started_at": "2026-12-12T15:25:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 1,
+            "started_at": "2026-12-12T15:25:59Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "feat(platform)!: record who wrote a revision as $editorId on document types with permissions",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "phase1",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1930
+      },
+      {
+        "attempt": 1,
+        "author": "shumkov",
+        "deadline_at": "2026-12-12T21:25:32Z",
+        "deadline_in_seconds": 21572,
+        "degraded": false,
+        "elapsed_seconds": 28,
+        "findings": null,
+        "heartbeat_age_seconds": 12,
+        "heartbeat_at": "2026-12-12T15:25:48Z",
+        "id": 20146,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_length": 1,
+            "line_position": 1,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 0,
+            "state": "waiting"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 0,
+            "state": "running"
+          }
+        ],
+        "number": 6821,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase2",
+        "pr_url": "https://github.com/dashpay/platform/pull/6821",
+        "priority": false,
+        "progress": 0.064,
+        "queue": "live",
+        "queued_at": "2026-12-12T14:53:22Z",
+        "remaining_seconds": 571,
+        "repo": "dashpay/platform",
+        "sha": "55e56cec3fc1781af59cebc16cf3af1ee52ecfc1",
+        "started_at": "2026-12-12T15:25:32Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 12,
+            "started_at": "2026-12-12T15:25:33Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "platform-versioning",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 8,
+            "started_at": "2026-12-12T15:25:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The intricate changes to transformer/v1/asset_actions.rs and the three document action state_v1 validators directly change consensus authorization rules for transfers, price updates and purchases at protocol version 16.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 7,
+            "started_at": "2026-12-12T15:25:46Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 8,
+            "started_at": "2026-12-12T15:25:53Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "architecture-layering",
+                "platform-versioning",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "architecture-layering",
+              "platform-versioning",
+              "security-auditor"
+            ],
+            "lanes_total": 4,
+            "name": "phase2",
+            "seconds": 0,
+            "started_at": "2026-12-12T15:26:01Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 0,
+            "started_at": "2026-12-12T15:26:01Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "feat(platform)!: enforce document permissions on transfer, price update and purchase at protocol version 16",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1930
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1509,13 +1733,13 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 2,
       "max_runs": 30,
-      "maximum": 9,
-      "priority_overflow": 3,
-      "reason": "6 of 6 OpenAI accounts usable (effective 3 by weight)",
-      "scale": 3,
-      "typical": 6,
+      "maximum": 6,
+      "priority_overflow": 2,
+      "reason": "6 of 6 OpenAI accounts usable (effective 2 by weight)",
+      "scale": 2,
+      "typical": 4,
       "usable_accounts": 6
     },
     "ci_watches": {
@@ -1527,7 +1751,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-12T15:21:55Z",
+        "at": "2026-12-12T15:25:49Z",
         "quota_exhausted": false,
         "reason": "gpt-6.2-sol answered"
       },
@@ -1540,7 +1764,8 @@
       "closed": 1690,
       "done": 15800,
       "failed": 120,
-      "queued": 5,
+      "queued": 3,
+      "running": 2,
       "superseded": 5602
     },
     "ingest_error_streak": 0,
@@ -1567,8 +1792,8 @@
       {
         "pool": "gpt",
         "running": 0,
-        "slots": 9,
-        "waiting": 0
+        "slots": 6,
+        "waiting": 3
       },
       {
         "pool": "grok",
@@ -1578,65 +1803,27 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       }
     ],
     "last_run_done_at": "2026-12-12T15:15:09Z",
-    "last_run_started_at": "2026-12-12T15:07:07Z",
+    "last_run_started_at": "2026-12-12T15:25:32Z",
     "median_run_minutes": 8.7,
-    "notify_last_at": "2026-12-12T15:22:15Z",
-    "oldest_queued_at": "2026-12-12T14:53:22Z",
+    "notify_last_at": "2026-12-12T15:25:19Z",
+    "oldest_queued_at": "2026-12-12T14:58:56Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1899,
-        "attempts": 0,
-        "author": "shumkov",
-        "eligible": true,
-        "eligible_at": "2026-12-12T15:23:22Z",
-        "eligible_in_seconds": 0,
-        "number": 6830,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/6830",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/6830#issuecomment-7561737662",
-        "priority": false,
-        "queued_at": "2026-12-12T14:53:22Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "81d9cb68fb4c49a1f9c2a076894720ec20ccda78",
-        "title": "feat(platform)!: record who wrote a revision as $editorId on document types with permissions",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1899,
-        "attempts": 0,
-        "author": "shumkov",
-        "eligible": true,
-        "eligible_at": "2026-12-12T15:23:22Z",
-        "eligible_in_seconds": 0,
-        "number": 6821,
-        "position": 2,
-        "pr_url": "https://github.com/dashpay/platform/pull/6821",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/6821#issuecomment-7556456598",
-        "priority": false,
-        "queued_at": "2026-12-12T14:53:22Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "55e56cec3fc1781af59cebc16cf3af1ee52ecfc1",
-        "title": "feat(platform)!: enforce document permissions on transfer, price update and purchase at protocol version 16",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1565,
+        "age_seconds": 1624,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-12T15:28:56Z",
-        "eligible_in_seconds": 235,
+        "eligible_in_seconds": 176,
         "number": 6814,
-        "position": 3,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/6814",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6814#issuecomment-7552941124",
         "priority": false,
@@ -1648,14 +1835,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1565,
+        "age_seconds": 1624,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-12T15:28:56Z",
-        "eligible_in_seconds": 235,
+        "eligible_in_seconds": 176,
         "number": 6834,
-        "position": 4,
+        "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/6834",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6834#issuecomment-7562999763",
         "priority": false,
@@ -1667,14 +1854,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 631,
+        "age_seconds": 690,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-12T15:44:30Z",
-        "eligible_in_seconds": 1169,
+        "eligible_in_seconds": 1110,
         "number": 6897,
-        "position": 5,
+        "position": 3,
         "pr_url": "https://github.com/dashpay/platform/pull/6897",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6897#issuecomment-7654130301",
         "priority": false,
@@ -1693,7 +1880,7 @@
       "reviews": 127,
       "tokens": 745465990
     },
-    "ts": "2026-12-12T15:25:01Z",
+    "ts": "2026-12-12T15:26:00Z",
     "typical_minutes_by_tier": {
       "critical": 21.6,
       "low": 7.5,
@@ -1702,9 +1889,9 @@
       "unknown": 0.7
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 2,
-      "idle_minutes": 17.9,
+      "active": 2,
+      "eligible": 0,
+      "idle_minutes": 0.48333333333333334,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1712,7 +1899,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-12T15:25:01Z",
+    "generated_at": "2026-12-12T15:26:00Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
@@ -4119,10 +4306,10 @@
           "approved_n": 1642,
           "max": 70,
           "mean": 3.69,
-          "median": 2,
-          "n": 2393,
+          "median": 2.0,
+          "n": 2392,
           "p90": 8,
-          "share_over_5": 0.175,
+          "share_over_5": 0.174,
           "to_approve_mean": 2.31,
           "to_approve_median": 1.0
         },
@@ -4174,12 +4361,12 @@
             "above_target": false,
             "approved_n": 155,
             "max": 28,
-            "mean": 3.56,
-            "median": 2,
-            "n": 179,
+            "mean": 3.54,
+            "median": 2.0,
+            "n": 178,
             "p90": 7,
             "repo": "PastaPastaPasta/yappr",
-            "share_over_5": 0.162,
+            "share_over_5": 0.157,
             "to_approve_mean": 2.89,
             "to_approve_median": 2
           },
