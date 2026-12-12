@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-12T13:00:00Z",
-  "generated_at": "2026-12-12T13:00:01Z",
+  "data_as_of": "2026-12-12T13:01:02Z",
+  "generated_at": "2026-12-12T13:01:03Z",
   "history": {
     "daily": [
       {
@@ -887,9 +887,9 @@
       },
       {
         "effort": "high",
-        "lanes": 59547,
-        "tokens_in": 64528930758,
-        "tokens_out": 492854623
+        "lanes": 59548,
+        "tokens_in": 64529193732,
+        "tokens_out": 492856188
       },
       {
         "effort": "low",
@@ -963,11 +963,11 @@
         "tokens_out": 50402087
       },
       {
-        "avg_tokens_per_lane": 871248.0,
-        "lanes": 464,
+        "avg_tokens_per_lane": 869943.0,
+        "lanes": 465,
         "model": "gpt-6.3-astra",
-        "tokens_in": 402239916,
-        "tokens_out": 2019241
+        "tokens_in": 402502890,
+        "tokens_out": 2020806
       },
       {
         "avg_tokens_per_lane": 1924188.0,
@@ -978,6 +978,11 @@
       }
     ],
     "tokens_by_run": [
+      {
+        "run_id": 20130,
+        "tokens_in": 262974,
+        "tokens_out": 1565
+      },
       {
         "run_id": 20129,
         "tokens_in": 366101,
@@ -1472,24 +1477,19 @@
         "run_id": 20026,
         "tokens_in": 9781706,
         "tokens_out": 44975
-      },
-      {
-        "run_id": 20025,
-        "tokens_in": 14888119,
-        "tokens_out": 80195
       }
     ],
     "totals": {
-      "avg_tokens_per_completed_review": 11504149,
+      "avg_tokens_per_completed_review": 11504166,
       "completed_reviews": 15668,
       "findings": 207941,
       "findings_posted": 23097,
       "reviews": 16059,
       "reviews_imported": 2245,
       "runs": 20130,
-      "tokens_in": 178311408877,
-      "tokens_out": 1935597816,
-      "tokens_total": 180247006693
+      "tokens_in": 178311671851,
+      "tokens_out": 1935599381,
+      "tokens_total": 180247271232
     }
   },
   "live": {
@@ -1498,25 +1498,77 @@
         "attempt": 1,
         "author": "llbartekll",
         "deadline_at": "2026-12-12T18:59:33Z",
-        "deadline_in_seconds": 21573,
+        "deadline_in_seconds": 21511,
         "degraded": false,
-        "elapsed_seconds": 27,
+        "elapsed_seconds": 89,
         "findings": null,
-        "heartbeat_age_seconds": 12,
-        "heartbeat_at": "2026-12-12T12:59:48Z",
+        "heartbeat_age_seconds": 14,
+        "heartbeat_at": "2026-12-12T13:00:48Z",
         "id": 20130,
-        "lanes": [],
-        "live_lanes": [],
+        "lanes": [
+          {
+            "attempt": 1,
+            "effort": "high",
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "role": "security-auditor",
+            "status": "completed",
+            "tokens_in": 262974,
+            "tokens_out": 1565
+          }
+        ],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 58,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 57,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 57,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "platform-versioning",
+            "since_seconds": 56,
+            "state": "running"
+          }
+        ],
         "number": 6862,
         "overdue": false,
         "own_key": null,
-        "phase": "context",
+        "phase": "phase2",
         "pr_url": "https://github.com/dashpay/platform/pull/6862",
         "priority": false,
-        "progress": 0.041,
+        "progress": 0.101,
         "queue": "live",
         "queued_at": "2026-12-12T12:27:31Z",
-        "remaining_seconds": 979,
+        "remaining_seconds": 774,
         "repo": "dashpay/platform",
         "sha": "17d23e2ef425136166bbcf1033c3f73e5a7cd1b2",
         "started_at": "2026-12-12T12:59:33Z",
@@ -1556,19 +1608,54 @@
           {
             "info": {},
             "name": "context",
-            "seconds": 5,
+            "seconds": 9,
             "started_at": "2026-12-12T12:59:55Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "platform-versioning",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 1,
+            "lanes_left": [
+              "general",
+              "platform-versioning"
+            ],
+            "lanes_total": 3,
+            "name": "phase2",
+            "seconds": 58,
+            "started_at": "2026-12-12T13:00:04Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 58,
+            "started_at": "2026-12-12T13:00:04Z",
             "status": "running"
           }
         ],
         "tier": "critical",
         "title": "feat(platform-wallet): top up an identity from automatically selected addresses",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "tokens_in": 262974,
+        "tokens_out": 1565,
         "trigger": "new_push",
         "upcoming": [
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1648,7 +1735,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 2,
         "slots": 9,
         "waiting": 0
       },
@@ -1660,7 +1747,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       }
@@ -1673,12 +1760,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1637,
+        "age_seconds": 1699,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-12T13:02:43Z",
-        "eligible_in_seconds": 163,
+        "eligible_in_seconds": 101,
         "number": 6894,
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/6894",
@@ -1692,12 +1779,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1308,
+        "age_seconds": 1370,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-12T13:08:12Z",
-        "eligible_in_seconds": 492,
+        "eligible_in_seconds": 430,
         "number": 6851,
         "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/6851",
@@ -1711,12 +1798,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1308,
+        "age_seconds": 1370,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-12T13:08:12Z",
-        "eligible_in_seconds": 492,
+        "eligible_in_seconds": 430,
         "number": 6800,
         "position": 3,
         "pr_url": "https://github.com/dashpay/platform/pull/6800",
@@ -1730,12 +1817,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1308,
+        "age_seconds": 1370,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-12T13:08:12Z",
-        "eligible_in_seconds": 492,
+        "eligible_in_seconds": 430,
         "number": 6810,
         "position": 4,
         "pr_url": "https://github.com/dashpay/platform/pull/6810",
@@ -1749,12 +1836,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 42,
+        "age_seconds": 104,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T13:29:18Z",
-        "eligible_in_seconds": 1758,
+        "eligible_in_seconds": 1696,
         "number": 2211,
         "position": 5,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2211",
@@ -1775,9 +1862,9 @@
       "reviews": 112,
       "tokens": 655475886
     },
-    "ts": "2026-12-12T13:00:00Z",
+    "ts": "2026-12-12T13:01:02Z",
     "typical_minutes_by_tier": {
-      "critical": 22.5,
+      "critical": 22.4,
       "low": 7.5,
       "normal": 19.6,
       "trivial": 3.7,
@@ -1786,7 +1873,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 0.45,
+      "idle_minutes": 1.4833333333333334,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1794,7 +1881,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-12T13:00:00Z",
+    "generated_at": "2026-12-12T13:01:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
