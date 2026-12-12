@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-12T08:36:02Z",
-  "generated_at": "2026-12-12T08:36:04Z",
+  "data_as_of": "2026-12-12T08:37:02Z",
+  "generated_at": "2026-12-12T08:37:03Z",
   "history": {
     "daily": [
       {
@@ -1498,12 +1498,12 @@
         "attempt": 1,
         "author": "llbartekll",
         "deadline_at": "2026-12-12T14:32:51Z",
-        "deadline_in_seconds": 21409,
+        "deadline_in_seconds": 21349,
         "degraded": false,
-        "elapsed_seconds": 191,
+        "elapsed_seconds": 251,
         "findings": null,
         "heartbeat_age_seconds": 9,
-        "heartbeat_at": "2026-12-12T08:35:53Z",
+        "heartbeat_at": "2026-12-12T08:36:53Z",
         "id": 20092,
         "lanes": [],
         "live_lanes": [
@@ -1514,7 +1514,7 @@
             "phase": "phase1",
             "pool": "muse",
             "role": "general",
-            "since_seconds": 163,
+            "since_seconds": 223,
             "state": "running"
           },
           {
@@ -1524,12 +1524,12 @@
             "phase": "phase1",
             "pool": "muse",
             "role": "rust-quality",
-            "since_seconds": 164,
+            "since_seconds": 224,
             "state": "running"
           }
         ],
         "number": 6850,
-        "overdue": false,
+        "overdue": true,
         "own_key": null,
         "phase": "phase1",
         "pr_url": "https://github.com/dashpay/platform/pull/6850",
@@ -1593,7 +1593,7 @@
             ],
             "lanes_total": 2,
             "name": "phase1",
-            "seconds": 164,
+            "seconds": 224,
             "started_at": "2026-12-12T08:33:18Z",
             "status": "running"
           }
@@ -1711,31 +1711,31 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1798,
+        "age_seconds": 1858,
         "attempts": 0,
         "author": "llbartekll",
-        "eligible": false,
+        "eligible": true,
         "eligible_at": "2026-12-12T08:36:04Z",
-        "eligible_in_seconds": 2,
+        "eligible_in_seconds": 0,
         "number": 6846,
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/6846",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6846#issuecomment-7586191705",
         "priority": false,
         "queued_at": "2026-12-12T08:06:04Z",
-        "reason": "debounce (more pushes may follow)",
+        "reason": "waiting for a review slot",
         "repo": "dashpay/platform",
         "sha": "06a70305b1810041df3441bc4a75d1cda4eaae48",
         "title": "fix(platform-wallet): keep disabled keys, token balance networks and catch-up errors across a restart",
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1002,
+        "age_seconds": 1062,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-12T08:49:20Z",
-        "eligible_in_seconds": 798,
+        "eligible_in_seconds": 738,
         "number": 6851,
         "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/6851",
@@ -1749,12 +1749,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 844,
+        "age_seconds": 904,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T08:51:58Z",
-        "eligible_in_seconds": 956,
+        "eligible_in_seconds": 896,
         "number": 2190,
         "position": 3,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2190",
@@ -1768,12 +1768,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 844,
+        "age_seconds": 904,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T08:51:58Z",
-        "eligible_in_seconds": 956,
+        "eligible_in_seconds": 896,
         "number": 2174,
         "position": 4,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2174",
@@ -1787,12 +1787,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 206,
+        "age_seconds": 266,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T09:02:36Z",
-        "eligible_in_seconds": 1594,
+        "eligible_in_seconds": 1534,
         "number": 2205,
         "position": 5,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2205",
@@ -1813,7 +1813,7 @@
       "reviews": 77,
       "tokens": 330273798
     },
-    "ts": "2026-12-12T08:36:02Z",
+    "ts": "2026-12-12T08:37:02Z",
     "typical_minutes_by_tier": {
       "critical": 25.1,
       "low": 7.5,
@@ -1823,8 +1823,8 @@
     },
     "watchdog": {
       "active": 1,
-      "eligible": 0,
-      "idle_minutes": 3.2,
+      "eligible": 1,
+      "idle_minutes": 4.183333333333334,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1832,7 +1832,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-12T08:36:02Z",
+    "generated_at": "2026-12-12T08:37:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
