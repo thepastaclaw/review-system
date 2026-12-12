@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-12T13:37:02Z",
-  "generated_at": "2026-12-12T13:37:03Z",
+  "data_as_of": "2026-12-12T13:38:02Z",
+  "generated_at": "2026-12-12T13:38:03Z",
   "history": {
     "daily": [
       {
@@ -1498,36 +1498,77 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-12T19:36:51Z",
-        "deadline_in_seconds": 21589,
+        "deadline_in_seconds": 21529,
         "degraded": false,
-        "elapsed_seconds": 11,
+        "elapsed_seconds": 71,
         "findings": null,
         "heartbeat_age_seconds": 11,
-        "heartbeat_at": "2026-12-12T13:36:51Z",
+        "heartbeat_at": "2026-12-12T13:37:51Z",
         "id": 20137,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 42,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 42,
+            "state": "running"
+          },
+          {
+            "effort": "high",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "prep",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 5,
+            "role": "general",
+            "since_seconds": 41,
             "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "rust-quality",
+            "since_seconds": 42,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_length": 1,
+            "line_position": 1,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 42,
+            "state": "waiting"
           }
         ],
         "number": 2211,
         "overdue": false,
         "own_key": null,
-        "phase": "triage",
+        "phase": "phase2",
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2211",
         "priority": false,
-        "progress": 0.026,
+        "progress": 0.095,
         "queue": "live",
         "queued_at": "2026-12-12T13:06:05Z",
-        "remaining_seconds": 596,
+        "remaining_seconds": 662,
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "sha": "6b506779dcd8bdbc4e2a290141b5f8a15f75f8ec",
         "started_at": "2026-12-12T13:36:51Z",
@@ -1541,29 +1582,80 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": [
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
             "name": "select",
-            "seconds": 6,
+            "seconds": 13,
             "started_at": "2026-12-12T13:36:56Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, cross-cutting change to Platform proof verification and trust enforcement in Rust engine code, directly affecting cryptographic proof soundness and peer-facing verification behavior in files such as rust/crates/dw-engine/src/platform/trust.rs and bringup.rs.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 12,
+            "started_at": "2026-12-12T13:36:57Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 5,
-            "started_at": "2026-12-12T13:36:57Z",
+            "name": "context",
+            "seconds": 11,
+            "started_at": "2026-12-12T13:37:09Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality",
+              "security-auditor"
+            ],
+            "lanes_total": 3,
+            "name": "phase2",
+            "seconds": 42,
+            "started_at": "2026-12-12T13:37:20Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 42,
+            "started_at": "2026-12-12T13:37:20Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "feat(engine): verify Platform proofs only with quorum keys SPV verified",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_push",
         "upcoming": [
-          "context",
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1587,11 +1679,11 @@
     "capacity": {
       "live_in_flight": 1,
       "max_runs": 30,
-      "maximum": 9,
-      "priority_overflow": 3,
-      "reason": "6 of 6 OpenAI accounts usable (effective 3 by weight)",
-      "scale": 3,
-      "typical": 6,
+      "maximum": 3,
+      "priority_overflow": 1,
+      "reason": "6 of 6 OpenAI accounts usable (effective 1 by weight)",
+      "scale": 1,
+      "typical": 2,
       "usable_accounts": 6
     },
     "ci_watches": {
@@ -1603,9 +1695,9 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-12T13:33:16Z",
+        "at": "2026-12-12T13:37:18Z",
         "quota_exhausted": false,
-        "reason": "gpt-6.2-sol answered"
+        "reason": "gpt-6.2-sol: probe failed (timed out); not treated as exhausted"
       },
       "mode": "pause",
       "sentinel": "gpt-6.3-astra",
@@ -1643,9 +1735,9 @@
       },
       {
         "pool": "gpt",
-        "running": 1,
-        "slots": 9,
-        "waiting": 0
+        "running": 2,
+        "slots": 3,
+        "waiting": 1
       },
       {
         "pool": "grok",
@@ -1655,7 +1747,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       }
@@ -1668,12 +1760,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 684,
+        "age_seconds": 744,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-12T13:55:38Z",
-        "eligible_in_seconds": 1116,
+        "eligible_in_seconds": 1056,
         "number": 6851,
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/6851",
@@ -1687,12 +1779,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 664,
+        "age_seconds": 724,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-12T13:55:58Z",
-        "eligible_in_seconds": 1136,
+        "eligible_in_seconds": 1076,
         "number": 6894,
         "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/6894",
@@ -1706,12 +1798,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 346,
+        "age_seconds": 406,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-12T14:01:16Z",
-        "eligible_in_seconds": 1454,
+        "eligible_in_seconds": 1394,
         "number": 6896,
         "position": 3,
         "pr_url": "https://github.com/dashpay/platform/pull/6896",
@@ -1725,12 +1817,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 346,
+        "age_seconds": 406,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-12T14:01:16Z",
-        "eligible_in_seconds": 1454,
+        "eligible_in_seconds": 1394,
         "number": 6810,
         "position": 4,
         "pr_url": "https://github.com/dashpay/platform/pull/6810",
@@ -1751,7 +1843,7 @@
       "reviews": 119,
       "tokens": 701956245
     },
-    "ts": "2026-12-12T13:37:02Z",
+    "ts": "2026-12-12T13:38:02Z",
     "typical_minutes_by_tier": {
       "critical": 21.9,
       "low": 7.5,
@@ -1762,7 +1854,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 0.18333333333333332,
+      "idle_minutes": 1.1833333333333333,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1770,7 +1862,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-12T13:37:02Z",
+    "generated_at": "2026-12-12T13:38:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
@@ -2028,14 +2120,14 @@
       "7d": {
         "overall": {
           "mean": 3.37,
-          "median": 2.0,
-          "n": 396
+          "median": 2,
+          "n": 395
         },
         "repos": {
           "PastaPastaPasta/dashwallet-desktop": {
-            "mean": 1.44,
-            "median": 1,
-            "n": 57
+            "mean": 1.45,
+            "median": 1.0,
+            "n": 56
           },
           "PastaPastaPasta/yappr": {
             "mean": 1.92,
@@ -4370,10 +4462,10 @@
           "approved_n": 316,
           "max": 38,
           "mean": 3.37,
-          "median": 2.0,
-          "n": 396,
+          "median": 2,
+          "n": 395,
           "p90": 6,
-          "share_over_5": 0.146,
+          "share_over_5": 0.147,
           "to_approve_mean": 2.03,
           "to_approve_median": 2.0
         },
@@ -4397,9 +4489,9 @@
             "above_target": false,
             "approved_n": 25,
             "max": 6,
-            "mean": 1.44,
-            "median": 1,
-            "n": 57,
+            "mean": 1.45,
+            "median": 1.0,
+            "n": 56,
             "p90": 3,
             "repo": "PastaPastaPasta/dashwallet-desktop",
             "share_over_5": 0.018,
