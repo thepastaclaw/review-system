@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-12T06:40:01Z",
-  "generated_at": "2026-12-12T06:40:02Z",
+  "data_as_of": "2026-12-12T06:41:01Z",
+  "generated_at": "2026-12-12T06:41:01Z",
   "history": {
     "daily": [
       {
@@ -513,7 +513,7 @@
           },
           "wait": {
             "median_seconds": 1830,
-            "n": 1061,
+            "n": 1062,
             "p90_seconds": 2535
           }
         },
@@ -539,6 +539,14 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 1 sha=1a109c86",
+        "kind": "run.spawned",
+        "number": 2192,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "run_id": 20083,
+        "ts": "2026-12-12T06:40:05Z"
+      },
       {
         "detail": null,
         "kind": "ci.watch_dropped",
@@ -850,14 +858,6 @@
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "run_id": null,
         "ts": "2026-12-12T06:13:26Z"
-      },
-      {
-        "detail": "ok in 839s",
-        "kind": "run.done",
-        "number": 2189,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": 20073,
-        "ts": "2026-12-12T06:13:13Z"
       }
     ],
     "tokens_by_effort": [
@@ -1486,14 +1486,119 @@
       "findings_posted": 23035,
       "reviews": 16020,
       "reviews_imported": 2245,
-      "runs": 20082,
+      "runs": 20083,
       "tokens_in": 177938111852,
       "tokens_out": 1933586103,
       "tokens_total": 179871697955
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-12T12:40:05Z",
+        "deadline_in_seconds": 21544,
+        "degraded": false,
+        "elapsed_seconds": 56,
+        "findings": null,
+        "heartbeat_age_seconds": 10,
+        "heartbeat_at": "2026-12-12T06:40:51Z",
+        "id": 20083,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 18,
+            "state": "running"
+          }
+        ],
+        "number": 2192,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2192",
+        "priority": false,
+        "progress": 0.052,
+        "queue": "live",
+        "queued_at": "2026-12-12T06:09:47Z",
+        "remaining_seconds": 755,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "sha": "1a109c86ee8259fa64c34afcbb02449266b7dd09",
+        "started_at": "2026-12-12T06:40:05Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 5,
+            "started_at": "2026-12-12T06:40:06Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": []
+            },
+            "name": "select",
+            "seconds": 27,
+            "started_at": "2026-12-12T06:40:11Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a cross-cutting onboarding behavior and UI change spanning the restore state model, renderer, end-to-end coverage, accessibility flows, visual baselines, and Windows smoke automation, but it does not itself modify a critical surface such as cryptography, key handling, funds movement, or storage migration.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 27,
+            "started_at": "2026-12-12T06:40:11Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 5,
+            "started_at": "2026-12-12T06:40:38Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 18,
+            "started_at": "2026-12-12T06:40:43Z",
+            "status": "running"
+          }
+        ],
+        "tier": "normal",
+        "title": "fix(onboarding): skip advanced options by default when restoring a wallet",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1818
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1509,7 +1614,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 9,
       "priority_overflow": 3,
@@ -1540,7 +1645,8 @@
       "closed": 1674,
       "done": 15747,
       "failed": 120,
-      "queued": 7,
+      "queued": 6,
+      "running": 1,
       "superseded": 5577
     },
     "ingest_error_streak": 0,
@@ -1578,46 +1684,27 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       }
     ],
     "last_run_done_at": "2026-12-12T06:37:19Z",
-    "last_run_started_at": "2026-12-12T06:27:41Z",
+    "last_run_started_at": "2026-12-12T06:40:05Z",
     "median_run_minutes": 4.783333333333333,
     "notify_last_at": "2026-12-12T06:39:13Z",
-    "oldest_queued_at": "2026-12-12T06:09:47Z",
+    "oldest_queued_at": "2026-12-12T06:13:26Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1814,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": true,
-        "eligible_at": "2026-12-12T06:39:47Z",
-        "eligible_in_seconds": 0,
-        "number": 2192,
-        "position": 1,
-        "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2192",
-        "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2192#issuecomment-7645547253",
-        "priority": false,
-        "queued_at": "2026-12-12T06:09:47Z",
-        "reason": "waiting for a review slot",
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "sha": "1a109c86ee8259fa64c34afcbb02449266b7dd09",
-        "title": "fix(onboarding): skip advanced options by default when restoring a wallet",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1595,
+        "age_seconds": 1655,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T06:43:26Z",
-        "eligible_in_seconds": 205,
+        "eligible_in_seconds": 145,
         "number": 2174,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2174",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2174#issuecomment-7639473708",
         "priority": false,
@@ -1629,14 +1716,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1595,
+        "age_seconds": 1655,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T06:43:26Z",
-        "eligible_in_seconds": 205,
+        "eligible_in_seconds": 145,
         "number": 2197,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2197",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2197#issuecomment-7646181303",
         "priority": false,
@@ -1648,14 +1735,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 1301,
+        "age_seconds": 1361,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T06:48:20Z",
-        "eligible_in_seconds": 499,
+        "eligible_in_seconds": 439,
         "number": 2194,
-        "position": 4,
+        "position": 3,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2194",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2194#issuecomment-7645608097",
         "priority": false,
@@ -1667,14 +1754,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 956,
+        "age_seconds": 1016,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T06:54:05Z",
-        "eligible_in_seconds": 844,
+        "eligible_in_seconds": 784,
         "number": 1129,
-        "position": 5,
+        "position": 4,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1129",
         "prioritize_url": "https://github.com/PastaPastaPasta/yappr/issues/1129#issuecomment-7644511187",
         "priority": false,
@@ -1686,14 +1773,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 719,
+        "age_seconds": 779,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T06:58:02Z",
-        "eligible_in_seconds": 1081,
+        "eligible_in_seconds": 1021,
         "number": 8413,
-        "position": 6,
+        "position": 5,
         "pr_url": "https://github.com/dashpay/dash/pull/8413",
         "prioritize_url": "https://github.com/dashpay/dash/issues/8413#issuecomment-7646431587",
         "priority": false,
@@ -1705,14 +1792,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 346,
+        "age_seconds": 406,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T07:04:15Z",
-        "eligible_in_seconds": 1454,
+        "eligible_in_seconds": 1394,
         "number": 2195,
-        "position": 7,
+        "position": 6,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2195",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2195#issuecomment-7645608356",
         "priority": false,
@@ -1731,7 +1818,7 @@
       "reviews": 69,
       "tokens": 295552324
     },
-    "ts": "2026-12-12T06:40:01Z",
+    "ts": "2026-12-12T06:41:01Z",
     "typical_minutes_by_tier": {
       "critical": 25.2,
       "low": 7.7,
@@ -1740,9 +1827,9 @@
       "unknown": 0.6
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 12.333333333333334,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 0.9333333333333333,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1750,7 +1837,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-12T06:40:01Z",
+    "generated_at": "2026-12-12T06:41:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
