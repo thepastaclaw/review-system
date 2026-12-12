@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-12T04:42:01Z",
-  "generated_at": "2026-12-12T04:42:02Z",
+  "data_as_of": "2026-12-12T04:43:01Z",
+  "generated_at": "2026-12-12T04:43:02Z",
   "history": {
     "daily": [
       {
@@ -1498,36 +1498,76 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-12T10:41:52Z",
-        "deadline_in_seconds": 21591,
+        "deadline_in_seconds": 21531,
         "degraded": false,
-        "elapsed_seconds": 9,
+        "elapsed_seconds": 69,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-12T04:41:53Z",
+        "heartbeat_at": "2026-12-12T04:42:53Z",
         "id": 20058,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 46,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 47,
+            "state": "running"
+          },
+          {
+            "effort": "high",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "prep",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 2,
+            "role": "general",
+            "since_seconds": 45,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "rust-quality",
+            "since_seconds": 47,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 46,
             "state": "running"
           }
         ],
         "number": 2174,
         "overdue": false,
         "own_key": null,
-        "phase": "triage",
+        "phase": "phase2",
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2174",
         "priority": false,
-        "progress": 0.006,
+        "progress": 0.051,
         "queue": "live",
         "queued_at": "2026-12-12T04:11:39Z",
-        "remaining_seconds": 1297,
+        "remaining_seconds": 1478,
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "sha": "a6196a65ec4dcf7aa7ee2b12f2f7faa28bf5fa17",
         "started_at": "2026-12-12T04:41:52Z",
@@ -1541,29 +1581,80 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": [
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
             "name": "select",
-            "seconds": 3,
+            "seconds": 10,
             "started_at": "2026-12-12T04:41:58Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The intricate changes to shield_to, payment_quote, and payment recovery in rust/crates/dw-engine/src/platform/shielded_pool.rs directly alter funds movement, recipient selection, fee authorization, and transaction resumption.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 9,
+            "started_at": "2026-12-12T04:41:59Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 2,
-            "started_at": "2026-12-12T04:41:59Z",
+            "name": "context",
+            "seconds": 6,
+            "started_at": "2026-12-12T04:42:08Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality",
+              "security-auditor"
+            ],
+            "lanes_total": 3,
+            "name": "phase2",
+            "seconds": 47,
+            "started_at": "2026-12-12T04:42:14Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 47,
+            "started_at": "2026-12-12T04:42:14Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "feat(pay): send Shielded payments with one confirmation and route by recipient",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_push",
         "upcoming": [
-          "context",
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1643,7 +1734,7 @@
       },
       {
         "pool": "gpt",
-        "running": 1,
+        "running": 3,
         "slots": 9,
         "waiting": 0
       },
@@ -1655,7 +1746,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       }
@@ -1668,12 +1759,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1351,
+        "age_seconds": 1411,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T04:49:30Z",
-        "eligible_in_seconds": 449,
+        "eligible_in_seconds": 389,
         "number": 2163,
         "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2163",
@@ -1687,12 +1778,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 869,
+        "age_seconds": 929,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T04:57:32Z",
-        "eligible_in_seconds": 931,
+        "eligible_in_seconds": 871,
         "number": 6886,
         "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/6886",
@@ -1706,12 +1797,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 729,
+        "age_seconds": 789,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T04:59:52Z",
-        "eligible_in_seconds": 1071,
+        "eligible_in_seconds": 1011,
         "number": 1129,
         "position": 3,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1129",
@@ -1725,12 +1816,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 727,
+        "age_seconds": 787,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T04:59:54Z",
-        "eligible_in_seconds": 1073,
+        "eligible_in_seconds": 1013,
         "number": 2180,
         "position": 4,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2180",
@@ -1744,12 +1835,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 366,
+        "age_seconds": 426,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T05:05:55Z",
-        "eligible_in_seconds": 1434,
+        "eligible_in_seconds": 1374,
         "number": 1122,
         "position": 5,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1122",
@@ -1763,12 +1854,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 31,
+        "age_seconds": 91,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T05:11:30Z",
-        "eligible_in_seconds": 1769,
+        "eligible_in_seconds": 1709,
         "number": 1121,
         "position": 6,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1121",
@@ -1782,12 +1873,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 31,
+        "age_seconds": 91,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-12T05:11:30Z",
-        "eligible_in_seconds": 1769,
+        "eligible_in_seconds": 1709,
         "number": 1123,
         "position": 7,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1123",
@@ -1808,7 +1899,7 @@
       "reviews": 45,
       "tokens": 191313572
     },
-    "ts": "2026-12-12T04:42:01Z",
+    "ts": "2026-12-12T04:43:01Z",
     "typical_minutes_by_tier": {
       "critical": 25.5,
       "low": 9.2,
@@ -1819,7 +1910,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 0.16666666666666666,
+      "idle_minutes": 1.15,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1827,7 +1918,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-12T04:42:01Z",
+    "generated_at": "2026-12-12T04:43:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
@@ -3413,15 +3504,15 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 553,
+          "approved_n": 552,
           "max": 70,
-          "mean": 3.54,
-          "median": 2,
-          "n": 751,
+          "mean": 3.55,
+          "median": 2.0,
+          "n": 750,
           "p90": 7,
-          "share_over_5": 0.154,
+          "share_over_5": 0.155,
           "to_approve_mean": 2.22,
-          "to_approve_median": 2
+          "to_approve_median": 2.0
         },
         "repos": [
           {
@@ -3469,16 +3560,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 51,
+            "approved_n": 50,
             "max": 6,
-            "mean": 1.85,
-            "median": 2.0,
-            "n": 52,
+            "mean": 1.86,
+            "median": 2,
+            "n": 51,
             "p90": 3,
             "repo": "PastaPastaPasta/yappr",
-            "share_over_5": 0.019,
-            "to_approve_mean": 1.71,
-            "to_approve_median": 1
+            "share_over_5": 0.02,
+            "to_approve_mean": 1.72,
+            "to_approve_median": 1.0
           },
           {
             "above_ceiling": false,
