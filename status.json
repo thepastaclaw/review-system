@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-13T16:18:01Z",
-  "generated_at": "2026-12-13T16:18:02Z",
+  "data_as_of": "2026-12-13T16:19:00Z",
+  "generated_at": "2026-12-13T16:19:01Z",
   "history": {
     "daily": [
       {
@@ -518,8 +518,8 @@
           },
           "wait": {
             "median_seconds": 1836,
-            "n": 1049,
-            "p90_seconds": 2539
+            "n": 1050,
+            "p90_seconds": 2537
           }
         },
         "priority": {
@@ -544,6 +544,14 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 1 sha=60304af9",
+        "kind": "run.spawned",
+        "number": 6259,
+        "repo": "dashpay/platform",
+        "run_id": 20294,
+        "ts": "2026-12-13T16:18:30Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -851,14 +859,6 @@
       {
         "detail": null,
         "kind": "head.review_reply",
-        "number": 6931,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-13T15:29:56Z"
-      },
-      {
-        "detail": null,
-        "kind": "head.requeued",
         "number": 6931,
         "repo": "dashpay/platform",
         "run_id": null,
@@ -1491,14 +1491,95 @@
       "findings_posted": 23343,
       "reviews": 16185,
       "reviews_imported": 2245,
-      "runs": 20293,
+      "runs": 20294,
       "tokens_in": 179404874911,
       "tokens_out": 1941770273,
       "tokens_total": 181346645184
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-13T22:18:30Z",
+        "deadline_in_seconds": 21570,
+        "degraded": false,
+        "elapsed_seconds": 30,
+        "findings": null,
+        "heartbeat_age_seconds": 15,
+        "heartbeat_at": "2026-12-13T16:18:45Z",
+        "id": 20294,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 6259,
+        "overdue": false,
+        "own_key": null,
+        "phase": "context",
+        "pr_url": "https://github.com/dashpay/platform/pull/6259",
+        "priority": false,
+        "progress": 0.071,
+        "queue": "live",
+        "queued_at": "2026-12-13T15:48:23Z",
+        "remaining_seconds": 629,
+        "repo": "dashpay/platform",
+        "sha": "60304af928ccea55e865ad355241c0e66e7fc700",
+        "started_at": "2026-12-13T16:18:30Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 11,
+            "started_at": "2026-12-13T16:18:30Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 13,
+            "started_at": "2026-12-13T16:18:41Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, intricate change that modifies wallet persistence and restoration behavior, including SQLite migrations and coin replay, directly affecting funds movement, InstantSend finality, sweep release decisions, and stored wallet state.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 12,
+            "started_at": "2026-12-13T16:18:42Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 6,
+            "started_at": "2026-12-13T16:18:54Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "fix(platform-wallet-storage)!: restore only InstantSend locks stored as verified",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "phase1",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1807
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1514,7 +1595,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 6,
       "priority_overflow": 2,
@@ -1532,7 +1613,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-13T16:15:53Z",
+        "at": "2026-12-13T16:18:10Z",
         "quota_exhausted": false,
         "reason": "gpt-6.2-sol answered"
       },
@@ -1545,7 +1626,8 @@
       "closed": 1717,
       "done": 15920,
       "failed": 120,
-      "queued": 6,
+      "queued": 5,
+      "running": 1,
       "superseded": 5631
     },
     "ingest_error_streak": 0,
@@ -1589,40 +1671,21 @@
       }
     ],
     "last_run_done_at": "2026-12-13T15:51:50Z",
-    "last_run_started_at": "2026-12-13T15:38:23Z",
+    "last_run_started_at": "2026-12-13T16:18:30Z",
     "median_run_minutes": 5.183333333333334,
     "notify_last_at": "2026-12-13T16:17:54Z",
-    "oldest_queued_at": "2026-12-13T15:48:23Z",
+    "oldest_queued_at": "2026-12-13T15:55:23Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1778,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": false,
-        "eligible_at": "2026-12-13T16:18:23Z",
-        "eligible_in_seconds": 22,
-        "number": 6259,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/6259",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/6259#issuecomment-7147784456",
-        "priority": false,
-        "queued_at": "2026-12-13T15:48:23Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/platform",
-        "sha": "60304af928ccea55e865ad355241c0e66e7fc700",
-        "title": "fix(platform-wallet-storage)!: restore only InstantSend locks stored as verified",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1358,
+        "age_seconds": 1417,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-13T16:25:23Z",
-        "eligible_in_seconds": 442,
+        "eligible_in_seconds": 383,
         "number": 6931,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/6931",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6931#issuecomment-7674077823",
         "priority": false,
@@ -1634,14 +1697,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 951,
+        "age_seconds": 1010,
         "attempts": 0,
         "author": "Claudius-Maginificent",
         "eligible": false,
         "eligible_at": "2026-12-13T16:32:10Z",
-        "eligible_in_seconds": 849,
+        "eligible_in_seconds": 790,
         "number": 5787,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/5787",
         "prioritize_url": "https://github.com/dashpay/platform/issues/5787#issuecomment-6682384849",
         "priority": false,
@@ -1653,14 +1716,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 951,
+        "age_seconds": 1010,
         "attempts": 0,
         "author": "Claudius-Maginificent",
         "eligible": false,
         "eligible_at": "2026-12-13T16:32:10Z",
-        "eligible_in_seconds": 849,
+        "eligible_in_seconds": 790,
         "number": 6037,
-        "position": 4,
+        "position": 3,
         "pr_url": "https://github.com/dashpay/platform/pull/6037",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6037#issuecomment-7062096978",
         "priority": false,
@@ -1672,14 +1735,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 749,
+        "age_seconds": 808,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-13T16:35:32Z",
-        "eligible_in_seconds": 1051,
+        "eligible_in_seconds": 992,
         "number": 6886,
-        "position": 5,
+        "position": 4,
         "pr_url": "https://github.com/dashpay/platform/pull/6886",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6886#issuecomment-7641852917",
         "priority": false,
@@ -1691,14 +1754,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 287,
+        "age_seconds": 346,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-13T16:43:14Z",
-        "eligible_in_seconds": 1513,
+        "eligible_in_seconds": 1454,
         "number": 153,
-        "position": 6,
+        "position": 5,
         "pr_url": "https://github.com/dashpay/base-sdk/pull/153",
         "prioritize_url": "https://github.com/dashpay/base-sdk/issues/153#issuecomment-7658298523",
         "priority": false,
@@ -1717,7 +1780,7 @@
       "reviews": 92,
       "tokens": 523259230
     },
-    "ts": "2026-12-13T16:18:01Z",
+    "ts": "2026-12-13T16:19:00Z",
     "typical_minutes_by_tier": {
       "critical": 17.6,
       "low": 7.2,
@@ -1726,9 +1789,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 39.63333333333333,
+      "idle_minutes": 0.5,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1736,7 +1799,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-13T16:18:01Z",
+    "generated_at": "2026-12-13T16:19:00Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
