@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-13T03:14:02Z",
-  "generated_at": "2026-12-13T03:14:03Z",
+  "data_as_of": "2026-12-13T03:15:00Z",
+  "generated_at": "2026-12-13T03:15:01Z",
   "history": {
     "daily": [
       {
@@ -518,8 +518,8 @@
           },
           "wait": {
             "median_seconds": 1835,
-            "n": 1048,
-            "p90_seconds": 2541
+            "n": 1049,
+            "p90_seconds": 2539
           }
         },
         "priority": {
@@ -544,6 +544,14 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 1 sha=e0ecee7f",
+        "kind": "run.spawned",
+        "number": 2238,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "run_id": 20214,
+        "ts": "2026-12-13T03:14:30Z"
+      },
       {
         "detail": "872db7ca trigger=new_push priority=0",
         "kind": "head.queued",
@@ -823,14 +831,6 @@
         "repo": "dashpay/dashwallet-ios",
         "run_id": 20209,
         "ts": "2026-12-13T02:48:33Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 1674,
-        "repo": "dashpay/dashwallet-ios",
-        "run_id": 20209,
-        "ts": "2026-12-13T02:48:31Z"
       },
       {
         "detail": null,
@@ -1491,14 +1491,94 @@
       "findings_posted": 23235,
       "reviews": 16129,
       "reviews_imported": 2245,
-      "runs": 20213,
+      "runs": 20214,
       "tokens_in": 179005215644,
       "tokens_out": 1939245852,
       "tokens_total": 180944461496
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-13T09:14:30Z",
+        "deadline_in_seconds": 21570,
+        "degraded": false,
+        "elapsed_seconds": 30,
+        "findings": null,
+        "heartbeat_age_seconds": 15,
+        "heartbeat_at": "2026-12-13T03:14:45Z",
+        "id": 20214,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 2238,
+        "overdue": false,
+        "own_key": null,
+        "phase": "context",
+        "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2238",
+        "priority": false,
+        "progress": 0.064,
+        "queue": "live",
+        "queued_at": "2026-12-13T02:44:21Z",
+        "remaining_seconds": 666,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "sha": "e0ecee7f4acf6ba6025d98a9ceaf020bd6166c14",
+        "started_at": "2026-12-13T03:14:30Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 5,
+            "started_at": "2026-12-13T03:14:30Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 14,
+            "started_at": "2026-12-13T03:14:35Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, intricate change that modifies hardware-wallet unlocking, PIN and passphrase handling, transaction/message signing, cancellation, and coin-check flows in files such as rust/crates/dw-hw/src/unlock.rs, rust/crates/dw-hw/src/wire.rs, and rust/crates/dw-engine/src/send/psbt/hardware.rs, directly affecting key handling and funds movement.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 13,
+            "started_at": "2026-12-13T03:14:36Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 11,
+            "started_at": "2026-12-13T03:14:49Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "feat(wallet): support Trezor Model One for Dash payments and messages",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "phase1",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1809
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1514,7 +1594,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 3,
       "priority_overflow": 1,
@@ -1532,7 +1612,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-13T03:12:35Z",
+        "at": "2026-12-13T03:14:51Z",
         "quota_exhausted": false,
         "reason": "gpt-6.2-sol answered"
       },
@@ -1545,7 +1625,8 @@
       "closed": 1705,
       "done": 15856,
       "failed": 120,
-      "queued": 6,
+      "queued": 5,
+      "running": 1,
       "superseded": 5617
     },
     "ingest_error_streak": 0,
@@ -1573,7 +1654,7 @@
         "pool": "gpt",
         "running": 0,
         "slots": 3,
-        "waiting": 0
+        "waiting": 1
       },
       {
         "pool": "grok",
@@ -1585,44 +1666,25 @@
         "pool": "muse",
         "running": 0,
         "slots": 20,
-        "waiting": 0
+        "waiting": 1
       }
     ],
     "last_run_done_at": "2026-12-13T03:05:21Z",
-    "last_run_started_at": "2026-12-13T02:58:33Z",
+    "last_run_started_at": "2026-12-13T03:14:30Z",
     "median_run_minutes": 11.15,
     "notify_last_at": "2026-12-13T03:12:56Z",
-    "oldest_queued_at": "2026-12-13T02:44:21Z",
+    "oldest_queued_at": "2026-12-13T02:47:31Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1781,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": false,
-        "eligible_at": "2026-12-13T03:14:21Z",
-        "eligible_in_seconds": 19,
-        "number": 2238,
-        "position": 1,
-        "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2238",
-        "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2238#issuecomment-7661941196",
-        "priority": false,
-        "queued_at": "2026-12-13T02:44:21Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "sha": "e0ecee7f4acf6ba6025d98a9ceaf020bd6166c14",
-        "title": "feat(wallet): support Trezor Model One for Dash payments and messages",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1591,
+        "age_seconds": 1649,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-13T03:17:31Z",
-        "eligible_in_seconds": 209,
+        "eligible_in_seconds": 151,
         "number": 1133,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1133",
         "prioritize_url": "https://github.com/PastaPastaPasta/yappr/issues/1133#issuecomment-7664663980",
         "priority": false,
@@ -1634,14 +1696,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 405,
+        "age_seconds": 463,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-13T03:37:17Z",
-        "eligible_in_seconds": 1395,
+        "eligible_in_seconds": 1337,
         "number": 1132,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1132",
         "prioritize_url": "https://github.com/PastaPastaPasta/yappr/issues/1132#issuecomment-7664663576",
         "priority": false,
@@ -1653,14 +1715,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 405,
+        "age_seconds": 463,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-13T03:37:17Z",
-        "eligible_in_seconds": 1395,
+        "eligible_in_seconds": 1337,
         "number": 1134,
-        "position": 4,
+        "position": 3,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1134",
         "prioritize_url": "https://github.com/PastaPastaPasta/yappr/issues/1134#issuecomment-7664733940",
         "priority": false,
@@ -1672,14 +1734,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 405,
+        "age_seconds": 463,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-13T03:37:17Z",
-        "eligible_in_seconds": 1395,
+        "eligible_in_seconds": 1337,
         "number": 1131,
-        "position": 5,
+        "position": 4,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1131",
         "prioritize_url": "https://github.com/PastaPastaPasta/yappr/issues/1131#issuecomment-7664663791",
         "priority": false,
@@ -1691,14 +1753,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 212,
+        "age_seconds": 270,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-13T03:40:30Z",
-        "eligible_in_seconds": 1588,
+        "eligible_in_seconds": 1530,
         "number": 1135,
-        "position": 6,
+        "position": 5,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1135",
         "prioritize_url": "https://github.com/PastaPastaPasta/yappr/issues/1135#issuecomment-7664803847",
         "priority": false,
@@ -1717,7 +1779,7 @@
       "reviews": 15,
       "tokens": 125751632
     },
-    "ts": "2026-12-13T03:14:02Z",
+    "ts": "2026-12-13T03:15:00Z",
     "typical_minutes_by_tier": {
       "critical": 20.5,
       "low": 7.3,
@@ -1726,9 +1788,9 @@
       "unknown": 0.6
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 15.483333333333333,
+      "idle_minutes": 0.5,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1736,7 +1798,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-13T03:14:02Z",
+    "generated_at": "2026-12-13T03:15:00Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
