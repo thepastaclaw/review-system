@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-13T14:45:01Z",
-  "generated_at": "2026-12-13T14:45:02Z",
+  "data_as_of": "2026-12-13T14:46:01Z",
+  "generated_at": "2026-12-13T14:46:02Z",
   "history": {
     "daily": [
       {
@@ -518,7 +518,7 @@
           },
           "wait": {
             "median_seconds": 1836,
-            "n": 1056,
+            "n": 1057,
             "p90_seconds": 2534
           }
         },
@@ -544,6 +544,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 6928,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-13T14:45:32Z"
+      },
+      {
+        "detail": "attempt 1 sha=66c92e8c",
+        "kind": "run.spawned",
+        "number": 6928,
+        "repo": "dashpay/platform",
+        "run_id": 20288,
+        "ts": "2026-12-13T14:45:03Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -847,22 +863,6 @@
         "repo": "dashpay/platform",
         "run_id": null,
         "ts": "2026-12-13T14:01:23Z"
-      },
-      {
-        "detail": "ok in 310s",
-        "kind": "run.done",
-        "number": 6930,
-        "repo": "dashpay/platform",
-        "run_id": 20285,
-        "ts": "2026-12-13T14:01:12Z"
-      },
-      {
-        "detail": null,
-        "kind": "ci.watch",
-        "number": 6930,
-        "repo": "dashpay/platform",
-        "run_id": 20285,
-        "ts": "2026-12-13T14:01:12Z"
       }
     ],
     "tokens_by_effort": [
@@ -1491,14 +1491,195 @@
       "findings_posted": 23334,
       "reviews": 16181,
       "reviews_imported": 2245,
-      "runs": 20287,
+      "runs": 20288,
       "tokens_in": 179358064879,
       "tokens_out": 1941539755,
       "tokens_total": 181299604634
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "shumkov",
+        "deadline_at": "2026-12-13T20:45:03Z",
+        "deadline_in_seconds": 21542,
+        "degraded": false,
+        "elapsed_seconds": 58,
+        "findings": null,
+        "heartbeat_age_seconds": 12,
+        "heartbeat_at": "2026-12-13T14:45:49Z",
+        "id": 20288,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 11,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 12,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "architecture-layering",
+            "since_seconds": 12,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 11,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "platform-versioning",
+            "since_seconds": 12,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 10,
+            "state": "running"
+          }
+        ],
+        "number": 6928,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase2",
+        "pr_url": "https://github.com/dashpay/platform/pull/6928",
+        "priority": false,
+        "progress": 0.092,
+        "queue": "live",
+        "queued_at": "2026-12-13T14:14:35Z",
+        "remaining_seconds": 476,
+        "repo": "dashpay/platform",
+        "sha": "66c92e8cbe0cafb8e9059593960517452ac0d856",
+        "started_at": "2026-12-13T14:45:03Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 11,
+            "started_at": "2026-12-13T14:45:04Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "platform-versioning",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 25,
+            "started_at": "2026-12-13T14:45:15Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, intricate change to peer-facing state-transition serialization and deserialization that directly affects signatures, witness commitments, key declarations, protocol-gated consensus behavior, and cryptographic transaction identity in the split_form codec and slots::declarations.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 24,
+            "started_at": "2026-12-13T14:45:16Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 9,
+            "started_at": "2026-12-13T14:45:40Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "architecture-layering",
+                "platform-versioning",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "architecture-layering",
+              "platform-versioning",
+              "security-auditor"
+            ],
+            "lanes_total": 4,
+            "name": "phase2",
+            "seconds": 12,
+            "started_at": "2026-12-13T14:45:49Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 12,
+            "started_at": "2026-12-13T14:45:49Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "feat(dpp): add split-form codec for identity, asset lock, and proof-of-possession slots",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1828
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1514,7 +1695,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 6,
       "priority_overflow": 2,
@@ -1545,11 +1726,12 @@
       "closed": 1714,
       "done": 15916,
       "failed": 120,
-      "queued": 3,
+      "queued": 2,
+      "running": 1,
       "superseded": 5630
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-13T14:42:09Z",
+    "ingest_last_at": "2026-12-13T14:45:32Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1571,7 +1753,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 4,
         "slots": 6,
         "waiting": 0
       },
@@ -1583,46 +1765,27 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       }
     ],
     "last_run_done_at": "2026-12-13T14:14:19Z",
-    "last_run_started_at": "2026-12-13T14:12:07Z",
+    "last_run_started_at": "2026-12-13T14:45:03Z",
     "median_run_minutes": 9.283333333333333,
     "notify_last_at": "2026-12-13T14:44:16Z",
-    "oldest_queued_at": "2026-12-13T14:14:35Z",
+    "oldest_queued_at": "2026-12-13T14:23:06Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1826,
-        "attempts": 0,
-        "author": "shumkov",
-        "eligible": true,
-        "eligible_at": "2026-12-13T14:44:35Z",
-        "eligible_in_seconds": 0,
-        "number": 6928,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/6928",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/6928#issuecomment-7672375254",
-        "priority": false,
-        "queued_at": "2026-12-13T14:14:35Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "66c92e8cbe0cafb8e9059593960517452ac0d856",
-        "title": "feat(dpp): add split-form codec for identity, asset lock, and proof-of-possession slots",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1315,
+        "age_seconds": 1375,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-13T14:53:06Z",
-        "eligible_in_seconds": 485,
+        "eligible_in_seconds": 425,
         "number": 6929,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/6929",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6929#issuecomment-7672609873",
         "priority": false,
@@ -1634,14 +1797,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1261,
+        "age_seconds": 1321,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-13T14:54:00Z",
-        "eligible_in_seconds": 539,
+        "eligible_in_seconds": 479,
         "number": 6931,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/6931",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6931#issuecomment-7674077823",
         "priority": false,
@@ -1660,7 +1823,7 @@
       "reviews": 86,
       "tokens": 476218680
     },
-    "ts": "2026-12-13T14:45:01Z",
+    "ts": "2026-12-13T14:46:01Z",
     "typical_minutes_by_tier": {
       "critical": 17.8,
       "low": 7.2,
@@ -1669,17 +1832,17 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 32.9,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 0.9666666666666667,
       "ingest_stale": false,
-      "stuck": true
+      "stuck": false
     }
   },
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-13T14:45:01Z",
+    "generated_at": "2026-12-13T14:46:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
