@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-13T09:11:02Z",
-  "generated_at": "2026-12-13T09:11:04Z",
+  "data_as_of": "2026-12-13T09:12:02Z",
+  "generated_at": "2026-12-13T09:12:03Z",
   "history": {
     "daily": [
       {
@@ -546,6 +546,38 @@
     "recent_events": [
       {
         "detail": null,
+        "kind": "phase1.skipped_repo",
+        "number": 1341,
+        "repo": "dashpay/dash-evo-tool",
+        "run_id": 20261,
+        "ts": "2026-12-13T09:11:27Z"
+      },
+      {
+        "detail": null,
+        "kind": "phase1.skipped_repo",
+        "number": 1331,
+        "repo": "dashpay/dash-evo-tool",
+        "run_id": 20260,
+        "ts": "2026-12-13T09:11:23Z"
+      },
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 1341,
+        "repo": "dashpay/dash-evo-tool",
+        "run_id": null,
+        "ts": "2026-12-13T09:11:12Z"
+      },
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 1331,
+        "repo": "dashpay/dash-evo-tool",
+        "run_id": null,
+        "ts": "2026-12-13T09:11:12Z"
+      },
+      {
+        "detail": null,
         "kind": "ci.watch_green",
         "number": 6918,
         "repo": "dashpay/platform",
@@ -831,38 +863,6 @@
         "repo": "dashpay/platform",
         "run_id": null,
         "ts": "2026-12-13T08:45:01Z"
-      },
-      {
-        "detail": "attempt 1 sha=fd232b8e",
-        "kind": "run.spawned",
-        "number": 6918,
-        "repo": "dashpay/platform",
-        "run_id": 20257,
-        "ts": "2026-12-13T08:44:38Z"
-      },
-      {
-        "detail": "aa61db2b trigger=new_push priority=0",
-        "kind": "head.queued",
-        "number": 153,
-        "repo": "dashpay/base-sdk",
-        "run_id": null,
-        "ts": "2026-12-13T08:44:22Z"
-      },
-      {
-        "detail": "head 24261 superseded by aa61db2b",
-        "kind": "head.superseded",
-        "number": 153,
-        "repo": "dashpay/base-sdk",
-        "run_id": null,
-        "ts": "2026-12-13T08:44:22Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 5787,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-13T08:43:45Z"
       }
     ],
     "tokens_by_effort": [
@@ -1503,36 +1503,46 @@
         "attempt": 1,
         "author": "Claudius-Maginificent",
         "deadline_at": "2026-12-13T15:10:48Z",
-        "deadline_in_seconds": 21586,
+        "deadline_in_seconds": 21526,
         "degraded": false,
-        "elapsed_seconds": 14,
+        "elapsed_seconds": 74,
         "findings": null,
         "heartbeat_age_seconds": 13,
-        "heartbeat_at": "2026-12-13T09:10:49Z",
+        "heartbeat_at": "2026-12-13T09:11:49Z",
         "id": 20260,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "medium",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "prep",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 5,
+            "role": "general",
+            "since_seconds": 39,
+            "state": "running"
+          },
+          {
+            "effort": "medium",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "rust-quality",
+            "since_seconds": 38,
             "state": "running"
           }
         ],
         "number": 1331,
         "overdue": false,
         "own_key": null,
-        "phase": "triage",
+        "phase": "phase2",
         "pr_url": "https://github.com/dashpay/dash-evo-tool/pull/1331",
         "priority": false,
-        "progress": 0.016,
+        "progress": 0.218,
         "queue": "live",
         "queued_at": "2026-12-13T08:38:52Z",
-        "remaining_seconds": 622,
+        "remaining_seconds": 169,
         "repo": "dashpay/dash-evo-tool",
         "sha": "c016e2f2316b22006bc3bfe2b819c1946d6f4fd0",
         "started_at": "2026-12-13T09:10:48Z",
@@ -1546,29 +1556,69 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": [
+                "rust-quality"
+              ]
+            },
             "name": "select",
-            "seconds": 6,
+            "seconds": 18,
             "started_at": "2026-12-13T09:10:56Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The change substantially reorganizes the Rust UI, draft validation, and confirmation flow, but reuses the existing payment dispatch and signing mechanisms without changing funds movement or key handling itself.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 17,
+            "started_at": "2026-12-13T09:10:57Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 5,
-            "started_at": "2026-12-13T09:10:57Z",
+            "name": "context",
+            "seconds": 9,
+            "started_at": "2026-12-13T09:11:14Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "reason": "disabled for this repository"
+            },
+            "lanes_done": 0,
+            "name": "phase1",
+            "seconds": 0,
+            "started_at": "2026-12-13T09:11:23Z",
+            "status": "skipped"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 39,
+            "started_at": "2026-12-13T09:11:23Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "normal",
         "title": "fix(tokens): offer Create in the creator footer",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_push",
         "upcoming": [
-          "context",
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1578,36 +1628,46 @@
         "attempt": 1,
         "author": "Claudius-Maginificent",
         "deadline_at": "2026-12-13T15:10:48Z",
-        "deadline_in_seconds": 21586,
+        "deadline_in_seconds": 21526,
         "degraded": false,
-        "elapsed_seconds": 14,
+        "elapsed_seconds": 74,
         "findings": null,
         "heartbeat_age_seconds": 13,
-        "heartbeat_at": "2026-12-13T09:10:49Z",
+        "heartbeat_at": "2026-12-13T09:11:49Z",
         "id": 20261,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "medium",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "prep",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 6,
+            "role": "general",
+            "since_seconds": 35,
+            "state": "running"
+          },
+          {
+            "effort": "medium",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "rust-quality",
+            "since_seconds": 35,
             "state": "running"
           }
         ],
         "number": 1341,
         "overdue": false,
         "own_key": null,
-        "phase": "triage",
+        "phase": "phase2",
         "pr_url": "https://github.com/dashpay/dash-evo-tool/pull/1341",
         "priority": false,
-        "progress": 0.017,
+        "progress": 0.209,
         "queue": "live",
         "queued_at": "2026-12-13T08:38:52Z",
-        "remaining_seconds": 622,
+        "remaining_seconds": 173,
         "repo": "dashpay/dash-evo-tool",
         "sha": "f8241d334d80be276a98b305b5d2e5f66c0a3ee9",
         "started_at": "2026-12-13T09:10:48Z",
@@ -1621,29 +1681,69 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": [
+                "rust-quality"
+              ]
+            },
             "name": "select",
-            "seconds": 6,
+            "seconds": 20,
             "started_at": "2026-12-13T09:10:56Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The change spans draft validation, typed error mapping, UI state, and frame-local focus handling, but does not modify consensus rules, funds movement, cryptography, or another critical surface.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 20,
+            "started_at": "2026-12-13T09:10:56Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 6,
-            "started_at": "2026-12-13T09:10:56Z",
+            "name": "context",
+            "seconds": 11,
+            "started_at": "2026-12-13T09:11:16Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "reason": "disabled for this repository"
+            },
+            "lanes_done": 0,
+            "name": "phase1",
+            "seconds": 0,
+            "started_at": "2026-12-13T09:11:27Z",
+            "status": "skipped"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 35,
+            "started_at": "2026-12-13T09:11:27Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "normal",
         "title": "fix(tokens): focus the failing input when going to a draft problem",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_push",
         "upcoming": [
-          "context",
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1723,7 +1823,7 @@
       },
       {
         "pool": "gpt",
-        "running": 2,
+        "running": 4,
         "slots": 6,
         "waiting": 0
       },
@@ -1748,12 +1848,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 574,
+        "age_seconds": 634,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-13T09:31:28Z",
-        "eligible_in_seconds": 1226,
+        "eligible_in_seconds": 1166,
         "number": 153,
         "position": 1,
         "pr_url": "https://github.com/dashpay/base-sdk/pull/153",
@@ -1774,7 +1874,7 @@
       "reviews": 58,
       "tokens": 348281895
     },
-    "ts": "2026-12-13T09:11:02Z",
+    "ts": "2026-12-13T09:12:02Z",
     "typical_minutes_by_tier": {
       "critical": 19.2,
       "low": 7.2,
@@ -1785,7 +1885,7 @@
     "watchdog": {
       "active": 2,
       "eligible": 0,
-      "idle_minutes": 0.23333333333333334,
+      "idle_minutes": 1.2333333333333334,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1793,7 +1893,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-13T09:11:02Z",
+    "generated_at": "2026-12-13T09:12:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
