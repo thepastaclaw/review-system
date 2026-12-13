@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-13T23:28:02Z",
-  "generated_at": "2026-12-13T23:28:03Z",
+  "data_as_of": "2026-12-13T23:29:02Z",
+  "generated_at": "2026-12-13T23:29:03Z",
   "history": {
     "daily": [
       {
@@ -518,8 +518,8 @@
           },
           "wait": {
             "median_seconds": 1836,
-            "n": 1039,
-            "p90_seconds": 2559
+            "n": 1040,
+            "p90_seconds": 2557
           }
         },
         "priority": {
@@ -544,6 +544,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 8429,
+        "repo": "dashpay/dash",
+        "run_id": null,
+        "ts": "2026-12-13T23:29:02Z"
+      },
+      {
+        "detail": "attempt 1 sha=26755aa9",
+        "kind": "run.spawned",
+        "number": 8429,
+        "repo": "dashpay/dash",
+        "run_id": 20340,
+        "ts": "2026-12-13T23:28:41Z"
+      },
       {
         "detail": "ok in 166s",
         "kind": "run.done",
@@ -847,22 +863,6 @@
         "repo": "dashpay/platform",
         "run_id": 20337,
         "ts": "2026-12-13T22:38:15Z"
-      },
-      {
-        "detail": null,
-        "kind": "ci.recovered",
-        "number": 6886,
-        "repo": "dashpay/platform",
-        "run_id": 20337,
-        "ts": "2026-12-13T22:38:15Z"
-      },
-      {
-        "detail": "attempt 1 sha=41873da2",
-        "kind": "run.spawned",
-        "number": 6886,
-        "repo": "dashpay/platform",
-        "run_id": 20337,
-        "ts": "2026-12-13T22:38:13Z"
       }
     ],
     "tokens_by_effort": [
@@ -1491,14 +1491,121 @@
       "findings_posted": 23393,
       "reviews": 16225,
       "reviews_imported": 2245,
-      "runs": 20339,
+      "runs": 20340,
       "tokens_in": 179744388030,
       "tokens_out": 1943708592,
       "tokens_total": 181688096622
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-14T05:28:41Z",
+        "deadline_in_seconds": 21579,
+        "degraded": false,
+        "elapsed_seconds": 21,
+        "findings": null,
+        "heartbeat_age_seconds": 5,
+        "heartbeat_at": "2026-12-13T23:28:57Z",
+        "id": 20340,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 3,
+            "state": "running"
+          }
+        ],
+        "number": 8429,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "pr_url": "https://github.com/dashpay/dash/pull/8429",
+        "priority": false,
+        "progress": 0.109,
+        "queue": "live",
+        "queued_at": "2026-12-13T23:21:31Z",
+        "remaining_seconds": 236,
+        "repo": "dashpay/dash",
+        "sha": "26755aa97a66d7f704c883cf70956a82f79c812f",
+        "started_at": "2026-12-13T23:28:41Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 7,
+            "started_at": "2026-12-13T23:28:42Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "dash-core-commit-history"
+              ]
+            },
+            "name": "select",
+            "seconds": 7,
+            "started_at": "2026-12-13T23:28:49Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a small, self-contained Qt stylesheet change affecting presentation only, with no changes to application logic or critical behavior.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 7,
+            "started_at": "2026-12-13T23:28:49Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 3,
+            "started_at": "2026-12-13T23:28:56Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 3,
+            "started_at": "2026-12-13T23:28:59Z",
+            "status": "running"
+          }
+        ],
+        "tier": "low",
+        "title": "fix(qt): keep shared masternode dissolution tabs readable across themes",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "normal_request",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 430
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1514,7 +1621,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 6,
       "priority_overflow": 2,
@@ -1545,7 +1652,8 @@
       "closed": 1718,
       "done": 15960,
       "failed": 120,
-      "queued": 8,
+      "queued": 7,
+      "running": 1,
       "superseded": 5645
     },
     "ingest_error_streak": 0,
@@ -1583,25 +1691,25 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       }
     ],
     "last_run_done_at": "2026-12-13T23:27:59Z",
-    "last_run_started_at": "2026-12-13T23:25:12Z",
+    "last_run_started_at": "2026-12-13T23:28:41Z",
     "median_run_minutes": 13.15,
-    "notify_last_at": "2026-12-13T23:25:47Z",
+    "notify_last_at": "2026-12-13T23:28:42Z",
     "oldest_queued_at": "2026-12-13T22:59:59Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1683,
+        "age_seconds": 1743,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-13T23:29:59Z",
-        "eligible_in_seconds": 117,
+        "eligible_in_seconds": 57,
         "number": 2265,
         "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2265",
@@ -1615,12 +1723,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 1373,
+        "age_seconds": 1433,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-13T23:35:09Z",
-        "eligible_in_seconds": 427,
+        "eligible_in_seconds": 367,
         "number": 2268,
         "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2268",
@@ -1634,12 +1742,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 1373,
+        "age_seconds": 1433,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-13T23:35:09Z",
-        "eligible_in_seconds": 427,
+        "eligible_in_seconds": 367,
         "number": 2267,
         "position": 3,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2267",
@@ -1653,12 +1761,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 866,
+        "age_seconds": 926,
         "attempts": 0,
         "author": "romchornyi",
         "eligible": false,
         "eligible_at": "2026-12-13T23:43:36Z",
-        "eligible_in_seconds": 934,
+        "eligible_in_seconds": 874,
         "number": 1686,
         "position": 4,
         "pr_url": "https://github.com/dashpay/dashwallet-ios/pull/1686",
@@ -1672,12 +1780,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 664,
+        "age_seconds": 724,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-13T23:46:58Z",
-        "eligible_in_seconds": 1136,
+        "eligible_in_seconds": 1076,
         "number": 2269,
         "position": 5,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2269",
@@ -1691,33 +1799,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 391,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": false,
-        "eligible_at": "2026-12-13T23:51:31Z",
-        "eligible_in_seconds": 1409,
-        "number": 8429,
-        "position": 6,
-        "pr_url": "https://github.com/dashpay/dash/pull/8429",
-        "prioritize_url": "https://github.com/dashpay/dash/issues/8429#issuecomment-7682538412",
-        "priority": false,
-        "queued_at": "2026-12-13T23:21:31Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/dash",
-        "sha": "26755aa97a66d7f704c883cf70956a82f79c812f",
-        "title": "fix(qt): keep shared masternode dissolution tabs readable across themes",
-        "trigger": "new_pr"
-      },
-      {
-        "age_seconds": 384,
+        "age_seconds": 444,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-13T23:51:38Z",
-        "eligible_in_seconds": 1416,
+        "eligible_in_seconds": 1356,
         "number": 2271,
-        "position": 7,
+        "position": 6,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2271",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2271#issuecomment-7682538689",
         "priority": false,
@@ -1729,14 +1818,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 136,
+        "age_seconds": 196,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-13T23:55:46Z",
-        "eligible_in_seconds": 1664,
+        "eligible_in_seconds": 1604,
         "number": 2270,
-        "position": 8,
+        "position": 7,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2270",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2270#issuecomment-7682474820",
         "priority": false,
@@ -1755,7 +1844,7 @@
       "reviews": 134,
       "tokens": 852908766
     },
-    "ts": "2026-12-13T23:28:02Z",
+    "ts": "2026-12-13T23:29:02Z",
     "typical_minutes_by_tier": {
       "critical": 17.4,
       "low": 7.1,
@@ -1764,9 +1853,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 2.8333333333333335,
+      "idle_minutes": 0.35,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1774,7 +1863,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-13T23:28:02Z",
+    "generated_at": "2026-12-13T23:29:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
