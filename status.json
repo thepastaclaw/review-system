@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-13T14:10:01Z",
-  "generated_at": "2026-12-13T14:10:02Z",
+  "data_as_of": "2026-12-13T14:11:01Z",
+  "generated_at": "2026-12-13T14:11:02Z",
   "history": {
     "daily": [
       {
@@ -1503,36 +1503,86 @@
         "attempt": 1,
         "author": "QuantumExplorer",
         "deadline_at": "2026-12-13T20:09:43Z",
-        "deadline_in_seconds": 21582,
+        "deadline_in_seconds": 21522,
         "degraded": false,
-        "elapsed_seconds": 18,
+        "elapsed_seconds": 78,
         "findings": null,
         "heartbeat_age_seconds": 2,
-        "heartbeat_at": "2026-12-13T14:09:59Z",
+        "heartbeat_at": "2026-12-13T14:10:59Z",
         "id": 20286,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 47,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 48,
+            "state": "running"
+          },
+          {
+            "effort": "high",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "prep",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 4,
+            "role": "architecture-layering",
+            "since_seconds": 48,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 46,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "platform-versioning",
+            "since_seconds": 47,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 46,
             "state": "running"
           }
         ],
         "number": 6845,
         "overdue": false,
         "own_key": null,
-        "phase": "triage",
+        "phase": "phase2",
         "pr_url": "https://github.com/dashpay/platform/pull/6845",
         "priority": true,
-        "progress": 0.017,
+        "progress": 0.13,
         "queue": "live",
         "queued_at": "2026-12-13T14:09:38Z",
-        "remaining_seconds": 856,
+        "remaining_seconds": 836,
         "repo": "dashpay/platform",
         "sha": "f0d37d102a23895913d1ff2ff636a41b763a42d6",
         "started_at": "2026-12-13T14:09:43Z",
@@ -1546,29 +1596,84 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "platform-versioning",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
             "name": "select",
-            "seconds": 5,
+            "seconds": 8,
             "started_at": "2026-12-13T14:09:56Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This large, cross-layer change modifies consensus-critical contract installation in create_genesis_state/v1/mod.rs and perform_events_on_first_block_of_protocol_change/v0/mod.rs, changing the protocol 16 state root and introducing new version-gated schema validation and identity key binding behavior.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 7,
+            "started_at": "2026-12-13T14:09:57Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 4,
-            "started_at": "2026-12-13T14:09:57Z",
+            "name": "context",
+            "seconds": 9,
+            "started_at": "2026-12-13T14:10:04Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "architecture-layering",
+                "platform-versioning",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "architecture-layering",
+              "platform-versioning",
+              "security-auditor"
+            ],
+            "lanes_total": 4,
+            "name": "phase2",
+            "seconds": 48,
+            "started_at": "2026-12-13T14:10:13Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 48,
+            "started_at": "2026-12-13T14:10:13Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "feat(platform)!: add a private key exchange system contract at protocol version 16",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_push",
         "upcoming": [
-          "context",
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1647,7 +1752,7 @@
       },
       {
         "pool": "gpt",
-        "running": 1,
+        "running": 4,
         "slots": 6,
         "waiting": 0
       },
@@ -1659,7 +1764,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       }
@@ -1678,7 +1783,7 @@
       "reviews": 84,
       "tokens": 467086935
     },
-    "ts": "2026-12-13T14:10:01Z",
+    "ts": "2026-12-13T14:11:01Z",
     "typical_minutes_by_tier": {
       "critical": 17.8,
       "low": 7.2,
@@ -1689,7 +1794,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 0.31666666666666665,
+      "idle_minutes": 1.3,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1697,7 +1802,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-13T14:10:01Z",
+    "generated_at": "2026-12-13T14:11:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
