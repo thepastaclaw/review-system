@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-13T22:59:01Z",
-  "generated_at": "2026-12-13T22:59:03Z",
+  "data_as_of": "2026-12-13T23:00:01Z",
+  "generated_at": "2026-12-13T23:00:03Z",
   "history": {
     "daily": [
       {
@@ -507,19 +507,19 @@
       "paths": {
         "normal": {
           "duration": {
-            "median_seconds": 943,
-            "n": 751,
-            "p90_seconds": 8445
+            "median_seconds": 940,
+            "n": 750,
+            "p90_seconds": 8448
           },
           "slot_wait": {
-            "median_seconds": 18,
-            "n": 751,
-            "p90_seconds": 7678
+            "median_seconds": 20,
+            "n": 750,
+            "p90_seconds": 7685
           },
           "wait": {
             "median_seconds": 1836,
-            "n": 1040,
-            "p90_seconds": 2557
+            "n": 1039,
+            "p90_seconds": 2559
           }
         },
         "priority": {
@@ -544,6 +544,14 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "18cd7666 trigger=new_pr priority=0",
+        "kind": "head.queued",
+        "number": 2265,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "run_id": null,
+        "ts": "2026-12-13T22:59:59Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -855,14 +863,6 @@
         "repo": "dashpay/platform",
         "run_id": 20332,
         "ts": "2026-12-13T21:49:57Z"
-      },
-      {
-        "detail": null,
-        "kind": "head.review_reply",
-        "number": 6886,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-13T21:49:56Z"
       }
     ],
     "tokens_by_effort": [
@@ -1532,7 +1532,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-13T22:55:09Z",
+        "at": "2026-12-13T22:59:31Z",
         "quota_exhausted": false,
         "reason": "gpt-6.2-sol answered"
       },
@@ -1545,10 +1545,11 @@
       "closed": 1718,
       "done": 15959,
       "failed": 120,
+      "queued": 1,
       "superseded": 5642
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-13T22:54:53Z",
+    "ingest_last_at": "2026-12-13T23:00:00Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1590,10 +1591,30 @@
     "last_run_done_at": "2026-12-13T22:56:16Z",
     "last_run_started_at": "2026-12-13T22:43:10Z",
     "median_run_minutes": 13.15,
-    "notify_last_at": "2026-12-13T22:57:23Z",
-    "oldest_queued_at": null,
+    "notify_last_at": "2026-12-13T23:00:00Z",
+    "oldest_queued_at": "2026-12-13T22:59:59Z",
     "priority_queued": 0,
-    "queued": [],
+    "queued": [
+      {
+        "age_seconds": 2,
+        "attempts": 0,
+        "author": "PastaPastaPasta",
+        "eligible": false,
+        "eligible_at": "2026-12-13T23:29:59Z",
+        "eligible_in_seconds": 1798,
+        "number": 2265,
+        "position": 1,
+        "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2265",
+        "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2265#issuecomment-new",
+        "priority": false,
+        "queued_at": "2026-12-13T22:59:59Z",
+        "reason": "debounce (more pushes may follow)",
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "sha": "18cd7666fba60ad7400a2bc345176d0f44269472",
+        "title": "fix(desktop): restore Open URI contrast and keep wallet names verbatim",
+        "trigger": "new_pr"
+      }
+    ],
     "today": {
       "day": "2026-12-13",
       "failed": 0,
@@ -1601,7 +1622,7 @@
       "reviews": 133,
       "tokens": 852581151
     },
-    "ts": "2026-12-13T22:59:01Z",
+    "ts": "2026-12-13T23:00:01Z",
     "typical_minutes_by_tier": {
       "critical": 17.2,
       "low": 7.2,
@@ -1612,7 +1633,7 @@
     "watchdog": {
       "active": 0,
       "eligible": 0,
-      "idle_minutes": 15.85,
+      "idle_minutes": 16.866666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1620,7 +1641,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-13T22:59:01Z",
+    "generated_at": "2026-12-13T23:00:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
@@ -3235,15 +3256,15 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 540,
+          "approved_n": 539,
           "max": 70,
           "mean": 3.67,
-          "median": 2.0,
-          "n": 690,
+          "median": 2,
+          "n": 689,
           "p90": 7,
           "share_over_5": 0.17,
           "to_approve_mean": 2.22,
-          "to_approve_median": 2.0
+          "to_approve_median": 2
         },
         "repos": [
           {
@@ -3319,16 +3340,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 31,
+            "approved_n": 30,
             "max": 12,
-            "mean": 3.31,
-            "median": 3.0,
-            "n": 36,
+            "mean": 3.29,
+            "median": 3,
+            "n": 35,
             "p90": 5,
             "repo": "dashpay/dash-evo-tool",
-            "share_over_5": 0.083,
-            "to_approve_mean": 2.23,
-            "to_approve_median": 2
+            "share_over_5": 0.086,
+            "to_approve_mean": 2.2,
+            "to_approve_median": 2.0
           },
           {
             "above_ceiling": false,
