@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-14T01:31:02Z",
-  "generated_at": "2026-12-14T01:31:03Z",
+  "data_as_of": "2026-12-14T01:32:02Z",
+  "generated_at": "2026-12-14T01:32:03Z",
   "history": {
     "daily": [
       {
@@ -523,8 +523,8 @@
           },
           "wait": {
             "median_seconds": 1835,
-            "n": 1041,
-            "p90_seconds": 2556
+            "n": 1042,
+            "p90_seconds": 2554
           }
         },
         "priority": {
@@ -549,6 +549,38 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 1333,
+        "repo": "dashpay/dash-evo-tool",
+        "run_id": null,
+        "ts": "2026-12-14T01:31:48Z"
+      },
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 1423,
+        "repo": "dashpay/dashwallet-ios",
+        "run_id": null,
+        "ts": "2026-12-14T01:31:47Z"
+      },
+      {
+        "detail": null,
+        "kind": "phase1.skipped_repo",
+        "number": 1333,
+        "repo": "dashpay/dash-evo-tool",
+        "run_id": 20353,
+        "ts": "2026-12-14T01:31:47Z"
+      },
+      {
+        "detail": "attempt 1 sha=31f074dd",
+        "kind": "run.spawned",
+        "number": 1333,
+        "repo": "dashpay/dash-evo-tool",
+        "run_id": 20353,
+        "ts": "2026-12-14T01:31:16Z"
+      },
       {
         "detail": "ok in 883s",
         "kind": "run.done",
@@ -836,38 +868,6 @@
         "repo": "dashpay/dashwallet-ios",
         "run_id": null,
         "ts": "2026-12-14T00:46:04Z"
-      },
-      {
-        "detail": "pr_closed",
-        "kind": "head.closed",
-        "number": 2274,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": null,
-        "ts": "2026-12-14T00:45:19Z"
-      },
-      {
-        "detail": "ce278cad trigger=new_push priority=0",
-        "kind": "head.queued",
-        "number": 1423,
-        "repo": "dashpay/dashwallet-ios",
-        "run_id": null,
-        "ts": "2026-12-14T00:45:12Z"
-      },
-      {
-        "detail": "attempt 1 sha=7b328564",
-        "kind": "run.spawned",
-        "number": 2272,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": 20349,
-        "ts": "2026-12-14T00:44:57Z"
-      },
-      {
-        "detail": null,
-        "kind": "watch.hit",
-        "number": null,
-        "repo": null,
-        "run_id": null,
-        "ts": "2026-12-14T00:43:05Z"
       }
     ],
     "tokens_by_effort": [
@@ -1496,14 +1496,140 @@
       "findings_posted": 23422,
       "reviews": 16235,
       "reviews_imported": 2245,
-      "runs": 20352,
+      "runs": 20353,
       "tokens_in": 179857165182,
       "tokens_out": 1944348524,
       "tokens_total": 181801513706
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "Claudius-Maginificent",
+        "deadline_at": "2026-12-14T07:31:16Z",
+        "deadline_in_seconds": 21554,
+        "degraded": false,
+        "elapsed_seconds": 46,
+        "findings": null,
+        "heartbeat_age_seconds": 0,
+        "heartbeat_at": "2026-12-14T01:32:02Z",
+        "id": 20353,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 15,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "rust-quality",
+            "since_seconds": 14,
+            "state": "running"
+          }
+        ],
+        "number": 1333,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase2",
+        "pr_url": "https://github.com/dashpay/dash-evo-tool/pull/1333",
+        "priority": false,
+        "progress": 0.08,
+        "queue": "live",
+        "queued_at": "2026-12-14T01:00:08Z",
+        "remaining_seconds": 593,
+        "repo": "dashpay/dash-evo-tool",
+        "sha": "31f074ddacdc4ab03554aedf251a8fafdff26b7c",
+        "started_at": "2026-12-14T01:31:16Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 7,
+            "started_at": "2026-12-14T01:31:17Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "rust-quality"
+              ]
+            },
+            "name": "select",
+            "seconds": 12,
+            "started_at": "2026-12-14T01:31:24Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The large diff changes platform address transfer and withdrawal functions in src/wallet_backend/platform_address_ops.rs, directly affecting funds movement, coin selection, signing, broadcast handling, and secret-session/lifecycle coordination.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 11,
+            "started_at": "2026-12-14T01:31:25Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 11,
+            "started_at": "2026-12-14T01:31:36Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "reason": "disabled for this repository"
+            },
+            "lanes_done": 0,
+            "name": "phase1",
+            "seconds": 0,
+            "started_at": "2026-12-14T01:31:47Z",
+            "status": "skipped"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 15,
+            "started_at": "2026-12-14T01:31:47Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "fix(wallet): send Platform address transfers and withdrawals through platform-wallet",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1868
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1519,7 +1645,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 6,
       "priority_overflow": 2,
@@ -1550,7 +1676,8 @@
       "closed": 1721,
       "done": 15969,
       "failed": 120,
-      "queued": 2,
+      "queued": 1,
+      "running": 1,
       "superseded": 5653
     },
     "ingest_error_streak": 0,
@@ -1576,7 +1703,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 2,
         "slots": 6,
         "waiting": 0
       },
@@ -1594,40 +1721,21 @@
       }
     ],
     "last_run_done_at": "2026-12-14T01:30:16Z",
-    "last_run_started_at": "2026-12-14T01:26:22Z",
+    "last_run_started_at": "2026-12-14T01:31:16Z",
     "median_run_minutes": 11.833333333333334,
     "notify_last_at": "2026-12-14T01:31:01Z",
-    "oldest_queued_at": "2026-12-14T01:00:08Z",
+    "oldest_queued_at": "2026-12-14T01:15:17Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1854,
-        "attempts": 0,
-        "author": "Claudius-Maginificent",
-        "eligible": true,
-        "eligible_at": "2026-12-14T01:30:08Z",
-        "eligible_in_seconds": 0,
-        "number": 1333,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/dash-evo-tool/pull/1333",
-        "prioritize_url": "https://github.com/dashpay/dash-evo-tool/issues/1333#issuecomment-7553094456",
-        "priority": false,
-        "queued_at": "2026-12-14T01:00:08Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/dash-evo-tool",
-        "sha": "31f074ddacdc4ab03554aedf251a8fafdff26b7c",
-        "title": "fix(wallet): send Platform address transfers and withdrawals through platform-wallet",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 945,
+        "age_seconds": 1005,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-14T01:45:17Z",
-        "eligible_in_seconds": 855,
+        "eligible_in_seconds": 795,
         "number": 2271,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2271",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2271#issuecomment-7682538689",
         "priority": false,
@@ -1646,7 +1754,7 @@
       "reviews": 4,
       "tokens": 58807990
     },
-    "ts": "2026-12-14T01:31:02Z",
+    "ts": "2026-12-14T01:32:02Z",
     "typical_minutes_by_tier": {
       "critical": 17.0,
       "low": 7.1,
@@ -1655,9 +1763,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 4.666666666666667,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 0.7666666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1665,7 +1773,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-14T01:31:02Z",
+    "generated_at": "2026-12-14T01:32:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
