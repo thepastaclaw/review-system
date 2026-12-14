@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-14T19:54:02Z",
-  "generated_at": "2026-12-14T19:54:04Z",
+  "data_as_of": "2026-12-14T19:55:02Z",
+  "generated_at": "2026-12-14T19:55:04Z",
   "history": {
     "daily": [
       {
@@ -551,6 +551,22 @@
     "recent_events": [
       {
         "detail": null,
+        "kind": "watch.hit",
+        "number": null,
+        "repo": null,
+        "run_id": null,
+        "ts": "2026-12-14T19:54:49Z"
+      },
+      {
+        "detail": null,
+        "kind": "watch.hit",
+        "number": null,
+        "repo": null,
+        "run_id": null,
+        "ts": "2026-12-14T19:54:48Z"
+      },
+      {
+        "detail": null,
         "kind": "defer.issue_auto_filed",
         "number": 8388,
         "repo": "dashpay/dash",
@@ -852,22 +868,6 @@
         "repo": "dashpay/platform",
         "run_id": 20550,
         "ts": "2026-12-14T19:43:47Z"
-      },
-      {
-        "detail": null,
-        "kind": "verdict.approve_nonblocking",
-        "number": 6969,
-        "repo": "dashpay/platform",
-        "run_id": 20550,
-        "ts": "2026-12-14T19:43:39Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 92,
-        "repo": "dashpay/evo-sdk-website",
-        "run_id": null,
-        "ts": "2026-12-14T19:43:32Z"
       }
     ],
     "tokens_by_effort": [
@@ -1508,12 +1508,16 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-15T01:50:40Z",
-        "deadline_in_seconds": 21398,
+        "deadline_in_seconds": 21338,
         "degraded": false,
-        "elapsed_seconds": 221,
-        "findings": null,
+        "elapsed_seconds": 281,
+        "findings": {
+          "blocking": 0,
+          "nitpick": 0,
+          "suggestion": 0
+        },
         "heartbeat_age_seconds": 10,
-        "heartbeat_at": "2026-12-14T19:53:52Z",
+        "heartbeat_at": "2026-12-14T19:54:52Z",
         "id": 20590,
         "lanes": [
           {
@@ -1537,18 +1541,41 @@
             "tokens_out": 1271
           }
         ],
-        "live_lanes": [],
+        "live_lanes": [
+          {
+            "effort": "medium",
+            "line_length": 62,
+            "line_position": 1,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "dash-core-commit-history",
+            "since_seconds": 58,
+            "state": "waiting"
+          },
+          {
+            "effort": "medium",
+            "line_length": 62,
+            "line_position": 2,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 58,
+            "state": "waiting"
+          }
+        ],
         "number": 8388,
         "overdue": false,
         "own_key": null,
-        "phase": "verify1",
+        "phase": "phase2",
         "position": 1,
         "pr_url": "https://github.com/dashpay/dash/pull/8388",
         "priority": true,
-        "progress": 0.109,
+        "progress": 0.133,
         "queue": "live",
         "queued_at": "2026-12-14T19:49:36Z",
-        "remaining_seconds": 4683,
+        "remaining_seconds": 4559,
         "repo": "dashpay/dash",
         "sha": "cfdf0a7f7e5bc4fd8c538c281df5898e49a87000",
         "started_at": "2026-12-14T19:50:21Z",
@@ -1605,10 +1632,43 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "blockers": 0,
+              "findings": 0
+            },
             "name": "verify1",
-            "seconds": 68,
+            "seconds": 70,
             "started_at": "2026-12-14T19:52:54Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "admit_phase2": true,
+              "blockers": 0,
+              "phase2_effort": "medium",
+              "tier": "normal"
+            },
+            "name": "gate",
+            "seconds": 0,
+            "started_at": "2026-12-14T19:54:04Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "dash-core-commit-history"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "dash-core-commit-history"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 58,
+            "started_at": "2026-12-14T19:54:04Z",
             "status": "running"
           }
         ],
@@ -1618,7 +1678,6 @@
         "tokens_out": 9941,
         "trigger": "review_requested",
         "upcoming": [
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1628,12 +1687,12 @@
         "attempt": 1,
         "author": "QuantumExplorer",
         "deadline_at": "2026-12-15T01:50:40Z",
-        "deadline_in_seconds": 21398,
+        "deadline_in_seconds": 21338,
         "degraded": false,
-        "elapsed_seconds": 221,
+        "elapsed_seconds": 281,
         "findings": null,
         "heartbeat_age_seconds": 10,
-        "heartbeat_at": "2026-12-14T19:53:52Z",
+        "heartbeat_at": "2026-12-14T19:54:52Z",
         "id": 20591,
         "lanes": [
           {
@@ -1655,7 +1714,7 @@
             "phase": "phase1",
             "pool": "muse",
             "role": "general",
-            "since_seconds": 155,
+            "since_seconds": 215,
             "state": "running"
           },
           {
@@ -1665,7 +1724,7 @@
             "phase": "phase2",
             "pool": "gpt",
             "role": "architecture-layering",
-            "since_seconds": 56,
+            "since_seconds": 116,
             "state": "running"
           },
           {
@@ -1675,18 +1734,18 @@
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 142,
+            "since_seconds": 202,
             "state": "running"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 1,
+            "line_length": 62,
+            "line_position": 3,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "security-auditor",
-            "since_seconds": 156,
+            "since_seconds": 216,
             "state": "waiting"
           }
         ],
@@ -1697,10 +1756,10 @@
         "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/6809",
         "priority": true,
-        "progress": 0.194,
+        "progress": 0.222,
         "queue": "live",
         "queued_at": "2026-12-14T19:49:39Z",
-        "remaining_seconds": 713,
+        "remaining_seconds": 653,
         "repo": "dashpay/platform",
         "sha": "df7a4cff6d5d3639cf357cf302df3809fb9ad773",
         "started_at": "2026-12-14T19:50:21Z",
@@ -1757,7 +1816,7 @@
             ],
             "lanes_total": 2,
             "name": "phase1",
-            "seconds": 156,
+            "seconds": 216,
             "started_at": "2026-12-14T19:51:26Z",
             "status": "running"
           },
@@ -1777,7 +1836,7 @@
             ],
             "lanes_total": 3,
             "name": "phase2",
-            "seconds": 156,
+            "seconds": 216,
             "started_at": "2026-12-14T19:51:26Z",
             "status": "running"
           }
@@ -1797,12 +1856,12 @@
         "attempt": 1,
         "author": "Claudius-Maginificent",
         "deadline_at": "2026-12-15T01:45:27Z",
-        "deadline_in_seconds": 21085,
+        "deadline_in_seconds": 21025,
         "degraded": false,
-        "elapsed_seconds": 6461,
+        "elapsed_seconds": 6521,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-14T19:53:54Z",
+        "heartbeat_at": "2026-12-14T19:54:54Z",
         "id": 20556,
         "lanes": [
           {
@@ -1824,7 +1883,7 @@
             "phase": "phase2",
             "pool": "gpt",
             "role": "tenderdash-consensus-security",
-            "since_seconds": 305,
+            "since_seconds": 365,
             "state": "running"
           }
         ],
@@ -1903,7 +1962,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 5984,
+            "seconds": 6044,
             "started_at": "2026-12-14T18:14:18Z",
             "status": "running"
           }
@@ -1923,12 +1982,12 @@
         "attempt": 1,
         "author": "Claudius-Maginificent",
         "deadline_at": "2026-12-15T01:49:24Z",
-        "deadline_in_seconds": 21322,
+        "deadline_in_seconds": 21262,
         "degraded": false,
-        "elapsed_seconds": 6461,
+        "elapsed_seconds": 6521,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-14T19:53:54Z",
+        "heartbeat_at": "2026-12-14T19:54:54Z",
         "id": 20557,
         "lanes": [],
         "live_lanes": [
@@ -1939,7 +1998,7 @@
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 242,
+            "since_seconds": 302,
             "state": "running"
           },
           {
@@ -1949,7 +2008,7 @@
             "phase": "phase2",
             "pool": "gpt",
             "role": "tenderdash-consensus-security",
-            "since_seconds": 174,
+            "since_seconds": 234,
             "state": "running"
           }
         ],
@@ -2029,7 +2088,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 5971,
+            "seconds": 6031,
             "started_at": "2026-12-14T18:14:31Z",
             "status": "running"
           }
@@ -2048,36 +2107,36 @@
       {
         "attempt": 1,
         "author": "Claudius-Maginificent",
-        "deadline_at": "2026-12-15T01:53:20Z",
+        "deadline_at": "2026-12-15T01:54:20Z",
         "deadline_in_seconds": 21558,
         "degraded": false,
-        "elapsed_seconds": 6461,
+        "elapsed_seconds": 6521,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-14T19:53:54Z",
+        "heartbeat_at": "2026-12-14T19:54:54Z",
         "id": 20558,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 2,
+            "line_length": 62,
+            "line_position": 4,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 5960,
+            "since_seconds": 6020,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 3,
+            "line_length": 62,
+            "line_position": 5,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "tenderdash-consensus-security",
-            "since_seconds": 5960,
+            "since_seconds": 6020,
             "state": "waiting"
           }
         ],
@@ -2157,7 +2216,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 5960,
+            "seconds": 6020,
             "started_at": "2026-12-14T18:14:42Z",
             "status": "running"
           }
@@ -2176,36 +2235,36 @@
       {
         "attempt": 1,
         "author": "Claudius-Maginificent",
-        "deadline_at": "2026-12-15T01:52:31Z",
+        "deadline_at": "2026-12-15T01:53:31Z",
         "deadline_in_seconds": 21509,
         "degraded": false,
-        "elapsed_seconds": 6461,
+        "elapsed_seconds": 6521,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-14T19:53:54Z",
+        "heartbeat_at": "2026-12-14T19:54:54Z",
         "id": 20559,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 5,
+            "line_length": 62,
+            "line_position": 7,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 5948,
+            "since_seconds": 6008,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 4,
+            "line_length": 62,
+            "line_position": 6,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "tenderdash-consensus-security",
-            "since_seconds": 5948,
+            "since_seconds": 6008,
             "state": "waiting"
           }
         ],
@@ -2285,7 +2344,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 5948,
+            "seconds": 6008,
             "started_at": "2026-12-14T18:14:54Z",
             "status": "running"
           }
@@ -2304,36 +2363,36 @@
       {
         "attempt": 1,
         "author": "Claudius-Maginificent",
-        "deadline_at": "2026-12-15T01:52:43Z",
+        "deadline_at": "2026-12-15T01:53:43Z",
         "deadline_in_seconds": 21521,
         "degraded": false,
-        "elapsed_seconds": 6461,
+        "elapsed_seconds": 6521,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-14T19:53:54Z",
+        "heartbeat_at": "2026-12-14T19:54:54Z",
         "id": 20560,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 7,
+            "line_length": 62,
+            "line_position": 9,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 5933,
+            "since_seconds": 5993,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 6,
+            "line_length": 62,
+            "line_position": 8,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "tenderdash-consensus-security",
-            "since_seconds": 5933,
+            "since_seconds": 5993,
             "state": "waiting"
           }
         ],
@@ -2413,7 +2472,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 5933,
+            "seconds": 5993,
             "started_at": "2026-12-14T18:15:09Z",
             "status": "running"
           }
@@ -2432,36 +2491,36 @@
       {
         "attempt": 1,
         "author": "Claudius-Maginificent",
-        "deadline_at": "2026-12-15T01:52:57Z",
+        "deadline_at": "2026-12-15T01:53:57Z",
         "deadline_in_seconds": 21535,
         "degraded": false,
-        "elapsed_seconds": 6461,
+        "elapsed_seconds": 6521,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-14T19:53:54Z",
+        "heartbeat_at": "2026-12-14T19:54:54Z",
         "id": 20561,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 9,
+            "line_length": 62,
+            "line_position": 11,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 5920,
+            "since_seconds": 5980,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 8,
+            "line_length": 62,
+            "line_position": 10,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "tenderdash-consensus-security",
-            "since_seconds": 5920,
+            "since_seconds": 5980,
             "state": "waiting"
           }
         ],
@@ -2541,7 +2600,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 5920,
+            "seconds": 5980,
             "started_at": "2026-12-14T18:15:22Z",
             "status": "running"
           }
@@ -2560,36 +2619,36 @@
       {
         "attempt": 1,
         "author": "lklimek",
-        "deadline_at": "2026-12-15T01:52:10Z",
+        "deadline_at": "2026-12-15T01:53:10Z",
         "deadline_in_seconds": 21488,
         "degraded": false,
-        "elapsed_seconds": 6461,
+        "elapsed_seconds": 6521,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-14T19:53:54Z",
+        "heartbeat_at": "2026-12-14T19:54:54Z",
         "id": 20562,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "medium",
-            "line_length": 60,
-            "line_position": 11,
+            "line_length": 62,
+            "line_position": 13,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 5878,
+            "since_seconds": 5938,
             "state": "waiting"
           },
           {
             "effort": "medium",
-            "line_length": 60,
-            "line_position": 10,
+            "line_length": 62,
+            "line_position": 12,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "tenderdash-consensus-security",
-            "since_seconds": 5878,
+            "since_seconds": 5938,
             "state": "waiting"
           }
         ],
@@ -2669,7 +2728,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 5878,
+            "seconds": 5938,
             "started_at": "2026-12-14T18:16:04Z",
             "status": "running"
           }
@@ -2688,36 +2747,36 @@
       {
         "attempt": 1,
         "author": "lklimek",
-        "deadline_at": "2026-12-15T01:52:53Z",
+        "deadline_at": "2026-12-15T01:53:53Z",
         "deadline_in_seconds": 21531,
         "degraded": false,
-        "elapsed_seconds": 6461,
+        "elapsed_seconds": 6521,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-14T19:53:54Z",
+        "heartbeat_at": "2026-12-14T19:54:54Z",
         "id": 20563,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 12,
+            "line_length": 62,
+            "line_position": 14,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 5858,
+            "since_seconds": 5918,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 13,
+            "line_length": 62,
+            "line_position": 15,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "tenderdash-consensus-security",
-            "since_seconds": 5858,
+            "since_seconds": 5918,
             "state": "waiting"
           }
         ],
@@ -2797,7 +2856,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 5858,
+            "seconds": 5918,
             "started_at": "2026-12-14T18:16:24Z",
             "status": "running"
           }
@@ -2816,36 +2875,36 @@
       {
         "attempt": 1,
         "author": "lklimek",
-        "deadline_at": "2026-12-15T01:53:13Z",
+        "deadline_at": "2026-12-15T01:54:13Z",
         "deadline_in_seconds": 21551,
         "degraded": false,
-        "elapsed_seconds": 6461,
+        "elapsed_seconds": 6521,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-14T19:53:54Z",
+        "heartbeat_at": "2026-12-14T19:54:54Z",
         "id": 20564,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 14,
+            "line_length": 62,
+            "line_position": 16,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 5841,
+            "since_seconds": 5901,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 15,
+            "line_length": 62,
+            "line_position": 17,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "tenderdash-consensus-security",
-            "since_seconds": 5841,
+            "since_seconds": 5901,
             "state": "waiting"
           }
         ],
@@ -2925,7 +2984,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 5841,
+            "seconds": 5901,
             "started_at": "2026-12-14T18:16:41Z",
             "status": "running"
           }
@@ -2944,58 +3003,58 @@
       {
         "attempt": 1,
         "author": "PastaPastaPasta",
-        "deadline_at": "2026-12-15T01:52:32Z",
+        "deadline_at": "2026-12-15T01:53:32Z",
         "deadline_in_seconds": 21510,
         "degraded": false,
-        "elapsed_seconds": 5730,
+        "elapsed_seconds": 5790,
         "findings": null,
         "heartbeat_age_seconds": 12,
-        "heartbeat_at": "2026-12-14T19:53:50Z",
+        "heartbeat_at": "2026-12-14T19:54:50Z",
         "id": 20566,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 19,
+            "line_length": 62,
+            "line_position": 21,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "ffi-engineer",
-            "since_seconds": 5694,
+            "since_seconds": 5754,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 16,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "general",
-            "since_seconds": 5694,
-            "state": "waiting"
-          },
-          {
-            "effort": "high",
-            "line_length": 60,
-            "line_position": 17,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "rust-quality",
-            "since_seconds": 5694,
-            "state": "waiting"
-          },
-          {
-            "effort": "high",
-            "line_length": 60,
+            "line_length": 62,
             "line_position": 18,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
+            "role": "general",
+            "since_seconds": 5754,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_length": 62,
+            "line_position": 19,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "rust-quality",
+            "since_seconds": 5754,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_length": 62,
+            "line_position": 20,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
             "role": "security-auditor",
-            "since_seconds": 5694,
+            "since_seconds": 5754,
             "state": "waiting"
           }
         ],
@@ -3081,7 +3140,7 @@
             ],
             "lanes_total": 4,
             "name": "phase2",
-            "seconds": 5694,
+            "seconds": 5754,
             "started_at": "2026-12-14T18:19:08Z",
             "status": "running"
           }
@@ -3100,13 +3159,13 @@
       {
         "attempt": 1,
         "author": "HashEngineering",
-        "deadline_at": "2026-12-15T01:47:45Z",
+        "deadline_at": "2026-12-15T01:48:45Z",
         "deadline_in_seconds": 21223,
         "degraded": false,
-        "elapsed_seconds": 5298,
+        "elapsed_seconds": 5358,
         "findings": null,
         "heartbeat_age_seconds": 0,
-        "heartbeat_at": "2026-12-14T19:54:02Z",
+        "heartbeat_at": "2026-12-14T19:55:02Z",
         "id": 20567,
         "lanes": [
           {
@@ -3123,24 +3182,24 @@
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 20,
+            "line_length": 62,
+            "line_position": 22,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 5276,
+            "since_seconds": 5336,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 21,
+            "line_length": 62,
+            "line_position": 23,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "security-auditor",
-            "since_seconds": 5276,
+            "since_seconds": 5336,
             "state": "waiting"
           }
         ],
@@ -3224,7 +3283,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 5276,
+            "seconds": 5336,
             "started_at": "2026-12-14T18:26:06Z",
             "status": "running"
           }
@@ -3243,13 +3302,13 @@
       {
         "attempt": 1,
         "author": "shumkov",
-        "deadline_at": "2026-12-15T01:50:45Z",
+        "deadline_at": "2026-12-15T01:51:45Z",
         "deadline_in_seconds": 21403,
         "degraded": false,
-        "elapsed_seconds": 5298,
+        "elapsed_seconds": 5358,
         "findings": null,
         "heartbeat_age_seconds": 0,
-        "heartbeat_at": "2026-12-14T19:54:02Z",
+        "heartbeat_at": "2026-12-14T19:55:02Z",
         "id": 20568,
         "lanes": [
           {
@@ -3276,35 +3335,35 @@
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 23,
+            "line_length": 62,
+            "line_position": 25,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "architecture-layering",
-            "since_seconds": 5249,
+            "since_seconds": 5309,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 22,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "general",
-            "since_seconds": 5249,
-            "state": "waiting"
-          },
-          {
-            "effort": "high",
-            "line_length": 60,
+            "line_length": 62,
             "line_position": 24,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
+            "role": "general",
+            "since_seconds": 5309,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_length": 62,
+            "line_position": 26,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
             "role": "security-auditor",
-            "since_seconds": 5249,
+            "since_seconds": 5309,
             "state": "waiting"
           }
         ],
@@ -3378,7 +3437,7 @@
             ],
             "lanes_total": 3,
             "name": "phase2",
-            "seconds": 5250,
+            "seconds": 5310,
             "started_at": "2026-12-14T18:26:32Z",
             "status": "running"
           },
@@ -3412,17 +3471,17 @@
       {
         "attempt": 1,
         "author": "",
-        "deadline_at": "2026-12-15T01:49:05Z",
+        "deadline_at": "2026-12-15T01:50:05Z",
         "deadline_in_seconds": 21303,
         "degraded": false,
-        "elapsed_seconds": 5298,
+        "elapsed_seconds": 5358,
         "findings": {
           "blocking": 0,
           "nitpick": 0,
           "suggestion": 1
         },
         "heartbeat_age_seconds": 0,
-        "heartbeat_at": "2026-12-14T19:54:02Z",
+        "heartbeat_at": "2026-12-14T19:55:02Z",
         "id": 20569,
         "lanes": [
           {
@@ -3447,22 +3506,22 @@
         "live_lanes": [
           {
             "effort": "medium",
-            "line_length": 60,
-            "line_position": 26,
+            "line_length": 62,
+            "line_position": 28,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
-            "since_seconds": 5019,
+            "since_seconds": 5079,
             "state": "waiting"
           },
           {
             "effort": "medium",
-            "line_length": 60,
-            "line_position": 25,
+            "line_length": 62,
+            "line_position": 27,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
-            "since_seconds": 5019,
+            "since_seconds": 5079,
             "state": "waiting"
           }
         ],
@@ -3550,7 +3609,7 @@
             "lanes_done": 0,
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 5019,
+            "seconds": 5079,
             "started_at": "2026-12-14T18:30:23Z",
             "status": "running"
           }
@@ -3569,13 +3628,13 @@
       {
         "attempt": 1,
         "author": "romchornyi",
-        "deadline_at": "2026-12-15T01:49:07Z",
+        "deadline_at": "2026-12-15T01:50:07Z",
         "deadline_in_seconds": 21305,
         "degraded": false,
-        "elapsed_seconds": 3355,
+        "elapsed_seconds": 3415,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-14T19:53:54Z",
+        "heartbeat_at": "2026-12-14T19:54:54Z",
         "id": 20575,
         "lanes": [
           {
@@ -3592,35 +3651,35 @@
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 28,
+            "line_length": 62,
+            "line_position": 30,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "ffi-engineer",
-            "since_seconds": 3328,
+            "since_seconds": 3388,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 27,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "general",
-            "since_seconds": 3328,
-            "state": "waiting"
-          },
-          {
-            "effort": "high",
-            "line_length": 60,
+            "line_length": 62,
             "line_position": 29,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
+            "role": "general",
+            "since_seconds": 3388,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_length": 62,
+            "line_position": 31,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
             "role": "security-auditor",
-            "since_seconds": 3328,
+            "since_seconds": 3388,
             "state": "waiting"
           }
         ],
@@ -3631,10 +3690,10 @@
         "position": 16,
         "pr_url": "https://github.com/dashpay/dashwallet-ios/pull/1501",
         "priority": false,
-        "progress": 0.361,
+        "progress": 0.367,
         "queue": "live",
         "queued_at": "2026-12-14T17:59:26Z",
-        "remaining_seconds": 2008,
+        "remaining_seconds": 1948,
         "repo": "dashpay/dashwallet-ios",
         "sha": "a9c0c8143298a52559a46c4da5fb7353b47bd593",
         "started_at": "2026-12-14T18:58:07Z",
@@ -3693,7 +3752,7 @@
             ],
             "lanes_total": 3,
             "name": "phase2",
-            "seconds": 3328,
+            "seconds": 3388,
             "started_at": "2026-12-14T18:58:34Z",
             "status": "running"
           },
@@ -3726,13 +3785,13 @@
       {
         "attempt": 1,
         "author": "DCG-Claude",
-        "deadline_at": "2026-12-15T01:48:45Z",
+        "deadline_at": "2026-12-15T01:49:45Z",
         "deadline_in_seconds": 21283,
         "degraded": false,
-        "elapsed_seconds": 2664,
+        "elapsed_seconds": 2724,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-14T19:53:54Z",
+        "heartbeat_at": "2026-12-14T19:54:54Z",
         "id": 20578,
         "lanes": [
           {
@@ -3749,35 +3808,35 @@
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 31,
+            "line_length": 62,
+            "line_position": 33,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "backport-reviewer",
-            "since_seconds": 2568,
+            "since_seconds": 2628,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 32,
+            "line_length": 62,
+            "line_position": 34,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "dash-core-commit-history",
-            "since_seconds": 2568,
+            "since_seconds": 2628,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 30,
+            "line_length": 62,
+            "line_position": 32,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 2568,
+            "since_seconds": 2628,
             "state": "waiting"
           }
         ],
@@ -3788,10 +3847,10 @@
         "position": 17,
         "pr_url": "https://github.com/dashpay/dash/pull/8440",
         "priority": false,
-        "progress": 0.295,
+        "progress": 0.301,
         "queue": "live",
         "queued_at": "2026-12-14T18:03:17Z",
-        "remaining_seconds": 2768,
+        "remaining_seconds": 2708,
         "repo": "dashpay/dash",
         "sha": "5608768fc350488f20a5c6d49107de953bd0c462",
         "started_at": "2026-12-14T19:09:38Z",
@@ -3864,7 +3923,7 @@
             ],
             "lanes_total": 3,
             "name": "phase2",
-            "seconds": 2568,
+            "seconds": 2628,
             "started_at": "2026-12-14T19:11:14Z",
             "status": "running"
           }
@@ -3883,13 +3942,13 @@
       {
         "attempt": 1,
         "author": "PastaPastaPasta",
-        "deadline_at": "2026-12-15T01:46:13Z",
+        "deadline_at": "2026-12-15T01:47:13Z",
         "deadline_in_seconds": 21131,
         "degraded": false,
-        "elapsed_seconds": 2664,
+        "elapsed_seconds": 2724,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-14T19:53:54Z",
+        "heartbeat_at": "2026-12-14T19:54:54Z",
         "id": 20580,
         "lanes": [
           {
@@ -3916,35 +3975,35 @@
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 33,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "general",
-            "since_seconds": 2535,
-            "state": "waiting"
-          },
-          {
-            "effort": "high",
-            "line_length": 60,
-            "line_position": 34,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "rust-quality",
-            "since_seconds": 2535,
-            "state": "waiting"
-          },
-          {
-            "effort": "high",
-            "line_length": 60,
+            "line_length": 62,
             "line_position": 35,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
+            "role": "general",
+            "since_seconds": 2595,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_length": 62,
+            "line_position": 36,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "rust-quality",
+            "since_seconds": 2595,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_length": 62,
+            "line_position": 37,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
             "role": "security-auditor",
-            "since_seconds": 2535,
+            "since_seconds": 2595,
             "state": "waiting"
           }
         ],
@@ -3955,10 +4014,10 @@
         "position": 18,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2272",
         "priority": false,
-        "progress": 0.292,
+        "progress": 0.298,
         "queue": "live",
         "queued_at": "2026-12-14T18:09:30Z",
-        "remaining_seconds": 2801,
+        "remaining_seconds": 2741,
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "sha": "ceed9b845753fb680006e02788f37788a4b5bc1b",
         "started_at": "2026-12-14T19:09:38Z",
@@ -4017,7 +4076,7 @@
             ],
             "lanes_total": 3,
             "name": "phase2",
-            "seconds": 2535,
+            "seconds": 2595,
             "started_at": "2026-12-14T19:11:47Z",
             "status": "running"
           },
@@ -4051,13 +4110,13 @@
       {
         "attempt": 1,
         "author": "HashEngineering",
-        "deadline_at": "2026-12-15T01:49:17Z",
+        "deadline_at": "2026-12-15T01:50:17Z",
         "deadline_in_seconds": 21315,
         "degraded": false,
-        "elapsed_seconds": 2381,
+        "elapsed_seconds": 2441,
         "findings": null,
         "heartbeat_age_seconds": 9,
-        "heartbeat_at": "2026-12-14T19:53:53Z",
+        "heartbeat_at": "2026-12-14T19:54:53Z",
         "id": 20582,
         "lanes": [
           {
@@ -4084,46 +4143,46 @@
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 37,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "architecture-layering",
-            "since_seconds": 2261,
-            "state": "waiting"
-          },
-          {
-            "effort": "high",
-            "line_length": 60,
+            "line_length": 62,
             "line_position": 39,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
-            "role": "ffi-engineer",
-            "since_seconds": 2261,
+            "role": "architecture-layering",
+            "since_seconds": 2321,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 36,
+            "line_length": 62,
+            "line_position": 41,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
-            "role": "general",
-            "since_seconds": 2261,
+            "role": "ffi-engineer",
+            "since_seconds": 2321,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
+            "line_length": 62,
             "line_position": 38,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
+            "role": "general",
+            "since_seconds": 2321,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_length": 62,
+            "line_position": 40,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
             "role": "security-auditor",
-            "since_seconds": 2261,
+            "since_seconds": 2321,
             "state": "waiting"
           }
         ],
@@ -4134,10 +4193,10 @@
         "position": 19,
         "pr_url": "https://github.com/dashpay/platform/pull/5931",
         "priority": false,
-        "progress": 0.269,
+        "progress": 0.274,
         "queue": "live",
         "queued_at": "2026-12-14T18:18:51Z",
-        "remaining_seconds": 3075,
+        "remaining_seconds": 3015,
         "repo": "dashpay/platform",
         "sha": "eb5d3c601a7e5801afce92a39dbcb63c17338c92",
         "started_at": "2026-12-14T19:14:21Z",
@@ -4215,7 +4274,7 @@
             ],
             "lanes_total": 4,
             "name": "phase2",
-            "seconds": 2261,
+            "seconds": 2321,
             "started_at": "2026-12-14T19:16:21Z",
             "status": "running"
           }
@@ -4234,13 +4293,13 @@
       {
         "attempt": 1,
         "author": "shumkov",
-        "deadline_at": "2026-12-15T01:51:16Z",
+        "deadline_at": "2026-12-15T01:52:16Z",
         "deadline_in_seconds": 21434,
         "degraded": false,
-        "elapsed_seconds": 2086,
+        "elapsed_seconds": 2146,
         "findings": null,
         "heartbeat_age_seconds": 0,
-        "heartbeat_at": "2026-12-14T19:54:02Z",
+        "heartbeat_at": "2026-12-14T19:55:02Z",
         "id": 20584,
         "lanes": [
           {
@@ -4267,57 +4326,57 @@
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 41,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "architecture-layering",
-            "since_seconds": 2041,
-            "state": "waiting"
-          },
-          {
-            "effort": "high",
-            "line_length": 60,
-            "line_position": 40,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "ffi-engineer",
-            "since_seconds": 2041,
-            "state": "waiting"
-          },
-          {
-            "effort": "high",
-            "line_length": 60,
-            "line_position": 42,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "general",
-            "since_seconds": 2041,
-            "state": "waiting"
-          },
-          {
-            "effort": "high",
-            "line_length": 60,
+            "line_length": 62,
             "line_position": 43,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
-            "role": "platform-versioning",
-            "since_seconds": 2041,
+            "role": "architecture-layering",
+            "since_seconds": 2101,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
+            "line_length": 62,
+            "line_position": 42,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "ffi-engineer",
+            "since_seconds": 2101,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_length": 62,
             "line_position": 44,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
+            "role": "general",
+            "since_seconds": 2101,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_length": 62,
+            "line_position": 45,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "platform-versioning",
+            "since_seconds": 2101,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_length": 62,
+            "line_position": 46,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
             "role": "security-auditor",
-            "since_seconds": 2041,
+            "since_seconds": 2101,
             "state": "waiting"
           }
         ],
@@ -4328,10 +4387,10 @@
         "position": 20,
         "pr_url": "https://github.com/dashpay/platform/pull/6964",
         "priority": false,
-        "progress": 0.25,
+        "progress": 0.255,
         "queue": "live",
         "queued_at": "2026-12-14T18:41:59Z",
-        "remaining_seconds": 3295,
+        "remaining_seconds": 3235,
         "repo": "dashpay/platform",
         "sha": "744a530bfcbb905681d7cdec091a9ed01682b871",
         "started_at": "2026-12-14T19:19:16Z",
@@ -4397,7 +4456,7 @@
             ],
             "lanes_total": 5,
             "name": "phase2",
-            "seconds": 2041,
+            "seconds": 2101,
             "started_at": "2026-12-14T19:20:01Z",
             "status": "running"
           },
@@ -4431,13 +4490,13 @@
       {
         "attempt": 1,
         "author": "PastaPastaPasta",
-        "deadline_at": "2026-12-15T01:47:45Z",
+        "deadline_at": "2026-12-15T01:48:45Z",
         "deadline_in_seconds": 21223,
         "degraded": false,
-        "elapsed_seconds": 2003,
+        "elapsed_seconds": 2063,
         "findings": null,
         "heartbeat_age_seconds": 7,
-        "heartbeat_at": "2026-12-14T19:53:55Z",
+        "heartbeat_at": "2026-12-14T19:54:55Z",
         "id": 20585,
         "lanes": [
           {
@@ -4464,46 +4523,46 @@
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 45,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "architecture-layering",
-            "since_seconds": 1878,
-            "state": "waiting"
-          },
-          {
-            "effort": "high",
-            "line_length": 60,
+            "line_length": 62,
             "line_position": 47,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
-            "role": "ffi-engineer",
-            "since_seconds": 1878,
+            "role": "architecture-layering",
+            "since_seconds": 1938,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 48,
+            "line_length": 62,
+            "line_position": 49,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "ffi-engineer",
+            "since_seconds": 1938,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_length": 62,
+            "line_position": 50,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 1878,
+            "since_seconds": 1938,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 46,
+            "line_length": 62,
+            "line_position": 48,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "security-auditor",
-            "since_seconds": 1878,
+            "since_seconds": 1938,
             "state": "waiting"
           }
         ],
@@ -4514,10 +4573,10 @@
         "position": 21,
         "pr_url": "https://github.com/dashpay/platform/pull/5934",
         "priority": false,
-        "progress": 0.235,
+        "progress": 0.241,
         "queue": "live",
         "queued_at": "2026-12-14T19:07:43Z",
-        "remaining_seconds": 3458,
+        "remaining_seconds": 3398,
         "repo": "dashpay/platform",
         "sha": "910472c2ae48a36071e325a27eb2c46230ac5fbe",
         "started_at": "2026-12-14T19:20:39Z",
@@ -4595,7 +4654,7 @@
             ],
             "lanes_total": 4,
             "name": "phase2",
-            "seconds": 1878,
+            "seconds": 1938,
             "started_at": "2026-12-14T19:22:44Z",
             "status": "running"
           }
@@ -4614,17 +4673,17 @@
       {
         "attempt": 1,
         "author": "PastaPastaPasta",
-        "deadline_at": "2026-12-15T01:50:29Z",
+        "deadline_at": "2026-12-15T01:51:29Z",
         "deadline_in_seconds": 21387,
         "degraded": false,
-        "elapsed_seconds": 1713,
+        "elapsed_seconds": 1773,
         "findings": {
           "blocking": 0,
           "nitpick": 0,
           "suggestion": 0
         },
         "heartbeat_age_seconds": 1,
-        "heartbeat_at": "2026-12-14T19:54:01Z",
+        "heartbeat_at": "2026-12-14T19:55:01Z",
         "id": 20586,
         "lanes": [
           {
@@ -4651,24 +4710,24 @@
         "live_lanes": [
           {
             "effort": "medium",
-            "line_length": 60,
-            "line_position": 50,
+            "line_length": 62,
+            "line_position": 52,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "dash-core-commit-history",
-            "since_seconds": 1506,
+            "since_seconds": 1566,
             "state": "waiting"
           },
           {
             "effort": "medium",
-            "line_length": 60,
-            "line_position": 49,
+            "line_length": 62,
+            "line_position": 51,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 1506,
+            "since_seconds": 1566,
             "state": "waiting"
           }
         ],
@@ -4774,7 +4833,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 1506,
+            "seconds": 1566,
             "started_at": "2026-12-14T19:28:56Z",
             "status": "running"
           }
@@ -4793,17 +4852,17 @@
       {
         "attempt": 1,
         "author": "PastaPastaPasta",
-        "deadline_at": "2026-12-15T01:49:04Z",
+        "deadline_at": "2026-12-15T01:50:04Z",
         "deadline_in_seconds": 21302,
         "degraded": false,
-        "elapsed_seconds": 545,
+        "elapsed_seconds": 605,
         "findings": {
           "blocking": 0,
           "nitpick": 0,
           "suggestion": 0
         },
         "heartbeat_age_seconds": 5,
-        "heartbeat_at": "2026-12-14T19:53:57Z",
+        "heartbeat_at": "2026-12-14T19:54:57Z",
         "id": 20588,
         "lanes": [
           {
@@ -4830,24 +4889,24 @@
         "live_lanes": [
           {
             "effort": "medium",
-            "line_length": 60,
-            "line_position": 52,
+            "line_length": 62,
+            "line_position": 54,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "dash-core-commit-history",
-            "since_seconds": 268,
+            "since_seconds": 328,
             "state": "waiting"
           },
           {
             "effort": "medium",
-            "line_length": 60,
-            "line_position": 51,
+            "line_length": 62,
+            "line_position": 53,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 268,
+            "since_seconds": 328,
             "state": "waiting"
           }
         ],
@@ -4858,10 +4917,10 @@
         "position": 23,
         "pr_url": "https://github.com/dashpay/dash/pull/8444",
         "priority": false,
-        "progress": 0.159,
+        "progress": 0.168,
         "queue": "live",
         "queued_at": "2026-12-14T19:14:22Z",
-        "remaining_seconds": 2622,
+        "remaining_seconds": 2562,
         "repo": "dashpay/dash",
         "sha": "841701a0f666e3af3224ff009d9a89ea309cea0d",
         "started_at": "2026-12-14T19:44:57Z",
@@ -4953,7 +5012,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 268,
+            "seconds": 328,
             "started_at": "2026-12-14T19:49:34Z",
             "status": "running"
           }
@@ -4972,17 +5031,17 @@
       {
         "attempt": 1,
         "author": "PastaPastaPasta",
-        "deadline_at": "2026-12-15T01:49:57Z",
+        "deadline_at": "2026-12-15T01:50:57Z",
         "deadline_in_seconds": 21355,
         "degraded": false,
-        "elapsed_seconds": 545,
+        "elapsed_seconds": 605,
         "findings": {
           "blocking": 0,
           "nitpick": 0,
           "suggestion": 0
         },
         "heartbeat_age_seconds": 5,
-        "heartbeat_at": "2026-12-14T19:53:57Z",
+        "heartbeat_at": "2026-12-14T19:54:57Z",
         "id": 20589,
         "lanes": [
           {
@@ -5009,13 +5068,13 @@
         "live_lanes": [
           {
             "effort": "medium",
-            "line_length": 60,
-            "line_position": 53,
+            "line_length": 62,
+            "line_position": 55,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 328,
+            "since_seconds": 388,
             "state": "waiting"
           }
         ],
@@ -5026,10 +5085,10 @@
         "position": 24,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2293",
         "priority": false,
-        "progress": 0.168,
+        "progress": 0.177,
         "queue": "live",
         "queued_at": "2026-12-14T19:14:33Z",
-        "remaining_seconds": 2562,
+        "remaining_seconds": 2502,
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "sha": "085004f02ecca06328f9572774c8087862adb32a",
         "started_at": "2026-12-14T19:44:57Z",
@@ -5117,7 +5176,7 @@
             ],
             "lanes_total": 1,
             "name": "phase2",
-            "seconds": 328,
+            "seconds": 388,
             "started_at": "2026-12-14T19:48:34Z",
             "status": "running"
           }
@@ -5137,12 +5196,12 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-15T01:50:59Z",
-        "deadline_in_seconds": 21417,
+        "deadline_in_seconds": 21357,
         "degraded": false,
-        "elapsed_seconds": 221,
+        "elapsed_seconds": 281,
         "findings": null,
         "heartbeat_age_seconds": 10,
-        "heartbeat_at": "2026-12-14T19:53:52Z",
+        "heartbeat_at": "2026-12-14T19:54:52Z",
         "id": 20592,
         "lanes": [],
         "live_lanes": [
@@ -5153,29 +5212,29 @@
             "phase": "phase1",
             "pool": "muse",
             "role": "general",
-            "since_seconds": 153,
+            "since_seconds": 213,
             "state": "running"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 55,
+            "line_length": 62,
+            "line_position": 57,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "dash-core-commit-history",
-            "since_seconds": 153,
+            "since_seconds": 213,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 54,
+            "line_length": 62,
+            "line_position": 56,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 153,
+            "since_seconds": 213,
             "state": "waiting"
           }
         ],
@@ -5186,10 +5245,10 @@
         "position": 25,
         "pr_url": "https://github.com/dashpay/dash/pull/8313",
         "priority": false,
-        "progress": 0.057,
+        "progress": 0.068,
         "queue": "live",
         "queued_at": "2026-12-14T19:18:45Z",
-        "remaining_seconds": 5182,
+        "remaining_seconds": 5122,
         "repo": "dashpay/dash",
         "sha": "1819cd95b4c3a7227df431f174165b831303f303",
         "started_at": "2026-12-14T19:50:21Z",
@@ -5245,7 +5304,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 154,
+            "seconds": 214,
             "started_at": "2026-12-14T19:51:28Z",
             "status": "running"
           },
@@ -5261,7 +5320,7 @@
             ],
             "lanes_total": 1,
             "name": "phase1",
-            "seconds": 154,
+            "seconds": 214,
             "started_at": "2026-12-14T19:51:28Z",
             "status": "running"
           }
@@ -5281,12 +5340,12 @@
         "attempt": 1,
         "author": "HashEngineering",
         "deadline_at": "2026-12-15T01:51:12Z",
-        "deadline_in_seconds": 21430,
+        "deadline_in_seconds": 21370,
         "degraded": false,
-        "elapsed_seconds": 221,
+        "elapsed_seconds": 281,
         "findings": null,
         "heartbeat_age_seconds": 10,
-        "heartbeat_at": "2026-12-14T19:53:52Z",
+        "heartbeat_at": "2026-12-14T19:54:52Z",
         "id": 20593,
         "lanes": [],
         "live_lanes": [
@@ -5297,29 +5356,29 @@
             "phase": "phase1",
             "pool": "muse",
             "role": "general",
-            "since_seconds": 146,
+            "since_seconds": 206,
             "state": "running"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 56,
+            "line_length": 62,
+            "line_position": 58,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 146,
+            "since_seconds": 206,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 57,
+            "line_length": 62,
+            "line_position": 59,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "security-auditor",
-            "since_seconds": 146,
+            "since_seconds": 206,
             "state": "waiting"
           }
         ],
@@ -5330,10 +5389,10 @@
         "position": 26,
         "pr_url": "https://github.com/dashpay/dash-wallet/pull/1828",
         "priority": false,
-        "progress": 0.056,
+        "progress": 0.067,
         "queue": "live",
         "queued_at": "2026-12-14T19:18:46Z",
-        "remaining_seconds": 5190,
+        "remaining_seconds": 5130,
         "repo": "dashpay/dash-wallet",
         "sha": "9b147238c1a4c7899968da6fd5c3c7c416165f40",
         "started_at": "2026-12-14T19:50:21Z",
@@ -5387,7 +5446,7 @@
             ],
             "lanes_total": 1,
             "name": "phase1",
-            "seconds": 146,
+            "seconds": 206,
             "started_at": "2026-12-14T19:51:36Z",
             "status": "running"
           },
@@ -5405,7 +5464,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 146,
+            "seconds": 206,
             "started_at": "2026-12-14T19:51:36Z",
             "status": "running"
           }
@@ -5425,12 +5484,12 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-15T01:51:21Z",
-        "deadline_in_seconds": 21439,
+        "deadline_in_seconds": 21379,
         "degraded": false,
-        "elapsed_seconds": 221,
+        "elapsed_seconds": 281,
         "findings": null,
         "heartbeat_age_seconds": 10,
-        "heartbeat_at": "2026-12-14T19:53:52Z",
+        "heartbeat_at": "2026-12-14T19:54:52Z",
         "id": 20594,
         "lanes": [],
         "live_lanes": [
@@ -5441,7 +5500,7 @@
             "phase": "phase1",
             "pool": "muse",
             "role": "general",
-            "since_seconds": 133,
+            "since_seconds": 193,
             "state": "running"
           },
           {
@@ -5451,40 +5510,40 @@
             "phase": "phase1",
             "pool": "muse",
             "role": "rust-quality",
-            "since_seconds": 133,
+            "since_seconds": 193,
             "state": "running"
           },
           {
             "effort": "high",
-            "line_length": 60,
-            "line_position": 58,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "general",
-            "since_seconds": 133,
-            "state": "waiting"
-          },
-          {
-            "effort": "high",
-            "line_length": 60,
-            "line_position": 59,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "rust-quality",
-            "since_seconds": 133,
-            "state": "waiting"
-          },
-          {
-            "effort": "high",
-            "line_length": 60,
+            "line_length": 62,
             "line_position": 60,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
+            "role": "general",
+            "since_seconds": 193,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_length": 62,
+            "line_position": 61,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "rust-quality",
+            "since_seconds": 193,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_length": 62,
+            "line_position": 62,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
             "role": "security-auditor",
-            "since_seconds": 133,
+            "since_seconds": 193,
             "state": "waiting"
           }
         ],
@@ -5495,10 +5554,10 @@
         "position": 27,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2349",
         "priority": false,
-        "progress": 0.054,
+        "progress": 0.064,
         "queue": "live",
         "queued_at": "2026-12-14T19:18:55Z",
-        "remaining_seconds": 5203,
+        "remaining_seconds": 5143,
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "sha": "24f00b9a7ee29ffe6bb834c2ed05a9c1e79dbf19",
         "started_at": "2026-12-14T19:50:21Z",
@@ -5555,7 +5614,7 @@
             ],
             "lanes_total": 2,
             "name": "phase1",
-            "seconds": 133,
+            "seconds": 193,
             "started_at": "2026-12-14T19:51:49Z",
             "status": "running"
           },
@@ -5575,7 +5634,7 @@
             ],
             "lanes_total": 3,
             "name": "phase2",
-            "seconds": 133,
+            "seconds": 193,
             "started_at": "2026-12-14T19:51:49Z",
             "status": "running"
           }
@@ -5595,12 +5654,12 @@
         "attempt": 1,
         "author": "HashEngineering",
         "deadline_at": "2026-12-15T01:52:10Z",
-        "deadline_in_seconds": 21488,
+        "deadline_in_seconds": 21428,
         "degraded": false,
-        "elapsed_seconds": 159,
+        "elapsed_seconds": 219,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-14T19:53:54Z",
+        "heartbeat_at": "2026-12-14T19:54:54Z",
         "id": 20595,
         "lanes": [],
         "live_lanes": [
@@ -5611,7 +5670,7 @@
             "phase": "phase1",
             "pool": "muse",
             "role": "general",
-            "since_seconds": 87,
+            "since_seconds": 147,
             "state": "running"
           }
         ],
@@ -5622,10 +5681,10 @@
         "position": 28,
         "pr_url": "https://github.com/dashpay/dash-wallet/pull/1830",
         "priority": false,
-        "progress": 0.034,
+        "progress": 0.043,
         "queue": "live",
         "queued_at": "2026-12-14T19:20:25Z",
-        "remaining_seconds": 3048,
+        "remaining_seconds": 2988,
         "repo": "dashpay/dash-wallet",
         "sha": "961ab6e5cdde1aa92bbba2d3968b340b9da2f1e5",
         "started_at": "2026-12-14T19:51:23Z",
@@ -5679,7 +5738,7 @@
             ],
             "lanes_total": 1,
             "name": "phase1",
-            "seconds": 87,
+            "seconds": 147,
             "started_at": "2026-12-14T19:52:35Z",
             "status": "running"
           }
@@ -5797,12 +5856,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 663,
+        "age_seconds": 723,
         "attempts": 0,
         "author": "romchornyi",
         "eligible": false,
         "eligible_at": "2026-12-14T20:12:59Z",
-        "eligible_in_seconds": 1137,
+        "eligible_in_seconds": 1077,
         "number": 1693,
         "position": 1,
         "pr_url": "https://github.com/dashpay/dashwallet-ios/pull/1693",
@@ -5816,12 +5875,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 656,
+        "age_seconds": 716,
         "attempts": 0,
         "author": "thephez",
         "eligible": false,
         "eligible_at": "2026-12-14T20:13:06Z",
-        "eligible_in_seconds": 1144,
+        "eligible_in_seconds": 1084,
         "number": 92,
         "position": 2,
         "pr_url": "https://github.com/dashpay/evo-sdk-website/pull/92",
@@ -5835,12 +5894,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 266,
+        "age_seconds": 326,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-14T20:19:36Z",
-        "eligible_in_seconds": 1534,
+        "eligible_in_seconds": 1474,
         "number": 8445,
         "position": 3,
         "pr_url": "https://github.com/dashpay/dash/pull/8445",
@@ -5854,12 +5913,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 256,
+        "age_seconds": 316,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-14T20:19:46Z",
-        "eligible_in_seconds": 1544,
+        "eligible_in_seconds": 1484,
         "number": 2352,
         "position": 4,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2352",
@@ -5880,7 +5939,7 @@
       "reviews": 176,
       "tokens": 947244530
     },
-    "ts": "2026-12-14T19:54:02Z",
+    "ts": "2026-12-14T19:55:02Z",
     "typical_minutes_by_tier": {
       "critical": 19.7,
       "low": 9.3,
@@ -5891,7 +5950,7 @@
     "watchdog": {
       "active": 28,
       "eligible": 0,
-      "idle_minutes": 2.65,
+      "idle_minutes": 3.65,
       "ingest_stale": false,
       "stuck": false
     }
@@ -5899,7 +5958,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-14T19:54:02Z",
+    "generated_at": "2026-12-14T19:55:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
