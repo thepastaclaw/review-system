@@ -252,6 +252,12 @@ _CLASS = {
 }
 
 
+def line_order(queue: str, run_id: int) -> tuple[int, int]:
+    """Where a run from `queue` (`priority`, `live`, `audit`) stands in every pool's line
+    against the other runs: its class, then the older run (`_order`, without the lane)."""
+    return _CLASS[_RANKS[(queue, True)]], run_id
+
+
 def _order(name: str) -> tuple[int, int, int, str]:
     """A ticket's place in line: its run's class, the older run, side lanes before reviewers,
     then arrival (see the module docstring)."""

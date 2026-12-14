@@ -563,7 +563,20 @@ def build_active_runs(conn: sqlite3.Connection, cfg: Config, at: datetime) -> li
         run["upcoming"] = est.upcoming if est else []
         run["overdue"] = bool(est and est.overdue)
         runs.append(run)
+    # numbered in the order every model pool serves their lanes (lanepool's line): priority
+    # runs, then live, then audits, the older run first. The worker reads the head's priority
+    # as each lane lines up, so a run promoted mid-review moves up here too.
+    runs.sort(key=lambda r: lanepool.line_order(_line_queue(r), r["id"]))
+    for pos, run in enumerate(runs, 1):
+        run["position"] = pos
     return runs
+
+
+def _line_queue(run: dict[str, Any]) -> str:
+    """The run's queue in the pools' line, as the worker names it."""
+    if run["queue"] == "audit":
+        return "audit"
+    return "priority" if run["priority"] else "live"
 
 
 def build_lane_pools(
@@ -796,6 +809,7 @@ _PRIVATE_QUEUED = (
 )
 _PRIVATE_RUN = (
     "id",
+    "position",
     "status",
     "phase",
     "fail_kind",
