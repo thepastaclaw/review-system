@@ -121,6 +121,45 @@ def test_export_marks_audit_runs(cfg, conn):
     assert active[8]["queue"] == "live" and active[8]["title"] is None
 
 
+def test_active_runs_are_numbered_in_the_order_the_model_pools_serve_them(cfg, conn):
+    """Priority runs, then live, then audits; the run that started first first in each
+    (lanepool's line), whatever order they started in."""
+    ts = fmt_ts(now_dt())
+    # (number, queue, priority) in start order, so the run id is the start order
+    started = [(20, "audit", 0), (21, "live", 0), (22, "live", 1), (23, "live", 0), (24, "live", 1)]
+    with tx(conn):
+        for number, queue, priority in started:
+            hid = conn.execute(
+                "INSERT INTO heads (repo, number, sha, trigger, status, queued_at, eligible_at, "
+                "queue, priority) VALUES (?,?,?,?,?,?,?,?,?)",
+                (
+                    "dashpay/platform",
+                    number,
+                    f"{number}" * 20,
+                    "new_pr",
+                    "running",
+                    ts,
+                    ts,
+                    queue,
+                    priority,
+                ),
+            ).lastrowid
+            conn.execute(
+                "INSERT INTO runs (head_id, attempt, status, token, started_at, heartbeat_at, "
+                "deadline_at, phase) VALUES (?,?,?,?,?,?,?,?)",
+                (hid, 1, "running", f"t{number}", ts, ts, ts, "phase1"),
+            )
+    active = build_export(conn, cfg)["live"]["active"]
+    assert [a["number"] for a in active] == [22, 24, 21, 23, 20]
+    assert [a["position"] for a in active] == [1, 2, 3, 4, 5]
+    # a private repository's run keeps its place (and only its place) on the public page
+    with tx(conn):
+        privacy.record(conn, "dashpay/platform", True)
+    private = build_export(conn, cfg)["live"]["active"]
+    assert [a["position"] for a in private] == [1, 2, 3, 4, 5]
+    assert private[0]["number"] is None and private[0]["private"] is True
+
+
 def _finished_run(conn, number, *, status="done", finished="2026-09-30T12:00:00Z"):
     done = status == "done"
     hid = conn.execute(
