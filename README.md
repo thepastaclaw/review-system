@@ -2189,7 +2189,8 @@ mid-review counts from the next lane on (`heads.priority_box`, set by both box p
   `[author_lanes] cooldown_minutes` (15; kv `author_lanes.down:<owner>`), so the run's other
   lanes and other runs go straight to the shared pool. The worker only sees the shared rerun,
   so an owner's 429 never flips the system into degraded mode. Event
-  `author_lanes.fallback` says why (the error's first line, keys cut out). While the system is
+  `author_lanes.fallback` says why (Claude Code's API error, else the upstream HTTP status
+  and its message, else stderr's first line; keys cut out). While the system is
   degraded, its stand-ins replace the GPT lanes before they are routed, so no owner endpoint
   is used until it ends; in pause mode owner lanes keep running (only the shared family
   waits).
@@ -2198,10 +2199,12 @@ mid-review counts from the next lane on (`heads.priority_box`, set by both box p
 - **Capacity.** Owner lanes take slots in a pool of their own, `author-<owner>`
   (`[scheduling] lane_pools."author-lklimek"`, default 3), never the shared `gpt` pool's.
 - **Recorded** on the run: `runs.own_key_owner`, `own_key_lanes` (lanes the owner's endpoint
-  ran) and `own_key_fallbacks`; event `author_lanes.used` on the first lane it ran. A running
-  lane of a private repository shows as the GPT lane it stands in for. The dashboard shows an
+  ran), `own_key_fallbacks` and `own_key_fallback_reason` (the latest fallback's reason, as
+  in the event); event `author_lanes.used` on the first lane it ran. A running lane of a
+  private repository shows as the GPT lane it stands in for. The dashboard shows an
   "own key: lklimek · N lanes" pill on the run (live and in the day table), for public
-  repositories only.
+  repositories only; with a fallback it adds the reason in fixed words only ("HTTP 404 (model
+  not served)"), never the endpoint's own text.
 - `reviewsys author-lanes` lists the owners (never their keys or header values), their
   cooldowns and what is wrong with any file; `--sync-relay` writes the relay's config;
   `--probe` reads each owner's model catalog (with its token and headers) and sends one real

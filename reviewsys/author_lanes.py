@@ -525,13 +525,49 @@ def public_lane(pool: str, model: str) -> tuple[str, str]:
     return "gpt", model.split("/", 1)[-1]
 
 
-def _record(conn: sqlite3.Connection, run_id: int, owner: Owner, *, fallback: bool) -> None:
+def failure_reason(res: LaneResult) -> str:
+    """Why the owner's endpoint failed a lane, from Claude Code's own error report: the API
+    error line, else the upstream HTTP status with Claude Code's message (a model the endpoint
+    does not serve is a 404 with no "API Error" prefix), else stderr, else the exit code."""
+    if res.api_error:
+        return res.api_error
+    if res.api_error_status is not None:
+        said = next(iter(res.result_text.strip().splitlines()), "")
+        return f"HTTP {res.api_error_status}" + (f": {said}" if said else "")
+    return res.first_stderr_line or f"exit {res.exit_code}"
+
+
+_STATUS_RE = re.compile(r"^(?:API Error: |HTTP )(\d{3})\b")
+_STATUS_SAYS = {
+    401: "key refused",
+    403: "forbidden",
+    404: "model not served",
+    429: "rate or quota limit",
+}
+
+
+def public_reason(why: str) -> str:
+    """A fallback reason for the public page, from fixed vocabulary only: the upstream HTTP
+    status and what it means, never the endpoint's own words (they can name hosts, accounts
+    or key fragments). The full reason stays in the run row and the event."""
+    m = _STATUS_RE.match(why)
+    if not m:
+        return "endpoint error"
+    code = int(m.group(1))
+    says = _STATUS_SAYS.get(code) or ("endpoint error" if code >= 500 else "")
+    return f"HTTP {code}" + (f" ({says})" if says else "")
+
+
+def _record(
+    conn: sqlite3.Connection, run_id: int, owner: Owner, *, fallback: bool, why: str = ""
+) -> None:
     column = "own_key_fallbacks" if fallback else "own_key_lanes"
+    reason = ", own_key_fallback_reason=?" if fallback else ""
     with tx(conn):
         conn.execute(
-            f"UPDATE runs SET own_key_owner=COALESCE(own_key_owner, ?), {column}={column}+1 "
-            "WHERE id=?",
-            (owner.name, run_id),
+            f"UPDATE runs SET own_key_owner=COALESCE(own_key_owner, ?), {column}={column}+1"
+            f"{reason} WHERE id=?",
+            (owner.name, *((why,) if fallback else ()), run_id),
         )
         row = conn.execute("SELECT own_key_lanes FROM runs WHERE id=?", (run_id,)).fetchone()
         if not fallback and row and row["own_key_lanes"] == 1:
@@ -587,17 +623,14 @@ def routed(
             except sqlite3.Error as exc:
                 log.warning("run %s: could not record the author lane: %s", run_id, exc)
             return res
-        why = redact(
-            failed.api_error or failed.first_stderr_line or f"exit {failed.exit_code}",
-            owner.secrets,
-        )[:300]
+        why = redact(failure_reason(failed), owner.secrets)[:300]
         log.warning(
             "run %s: %s's endpoint failed %s (%s); shared pool", run_id, owner.name, spec.role, why
         )
         try:
             c = conn()
             _cool(c, cfg, owner.name)
-            _record(c, run_id, owner, fallback=True)
+            _record(c, run_id, owner, fallback=True, why=why)
             with tx(c):
                 event(
                     c,

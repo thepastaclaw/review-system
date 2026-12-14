@@ -28,7 +28,12 @@ def _age(ts: str | None, at: datetime) -> int | None:
 # push, and hundreds of those would bury the reviews that actually happened
 _DAY_STATUSES = ("done", "failed", "timed_out")
 # runs.own_key_*: the GPT lanes a key owner's own endpoint ran (author_lanes.py)
-OWN_KEY_COLUMNS = ("own_key_owner", "own_key_lanes", "own_key_fallbacks")
+OWN_KEY_COLUMNS = (
+    "own_key_owner",
+    "own_key_lanes",
+    "own_key_fallbacks",
+    "own_key_fallback_reason",
+)
 
 
 def own_key(row: sqlite3.Row) -> dict[str, Any] | None:
@@ -40,6 +45,11 @@ def own_key(row: sqlite3.Row) -> dict[str, Any] | None:
         "owner": row["own_key_owner"],
         "lanes": int(row["own_key_lanes"] or 0),
         "fallbacks": int(row["own_key_fallbacks"] or 0),
+        "fallback_reason": (
+            author_lanes.public_reason(row["own_key_fallback_reason"])
+            if row["own_key_fallback_reason"]
+            else None
+        ),
     }
 
 
@@ -160,7 +170,7 @@ def build_day_runs(conn: sqlite3.Connection, days: list[str]) -> dict[str, list[
     out: dict[str, list[dict[str, Any]]] = {day: [] for day in days}
     for row in conn.execute(
         "SELECT r.id,r.status,r.fail_kind,r.attempt,r.tier,r.degraded,r.blocker_count,r.review_url,"
-        "r.started_at,r.finished_at,r.path,r.own_key_owner,r.own_key_lanes,r.own_key_fallbacks,"
+        "r.started_at,r.finished_at,r.path,r.own_key_owner,r.own_key_lanes,r.own_key_fallbacks,r.own_key_fallback_reason,"
         "h.repo,h.number,h.sha,h.queue,h.trigger,h.priority,"
         "h.queued_at,h.eligible_at,COALESCE(p.title,a.title,'') title,a.comment_url audit_url,"
         # the head's queued_at/eligible_at are not reset by a retry, a backoff or an audit
@@ -509,7 +519,7 @@ def build_active_runs(conn: sqlite3.Connection, cfg: Config, at: datetime) -> li
     # review; without it an audit reads as a review stuck on a PR that closed hours ago
     for row in conn.execute(
         "SELECT r.id,r.status,r.phase,r.attempt,r.tier,r.degraded,r.started_at,r.heartbeat_at,"
-        "r.deadline_at,r.run_dir,r.own_key_owner,r.own_key_lanes,r.own_key_fallbacks,h.repo,h.number,h.sha,h.queue,h.trigger,h.priority,h.queued_at,"
+        "r.deadline_at,r.run_dir,r.own_key_owner,r.own_key_lanes,r.own_key_fallbacks,r.own_key_fallback_reason,h.repo,h.number,h.sha,h.queue,h.trigger,h.priority,h.queued_at,"
         "p.title,p.author,"
         "(SELECT MAX(o.finished_at) FROM runs o WHERE o.head_id=r.head_id AND o.id<r.id) prev_end "
         "FROM runs r JOIN heads h ON h.id=r.head_id "
