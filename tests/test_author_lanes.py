@@ -673,6 +673,88 @@ def test_a_failed_correction_turn_reruns_the_whole_lane_on_the_shared_pool(owned
     assert "429" in fell[0]
 
 
+def test_a_model_the_endpoint_does_not_serve_is_the_recorded_fallback_reason(owned, conn, tmp_path):
+    """Claude Code reports a model the endpoint lacks as a 404 with no "API Error" prefix and
+    only its own diagnostic on stderr: the reason says HTTP 404 and why, not "exit 1"."""
+    rid, owner = _scheduled_run(owned, conn)
+    envelope = {
+        "type": "result",
+        "subtype": "success",
+        "is_error": True,
+        "api_error_status": 404,
+        "result": "There's an issue with the selected model (lklimek/gpt-6-astra). "
+        "It may not exist or you may not have access to it.",
+    }
+    missing = LaneResult(
+        exit_code=1,
+        stdout=json.dumps(envelope),
+        stderr='[claude-code:unrecognized_model] {"model":"lklimek/gpt-6-astra"}\n',
+        duration_s=1,
+    )
+    lane_mod._extract_result(missing)
+    assert missing.api_error_status == 404 and not missing.api_error
+
+    def runner(spec, artifact_dir, worktree):
+        if spec.pool == owner.pool:
+            return missing
+        return LaneResult(exit_code=0, stdout="{}", stderr="", duration_s=1)
+
+    routed = author_lanes.routed(runner, lambda: conn, owned, rid, owner, eligible=lambda: True)
+    assert routed(_spec(tmp_path), tmp_path, tmp_path).ok
+    fell = conn.execute("SELECT detail FROM events WHERE kind='author_lanes.fallback'").fetchone()
+    assert "HTTP 404: There's an issue with the selected model" in fell[0]
+    run = conn.execute("SELECT * FROM runs WHERE id=?", (rid,)).fetchone()
+    assert run["own_key_fallback_reason"].startswith("HTTP 404: There's an issue")
+    assert exporter.own_key(run)["fallback_reason"] == "HTTP 404 (model not served)"
+
+
+@pytest.mark.parametrize(
+    ("why", "shown"),
+    [
+        (
+            "HTTP 404: There's an issue with the selected model (lklimek/x)",
+            "HTTP 404 (model not served)",
+        ),
+        ("API Error: 401 Incorrect API key provided: sk-...wxyz", "HTTP 401 (key refused)"),
+        ("API Error: 503 upstream sub2api.example at 10.0.0.1 down", "HTTP 503 (endpoint error)"),
+        ("HTTP 418", "HTTP 418"),
+        ("connect to http://127.0.0.1:8329 refused for ops@example.com", "endpoint error"),
+        ("exit 1", "endpoint error"),
+    ],
+)
+def test_the_public_fallback_reason_is_fixed_vocabulary(why, shown):
+    assert author_lanes.public_reason(why) == shown
+
+
+def test_a_public_export_never_quotes_the_endpoints_error(owned, conn, tmp_path):
+    rid, _ = _scheduled_run(owned, conn)
+    with tx(conn):
+        privacy.record(conn, "dashpay/platform", False)
+        conn.execute(
+            "UPDATE runs SET status='done', finished_at=started_at, own_key_owner='lklimek', "
+            "own_key_fallbacks=1, own_key_fallback_reason=? WHERE id=?",
+            ("API Error: 401 bad key sk-...wxyz for ops@example.com at sub2api.example", rid),
+        )
+    day = conn.execute("SELECT substr(finished_at,1,10) FROM runs WHERE id=?", (rid,)).fetchone()[0]
+    (row,) = exporter.build_day_runs(conn, [day])[day]
+    assert row["own_key"]["fallback_reason"] == "HTTP 401 (key refused)"
+    text = json.dumps(exporter.build_export(conn, owned), default=str) + json.dumps(row)
+    assert not any(s in text for s in ("wxyz", "ops@example.com", "sub2api.example"))
+
+
+@pytest.mark.parametrize(
+    ("res", "why"),
+    [
+        (LaneResult(1, "", "", 1, result_text="API Error: 429 quota"), "API Error: 429 quota"),
+        (LaneResult(1, "", "", 1, api_error_status=503), "HTTP 503"),
+        (LaneResult(1, "", "relay down\n", 1), "relay down"),
+        (LaneResult(1, "", "[claude-code:x] y\n", 1), "exit 1"),
+    ],
+)
+def test_the_fallback_reason_is_the_best_error_claude_code_gave(res, why):
+    assert author_lanes.failure_reason(res) == why
+
+
 def test_a_rereview_of_a_head_whose_box_was_ticked_stays_on_the_shared_pool(owned, conn):
     _pr(conn)
     with tx(conn):

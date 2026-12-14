@@ -143,6 +143,7 @@ class LaneResult:
     session_id: str | None = None  # the envelope's, when the CLI reported one
     structured: dict[str, Any] | None = None  # the envelope's schema-validated answer, if any
     errors: list[str] = field(default_factory=list)  # an error envelope's `errors`, if any
+    api_error_status: int | None = None  # the envelope's upstream HTTP status, if a call failed
     # the correction turns run in this lane's session and slot after it, in order
     followups: list[LaneResult] = field(default_factory=list)
 
@@ -757,6 +758,9 @@ def _extract_result(res: LaneResult) -> None:
     errors = env.get("errors")
     if isinstance(errors, list):
         res.errors = [str(e) for e in errors if e]
+    status = env.get("api_error_status")
+    if env.get("is_error") and isinstance(status, int) and not isinstance(status, bool):
+        res.api_error_status = status
     usage = env.get("usage") or {}
     if isinstance(usage, dict):
         res.tokens_in = int(usage.get("input_tokens") or 0) + int(
