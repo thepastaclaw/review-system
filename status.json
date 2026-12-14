@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-14T02:21:01Z",
-  "generated_at": "2026-12-14T02:21:03Z",
+  "data_as_of": "2026-12-14T02:22:01Z",
+  "generated_at": "2026-12-14T02:22:02Z",
   "history": {
     "daily": [
       {
@@ -529,19 +529,19 @@
         },
         "priority": {
           "duration": {
-            "median_seconds": 982,
-            "n": 495,
-            "p90_seconds": 6667
+            "median_seconds": 993,
+            "n": 493,
+            "p90_seconds": 6677
           },
           "slot_wait": {
-            "median_seconds": 304,
-            "n": 495,
-            "p90_seconds": 5331
+            "median_seconds": 311,
+            "n": 493,
+            "p90_seconds": 5333
           },
           "wait": {
-            "median_seconds": 166,
-            "n": 873,
-            "p90_seconds": 13286
+            "median_seconds": 168,
+            "n": 871,
+            "p90_seconds": 13312
           }
         }
       },
@@ -1508,36 +1508,46 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-14T08:20:16Z",
-        "deadline_in_seconds": 21555,
+        "deadline_in_seconds": 21495,
         "degraded": false,
-        "elapsed_seconds": 45,
+        "elapsed_seconds": 105,
         "findings": null,
         "heartbeat_age_seconds": 0,
-        "heartbeat_at": "2026-12-14T02:21:01Z",
+        "heartbeat_at": "2026-12-14T02:22:01Z",
         "id": 20357,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "max",
             "line_position": null,
-            "model": "gpt-6.3-astra",
-            "phase": "prep",
-            "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 39,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 15,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 15,
             "state": "running"
           }
         ],
         "number": 2278,
         "overdue": false,
         "own_key": null,
-        "phase": "triage",
+        "phase": "phase1",
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2278",
         "priority": false,
-        "progress": 0.027,
+        "progress": 0.09,
         "queue": "live",
         "queued_at": "2026-12-14T01:50:11Z",
-        "remaining_seconds": 600,
+        "remaining_seconds": 478,
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "sha": "adf18c8d563655ad6a89ddfb5b2ea048bf28c520",
         "started_at": "2026-12-14T02:20:16Z",
@@ -1551,28 +1561,63 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": [
+                "ffi-engineer",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
             "name": "select",
-            "seconds": 39,
+            "seconds": 78,
             "started_at": "2026-12-14T02:20:22Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a broad cross-layer behavioral change spanning Rust platform reads, cancellation and timeout handling, multiple UI sheets, generated APIs, and extensive tests, but it does not directly alter consensus, funds movement, cryptographic/key handling, or storage migrations.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 78,
+            "started_at": "2026-12-14T02:20:22Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 39,
-            "started_at": "2026-12-14T02:20:22Z",
+            "name": "context",
+            "seconds": 6,
+            "started_at": "2026-12-14T02:21:40Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 15,
+            "started_at": "2026-12-14T02:21:46Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "normal",
         "title": "fix(tokens): adding a token ends within 30 s and the sheet can be left while it checks",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_pr",
         "upcoming": [
-          "context",
-          "phase1",
+          "verify1",
+          "gate",
           "phase2",
           "verify2",
           "publish"
@@ -1613,7 +1658,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-14T02:19:31Z",
+        "at": "2026-12-14T02:21:55Z",
         "quota_exhausted": false,
         "reason": "gpt-6.2-sol: probe failed (timed out); not treated as exhausted"
       },
@@ -1653,7 +1698,7 @@
       },
       {
         "pool": "gpt",
-        "running": 1,
+        "running": 0,
         "slots": 6,
         "waiting": 0
       },
@@ -1665,7 +1710,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       }
@@ -1678,12 +1723,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 869,
+        "age_seconds": 929,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-14T02:36:32Z",
-        "eligible_in_seconds": 931,
+        "eligible_in_seconds": 871,
         "number": 2268,
         "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2268",
@@ -1697,12 +1742,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 670,
+        "age_seconds": 730,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-14T02:39:51Z",
-        "eligible_in_seconds": 1130,
+        "eligible_in_seconds": 1070,
         "number": 2259,
         "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2259",
@@ -1716,12 +1761,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 393,
+        "age_seconds": 453,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-14T02:44:28Z",
-        "eligible_in_seconds": 1407,
+        "eligible_in_seconds": 1347,
         "number": 2280,
         "position": 3,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2280",
@@ -1735,12 +1780,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 61,
+        "age_seconds": 121,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-14T02:50:00Z",
-        "eligible_in_seconds": 1739,
+        "eligible_in_seconds": 1679,
         "number": 2282,
         "position": 4,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2282",
@@ -1761,7 +1806,7 @@
       "reviews": 7,
       "tokens": 67603007
     },
-    "ts": "2026-12-14T02:21:01Z",
+    "ts": "2026-12-14T02:22:01Z",
     "typical_minutes_by_tier": {
       "critical": 17.2,
       "low": 7.1,
@@ -1772,7 +1817,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 0.7666666666666667,
+      "idle_minutes": 1.7666666666666666,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1780,7 +1825,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-14T02:21:01Z",
+    "generated_at": "2026-12-14T02:22:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
@@ -3395,15 +3440,15 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 533,
+          "approved_n": 532,
           "max": 70,
           "mean": 3.68,
-          "median": 2.0,
-          "n": 680,
+          "median": 2,
+          "n": 679,
           "p90": 7,
           "share_over_5": 0.171,
           "to_approve_mean": 2.21,
-          "to_approve_median": 2
+          "to_approve_median": 2.0
         },
         "repos": [
           {
@@ -3437,16 +3482,16 @@
           {
             "above_ceiling": true,
             "above_target": true,
-            "approved_n": 67,
+            "approved_n": 66,
             "max": 70,
-            "mean": 6.68,
-            "median": 2.0,
-            "n": 72,
+            "mean": 6.73,
+            "median": 2,
+            "n": 71,
             "p90": 20,
             "repo": "dashpay/dash",
-            "share_over_5": 0.264,
+            "share_over_5": 0.268,
             "to_approve_mean": 1.85,
-            "to_approve_median": 1
+            "to_approve_median": 1.0
           },
           {
             "above_ceiling": false,
