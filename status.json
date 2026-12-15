@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-15T10:22:01Z",
-  "generated_at": "2026-12-15T10:22:03Z",
+  "data_as_of": "2026-12-15T10:23:01Z",
+  "generated_at": "2026-12-15T10:23:03Z",
   "history": {
     "daily": [
       {
@@ -1000,6 +1000,11 @@
     ],
     "tokens_by_run": [
       {
+        "run_id": 20778,
+        "tokens_in": 122456,
+        "tokens_out": 1033
+      },
+      {
         "run_id": 20777,
         "tokens_in": 69672,
         "tokens_out": 984
@@ -1493,11 +1498,6 @@
         "run_id": 20664,
         "tokens_in": 1234562,
         "tokens_out": 22361
-      },
-      {
-        "run_id": 20663,
-        "tokens_in": 3953847,
-        "tokens_out": 39554
       }
     ],
     "totals": {
@@ -1519,37 +1519,67 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-15T16:21:38Z",
-        "deadline_in_seconds": 21577,
+        "deadline_in_seconds": 21517,
         "degraded": false,
-        "elapsed_seconds": 23,
+        "elapsed_seconds": 83,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-15T10:21:53Z",
+        "heartbeat_at": "2026-12-15T10:22:53Z",
         "id": 20778,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 46,
+            "state": "running"
+          },
+          {
+            "effort": "high",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "prep",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 11,
+            "role": "backport-reviewer",
+            "since_seconds": 46,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "dash-core-commit-history",
+            "since_seconds": 45,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 45,
             "state": "running"
           }
         ],
         "number": 8450,
         "overdue": false,
         "own_key": null,
-        "phase": "triage",
+        "phase": "phase2",
         "position": 1,
         "pr_url": "https://github.com/dashpay/dash/pull/8450",
         "priority": false,
-        "progress": 0.034,
+        "progress": 0.108,
         "queue": "live",
         "queued_at": "2026-12-15T09:51:16Z",
-        "remaining_seconds": 440,
+        "remaining_seconds": 477,
         "repo": "dashpay/dash",
         "sha": "50d322a1e28d2ac25d2aebfa9f267570176e7f04",
         "started_at": "2026-12-15T10:21:38Z",
@@ -1563,29 +1593,78 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": [
+                "backport-reviewer",
+                "dash-core-commit-history"
+              ]
+            },
             "name": "select",
-            "seconds": 11,
+            "seconds": 22,
             "started_at": "2026-12-15T10:21:50Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The intricate governance changes in src/governance/governance.cpp introduce operator-key signature verification and weighted funding thresholds in OrphanVotesReachFundingThreshold, changing which superblock triggers nodes accept and potentially affecting block validity.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 22,
+            "started_at": "2026-12-15T10:21:50Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 11,
-            "started_at": "2026-12-15T10:21:50Z",
+            "name": "context",
+            "seconds": 3,
+            "started_at": "2026-12-15T10:22:12Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "backport-reviewer",
+                "dash-core-commit-history"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "backport-reviewer",
+              "dash-core-commit-history"
+            ],
+            "lanes_total": 3,
+            "name": "phase2",
+            "seconds": 46,
+            "started_at": "2026-12-15T10:22:15Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 46,
+            "started_at": "2026-12-15T10:22:15Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "fix: governance trigger rate limit and DSTX replays, backports and release prep for v24.0.7",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_push",
         "upcoming": [
-          "context",
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1595,36 +1674,64 @@
         "attempt": 1,
         "author": "",
         "deadline_at": "2026-12-15T16:21:38Z",
-        "deadline_in_seconds": 21577,
+        "deadline_in_seconds": 21517,
         "degraded": false,
-        "elapsed_seconds": 23,
+        "elapsed_seconds": 83,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-15T10:21:53Z",
+        "heartbeat_at": "2026-12-15T10:22:53Z",
         "id": 20779,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "since_seconds": 25,
+            "state": "running"
+          },
+          {
+            "effort": "high",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "prep",
+            "phase": "phase2",
             "pool": "gpt",
-            "since_seconds": 16,
+            "since_seconds": 25,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_length": 1,
+            "line_position": 1,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "since_seconds": 25,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "since_seconds": 25,
             "state": "running"
           }
         ],
         "number": null,
         "overdue": false,
-        "phase": "triage",
+        "phase": "phase2",
         "position": 2,
         "pr_url": "",
         "priority": false,
         "private": true,
-        "progress": 0.037,
+        "progress": 0.081,
         "queue": "live",
         "queued_at": "2026-12-15T09:51:24Z",
-        "remaining_seconds": 439,
+        "remaining_seconds": 498,
         "repo": "private repository",
         "review_url": "",
         "sha": "",
@@ -1641,27 +1748,52 @@
           {
             "info": {},
             "name": "select",
-            "seconds": 17,
+            "seconds": 47,
             "started_at": "2026-12-15T10:21:44Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 46,
+            "started_at": "2026-12-15T10:21:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 5,
+            "started_at": "2026-12-15T10:22:31Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "lanes_done": 0,
+            "lanes_total": 3,
+            "name": "phase2",
+            "seconds": 25,
+            "started_at": "2026-12-15T10:22:36Z",
             "status": "running"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 16,
-            "started_at": "2026-12-15T10:21:45Z",
+            "lanes_done": 0,
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 25,
+            "started_at": "2026-12-15T10:22:36Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_push",
         "upcoming": [
-          "context",
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1741,9 +1873,9 @@
       },
       {
         "pool": "gpt",
-        "running": 2,
+        "running": 5,
         "slots": 6,
-        "waiting": 0
+        "waiting": 1
       },
       {
         "pool": "grok",
@@ -1753,7 +1885,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       }
@@ -1766,12 +1898,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1539,
+        "age_seconds": 1599,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-15T10:26:22Z",
-        "eligible_in_seconds": 261,
+        "eligible_in_seconds": 201,
         "number": 1089,
         "position": 1,
         "pr_url": "https://github.com/dashpay/dashwallet-ios/pull/1089",
@@ -1785,12 +1917,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 853,
+        "age_seconds": 913,
         "attempts": 0,
         "author": "lklimek",
         "eligible": false,
         "eligible_at": "2026-12-15T10:37:48Z",
-        "eligible_in_seconds": 947,
+        "eligible_in_seconds": 887,
         "number": 1697,
         "position": 2,
         "pr_url": "https://github.com/dashpay/tenderdash/pull/1697",
@@ -1804,12 +1936,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 853,
+        "age_seconds": 913,
         "attempts": 0,
         "author": "lklimek",
         "eligible": false,
         "eligible_at": "2026-12-15T10:37:48Z",
-        "eligible_in_seconds": 947,
+        "eligible_in_seconds": 887,
         "number": 1698,
         "position": 3,
         "pr_url": "https://github.com/dashpay/tenderdash/pull/1698",
@@ -1823,12 +1955,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 853,
+        "age_seconds": 913,
         "attempts": 0,
         "author": "lklimek",
         "eligible": false,
         "eligible_at": "2026-12-15T10:37:48Z",
-        "eligible_in_seconds": 947,
+        "eligible_in_seconds": 887,
         "number": 1696,
         "position": 4,
         "pr_url": "https://github.com/dashpay/tenderdash/pull/1696",
@@ -1842,12 +1974,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 853,
+        "age_seconds": 913,
         "attempts": 0,
         "author": "lklimek",
         "eligible": false,
         "eligible_at": "2026-12-15T10:37:48Z",
-        "eligible_in_seconds": 947,
+        "eligible_in_seconds": 887,
         "number": 1695,
         "position": 5,
         "pr_url": "https://github.com/dashpay/tenderdash/pull/1695",
@@ -1868,7 +2000,7 @@
       "reviews": 120,
       "tokens": 542869467
     },
-    "ts": "2026-12-15T10:22:01Z",
+    "ts": "2026-12-15T10:23:01Z",
     "typical_minutes_by_tier": {
       "critical": 21.6,
       "low": 8.1,
@@ -1879,7 +2011,7 @@
     "watchdog": {
       "active": 2,
       "eligible": 0,
-      "idle_minutes": 0.4,
+      "idle_minutes": 1.4,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1887,7 +2019,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-15T10:22:01Z",
+    "generated_at": "2026-12-15T10:23:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
