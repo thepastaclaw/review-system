@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-15T21:59:02Z",
-  "generated_at": "2026-12-15T21:59:04Z",
+  "data_as_of": "2026-12-15T22:00:02Z",
+  "generated_at": "2026-12-15T22:00:04Z",
   "history": {
     "daily": [
       {
@@ -556,6 +556,14 @@
     "recent_events": [
       {
         "detail": null,
+        "kind": "check.synced",
+        "number": 8458,
+        "repo": "dashpay/dash",
+        "run_id": null,
+        "ts": "2026-12-15T21:59:34Z"
+      },
+      {
+        "detail": null,
         "kind": "label.synced",
         "number": 8395,
         "repo": "dashpay/dash",
@@ -865,14 +873,6 @@
         "repo": "dashpay/platform",
         "run_id": null,
         "ts": "2026-12-15T21:49:01Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 8458,
-        "repo": "dashpay/dash",
-        "run_id": null,
-        "ts": "2026-12-15T21:48:59Z"
       }
     ],
     "tokens_by_effort": [
@@ -1513,26 +1513,57 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-16T03:58:57Z",
-        "deadline_in_seconds": 21595,
+        "deadline_in_seconds": 21535,
         "degraded": false,
-        "elapsed_seconds": 5,
+        "elapsed_seconds": 65,
         "findings": null,
         "heartbeat_age_seconds": 4,
-        "heartbeat_at": "2026-12-15T21:58:58Z",
+        "heartbeat_at": "2026-12-15T21:59:58Z",
         "id": 20983,
         "lanes": [],
-        "live_lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 38,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "dash-core-commit-history",
+            "since_seconds": 38,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 38,
+            "state": "running"
+          }
+        ],
         "number": 8458,
         "overdue": false,
         "own_key": null,
-        "phase": "worktree",
+        "phase": "phase2",
         "position": 1,
         "pr_url": "https://github.com/dashpay/dash/pull/8458",
         "priority": false,
-        "progress": 0.002,
+        "progress": 0.097,
         "queue": "live",
         "queued_at": "2026-12-15T21:49:57Z",
-        "remaining_seconds": 1274,
+        "remaining_seconds": 828,
         "repo": "dashpay/dash",
         "sha": "81ad557a8c64e458bb37be6e2b1d0b84e019a15e",
         "started_at": "2026-12-15T21:58:57Z",
@@ -1541,22 +1572,80 @@
           {
             "info": {},
             "name": "worktree",
-            "seconds": 4,
+            "seconds": 8,
             "started_at": "2026-12-15T21:58:58Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "dash-core-commit-history"
+              ]
+            },
+            "name": "select",
+            "seconds": 14,
+            "started_at": "2026-12-15T21:59:06Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The changes directly alter adaptive block-size activation and regtest chain-parameter validity in src/kernel/chainparams.h and src/chainparams.cpp, which are consensus-rule surfaces, and the logic is sufficiently intricate to warrant elevated review.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 13,
+            "started_at": "2026-12-15T21:59:07Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 4,
+            "started_at": "2026-12-15T21:59:20Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "dash-core-commit-history"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "dash-core-commit-history"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 38,
+            "started_at": "2026-12-15T21:59:24Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 38,
+            "started_at": "2026-12-15T21:59:24Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "fix(consensus): put the adaptive block size rules in force with pqai alone",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "normal_request",
         "upcoming": [
-          "select",
-          "triage",
-          "context",
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1596,7 +1685,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-15T21:56:14Z",
+        "at": "2026-12-15T21:59:50Z",
         "quota_exhausted": false,
         "reason": "gpt-6.3-astra answered"
       },
@@ -1613,7 +1702,7 @@
       "superseded": 5758
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-15T21:55:17Z",
+    "ingest_last_at": "2026-12-15T21:59:11Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1635,7 +1724,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 2,
         "slots": 6,
         "waiting": 0
       },
@@ -1647,7 +1736,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       }
@@ -1655,7 +1744,7 @@
     "last_run_done_at": "2026-12-15T21:56:16Z",
     "last_run_started_at": "2026-12-15T21:58:57Z",
     "median_run_minutes": 26.466666666666665,
-    "notify_last_at": "2026-12-15T21:55:17Z",
+    "notify_last_at": "2026-12-15T21:59:11Z",
     "oldest_queued_at": null,
     "priority_queued": 0,
     "queued": [],
@@ -1666,7 +1755,7 @@
       "reviews": 310,
       "tokens": 1330871498
     },
-    "ts": "2026-12-15T21:59:02Z",
+    "ts": "2026-12-15T22:00:02Z",
     "typical_minutes_by_tier": {
       "critical": 18.1,
       "low": 7.5,
@@ -1677,7 +1766,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 0.08333333333333333,
+      "idle_minutes": 1.0833333333333333,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1685,7 +1774,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-15T21:59:02Z",
+    "generated_at": "2026-12-15T22:00:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
