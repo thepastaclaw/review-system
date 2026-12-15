@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-15T15:26:01Z",
-  "generated_at": "2026-12-15T15:26:03Z",
+  "data_as_of": "2026-12-15T15:27:01Z",
+  "generated_at": "2026-12-15T15:27:03Z",
   "history": {
     "daily": [
       {
@@ -555,6 +555,22 @@
     },
     "recent_events": [
       {
+        "detail": "9ac6cd2e trigger=new_pr priority=0",
+        "kind": "head.queued",
+        "number": 8454,
+        "repo": "dashpay/dash",
+        "run_id": null,
+        "ts": "2026-12-15T15:26:49Z"
+      },
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 1710,
+        "repo": "dashpay/tenderdash",
+        "run_id": null,
+        "ts": "2026-12-15T15:26:16Z"
+      },
+      {
         "detail": "ok in 20s",
         "kind": "run.done",
         "number": 1710,
@@ -849,22 +865,6 @@
         "repo": "dashpay/platform",
         "run_id": 20852,
         "ts": "2026-12-15T15:14:04Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 7029,
-        "repo": "dashpay/platform",
-        "run_id": 20852,
-        "ts": "2026-12-15T15:14:01Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 7029,
-        "repo": "dashpay/platform",
-        "run_id": 20852,
-        "ts": "2026-12-15T15:14:01Z"
       },
       {
         "detail": null,
@@ -1555,11 +1555,11 @@
       "closed": 1792,
       "done": 16333,
       "failed": 120,
-      "queued": 3,
+      "queued": 4,
       "superseded": 5742
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-15T15:23:39Z",
+    "ingest_last_at": "2026-12-15T15:26:58Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1606,12 +1606,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1531,
+        "age_seconds": 1591,
         "attempts": 0,
         "author": "Claudius-Maginificent",
         "eligible": false,
         "eligible_at": "2026-12-15T15:30:30Z",
-        "eligible_in_seconds": 269,
+        "eligible_in_seconds": 209,
         "number": 1706,
         "position": 1,
         "pr_url": "https://github.com/dashpay/tenderdash/pull/1706",
@@ -1625,12 +1625,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 492,
+        "age_seconds": 552,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-15T15:47:49Z",
-        "eligible_in_seconds": 1308,
+        "eligible_in_seconds": 1248,
         "number": 1145,
         "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1145",
@@ -1644,12 +1644,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 144,
+        "age_seconds": 204,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-15T15:53:37Z",
-        "eligible_in_seconds": 1656,
+        "eligible_in_seconds": 1596,
         "number": 1146,
         "position": 3,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1146",
@@ -1661,6 +1661,25 @@
         "sha": "7f917c94b12df86ff4c4ef52f56d7540f88da523",
         "title": "fix(mobile): take a deleted reply out of its parent's reply count",
         "trigger": "new_push"
+      },
+      {
+        "age_seconds": 12,
+        "attempts": 0,
+        "author": "PastaPastaPasta",
+        "eligible": false,
+        "eligible_at": "2026-12-15T15:56:49Z",
+        "eligible_in_seconds": 1788,
+        "number": 8454,
+        "position": 4,
+        "pr_url": "https://github.com/dashpay/dash/pull/8454",
+        "prioritize_url": "https://github.com/dashpay/dash/pull/8454#issuecomment-new",
+        "priority": false,
+        "queued_at": "2026-12-15T15:26:49Z",
+        "reason": "debounce (more pushes may follow)",
+        "repo": "dashpay/dash",
+        "sha": "9ac6cd2efe033ae2ee50c1480ceec104b4cecd8a",
+        "title": "chore: merge v24.0.7 back into develop",
+        "trigger": "new_pr"
       }
     ],
     "today": {
@@ -1670,7 +1689,7 @@
       "reviews": 195,
       "tokens": 763199656
     },
-    "ts": "2026-12-15T15:26:01Z",
+    "ts": "2026-12-15T15:27:01Z",
     "typical_minutes_by_tier": {
       "critical": 19.2,
       "low": 7.5,
@@ -1681,7 +1700,7 @@
     "watchdog": {
       "active": 0,
       "eligible": 0,
-      "idle_minutes": 1.0,
+      "idle_minutes": 2.0,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1689,35 +1708,35 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-15T15:26:01Z",
+    "generated_at": "2026-12-15T15:27:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
       "above_target": false,
-      "approved_n": 1191,
+      "approved_n": 1192,
       "max": 70,
       "mean": 3.41,
-      "median": 2,
-      "n": 1691,
+      "median": 2.0,
+      "n": 1692,
       "p90": 7,
       "share_over_5": 0.152,
       "to_approve_mean": 2.13,
-      "to_approve_median": 1
+      "to_approve_median": 1.0
     },
     "repos": [
       {
         "above_ceiling": false,
         "above_target": true,
-        "approved_n": 400,
+        "approved_n": 401,
         "max": 35,
         "mean": 4.19,
-        "median": 3.0,
-        "n": 528,
+        "median": 3,
+        "n": 529,
         "p90": 8,
         "repo": "dashpay/platform",
         "share_over_5": 0.242,
         "to_approve_mean": 2.32,
-        "to_approve_median": 2.0
+        "to_approve_median": 2
       },
       {
         "above_ceiling": false,
@@ -1878,8 +1897,8 @@
       "28d": {
         "overall": {
           "mean": 3.41,
-          "median": 2,
-          "n": 1691
+          "median": 2.0,
+          "n": 1692
         },
         "repos": {
           "PastaPastaPasta/dashwallet-desktop": {
@@ -1934,8 +1953,8 @@
           },
           "dashpay/platform": {
             "mean": 4.19,
-            "median": 3.0,
-            "n": 528
+            "median": 3,
+            "n": 529
           },
           "dashpay/tenderdash": {
             "mean": 2.3,
@@ -1947,8 +1966,8 @@
       "7d": {
         "overall": {
           "mean": 2.7,
-          "median": 2,
-          "n": 371
+          "median": 2.0,
+          "n": 372
         },
         "repos": {
           "PastaPastaPasta/dashwallet-desktop": {
@@ -2002,9 +2021,9 @@
             "n": 1
           },
           "dashpay/platform": {
-            "mean": 2.96,
-            "median": 2,
-            "n": 115
+            "mean": 2.94,
+            "median": 2.0,
+            "n": 116
           },
           "dashpay/tenderdash": {
             "mean": 2.16,
@@ -2060,9 +2079,9 @@
           "week": "2026-W50"
         },
         {
-          "mean": 2.49,
-          "median": 2.0,
-          "n": 158,
+          "mean": 2.48,
+          "median": 2,
+          "n": 159,
           "week": "2026-W51"
         }
       ],
@@ -2749,9 +2768,9 @@
               "week": "2026-W50"
             },
             {
-              "mean": 2.49,
-              "median": 2,
-              "n": 47,
+              "mean": 2.46,
+              "median": 2.0,
+              "n": 48,
               "week": "2026-W51"
             }
           ]
@@ -3377,11 +3396,11 @@
           "above_target": false,
           "approved_n": 621,
           "max": 70,
-          "mean": 3.45,
+          "mean": 3.44,
           "median": 2.0,
           "n": 772,
           "p90": 7,
-          "share_over_5": 0.152,
+          "share_over_5": 0.15,
           "to_approve_mean": 2.07,
           "to_approve_median": 1
         },
@@ -3389,16 +3408,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 257,
+            "approved_n": 258,
             "max": 32,
-            "mean": 3.75,
-            "median": 3.0,
-            "n": 302,
+            "mean": 3.74,
+            "median": 3,
+            "n": 303,
             "p90": 7,
             "repo": "dashpay/platform",
             "share_over_5": 0.215,
             "to_approve_mean": 2.25,
-            "to_approve_median": 2
+            "to_approve_median": 2.0
           },
           {
             "above_ceiling": false,
@@ -3417,16 +3436,16 @@
           {
             "above_ceiling": true,
             "above_target": true,
-            "approved_n": 87,
+            "approved_n": 86,
             "max": 70,
-            "mean": 5.72,
-            "median": 2,
-            "n": 95,
+            "mean": 5.68,
+            "median": 2.0,
+            "n": 94,
             "p90": 17,
             "repo": "dashpay/dash",
-            "share_over_5": 0.221,
-            "to_approve_mean": 1.78,
-            "to_approve_median": 1
+            "share_over_5": 0.213,
+            "to_approve_mean": 1.74,
+            "to_approve_median": 1.0
           },
           {
             "above_ceiling": false,
@@ -3560,30 +3579,30 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 2481,
+          "approved_n": 2482,
           "max": 70,
           "mean": 3.3,
-          "median": 2.0,
-          "n": 3570,
+          "median": 2,
+          "n": 3571,
           "p90": 7,
           "share_over_5": 0.145,
           "to_approve_mean": 2.18,
-          "to_approve_median": 1
+          "to_approve_median": 1.0
         },
         "repos": [
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 721,
+            "approved_n": 722,
             "max": 44,
-            "mean": 3.92,
-            "median": 2,
-            "n": 1063,
+            "mean": 3.91,
+            "median": 2.0,
+            "n": 1064,
             "p90": 8,
             "repo": "dashpay/platform",
             "share_over_5": 0.205,
-            "to_approve_mean": 2.38,
-            "to_approve_median": 2
+            "to_approve_mean": 2.37,
+            "to_approve_median": 2.0
           },
           {
             "above_ceiling": false,
@@ -3787,30 +3806,30 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 1191,
+          "approved_n": 1192,
           "max": 70,
           "mean": 3.41,
-          "median": 2,
-          "n": 1691,
+          "median": 2.0,
+          "n": 1692,
           "p90": 7,
           "share_over_5": 0.152,
           "to_approve_mean": 2.13,
-          "to_approve_median": 1
+          "to_approve_median": 1.0
         },
         "repos": [
           {
             "above_ceiling": false,
             "above_target": true,
-            "approved_n": 400,
+            "approved_n": 401,
             "max": 35,
             "mean": 4.19,
-            "median": 3.0,
-            "n": 528,
+            "median": 3,
+            "n": 529,
             "p90": 8,
             "repo": "dashpay/platform",
             "share_over_5": 0.242,
             "to_approve_mean": 2.32,
-            "to_approve_median": 2.0
+            "to_approve_median": 2
           },
           {
             "above_ceiling": false,
@@ -3972,30 +3991,30 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 2481,
+          "approved_n": 2482,
           "max": 70,
           "mean": 3.3,
-          "median": 2.0,
-          "n": 3570,
+          "median": 2,
+          "n": 3571,
           "p90": 7,
           "share_over_5": 0.145,
           "to_approve_mean": 2.18,
-          "to_approve_median": 1
+          "to_approve_median": 1.0
         },
         "repos": [
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 721,
+            "approved_n": 722,
             "max": 44,
-            "mean": 3.92,
-            "median": 2,
-            "n": 1063,
+            "mean": 3.91,
+            "median": 2.0,
+            "n": 1064,
             "p90": 8,
             "repo": "dashpay/platform",
             "share_over_5": 0.205,
-            "to_approve_mean": 2.38,
-            "to_approve_median": 2
+            "to_approve_mean": 2.37,
+            "to_approve_median": 2.0
           },
           {
             "above_ceiling": false,
@@ -4199,30 +4218,30 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 1754,
+          "approved_n": 1755,
           "max": 70,
-          "mean": 3.61,
-          "median": 2.0,
-          "n": 2502,
+          "mean": 3.6,
+          "median": 2,
+          "n": 2503,
           "p90": 7,
           "share_over_5": 0.167,
           "to_approve_mean": 2.23,
-          "to_approve_median": 1.0
+          "to_approve_median": 1
         },
         "repos": [
           {
             "above_ceiling": false,
             "above_target": true,
-            "approved_n": 557,
+            "approved_n": 558,
             "max": 44,
-            "mean": 4.52,
-            "median": 3,
-            "n": 767,
+            "mean": 4.51,
+            "median": 3.0,
+            "n": 768,
             "p90": 10,
             "repo": "dashpay/platform",
             "share_over_5": 0.257,
             "to_approve_mean": 2.52,
-            "to_approve_median": 2
+            "to_approve_median": 2.0
           },
           {
             "above_ceiling": false,
@@ -4412,30 +4431,30 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 300,
+          "approved_n": 301,
           "max": 21,
           "mean": 2.7,
-          "median": 2,
-          "n": 371,
+          "median": 2.0,
+          "n": 372,
           "p90": 5,
-          "share_over_5": 0.092,
-          "to_approve_mean": 1.72,
-          "to_approve_median": 1.0
+          "share_over_5": 0.091,
+          "to_approve_mean": 1.71,
+          "to_approve_median": 1
         },
         "repos": [
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 98,
+            "approved_n": 99,
             "max": 14,
-            "mean": 2.96,
-            "median": 2,
-            "n": 115,
+            "mean": 2.94,
+            "median": 2.0,
+            "n": 116,
             "p90": 6,
             "repo": "dashpay/platform",
-            "share_over_5": 0.13,
-            "to_approve_mean": 1.84,
-            "to_approve_median": 1.0
+            "share_over_5": 0.129,
+            "to_approve_mean": 1.83,
+            "to_approve_median": 1
           },
           {
             "above_ceiling": false,
@@ -4597,30 +4616,30 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 2358,
+          "approved_n": 2359,
           "max": 70,
           "mean": 3.38,
-          "median": 2.0,
-          "n": 3408,
+          "median": 2,
+          "n": 3409,
           "p90": 7,
           "share_over_5": 0.151,
           "to_approve_mean": 2.23,
-          "to_approve_median": 1.0
+          "to_approve_median": 1
         },
         "repos": [
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 699,
+            "approved_n": 700,
             "max": 44,
             "mean": 3.98,
-            "median": 2.0,
-            "n": 1026,
+            "median": 2,
+            "n": 1027,
             "p90": 9,
             "repo": "dashpay/platform",
-            "share_over_5": 0.211,
+            "share_over_5": 0.21,
             "to_approve_mean": 2.4,
-            "to_approve_median": 2
+            "to_approve_median": 2.0
           },
           {
             "above_ceiling": false,
