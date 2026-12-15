@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-15T01:52:02Z",
-  "generated_at": "2026-12-15T01:52:03Z",
+  "data_as_of": "2026-12-15T01:53:02Z",
+  "generated_at": "2026-12-15T01:53:03Z",
   "history": {
     "daily": [
       {
@@ -1567,37 +1567,77 @@
         "attempt": 1,
         "author": "QuantumExplorer",
         "deadline_at": "2026-12-15T07:51:44Z",
-        "deadline_in_seconds": 21582,
+        "deadline_in_seconds": 21522,
         "degraded": false,
-        "elapsed_seconds": 18,
+        "elapsed_seconds": 78,
         "findings": null,
         "heartbeat_age_seconds": 3,
-        "heartbeat_at": "2026-12-15T01:51:59Z",
+        "heartbeat_at": "2026-12-15T01:52:59Z",
         "id": 20677,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 36,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 37,
+            "state": "running"
+          },
+          {
+            "effort": "high",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "prep",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 4,
+            "role": "architecture-layering",
+            "since_seconds": 37,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 37,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 37,
             "state": "running"
           }
         ],
         "number": 6978,
         "overdue": false,
         "own_key": null,
-        "phase": "triage",
+        "phase": "phase2",
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/6978",
         "priority": true,
-        "progress": 0.015,
+        "progress": 0.09,
         "queue": "live",
         "queued_at": "2026-12-15T01:51:19Z",
-        "remaining_seconds": 874,
+        "remaining_seconds": 787,
         "repo": "dashpay/platform",
         "sha": "c4822eea138ab3c402801fa2db29f813f186f3c8",
         "started_at": "2026-12-15T01:51:44Z",
@@ -1611,29 +1651,81 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
             "name": "select",
-            "seconds": 4,
+            "seconds": 18,
             "started_at": "2026-12-15T01:51:58Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The diff is large and intricate and directly changes cryptographic key handling and private-document encryption/decryption in packages/rs-platform-encryption/src/private_document_exchange.rs and packages/rs-sdk/src/platform/private_document_exchange.rs.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 18,
+            "started_at": "2026-12-15T01:51:58Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 4,
-            "started_at": "2026-12-15T01:51:58Z",
+            "name": "context",
+            "seconds": 8,
+            "started_at": "2026-12-15T01:52:16Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "architecture-layering",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "architecture-layering",
+              "security-auditor"
+            ],
+            "lanes_total": 3,
+            "name": "phase2",
+            "seconds": 38,
+            "started_at": "2026-12-15T01:52:24Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 38,
+            "started_at": "2026-12-15T01:52:24Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "feat(sdk): private documents keyed by a key exchange",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_push",
         "upcoming": [
-          "context",
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1713,7 +1805,7 @@
       },
       {
         "pool": "gpt",
-        "running": 1,
+        "running": 3,
         "slots": 6,
         "waiting": 0
       },
@@ -1725,7 +1817,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       }
@@ -1738,12 +1830,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 46,
+        "age_seconds": 106,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-15T02:21:16Z",
-        "eligible_in_seconds": 1754,
+        "eligible_in_seconds": 1694,
         "number": 8437,
         "position": 1,
         "pr_url": "https://github.com/dashpay/dash/pull/8437",
@@ -1757,12 +1849,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 38,
+        "age_seconds": 98,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-15T02:21:24Z",
-        "eligible_in_seconds": 1762,
+        "eligible_in_seconds": 1702,
         "number": 2368,
         "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2368",
@@ -1776,12 +1868,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 38,
+        "age_seconds": 98,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-15T02:21:24Z",
-        "eligible_in_seconds": 1762,
+        "eligible_in_seconds": 1702,
         "number": 2337,
         "position": 3,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2337",
@@ -1802,10 +1894,10 @@
       "reviews": 19,
       "tokens": 105823717
     },
-    "ts": "2026-12-15T01:52:02Z",
+    "ts": "2026-12-15T01:53:02Z",
     "typical_minutes_by_tier": {
       "critical": 22.8,
-      "low": 16.7,
+      "low": 19.0,
       "normal": 30.4,
       "trivial": 5.0,
       "unknown": 0.7
@@ -1813,7 +1905,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 0.3,
+      "idle_minutes": 1.3,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1821,7 +1913,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-15T01:52:02Z",
+    "generated_at": "2026-12-15T01:53:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
