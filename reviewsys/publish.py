@@ -9,6 +9,7 @@ from __future__ import annotations
 import contextlib
 import dataclasses
 import re
+import urllib.parse
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from textwrap import indent
@@ -172,20 +173,32 @@ def _follow_up(dropped: dict[str, Any]) -> bool:
     return any(k in reason.lower() for k in ("out of scope", "outside"))
 
 
-def comment_body(f: Finding) -> str:
+def comment_body(f: Finding, about: str | None = None) -> str:
+    """A finding's inline comment. `about`: the comment is anchored away from the finding's own
+    place (`anchor_for`), which the comment says, and the marker records (`at=`) so the
+    thread is read back as the finding's file and lines, not the anchor's."""
     marker = f"<!-- thepastaclaw-review v1 finding={f.hash} dedupe={f.dedupe_key}"
     root = normalize_root_id(f.root_id)
     if root:
         marker += f" root={root}"
+    if about is not None:
+        marker += f" at={urllib.parse.quote(f.file or '', safe='/')}"
+        if f.line_start or f.line_end:
+            marker += f" lines={f.line_start or f.line_end}-{f.line_end or f.line_start}"
     marker += " -->"
     parts = [
         marker,
         f"**{SEVERITY_ICONS.get(f.severity, SEVERITY_ICONS['nitpick'])} {f.severity.capitalize()}: {f.title}**",
         *_impact_lines(f),
+        *([f"_About {about}_"] if about else []),
         "",
         f.body,
     ]
-    if f.suggestion:
+    if f.suggestion and about is not None:
+        # a suggestion block would offer to replace the anchor's unrelated line
+        fence = _fence(f.suggestion)
+        parts += ["", "Suggested change:", "", fence, f.suggestion, fence]
+    elif f.suggestion:
         parts += ["", "```suggestion", f.suggestion, "```"]
     parts.append(f"\n<sub>source: {f.source}</sub>")
     return "\n".join(parts)
@@ -220,6 +233,80 @@ def map_comment(f: Finding, parsed: dict[str, list[dict[str, int]]]) -> dict[str
             c["start_line"] = start
             c["start_side"] = "RIGHT"
     return c
+
+
+# a finding about a commit as a whole (its message, a missing or extra change), not a line
+COMMIT_FILE_RE = re.compile(r"^<commit:([0-9a-fA-F]{4,40})>$")
+
+
+def _first_changed(
+    parsed: dict[str, list[dict[str, int]]], paths: Iterable[str]
+) -> tuple[str, int] | None:
+    """The first added or kept line of the first of `paths` the PR's diff shows, in order, under
+    the file's name at head: a renamed file's old name shares its hunks (`parse_diff`), and
+    GitHub refuses a comment on it."""
+    for p in paths:
+        hunks = parsed.get(p)
+        if hunks is None:
+            continue
+        name = next(q for q, h in parsed.items() if h is hunks)  # new names come first
+        for h in hunks:
+            if h["new_count"] > 0:
+                return name, h["new_start"]
+    return None
+
+
+def anchor_for(
+    f: Finding,
+    parsed: dict[str, list[dict[str, int]]],
+    commit_files: Callable[[str], list[str] | None] | None = None,
+) -> tuple[str, int, str] | None:
+    """(path, line, what it is about) where a finding with no line of its own in the diff is
+    posted, so every finding is a thread that can be answered and resolved (knst, 2026-12-17):
+    - a commit's (`<commit:SHA>`): the first changed line of the first file that commit
+      touches (`commit_files`, in git's order) the PR's diff still shows;
+    - a line outside the diff of a file the PR changes: that file's first changed line;
+    - anything else (a file the PR does not touch, the PR description, a commit nothing of
+      which is left): the PR's first changed line.
+    None when the diff has no line at all (only deletions or binaries)."""
+    m = COMMIT_FILE_RE.match(f.file or "")
+    everything = _first_changed(parsed, parsed)
+    if m:
+        sha = m.group(1)
+        own = _first_changed(parsed, (commit_files(sha) or []) if commit_files else [])
+        at = own or everything
+        where = "this commit's first change" if own else "the PR's first change"
+        return (*at, f"commit `{sha[:12]}` as a whole, posted on {where}") if at else None
+    own = _first_changed(parsed, [f.file]) if f.file else None
+    if own:
+        where = "outside this PR's diff" if f.line_start or f.line_end else "as a whole"
+        return (*own, f"`{_location(f)}`, {where}; posted on the file's first change")
+    if not everything:
+        return None
+    if not f.file:
+        what = "the PR as a whole"
+    elif f.file in parsed:  # binary, deleted or only renamed
+        what = f"`{_location(f)}`, which has no text lines in this diff"
+    else:
+        what = f"`{_location(f)}`, which this PR does not change"
+    return (*everything, f"{what}; posted on the PR's first change")
+
+
+def place_comment(
+    f: Finding,
+    parsed: dict[str, list[dict[str, int]]],
+    commit_files: Callable[[str], list[str] | None] | None = None,
+) -> dict[str, Any] | None:
+    """`f`'s inline comment: on its own lines when the diff has them (`map_comment`), else on
+    its anchor (`anchor_for`); None only when the diff has no line to anchor on."""
+    c = map_comment(f, parsed)
+    if c is not None:
+        return c
+    at = anchor_for(f, parsed, commit_files)
+    if at is None:
+        return None
+    path, line, about = at
+    return {"path": path, "line": line, "side": "RIGHT", "body": comment_body(f, about)}
 
 
 # ---- body rendering ----
@@ -309,11 +396,12 @@ class ReviewModel:
 
 
 def _location(f: Finding) -> str:
-    if not f.line_start:
+    start, end = f.line_start or f.line_end, f.line_end or f.line_start
+    if not start:
         return f.file or "(no file)"
-    if f.line_start == f.line_end or not f.line_end:
-        return f"{f.file}:{f.line_start}"
-    return f"{f.file}:{f.line_start}-{f.line_end}"
+    if start == end:
+        return f"{f.file}:{start}"
+    return f"{f.file}:{start}-{end}"
 
 
 AI_PROMPT_GUIDANCE = (
@@ -850,7 +938,7 @@ def render(m: ReviewModel) -> str:
         why = (
             "GitHub refused the PR diff as too large"
             if m.body_only
-            else "the lines are not part of this PR's diff"
+            else "the PR's diff has no line to anchor them on"
         )
         parts += [
             "",
@@ -1360,7 +1448,10 @@ def build(
     fresh: Callable[[Finding, ExistingComment], bool] | None = None,
     settled_hashes: set[str] | None = None,
     batch: ReviewBatch | None = None,
+    commit_files: Callable[[str], list[str] | None] | None = None,
 ) -> ReviewModel:
+    """`commit_files(sha)`: the files a PR commit (an abbreviated sha) changes, in git's order,
+    or None when it is not one; where a finding about that commit is anchored (`anchor_for`)."""
     findings, collapsed = collapse_same_root(list(verified.findings))
     kept, sup = dedupe_against_github(
         gh,
@@ -1387,7 +1478,7 @@ def build(
     else:
         parsed = parse_diff(diff_text or "")
         for f in kept:
-            c = map_comment(f, parsed)
+            c = place_comment(f, parsed, commit_files)
             if c:
                 comments.append(c)
             else:

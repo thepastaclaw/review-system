@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from .db import now
-from .dedupe import FINDING_MARKER_RE
+from .dedupe import FINDING_MARKER_RE, with_marker_location
 from .gh import Gh
 from .models import FailKind, ReviewError
 
@@ -114,16 +114,16 @@ def review_threads(gh: Gh, repo: str, number: int) -> list[dict[str, Any]]:
                 }
                 for c in (n.get("comments") or {}).get("nodes") or []
             ]
-            out.append(
-                {
-                    "thread_id": n.get("id"),
-                    "is_resolved": bool(n.get("isResolved")),
-                    "is_outdated": bool(n.get("isOutdated")),
-                    "path": n.get("path"),
-                    "line": n.get("line"),
-                    "comments": comments,
-                }
-            )
+            # a finding anchored away from its own place reads back as where it is about
+            thread = {
+                "thread_id": n.get("id"),
+                "is_resolved": bool(n.get("isResolved")),
+                "is_outdated": bool(n.get("isOutdated")),
+                "path": n.get("path"),
+                "line": n.get("line"),
+                "comments": comments,
+            }
+            out.append(with_marker_location(thread, comments[0]["body"] if comments else ""))
         if not conn.get("pageInfo", {}).get("hasNextPage"):
             break
         cursor = conn["pageInfo"]["endCursor"]
@@ -280,6 +280,7 @@ def finding_threads(
         m = FINDING_MARKER_RE.search(body)
         if not m:
             continue
+        t = with_marker_location(t, body)
         # `transcript` is the whole exchange after the root, our own earlier answers included,
         # so a reviewer can see what it already said and never repeat itself; `replies` is the
         # human side only and drives the awaiting/answered bookkeeping

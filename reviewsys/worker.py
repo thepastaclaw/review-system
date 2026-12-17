@@ -75,6 +75,7 @@ from .dedupe import (
     content_tokens,
     find_duplicate,
     impact_of,
+    marker_location,
     title_similarity,
 )
 from .degraded import Prober
@@ -1685,9 +1686,15 @@ def _thread_work(ctx: RunContext) -> dict[str, list[str]]:
             work.setdefault(h, []).append("reconcile")
             continue
         moved = _issue_moved(ctx, i)
-        # an issue git cannot place (no file, line or anchor commit) waits for a reply:
-        # "unknown" would otherwise send it again on every push
-        anchored = bool(i.file and i.line_start and (i.anchor_sha or i.opened_sha))
+        # an issue git cannot place (no file, line or anchor commit; a commit's own, whose
+        # inline anchor is not its place) waits for a reply: "unknown" would otherwise send
+        # it again on every push
+        anchored = bool(
+            i.file
+            and i.line_start
+            and (i.anchor_sha or i.opened_sha)
+            and not publish.COMMIT_FILE_RE.match(i.file)
+        )
         if moved is True or (moved is None and anchored):
             work.setdefault(h, []).append("code_changed")
     return work
@@ -2099,6 +2106,41 @@ def _commit_subjects(ctx: RunContext) -> str:
     except (OSError, subprocess.TimeoutExpired):
         return ""
     return res.stdout if res.returncode == 0 else ""
+
+
+def _commit_files(ctx: RunContext) -> Callable[[str], list[str] | None]:
+    """`publish.build`'s `commit_files`: the files a commit of this PR (an abbreviated sha)
+    changes, in git's order, read from the worktree; None for a sha that is not one of the
+    PR's commits or when git cannot tell."""
+
+    def files(sha: str) -> list[str] | None:
+        if ctx.worktree is None or not ctx.merge_base:
+            return None
+
+        def git(*args: str) -> str | None:
+            try:
+                res = subprocess.run(
+                    ["git", *args],
+                    cwd=ctx.worktree,
+                    capture_output=True,
+                    text=True,
+                    timeout=30,
+                    check=False,
+                )
+            except (OSError, subprocess.TimeoutExpired):
+                return None
+            return res.stdout if res.returncode == 0 else None
+
+        commits = git("rev-list", "-n", "500", f"{ctx.merge_base}..{ctx.sha}") or ""
+        full = next((c for c in commits.split() if c.startswith(sha.lower())), None)
+        if full is None:
+            return None
+        names = git(
+            "diff-tree", "--no-commit-id", "--name-only", "-r", "-M", "-m", "--first-parent", full
+        )
+        return [n for n in (names or "").splitlines() if n] or None
+
+    return files
 
 
 def _replayed_context(ctx: RunContext, recorded: dict[str, Any]) -> None:
@@ -4699,6 +4741,7 @@ def _build_review(
         fresh=_fresh_threads(ctx),
         settled_hashes=ctx.settled_hashes,
         batch=batch,
+        commit_files=_commit_files(ctx),
     )
     model.fix_forward = ctx.cfg.policy.pipeline is None
     model.disputed = _newly_disputed(ctx, verified)
@@ -4948,15 +4991,19 @@ def _inline_record(comments: list[dict[str, Any]], kept: list[Finding]) -> list[
     titles = {f.hash: f.title for f in kept}
     out = []
     for c in comments:
-        m = FINDING_MARKER_RE.search(str(c.get("body") or ""))
+        body = str(c.get("body") or "")
+        m = FINDING_MARKER_RE.search(body)
         h = m.group(1) if m else ""
         line = c.get("line")
+        file, start, end = c.get("path"), c.get("start_line") or line, line
+        if (at := marker_location(body)) is not None:  # anchored away (publish.anchor_for)
+            file, start, end = at
         out.append(
             {
                 "hash": h,
-                "file": c.get("path"),
-                "line_start": c.get("start_line") or line,
-                "line_end": line,
+                "file": file,
+                "line_start": start,
+                "line_end": end,
                 "title": titles.get(h, ""),
             }
         )

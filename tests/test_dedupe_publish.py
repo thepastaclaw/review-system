@@ -1,3 +1,5 @@
+import pytest
+
 from reviewsys.contract import Finding, VerifierOutput
 from reviewsys.dedupe import (
     ExistingComment,
@@ -328,7 +330,7 @@ def test_render_lists_unmapped_findings_in_full():
     m = _model("preliminary", [])
     m.skipped = [blocker]
     body = render(m)
-    assert "### 1 finding(s) not shown inline (the lines are not part of this PR's diff)" in body
+    assert "### 1 finding(s) not shown inline (the PR's diff has no line to anchor them on)" in body
     assert "**🔴 Blocking: Recheck transition ownership**" in body
     assert "`App/Sync Monitor/Monitor.swift:558-562`" in body
     assert "The `.idle` check only protects the decision to enqueue." in body
@@ -449,3 +451,208 @@ def test_attribute_sources_reads_phase_labels():
         "`glm-5.3-flash` (phase1-reviewer: general); "
         "`gpt-6-astra` (phase2-reviewer: general); coderabbit"
     )
+
+
+# ---- findings with no line of their own are anchored inline (knst, 2026-12-17) ----
+
+_ANCHOR_DIFF = """diff --git a/src/a.cpp b/src/a.cpp
+--- a/src/a.cpp
++++ b/src/a.cpp
+@@ -10,3 +10,4 @@ ctx
+ x
++y
+ z
+@@ -40,2 +41,3 @@ ctx
+ p
++q
+diff --git a/src/b.cpp b/src/b.cpp
+--- a/src/b.cpp
++++ b/src/b.cpp
+@@ -5,2 +5,3 @@ ctx
+ k
++l
+"""
+
+
+def _f(file, title="A thing", line=None, suggestion=None):
+    return Finding(
+        file=file,
+        title=title,
+        body="Why it matters.",
+        severity="suggestion",
+        line_start=line,
+        line_end=line,
+        suggestion=suggestion,
+        source="test",
+    )
+
+
+@pytest.mark.parametrize(
+    ("finding", "files", "where", "about"),
+    [
+        # a commit's finding: the first file that commit touches the PR still shows
+        (
+            _f("<commit:abc1234>", line=1),
+            ["docs/x.md", "src/b.cpp"],
+            ("src/b.cpp", 5),
+            "this commit's first change",
+        ),
+        # a commit nothing of which is left in the PR's diff: the PR's first change
+        (_f("<commit:abc1234>", line=1), ["docs/x.md"], ("src/a.cpp", 10), "the PR's first change"),
+        # not a PR commit (commit_files says None): the PR's first change
+        (_f("<commit:fff0000>", line=1), None, ("src/a.cpp", 10), "the PR's first change"),
+        # a line outside the diff of a file the PR changes: that file's first change
+        (_f("src/b.cpp", line=90), [], ("src/b.cpp", 5), "outside this PR's diff"),
+        # a file the PR does not touch (a missing change): the PR's first change
+        (_f("src/c.cpp", line=3), [], ("src/a.cpp", 10), "which this PR does not change"),
+        # the PR description, no file at all
+        (_f(""), [], ("src/a.cpp", 10), "the PR as a whole"),
+    ],
+)
+def test_a_finding_without_a_line_is_anchored_inline(finding, files, where, about):
+    from reviewsys.publish import parse_diff, place_comment
+
+    asked = []
+
+    def commit_files(sha):
+        asked.append(sha)
+        return files
+
+    c = place_comment(finding, parse_diff(_ANCHOR_DIFF), commit_files)
+    assert (c["path"], c["line"], c["side"]) == (*where, "RIGHT")
+    assert about in c["body"] and "_About " in c["body"]
+    assert asked == (
+        ["abc1234"]
+        if finding.file == "<commit:abc1234>"
+        else ["fff0000"]
+        if "fff" in finding.file
+        else []
+    )
+    assert finding.title in c["body"] and finding.body in c["body"]
+
+
+def test_an_anchored_finding_reads_back_as_where_it_is_about():
+    """The marker records the finding's own file and lines: the thread and the dedupe record
+    read as those, not as the anchor, so replies, dedupe and the ledger see the finding."""
+    from reviewsys.dedupe import marker_location, with_marker_location
+    from reviewsys.github import finding_threads
+    from reviewsys.publish import parse_diff, place_comment
+
+    f = _f("<commit:abc1234>", line=1, suggestion="feat: say what it does")
+    c = place_comment(f, parse_diff(_ANCHOR_DIFF), lambda sha: ["src/b.cpp"])
+    assert c["path"] == "src/b.cpp"
+    # a suggestion block would offer to replace the anchor's unrelated line
+    assert "```suggestion" not in c["body"] and "feat: say what it does" in c["body"]
+    assert marker_location(c["body"]) == ("<commit:abc1234>", 1, 1)
+    gh_comment = {**c, "id": 7, "user": {"login": "thepastaclaw"}}
+    rec = ExistingComment.from_github(gh_comment)
+    assert (rec.path, rec.line, rec.finding_hash) == ("<commit:abc1234>", 1, f.hash)
+    # the next round's same finding dedupes onto it instead of opening a second thread
+    match, _ = find_duplicate(f, [rec])
+    assert match is rec
+    # a human reply on the anchored thread is a reply to that finding, awaiting an answer
+    thread = {
+        "thread_id": "T1",
+        "is_resolved": False,
+        "path": "src/b.cpp",
+        "line": 5,
+        "comments": [
+            {
+                "id": 7,
+                "author": "thepastaclaw",
+                "body": c["body"],
+                "created_at": "2026-12-17T10:00:00Z",
+            },
+            {
+                "id": 8,
+                "author": "knst",
+                "body": "The message is fine as is.",
+                "created_at": "2026-12-17T11:00:00Z",
+            },
+        ],
+    }
+    assert with_marker_location(thread, c["body"])["path"] == "<commit:abc1234>"
+    ((h, t),) = finding_threads([thread], "thepastaclaw").items()
+    assert (
+        h == f.hash and t["awaiting_answer"] and t["path"] == "<commit:abc1234>" and t["line"] == 1
+    )
+    # a finding on its own line carries no location: GitHub's is the finding's
+    own = place_comment(_f("src/a.cpp", line=11), parse_diff(_ANCHOR_DIFF))
+    assert marker_location(own["body"]) is None and "_About" not in own["body"]
+
+
+def test_a_diff_with_no_line_to_anchor_on_keeps_the_finding_in_the_body():
+    from reviewsys.publish import parse_diff, place_comment
+
+    deletions_only = "diff --git a/x b/x\n--- a/x\n+++ b/x\n@@ -1,2 +0,0 @@\n-a\n-b\n"
+    assert (
+        place_comment(_f("<commit:abc1234>", line=1), parse_diff(deletions_only), lambda s: ["x"])
+        is None
+    )
+
+
+def test_commit_files_reads_a_pr_commits_files_from_the_worktree(tmp_path):
+    import subprocess
+    from types import SimpleNamespace
+
+    from reviewsys.worker import _commit_files
+
+    def git(*a):
+        return subprocess.run(
+            ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a],
+            cwd=tmp_path,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+
+    git("init", "-q")
+    (tmp_path / "base.txt").write_text("b\n")
+    git("add", ".")
+    git("commit", "-q", "-m", "base")
+    base = git("rev-parse", "HEAD")
+    (tmp_path / "z.txt").write_text("z\n")
+    (tmp_path / "a.txt").write_text("a\n")
+    git("add", ".")
+    git("commit", "-q", "-m", "two files")
+    pr_commit = git("rev-parse", "HEAD")
+    files = _commit_files(SimpleNamespace(worktree=tmp_path, merge_base=base, sha=pr_commit))
+    assert files(pr_commit[:7]) == ["a.txt", "z.txt"]
+    assert files(base[:7]) is None  # not one of the PR's commits
+    assert (
+        _commit_files(SimpleNamespace(worktree=None, merge_base=base, sha=pr_commit))(pr_commit)
+        is None
+    )
+
+
+def test_a_renamed_files_anchor_uses_its_name_at_head():
+    from reviewsys.publish import parse_diff, place_comment
+
+    renamed = (
+        "diff --git a/aaa.rs b/zzz.rs\nsimilarity index 90%\nrename from aaa.rs\nrename to zzz.rs\n"
+        "--- a/aaa.rs\n+++ b/zzz.rs\n@@ -3,2 +3,3 @@ ctx\n x\n+y\n"
+    )
+    parsed = parse_diff(renamed)
+    # git without -M, or a finding naming the old file: either way GitHub needs the new name
+    by_commit = place_comment(_f("<commit:abcd>", line=1), parsed, lambda s: ["aaa.rs", "zzz.rs"])
+    by_old_name = place_comment(_f("aaa.rs", line=90), parsed)
+    assert (by_commit["path"], by_commit["line"]) == ("zzz.rs", 3)
+    assert (by_old_name["path"], by_old_name["line"]) == ("zzz.rs", 3)
+
+
+def test_a_pr_description_finding_reads_back_with_no_file():
+    from reviewsys.dedupe import marker_location
+    from reviewsys.publish import parse_diff, place_comment
+
+    c = place_comment(_f(""), parse_diff(_ANCHOR_DIFF))
+    assert marker_location(c["body"]) == ("", None, None)
+    rec = ExistingComment.from_github({**c, "id": 1})
+    assert (rec.path, rec.line) == ("", None)
+
+
+def test_a_whole_file_finding_is_labelled_as_such():
+    from reviewsys.publish import parse_diff, place_comment
+
+    c = place_comment(_f("src/b.cpp"), parse_diff(_ANCHOR_DIFF))
+    assert (c["path"], c["line"]) == ("src/b.cpp", 5)
+    assert "`src/b.cpp`, as a whole" in c["body"]
