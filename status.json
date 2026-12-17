@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-17T22:56:01Z",
-  "generated_at": "2026-12-17T22:56:03Z",
+  "data_as_of": "2026-12-17T22:57:02Z",
+  "generated_at": "2026-12-17T22:57:03Z",
   "history": {
     "daily": [
       {
@@ -511,7 +511,7 @@
     ],
     "findings_by_severity": [
       {
-        "count": 93724,
+        "count": 93725,
         "severity": "blocking"
       },
       {
@@ -527,19 +527,19 @@
       "paths": {
         "normal": {
           "duration": {
-            "median_seconds": 1080,
-            "n": 1130,
-            "p90_seconds": 5977
+            "median_seconds": 1070,
+            "n": 1128,
+            "p90_seconds": 5984
           },
           "slot_wait": {
-            "median_seconds": 164,
-            "n": 1130,
-            "p90_seconds": 4796
+            "median_seconds": 161,
+            "n": 1128,
+            "p90_seconds": 4793
           },
           "wait": {
             "median_seconds": 1823,
-            "n": 1412,
-            "p90_seconds": 1980
+            "n": 1410,
+            "p90_seconds": 1978
           }
         },
         "priority": {
@@ -912,9 +912,9 @@
       },
       {
         "effort": "medium",
-        "lanes": 13773,
-        "tokens_in": 3061231677,
-        "tokens_out": 28346555
+        "lanes": 13774,
+        "tokens_in": 3061745445,
+        "tokens_out": 28352302
       },
       {
         "effort": "high",
@@ -1001,11 +1001,11 @@
         "tokens_out": 1172596
       },
       {
-        "avg_tokens_per_lane": 890955.0,
-        "lanes": 5895,
+        "avg_tokens_per_lane": 890892.0,
+        "lanes": 5896,
         "model": "gpt-6.3-astra",
-        "tokens_in": 5223154018,
-        "tokens_out": 29027868
+        "tokens_in": 5223667786,
+        "tokens_out": 29033615
       },
       {
         "avg_tokens_per_lane": 1924188.0,
@@ -1018,8 +1018,8 @@
     "tokens_by_run": [
       {
         "run_id": 21732,
-        "tokens_in": 42654217,
-        "tokens_out": 104955
+        "tokens_in": 43167985,
+        "tokens_out": 110702
       },
       {
         "run_id": 21731,
@@ -1518,16 +1518,16 @@
       }
     ],
     "totals": {
-      "avg_tokens_per_completed_review": 11103378,
+      "avg_tokens_per_completed_review": 11103409,
       "completed_reviews": 17033,
-      "findings": 225934,
+      "findings": 225935,
       "findings_posted": 24805,
       "reviews": 17183,
       "reviews_imported": 2245,
       "runs": 21732,
-      "tokens_in": 187133980897,
-      "tokens_out": 1989865014,
-      "tokens_total": 189123845911
+      "tokens_in": 187134494665,
+      "tokens_out": 1989870761,
+      "tokens_total": 189124365426
     }
   },
   "live": {
@@ -1536,12 +1536,16 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-18T04:35:53Z",
-        "deadline_in_seconds": 20392,
+        "deadline_in_seconds": 20331,
         "degraded": false,
-        "elapsed_seconds": 1208,
-        "findings": null,
-        "heartbeat_age_seconds": 7,
-        "heartbeat_at": "2026-12-17T22:55:54Z",
+        "elapsed_seconds": 1269,
+        "findings": {
+          "blocking": 1,
+          "nitpick": 0,
+          "suggestion": 0
+        },
+        "heartbeat_age_seconds": 8,
+        "heartbeat_at": "2026-12-17T22:56:54Z",
         "id": 21732,
         "lanes": [
           {
@@ -1603,6 +1607,16 @@
             "status": "completed",
             "tokens_in": 18880972,
             "tokens_out": 34271
+          },
+          {
+            "attempt": 1,
+            "effort": "medium",
+            "model": "gpt-6.3-astra",
+            "phase": "verify2",
+            "role": "verifier",
+            "status": "completed",
+            "tokens_in": 513768,
+            "tokens_out": 5747
           }
         ],
         "live_lanes": [
@@ -1610,24 +1624,24 @@
             "effort": "medium",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "verify2",
+            "phase": "confirm",
             "pool": "gpt",
-            "role": "verifier",
-            "since_seconds": 73,
+            "role": "confirm",
+            "since_seconds": 8,
             "state": "running"
           }
         ],
         "number": 5934,
         "overdue": false,
         "own_key": null,
-        "phase": "verify2",
+        "phase": "confirm",
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/5934",
         "priority": false,
-        "progress": 0.977,
+        "progress": 0.962,
         "queue": "live",
         "queued_at": "2026-12-17T22:32:24Z",
-        "remaining_seconds": 50,
+        "remaining_seconds": 142,
         "repo": "dashpay/platform",
         "sha": "deffad520861a431e46cf3b9e75acd68046b1de5",
         "started_at": "2026-12-17T22:35:53Z",
@@ -1705,17 +1719,27 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "blockers": 1,
+              "findings": 1
+            },
             "name": "verify2",
-            "seconds": 73,
+            "seconds": 120,
             "started_at": "2026-12-17T22:54:48Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "confirm",
+            "seconds": 8,
+            "started_at": "2026-12-17T22:56:54Z",
             "status": "running"
           }
         ],
         "tier": "critical",
         "title": "fix(platform-wallet): own the shielded coordinator and wipe host rows inside Clear",
-        "tokens_in": 42654217,
-        "tokens_out": 104955,
+        "tokens_in": 43167985,
+        "tokens_out": 110702,
         "trigger": "normal_request",
         "upcoming": [
           "publish"
@@ -1827,50 +1851,50 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1761,
+        "age_seconds": 1822,
         "attempts": 0,
         "author": "PastaPastaPasta",
-        "eligible": false,
+        "eligible": true,
         "eligible_at": "2026-12-17T22:56:40Z",
-        "eligible_in_seconds": 39,
+        "eligible_in_seconds": 0,
         "number": 8390,
         "position": 1,
         "pr_url": "https://github.com/dashpay/dash/pull/8390",
         "prioritize_url": "https://github.com/dashpay/dash/issues/8390#issuecomment-7611040556",
         "priority": false,
         "queued_at": "2026-12-17T22:26:40Z",
-        "reason": "debounce (more pushes may follow)",
+        "reason": "waiting for a review slot",
         "repo": "dashpay/dash",
         "sha": "fa9835ed52d748fbbe60ca002656a4a531e8b45d",
         "title": "feat: transaction serialization with an optional witness, and the wtxid",
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1753,
+        "age_seconds": 1814,
         "attempts": 0,
         "author": "PastaPastaPasta",
-        "eligible": false,
+        "eligible": true,
         "eligible_at": "2026-12-17T22:56:48Z",
-        "eligible_in_seconds": 47,
+        "eligible_in_seconds": 0,
         "number": 2565,
         "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2565",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2565#issuecomment-7823273557",
         "priority": false,
         "queued_at": "2026-12-17T22:26:48Z",
-        "reason": "debounce (more pushes may follow)",
+        "reason": "waiting for a review slot",
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "sha": "44f069a294d43c50af33915561ead6a1d40f7ce4",
         "title": "fix(shielded): Max from Shielded moves the whole balance of many notes; the review says its steps, the form what is left",
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 1415,
+        "age_seconds": 1476,
         "attempts": 0,
         "author": "Claudius-Maginificent",
         "eligible": false,
         "eligible_at": "2026-12-17T23:02:26Z",
-        "eligible_in_seconds": 385,
+        "eligible_in_seconds": 324,
         "number": 1350,
         "position": 3,
         "pr_url": "https://github.com/dashpay/dash-evo-tool/pull/1350",
@@ -1884,12 +1908,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 199,
+        "age_seconds": 260,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-17T23:22:42Z",
-        "eligible_in_seconds": 1601,
+        "eligible_in_seconds": 1540,
         "number": 2558,
         "position": 4,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2558",
@@ -1910,7 +1934,7 @@
       "reviews": 216,
       "tokens": 1672427867
     },
-    "ts": "2026-12-17T22:56:01Z",
+    "ts": "2026-12-17T22:57:02Z",
     "typical_minutes_by_tier": {
       "critical": 18.8,
       "low": 7.5,
@@ -1920,8 +1944,8 @@
     },
     "watchdog": {
       "active": 1,
-      "eligible": 0,
-      "idle_minutes": 20.15,
+      "eligible": 2,
+      "idle_minutes": 21.15,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1929,7 +1953,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-17T22:56:01Z",
+    "generated_at": "2026-12-17T22:57:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
