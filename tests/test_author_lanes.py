@@ -341,6 +341,7 @@ def test_the_catalog_is_read_with_the_owners_token_and_headers(cfg, tmp_path, mo
     assert seen["url"] == "https://sub2api.manago.cloud/v1/models"
     assert seen["headers"]["authorization"] == f"Bearer {KEY}"
     assert seen["headers"]["x-openai-actor-authorization"] == HDR_VALUE
+    assert seen["headers"]["user-agent"] == "reviewsys-author-lanes"
 
 
 def test_the_fast_tier_header_and_the_owner_header_both_go_out():
