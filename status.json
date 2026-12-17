@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-17T02:24:02Z",
-  "generated_at": "2026-12-17T02:24:03Z",
+  "data_as_of": "2026-12-17T02:25:02Z",
+  "generated_at": "2026-12-17T02:25:04Z",
   "history": {
     "daily": [
       {
@@ -1523,12 +1523,12 @@
         "attempt": 1,
         "author": "shumkov",
         "deadline_at": "2026-12-17T08:15:16Z",
-        "deadline_in_seconds": 21074,
+        "deadline_in_seconds": 21014,
         "degraded": false,
-        "elapsed_seconds": 526,
+        "elapsed_seconds": 586,
         "findings": null,
         "heartbeat_age_seconds": 0,
-        "heartbeat_at": "2026-12-17T02:24:02Z",
+        "heartbeat_at": "2026-12-17T02:25:02Z",
         "id": 21465,
         "lanes": [
           {
@@ -1560,7 +1560,7 @@
             "phase": "phase2",
             "pool": "gpt",
             "role": "architecture-layering",
-            "since_seconds": 477,
+            "since_seconds": 537,
             "state": "running"
           },
           {
@@ -1570,7 +1570,7 @@
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 477,
+            "since_seconds": 537,
             "state": "running"
           },
           {
@@ -1580,7 +1580,7 @@
             "phase": "phase2",
             "pool": "gpt",
             "role": "platform-versioning",
-            "since_seconds": 477,
+            "since_seconds": 537,
             "state": "running"
           },
           {
@@ -1590,7 +1590,7 @@
             "phase": "phase2",
             "pool": "gpt",
             "role": "security-auditor",
-            "since_seconds": 478,
+            "since_seconds": 538,
             "state": "running"
           }
         ],
@@ -1601,10 +1601,10 @@
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7098",
         "priority": false,
-        "progress": 0.207,
+        "progress": 0.222,
         "queue": "live",
         "queued_at": "2026-12-17T01:42:47Z",
-        "remaining_seconds": 1410,
+        "remaining_seconds": 1350,
         "repo": "dashpay/platform",
         "sha": "1a35cfb7087884f9afa50b417895daa98eef1bda",
         "started_at": "2026-12-17T02:15:16Z",
@@ -1682,7 +1682,7 @@
             ],
             "lanes_total": 4,
             "name": "phase2",
-            "seconds": 478,
+            "seconds": 538,
             "started_at": "2026-12-17T02:16:04Z",
             "status": "running"
           }
@@ -1797,31 +1797,31 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1755,
+        "age_seconds": 1815,
         "attempts": 0,
         "author": "shumkov",
-        "eligible": false,
+        "eligible": true,
         "eligible_at": "2026-12-17T02:24:47Z",
-        "eligible_in_seconds": 45,
+        "eligible_in_seconds": 0,
         "number": 7104,
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7104",
         "prioritize_url": "https://github.com/dashpay/platform/issues/7104#issuecomment-7792263085",
         "priority": false,
         "queued_at": "2026-12-17T01:54:47Z",
-        "reason": "debounce (more pushes may follow)",
+        "reason": "waiting for a review slot",
         "repo": "dashpay/platform",
         "sha": "d996b8161c147c61a99b753047d8c1c6eb0b388b",
         "title": "fix(drive-abci): add missing witness field to RequestCheckTx test initializers",
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 1360,
+        "age_seconds": 1420,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-17T02:31:22Z",
-        "eligible_in_seconds": 440,
+        "eligible_in_seconds": 380,
         "number": 7102,
         "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/7102",
@@ -1835,12 +1835,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 549,
+        "age_seconds": 609,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-17T02:44:53Z",
-        "eligible_in_seconds": 1251,
+        "eligible_in_seconds": 1191,
         "number": 7105,
         "position": 3,
         "pr_url": "https://github.com/dashpay/platform/pull/7105",
@@ -1861,7 +1861,7 @@
       "reviews": 24,
       "tokens": 266517021
     },
-    "ts": "2026-12-17T02:24:02Z",
+    "ts": "2026-12-17T02:25:02Z",
     "typical_minutes_by_tier": {
       "critical": 17.6,
       "low": 8.1,
@@ -1871,8 +1871,8 @@
     },
     "watchdog": {
       "active": 1,
-      "eligible": 0,
-      "idle_minutes": 8.766666666666667,
+      "eligible": 1,
+      "idle_minutes": 9.766666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1880,7 +1880,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-17T02:24:02Z",
+    "generated_at": "2026-12-17T02:25:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
