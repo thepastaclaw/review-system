@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-17T19:02:02Z",
-  "generated_at": "2026-12-17T19:02:04Z",
+  "data_as_of": "2026-12-17T19:03:02Z",
+  "generated_at": "2026-12-17T19:03:04Z",
   "history": {
     "daily": [
       {
@@ -554,9 +554,9 @@
             "p90_seconds": 5085
           },
           "wait": {
-            "median_seconds": 62,
-            "n": 393,
-            "p90_seconds": 5635
+            "median_seconds": 58,
+            "n": 388,
+            "p90_seconds": 5739
           }
         }
       },
@@ -564,6 +564,30 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "phase1.failed_fallthrough",
+        "number": 7130,
+        "repo": "dashpay/platform",
+        "run_id": 21679,
+        "ts": "2026-12-17T19:02:26Z"
+      },
+      {
+        "detail": null,
+        "kind": "triage.degraded",
+        "number": 5,
+        "repo": "dashpay/codeql-rust",
+        "run_id": 21682,
+        "ts": "2026-12-17T19:02:13Z"
+      },
+      {
+        "detail": null,
+        "kind": "select.degraded",
+        "number": 5,
+        "repo": "dashpay/codeql-rust",
+        "run_id": 21682,
+        "ts": "2026-12-17T19:02:13Z"
+      },
       {
         "detail": null,
         "kind": "head.requeued",
@@ -859,36 +883,12 @@
         "repo": "dashpay/platform",
         "run_id": 21679,
         "ts": "2026-12-17T18:47:18Z"
-      },
-      {
-        "detail": null,
-        "kind": "phase1.failed_fallthrough",
-        "number": 6,
-        "repo": "dashpay/codeql-rust",
-        "run_id": 21669,
-        "ts": "2026-12-17T18:44:36Z"
-      },
-      {
-        "detail": "attempt 1 sha=d5db5eee",
-        "kind": "run.spawned",
-        "number": 96,
-        "repo": "dashpay/evo-sdk-website",
-        "run_id": 21678,
-        "ts": "2026-12-17T18:43:40Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 8462,
-        "repo": "dashpay/dash",
-        "run_id": null,
-        "ts": "2026-12-17T18:42:16Z"
       }
     ],
     "tokens_by_effort": [
       {
         "effort": "max",
-        "lanes": 2065,
+        "lanes": 2067,
         "tokens_in": 6620280048,
         "tokens_out": 50737659
       },
@@ -967,8 +967,8 @@
         "tokens_out": 71762152
       },
       {
-        "avg_tokens_per_lane": 2400494.0,
-        "lanes": 2087,
+        "avg_tokens_per_lane": 2398196.0,
+        "lanes": 2089,
         "model": "muse-ember-1.1",
         "tokens_in": 4976762558,
         "tokens_out": 33068209
@@ -1523,12 +1523,12 @@
         "attempt": 3,
         "author": "QuantumExplorer",
         "deadline_at": "2026-12-18T00:49:58Z",
-        "deadline_in_seconds": 20876,
+        "deadline_in_seconds": 20816,
         "degraded": false,
-        "elapsed_seconds": 884,
+        "elapsed_seconds": 944,
         "findings": null,
         "heartbeat_age_seconds": 13,
-        "heartbeat_at": "2026-12-17T19:01:49Z",
+        "heartbeat_at": "2026-12-17T19:02:49Z",
         "id": 21679,
         "lanes": [
           {
@@ -1550,41 +1550,74 @@
             "status": "failed",
             "tokens_in": 0,
             "tokens_out": 0
+          },
+          {
+            "attempt": 2,
+            "effort": "max",
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "role": "general",
+            "status": "failed",
+            "tokens_in": 0,
+            "tokens_out": 0
+          },
+          {
+            "attempt": 2,
+            "effort": "max",
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "role": "rust-quality",
+            "status": "cancelled",
+            "tokens_in": 0,
+            "tokens_out": 0
           }
         ],
         "live_lanes": [
           {
-            "effort": "max",
-            "line_position": null,
-            "model": "muse-ember-1.1",
-            "phase": "phase1",
-            "pool": "muse",
+            "effort": "medium",
+            "line_length": 20,
+            "line_position": 1,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
             "role": "general",
-            "since_seconds": 161,
-            "state": "running"
+            "since_seconds": 36,
+            "state": "waiting"
           },
           {
-            "effort": "max",
-            "line_position": null,
-            "model": "muse-ember-1.1",
-            "phase": "phase1",
-            "pool": "muse",
-            "role": "rust-quality",
-            "since_seconds": 156,
-            "state": "running"
+            "effort": "medium",
+            "line_length": 20,
+            "line_position": 2,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "platform-versioning",
+            "since_seconds": 36,
+            "state": "waiting"
+          },
+          {
+            "effort": "medium",
+            "line_length": 20,
+            "line_position": 3,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 36,
+            "state": "waiting"
           }
         ],
         "number": 7130,
-        "overdue": true,
+        "overdue": false,
         "own_key": null,
-        "phase": "phase1",
+        "phase": "phase2",
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7130",
         "priority": true,
-        "progress": 0.178,
+        "progress": 0.155,
         "queue": "live",
         "queued_at": "2026-12-17T17:57:58Z",
-        "remaining_seconds": 416,
+        "remaining_seconds": 319,
         "repo": "dashpay/platform",
         "sha": "660884fef7ce8c5d6f2a4c5e780068989d255500",
         "started_at": "2026-12-17T18:47:18Z",
@@ -1630,20 +1663,33 @@
           },
           {
             "info": {
+              "error": "phase1/general: upstream error (2 attempts)",
+              "fell_through": true
+            },
+            "lanes_done": 0,
+            "name": "phase1",
+            "seconds": 365,
+            "started_at": "2026-12-17T18:56:21Z",
+            "status": "failed"
+          },
+          {
+            "info": {
               "roles": [
                 "general",
-                "rust-quality"
+                "platform-versioning",
+                "security-auditor"
               ]
             },
             "lanes_done": 0,
             "lanes_left": [
               "general",
-              "rust-quality"
+              "platform-versioning",
+              "security-auditor"
             ],
-            "lanes_total": 2,
-            "name": "phase1",
-            "seconds": 341,
-            "started_at": "2026-12-17T18:56:21Z",
+            "lanes_total": 3,
+            "name": "phase2",
+            "seconds": 36,
+            "started_at": "2026-12-17T19:02:26Z",
             "status": "running"
           }
         ],
@@ -1653,9 +1699,6 @@
         "tokens_out": 0,
         "trigger": "new_pr",
         "upcoming": [
-          "verify1",
-          "gate",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1665,12 +1708,12 @@
         "attempt": 3,
         "author": "kwvg",
         "deadline_at": "2026-12-18T00:54:08Z",
-        "deadline_in_seconds": 21126,
+        "deadline_in_seconds": 21066,
         "degraded": false,
-        "elapsed_seconds": 504,
+        "elapsed_seconds": 564,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-17T19:01:54Z",
+        "heartbeat_at": "2026-12-17T19:02:54Z",
         "id": 21681,
         "lanes": [],
         "live_lanes": [
@@ -1681,7 +1724,7 @@
             "phase": "phase1",
             "pool": "muse",
             "role": "general",
-            "since_seconds": 113,
+            "since_seconds": 173,
             "state": "running"
           }
         ],
@@ -1692,10 +1735,10 @@
         "position": 2,
         "pr_url": "https://github.com/dashpay/codeql-rust/pull/7",
         "priority": true,
-        "progress": 0.173,
+        "progress": 0.178,
         "queue": "live",
         "queued_at": "2026-12-17T18:01:57Z",
-        "remaining_seconds": 422,
+        "remaining_seconds": 416,
         "repo": "dashpay/codeql-rust",
         "sha": "23fc6b5a50d78bd3aad08dfdd7ce4179005a84bf",
         "started_at": "2026-12-17T18:53:38Z",
@@ -1747,7 +1790,7 @@
             ],
             "lanes_total": 1,
             "name": "phase1",
-            "seconds": 113,
+            "seconds": 173,
             "started_at": "2026-12-17T19:00:09Z",
             "status": "running"
           }
@@ -1770,37 +1813,37 @@
         "attempt": 3,
         "author": "kwvg",
         "deadline_at": "2026-12-18T00:56:09Z",
-        "deadline_in_seconds": 21247,
+        "deadline_in_seconds": 21187,
         "degraded": false,
-        "elapsed_seconds": 504,
+        "elapsed_seconds": 564,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-17T19:01:54Z",
+        "heartbeat_at": "2026-12-17T19:02:54Z",
         "id": 21682,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "max",
             "line_position": null,
-            "model": "gpt-6.3-astra",
-            "phase": "prep",
-            "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 168,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 43,
             "state": "running"
           }
         ],
         "number": 5,
-        "overdue": true,
+        "overdue": false,
         "own_key": null,
-        "phase": "triage",
+        "phase": "phase1",
         "position": 3,
         "pr_url": "https://github.com/dashpay/codeql-rust/pull/5",
         "priority": true,
-        "progress": 0.027,
+        "progress": 0.113,
         "queue": "live",
         "queued_at": "2026-12-17T18:01:57Z",
-        "remaining_seconds": 727,
+        "remaining_seconds": 492,
         "repo": "dashpay/codeql-rust",
         "sha": "4dbeaadb30a559525caf5595cc24bc3cea42e77a",
         "started_at": "2026-12-17T18:53:38Z",
@@ -1814,28 +1857,57 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": []
+            },
             "name": "select",
-            "seconds": 500,
+            "seconds": 511,
             "started_at": "2026-12-17T18:53:42Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "fallback",
+              "reasoning": "",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 511,
+            "started_at": "2026-12-17T18:53:42Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 500,
-            "started_at": "2026-12-17T18:53:42Z",
+            "name": "context",
+            "seconds": 6,
+            "started_at": "2026-12-17T19:02:13Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 43,
+            "started_at": "2026-12-17T19:02:19Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "normal",
         "title": "feat: cover secrets held in an Option or returned in a tuple",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "review_requested",
         "upcoming": [
-          "context",
-          "phase1",
+          "verify1",
+          "gate",
           "phase2",
           "verify2",
           "publish"
@@ -1846,12 +1918,12 @@
         "attempt": 3,
         "author": "kwvg",
         "deadline_at": "2026-12-18T01:00:00Z",
-        "deadline_in_seconds": 21478,
+        "deadline_in_seconds": 21418,
         "degraded": false,
-        "elapsed_seconds": 166,
+        "elapsed_seconds": 226,
         "findings": null,
         "heartbeat_age_seconds": 0,
-        "heartbeat_at": "2026-12-17T19:02:02Z",
+        "heartbeat_at": "2026-12-17T19:03:02Z",
         "id": 21683,
         "lanes": [],
         "live_lanes": [
@@ -1862,7 +1934,7 @@
             "phase": "prep",
             "pool": "gpt",
             "role": "prep",
-            "since_seconds": 118,
+            "since_seconds": 178,
             "state": "running"
           }
         ],
@@ -1892,14 +1964,14 @@
           {
             "info": {},
             "name": "select",
-            "seconds": 163,
+            "seconds": 223,
             "started_at": "2026-12-17T18:59:19Z",
             "status": "running"
           },
           {
             "info": {},
             "name": "triage",
-            "seconds": 162,
+            "seconds": 222,
             "started_at": "2026-12-17T18:59:20Z",
             "status": "running"
           }
@@ -1922,12 +1994,12 @@
         "attempt": 3,
         "author": "kwvg",
         "deadline_at": "2026-12-18T01:00:18Z",
-        "deadline_in_seconds": 21496,
+        "deadline_in_seconds": 21436,
         "degraded": false,
-        "elapsed_seconds": 166,
+        "elapsed_seconds": 226,
         "findings": null,
         "heartbeat_age_seconds": 0,
-        "heartbeat_at": "2026-12-17T19:02:02Z",
+        "heartbeat_at": "2026-12-17T19:03:02Z",
         "id": 21684,
         "lanes": [],
         "live_lanes": [
@@ -1938,7 +2010,7 @@
             "phase": "prep",
             "pool": "gpt",
             "role": "prep",
-            "since_seconds": 100,
+            "since_seconds": 160,
             "state": "running"
           }
         ],
@@ -1968,14 +2040,14 @@
           {
             "info": {},
             "name": "select",
-            "seconds": 163,
+            "seconds": 223,
             "started_at": "2026-12-17T18:59:19Z",
             "status": "running"
           },
           {
             "info": {},
             "name": "triage",
-            "seconds": 162,
+            "seconds": 222,
             "started_at": "2026-12-17T18:59:20Z",
             "status": "running"
           }
@@ -1997,13 +2069,13 @@
       {
         "attempt": 1,
         "author": "PastaPastaPasta",
-        "deadline_at": "2026-12-18T00:48:29Z",
-        "deadline_in_seconds": 20787,
+        "deadline_at": "2026-12-18T00:49:24Z",
+        "deadline_in_seconds": 20782,
         "degraded": false,
-        "elapsed_seconds": 6315,
+        "elapsed_seconds": 6375,
         "findings": null,
         "heartbeat_age_seconds": 12,
-        "heartbeat_at": "2026-12-17T19:01:50Z",
+        "heartbeat_at": "2026-12-17T19:02:50Z",
         "id": 21643,
         "lanes": [
           {
@@ -2050,14 +2122,13 @@
         "live_lanes": [
           {
             "effort": "medium",
-            "line_length": 18,
-            "line_position": 1,
+            "line_position": null,
             "model": "gpt-6.3-astra",
             "phase": "verify2",
             "pool": "gpt",
             "role": "verifier",
-            "since_seconds": 1065,
-            "state": "waiting"
+            "since_seconds": 48,
+            "state": "running"
           }
         ],
         "number": 1148,
@@ -2147,7 +2218,7 @@
           {
             "info": {},
             "name": "verify2",
-            "seconds": 1946,
+            "seconds": 2006,
             "started_at": "2026-12-17T18:29:36Z",
             "status": "running"
           }
@@ -2165,17 +2236,17 @@
       {
         "attempt": 1,
         "author": "HashEngineering",
-        "deadline_at": "2026-12-18T00:57:46Z",
+        "deadline_at": "2026-12-18T00:58:46Z",
         "deadline_in_seconds": 21344,
         "degraded": false,
-        "elapsed_seconds": 4725,
+        "elapsed_seconds": 4785,
         "findings": {
           "blocking": 1,
           "nitpick": 0,
           "suggestion": 1
         },
         "heartbeat_age_seconds": 12,
-        "heartbeat_at": "2026-12-17T19:01:50Z",
+        "heartbeat_at": "2026-12-17T19:02:50Z",
         "id": 21648,
         "lanes": [
           {
@@ -2202,24 +2273,24 @@
         "live_lanes": [
           {
             "effort": "medium",
-            "line_length": 18,
-            "line_position": 2,
+            "line_length": 20,
+            "line_position": 4,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 4499,
+            "since_seconds": 4559,
             "state": "waiting"
           },
           {
             "effort": "medium",
-            "line_length": 18,
-            "line_position": 3,
+            "line_length": 20,
+            "line_position": 5,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
             "role": "security-auditor",
-            "since_seconds": 4499,
+            "since_seconds": 4559,
             "state": "waiting"
           }
         ],
@@ -2325,7 +2396,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 4499,
+            "seconds": 4559,
             "started_at": "2026-12-17T17:47:03Z",
             "status": "running"
           }
@@ -2344,13 +2415,13 @@
       {
         "attempt": 1,
         "author": "shumkov",
-        "deadline_at": "2026-12-18T00:59:47Z",
+        "deadline_at": "2026-12-18T01:00:47Z",
         "deadline_in_seconds": 21465,
         "degraded": false,
-        "elapsed_seconds": 4618,
+        "elapsed_seconds": 4678,
         "findings": null,
         "heartbeat_age_seconds": 8,
-        "heartbeat_at": "2026-12-17T19:01:54Z",
+        "heartbeat_at": "2026-12-17T19:02:54Z",
         "id": 21650,
         "lanes": [
           {
@@ -2367,46 +2438,46 @@
         "live_lanes": [
           {
             "effort": "high",
-            "line_length": 18,
-            "line_position": 4,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "architecture-layering",
-            "since_seconds": 4478,
-            "state": "waiting"
-          },
-          {
-            "effort": "high",
-            "line_length": 18,
-            "line_position": 5,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "ffi-engineer",
-            "since_seconds": 4478,
-            "state": "waiting"
-          },
-          {
-            "effort": "high",
-            "line_length": 18,
+            "line_length": 20,
             "line_position": 6,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
-            "role": "general",
-            "since_seconds": 4478,
+            "role": "architecture-layering",
+            "since_seconds": 4538,
             "state": "waiting"
           },
           {
             "effort": "high",
-            "line_length": 18,
+            "line_length": 20,
             "line_position": 7,
             "model": "gpt-6.3-astra",
             "phase": "phase2",
             "pool": "gpt",
+            "role": "ffi-engineer",
+            "since_seconds": 4538,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_length": 20,
+            "line_position": 8,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 4538,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_length": 20,
+            "line_position": 9,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
             "role": "security-auditor",
-            "since_seconds": 4478,
+            "since_seconds": 4538,
             "state": "waiting"
           }
         ],
@@ -2482,7 +2553,7 @@
             ],
             "lanes_total": 4,
             "name": "phase2",
-            "seconds": 4478,
+            "seconds": 4538,
             "started_at": "2026-12-17T17:47:24Z",
             "status": "running"
           },
@@ -2515,25 +2586,25 @@
       {
         "attempt": 1,
         "author": "llbartekll",
-        "deadline_at": "2026-12-18T01:00:40Z",
+        "deadline_at": "2026-12-18T01:01:40Z",
         "deadline_in_seconds": 21518,
         "degraded": false,
-        "elapsed_seconds": 2902,
+        "elapsed_seconds": 2962,
         "findings": null,
         "heartbeat_age_seconds": 5,
-        "heartbeat_at": "2026-12-17T19:01:57Z",
+        "heartbeat_at": "2026-12-17T19:02:57Z",
         "id": 21662,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "low",
-            "line_length": 18,
-            "line_position": 8,
+            "line_length": 20,
+            "line_position": 10,
             "model": "gpt-6.3-astra",
             "phase": "prep",
             "pool": "gpt",
             "role": "prep",
-            "since_seconds": 2883,
+            "since_seconds": 2943,
             "state": "waiting"
           }
         ],
@@ -2563,14 +2634,14 @@
           {
             "info": {},
             "name": "select",
-            "seconds": 2883,
+            "seconds": 2943,
             "started_at": "2026-12-17T18:13:59Z",
             "status": "running"
           },
           {
             "info": {},
             "name": "triage",
-            "seconds": 2883,
+            "seconds": 2943,
             "started_at": "2026-12-17T18:13:59Z",
             "status": "running"
           }
@@ -2592,25 +2663,25 @@
       {
         "attempt": 1,
         "author": "shumkov",
-        "deadline_at": "2026-12-18T01:01:13Z",
+        "deadline_at": "2026-12-18T01:02:13Z",
         "deadline_in_seconds": 21551,
         "degraded": false,
-        "elapsed_seconds": 2509,
+        "elapsed_seconds": 2569,
         "findings": null,
         "heartbeat_age_seconds": 2,
-        "heartbeat_at": "2026-12-17T19:02:00Z",
+        "heartbeat_at": "2026-12-17T19:03:00Z",
         "id": 21665,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "low",
-            "line_length": 18,
-            "line_position": 9,
+            "line_length": 20,
+            "line_position": 11,
             "model": "gpt-6.3-astra",
             "phase": "prep",
             "pool": "gpt",
             "role": "prep",
-            "since_seconds": 2488,
+            "since_seconds": 2548,
             "state": "waiting"
           }
         ],
@@ -2640,14 +2711,14 @@
           {
             "info": {},
             "name": "select",
-            "seconds": 2489,
+            "seconds": 2549,
             "started_at": "2026-12-17T18:20:33Z",
             "status": "running"
           },
           {
             "info": {},
             "name": "triage",
-            "seconds": 2488,
+            "seconds": 2548,
             "started_at": "2026-12-17T18:20:34Z",
             "status": "running"
           }
@@ -2669,25 +2740,25 @@
       {
         "attempt": 2,
         "author": "PastaPastaPasta",
-        "deadline_at": "2026-12-18T01:01:19Z",
+        "deadline_at": "2026-12-18T01:02:19Z",
         "deadline_in_seconds": 21557,
         "degraded": false,
-        "elapsed_seconds": 2143,
+        "elapsed_seconds": 2203,
         "findings": null,
         "heartbeat_age_seconds": 12,
-        "heartbeat_at": "2026-12-17T19:01:50Z",
+        "heartbeat_at": "2026-12-17T19:02:50Z",
         "id": 21668,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "low",
-            "line_length": 18,
-            "line_position": 10,
+            "line_length": 20,
+            "line_position": 12,
             "model": "gpt-6.3-astra",
             "phase": "prep",
             "pool": "gpt",
             "role": "prep",
-            "since_seconds": 2129,
+            "since_seconds": 2189,
             "state": "waiting"
           }
         ],
@@ -2717,14 +2788,14 @@
           {
             "info": {},
             "name": "select",
-            "seconds": 2130,
+            "seconds": 2190,
             "started_at": "2026-12-17T18:26:32Z",
             "status": "running"
           },
           {
             "info": {},
             "name": "triage",
-            "seconds": 2129,
+            "seconds": 2189,
             "started_at": "2026-12-17T18:26:33Z",
             "status": "running"
           }
@@ -2746,25 +2817,25 @@
       {
         "attempt": 2,
         "author": "shumkov",
-        "deadline_at": "2026-12-18T01:01:14Z",
+        "deadline_at": "2026-12-18T01:02:14Z",
         "deadline_in_seconds": 21552,
         "degraded": false,
-        "elapsed_seconds": 1488,
+        "elapsed_seconds": 1548,
         "findings": null,
         "heartbeat_age_seconds": 2,
-        "heartbeat_at": "2026-12-17T19:02:00Z",
+        "heartbeat_at": "2026-12-17T19:03:00Z",
         "id": 21671,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "low",
-            "line_length": 18,
-            "line_position": 11,
+            "line_length": 20,
+            "line_position": 13,
             "model": "gpt-6.3-astra",
             "phase": "prep",
             "pool": "gpt",
             "role": "prep",
-            "since_seconds": 1466,
+            "since_seconds": 1526,
             "state": "waiting"
           }
         ],
@@ -2794,14 +2865,14 @@
           {
             "info": {},
             "name": "select",
-            "seconds": 1466,
+            "seconds": 1526,
             "started_at": "2026-12-17T18:37:36Z",
             "status": "running"
           },
           {
             "info": {},
             "name": "triage",
-            "seconds": 1466,
+            "seconds": 1526,
             "started_at": "2026-12-17T18:37:36Z",
             "status": "running"
           }
@@ -2823,25 +2894,25 @@
       {
         "attempt": 1,
         "author": "PastaPastaPasta",
-        "deadline_at": "2026-12-18T01:01:14Z",
+        "deadline_at": "2026-12-18T01:02:14Z",
         "deadline_in_seconds": 21552,
         "degraded": false,
-        "elapsed_seconds": 1488,
+        "elapsed_seconds": 1548,
         "findings": null,
         "heartbeat_age_seconds": 2,
-        "heartbeat_at": "2026-12-17T19:02:00Z",
+        "heartbeat_at": "2026-12-17T19:03:00Z",
         "id": 21672,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "low",
-            "line_length": 18,
-            "line_position": 12,
+            "line_length": 20,
+            "line_position": 14,
             "model": "gpt-6.3-astra",
             "phase": "prep",
             "pool": "gpt",
             "role": "prep",
-            "since_seconds": 1470,
+            "since_seconds": 1530,
             "state": "waiting"
           }
         ],
@@ -2871,14 +2942,14 @@
           {
             "info": {},
             "name": "select",
-            "seconds": 1471,
+            "seconds": 1531,
             "started_at": "2026-12-17T18:37:31Z",
             "status": "running"
           },
           {
             "info": {},
             "name": "triage",
-            "seconds": 1470,
+            "seconds": 1530,
             "started_at": "2026-12-17T18:37:32Z",
             "status": "running"
           }
@@ -2900,25 +2971,25 @@
       {
         "attempt": 1,
         "author": "PastaPastaPasta",
-        "deadline_at": "2026-12-18T01:01:14Z",
+        "deadline_at": "2026-12-18T01:02:14Z",
         "deadline_in_seconds": 21552,
         "degraded": false,
-        "elapsed_seconds": 1488,
+        "elapsed_seconds": 1548,
         "findings": null,
         "heartbeat_age_seconds": 2,
-        "heartbeat_at": "2026-12-17T19:02:00Z",
+        "heartbeat_at": "2026-12-17T19:03:00Z",
         "id": 21673,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "low",
-            "line_length": 18,
-            "line_position": 13,
+            "line_length": 20,
+            "line_position": 15,
             "model": "gpt-6.3-astra",
             "phase": "prep",
             "pool": "gpt",
             "role": "prep",
-            "since_seconds": 1469,
+            "since_seconds": 1529,
             "state": "waiting"
           }
         ],
@@ -2948,14 +3019,14 @@
           {
             "info": {},
             "name": "select",
-            "seconds": 1471,
+            "seconds": 1531,
             "started_at": "2026-12-17T18:37:31Z",
             "status": "running"
           },
           {
             "info": {},
             "name": "triage",
-            "seconds": 1469,
+            "seconds": 1529,
             "started_at": "2026-12-17T18:37:33Z",
             "status": "running"
           }
@@ -2977,25 +3048,25 @@
       {
         "attempt": 1,
         "author": "HashEngineering",
-        "deadline_at": "2026-12-18T01:01:14Z",
+        "deadline_at": "2026-12-18T01:02:14Z",
         "deadline_in_seconds": 21552,
         "degraded": false,
-        "elapsed_seconds": 1488,
+        "elapsed_seconds": 1548,
         "findings": null,
         "heartbeat_age_seconds": 2,
-        "heartbeat_at": "2026-12-17T19:02:00Z",
+        "heartbeat_at": "2026-12-17T19:03:00Z",
         "id": 21674,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "low",
-            "line_length": 18,
-            "line_position": 14,
+            "line_length": 20,
+            "line_position": 16,
             "model": "gpt-6.3-astra",
             "phase": "prep",
             "pool": "gpt",
             "role": "prep",
-            "since_seconds": 1479,
+            "since_seconds": 1539,
             "state": "waiting"
           }
         ],
@@ -3025,14 +3096,14 @@
           {
             "info": {},
             "name": "select",
-            "seconds": 1480,
+            "seconds": 1540,
             "started_at": "2026-12-17T18:37:22Z",
             "status": "running"
           },
           {
             "info": {},
             "name": "triage",
-            "seconds": 1479,
+            "seconds": 1539,
             "started_at": "2026-12-17T18:37:23Z",
             "status": "running"
           }
@@ -3054,25 +3125,25 @@
       {
         "attempt": 1,
         "author": "HashEngineering",
-        "deadline_at": "2026-12-18T01:01:14Z",
+        "deadline_at": "2026-12-18T01:02:14Z",
         "deadline_in_seconds": 21552,
         "degraded": false,
-        "elapsed_seconds": 1488,
+        "elapsed_seconds": 1548,
         "findings": null,
         "heartbeat_age_seconds": 2,
-        "heartbeat_at": "2026-12-17T19:02:00Z",
+        "heartbeat_at": "2026-12-17T19:03:00Z",
         "id": 21675,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "low",
-            "line_length": 18,
-            "line_position": 15,
+            "line_length": 20,
+            "line_position": 17,
             "model": "gpt-6.3-astra",
             "phase": "prep",
             "pool": "gpt",
             "role": "prep",
-            "since_seconds": 1479,
+            "since_seconds": 1539,
             "state": "waiting"
           }
         ],
@@ -3102,14 +3173,14 @@
           {
             "info": {},
             "name": "select",
-            "seconds": 1480,
+            "seconds": 1540,
             "started_at": "2026-12-17T18:37:22Z",
             "status": "running"
           },
           {
             "info": {},
             "name": "triage",
-            "seconds": 1479,
+            "seconds": 1539,
             "started_at": "2026-12-17T18:37:23Z",
             "status": "running"
           }
@@ -3131,25 +3202,25 @@
       {
         "attempt": 1,
         "author": "HashEngineering",
-        "deadline_at": "2026-12-18T01:01:14Z",
+        "deadline_at": "2026-12-18T01:02:14Z",
         "deadline_in_seconds": 21552,
         "degraded": false,
-        "elapsed_seconds": 1488,
+        "elapsed_seconds": 1548,
         "findings": null,
         "heartbeat_age_seconds": 2,
-        "heartbeat_at": "2026-12-17T19:02:00Z",
+        "heartbeat_at": "2026-12-17T19:03:00Z",
         "id": 21676,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "low",
-            "line_length": 18,
-            "line_position": 16,
+            "line_length": 20,
+            "line_position": 18,
             "model": "gpt-6.3-astra",
             "phase": "prep",
             "pool": "gpt",
             "role": "prep",
-            "since_seconds": 1479,
+            "since_seconds": 1539,
             "state": "waiting"
           }
         ],
@@ -3179,14 +3250,14 @@
           {
             "info": {},
             "name": "select",
-            "seconds": 1480,
+            "seconds": 1540,
             "started_at": "2026-12-17T18:37:22Z",
             "status": "running"
           },
           {
             "info": {},
             "name": "triage",
-            "seconds": 1479,
+            "seconds": 1539,
             "started_at": "2026-12-17T18:37:23Z",
             "status": "running"
           }
@@ -3208,25 +3279,25 @@
       {
         "attempt": 1,
         "author": "thephez",
-        "deadline_at": "2026-12-18T01:01:40Z",
+        "deadline_at": "2026-12-18T01:02:40Z",
         "deadline_in_seconds": 21578,
         "degraded": false,
-        "elapsed_seconds": 1102,
+        "elapsed_seconds": 1162,
         "findings": null,
         "heartbeat_age_seconds": 6,
-        "heartbeat_at": "2026-12-17T19:01:56Z",
+        "heartbeat_at": "2026-12-17T19:02:56Z",
         "id": 21678,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "low",
-            "line_length": 18,
-            "line_position": 17,
+            "line_length": 20,
+            "line_position": 19,
             "model": "gpt-6.3-astra",
             "phase": "triage",
             "pool": "gpt",
             "role": "triage",
-            "since_seconds": 1097,
+            "since_seconds": 1157,
             "state": "waiting"
           }
         ],
@@ -3265,7 +3336,7 @@
           {
             "info": {},
             "name": "triage",
-            "seconds": 1097,
+            "seconds": 1157,
             "started_at": "2026-12-17T18:43:45Z",
             "status": "running"
           }
@@ -3287,25 +3358,25 @@
       {
         "attempt": 1,
         "author": "PastaPastaPasta",
-        "deadline_at": "2026-12-18T01:00:54Z",
+        "deadline_at": "2026-12-18T01:01:54Z",
         "deadline_in_seconds": 21532,
         "degraded": false,
-        "elapsed_seconds": 728,
+        "elapsed_seconds": 788,
         "findings": null,
         "heartbeat_age_seconds": 7,
-        "heartbeat_at": "2026-12-17T19:01:55Z",
+        "heartbeat_at": "2026-12-17T19:02:55Z",
         "id": 21680,
         "lanes": [],
         "live_lanes": [
           {
             "effort": "low",
-            "line_length": 18,
-            "line_position": 18,
+            "line_length": 20,
+            "line_position": 20,
             "model": "gpt-6.3-astra",
             "phase": "prep",
             "pool": "gpt",
             "role": "prep",
-            "since_seconds": 718,
+            "since_seconds": 778,
             "state": "waiting"
           }
         ],
@@ -3335,14 +3406,14 @@
           {
             "info": {},
             "name": "select",
-            "seconds": 718,
+            "seconds": 778,
             "started_at": "2026-12-17T18:50:04Z",
             "status": "running"
           },
           {
             "info": {},
             "name": "triage",
-            "seconds": 718,
+            "seconds": 778,
             "started_at": "2026-12-17T18:50:04Z",
             "status": "running"
           }
@@ -3437,7 +3508,7 @@
         "pool": "gpt",
         "running": 3,
         "slots": 3,
-        "waiting": 18
+        "waiting": 20
       },
       {
         "pool": "grok",
@@ -3447,7 +3518,7 @@
       },
       {
         "pool": "muse",
-        "running": 3,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       }
@@ -3460,7 +3531,7 @@
     "priority_queued": 1,
     "queued": [
       {
-        "age_seconds": 1803,
+        "age_seconds": 1863,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": true,
@@ -3479,12 +3550,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 3656,
+        "age_seconds": 3716,
         "attempts": 3,
         "author": "QuantumExplorer",
         "eligible": false,
         "eligible_at": "2026-12-17T19:05:23Z",
-        "eligible_in_seconds": 201,
+        "eligible_in_seconds": 141,
         "number": 1149,
         "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1149",
@@ -3498,12 +3569,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1520,
+        "age_seconds": 1580,
         "attempts": 0,
         "author": "Claudius-Maginificent",
         "eligible": false,
         "eligible_at": "2026-12-17T19:06:42Z",
-        "eligible_in_seconds": 280,
+        "eligible_in_seconds": 220,
         "number": 1351,
         "position": 3,
         "pr_url": "https://github.com/dashpay/dash-evo-tool/pull/1351",
@@ -3517,12 +3588,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1250,
+        "age_seconds": 1310,
         "attempts": 0,
         "author": "DCG-Claude",
         "eligible": false,
         "eligible_at": "2026-12-17T19:11:12Z",
-        "eligible_in_seconds": 550,
+        "eligible_in_seconds": 490,
         "number": 8462,
         "position": 4,
         "pr_url": "https://github.com/dashpay/dash/pull/8462",
@@ -3536,12 +3607,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1241,
+        "age_seconds": 1301,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-17T19:11:21Z",
-        "eligible_in_seconds": 559,
+        "eligible_in_seconds": 499,
         "number": 2550,
         "position": 5,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2550",
@@ -3555,12 +3626,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 194,
+        "age_seconds": 254,
         "attempts": 0,
         "author": "DCG-Claude",
         "eligible": false,
         "eligible_at": "2026-12-17T19:28:48Z",
-        "eligible_in_seconds": 1606,
+        "eligible_in_seconds": 1546,
         "number": 8489,
         "position": 6,
         "pr_url": "https://github.com/dashpay/dash/pull/8489",
@@ -3581,7 +3652,7 @@
       "reviews": 163,
       "tokens": 1375983765
     },
-    "ts": "2026-12-17T19:02:02Z",
+    "ts": "2026-12-17T19:03:02Z",
     "typical_minutes_by_tier": {
       "critical": 19.7,
       "low": 9.3,
@@ -3592,7 +3663,7 @@
     "watchdog": {
       "active": 19,
       "eligible": 1,
-      "idle_minutes": 2.7666666666666666,
+      "idle_minutes": 3.7666666666666666,
       "ingest_stale": false,
       "stuck": false
     }
@@ -3600,7 +3671,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-17T19:02:02Z",
+    "generated_at": "2026-12-17T19:03:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
