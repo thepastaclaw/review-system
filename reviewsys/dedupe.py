@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import dataclasses
 import re
+import urllib.parse
 from dataclasses import dataclass
 from typing import Any
 
@@ -20,6 +21,31 @@ _ROOT_SLUG_STRIP_RE = re.compile(r"[^A-Za-z0-9._:-]+")
 FINDING_MARKER_RE = re.compile(
     r"thepastaclaw-review v1\s+finding=([a-f0-9]+)(?:\s+dedupe=([A-Za-z0-9]+))?(?:\s+root=([A-Za-z0-9._:-]+))?"
 )
+# where a finding anchored away from its own place is really about (publish.anchor_for): its
+# file, percent-quoted, and its lines; the thread's GitHub path and line are only the anchor
+_MARKER_AT_RE = re.compile(r"thepastaclaw-review v1[^>]*?\sat=(\S*)(?:\s+lines=(\d+)-(\d+))?")
+
+
+def marker_location(body: str) -> tuple[str, int | None, int | None] | None:
+    """(file, first line, last line) a finding comment's marker says it is about, when the
+    comment is anchored elsewhere (no line of its own in the diff); None otherwise."""
+    m = _MARKER_AT_RE.search(body or "")
+    if not m:
+        return None
+    lines = (int(m.group(2)), int(m.group(3))) if m.group(2) else (None, None)
+    return urllib.parse.unquote(m.group(1)), *lines
+
+
+def with_marker_location(item: dict[str, Any], body: str) -> dict[str, Any]:
+    """`item` (a thread or comment with GitHub's `path` and `line`) with the path and line of
+    the finding its root comment is really about, when that comment is anchored elsewhere."""
+    at = marker_location(body)
+    if at is None:
+        return item
+    path, start, end = at
+    return {**item, "path": path, "line": end or start}
+
+
 # a status line the bot puts on its own finding root once the finding is lifted but the
 # thread stays open (see publish.with_thread_status); never part of the finding's text
 THREAD_STATUS_MARKER = "<!-- thepastaclaw-thread-status v1 -->"
@@ -247,6 +273,7 @@ class ExistingComment:
         impact = impact_of(body)
         body = IMPACT_LINE_RE.sub(r"\1", body, count=1)
         m = FINDING_MARKER_RE.search(body)
+        at = marker_location(body)
         title = ""
         for line in body.splitlines():
             s = line.strip()
@@ -263,8 +290,8 @@ class ExistingComment:
             dedupe_key=(m.group(2) if m else "") or "",
             root_id=normalize_root_id(m.group(3)) if m and m.group(3) else None,
             cf_tokens=carry_forward_tokens(title, body),
-            path=str(c.get("path") or ""),
-            line=c.get("line") or c.get("original_line"),
+            path=str(at[0] if at else c.get("path") or ""),
+            line=(at[2] or at[1]) if at else c.get("line") or c.get("original_line"),
             norm_title=normalize_finding_text(title),
             norm_body=normalize_finding_text(body),
             html_url=str(c.get("html_url") or ""),
@@ -363,6 +390,8 @@ __all__ = [
     "finding_hash",
     "has_same_root_duplicates",
     "impact_of",
+    "marker_location",
     "normalize_root_id",
     "thread_has_resolution_reply",
+    "with_marker_location",
 ]

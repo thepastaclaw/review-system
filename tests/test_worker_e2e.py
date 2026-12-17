@@ -194,12 +194,15 @@ def test_final_review_publishes_with_binary_diff(cfg, conn, gh, lanes, binary_di
     assert status == RunStatus.DONE
     (review,) = gh.posted_reviews
     assert review["event"] == "REQUEST_CHANGES" and review["commit_id"] == HEAD
-    (inline,) = review["comments"]
+    inline, anchored = review["comments"]
     assert inline["path"] == "f.rs" and inline["line"] == 12
     assert blocker["title"] in inline["body"]
-    assert unmappable["title"] in review["body"]
-    assert unmappable["body"] in review["body"]
-    assert "1 finding(s) not shown inline" in review["body"]
+    # a binary file has no line: the finding is a thread on the PR's first change, saying so
+    assert (anchored["path"], anchored["line"]) == ("f.rs", 10)  # its first hunk
+    assert unmappable["title"] in anchored["body"] and unmappable["body"] in anchored["body"]
+    assert "_About `proof.bin:1`, which has no text lines in this diff" in anchored["body"]
+    assert " at=proof.bin lines=1-1 -->" in anchored["body"]
+    assert "not shown inline" not in review["body"]
     steps = {
         r["name"]: r["status"] for r in conn.execute("SELECT * FROM steps WHERE run_id=?", (rid,))
     }
