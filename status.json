@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-17T21:45:01Z",
-  "generated_at": "2026-12-17T21:45:03Z",
+  "data_as_of": "2026-12-17T21:46:01Z",
+  "generated_at": "2026-12-17T21:46:03Z",
   "history": {
     "daily": [
       {
@@ -538,7 +538,7 @@
           },
           "wait": {
             "median_seconds": 1823,
-            "n": 1406,
+            "n": 1407,
             "p90_seconds": 1980
           }
         },
@@ -564,6 +564,28 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "author": "",
+        "detail": null,
+        "kind": "check.synced",
+        "number": null,
+        "pr_url": "",
+        "private": true,
+        "repo": "private repository",
+        "review_url": "",
+        "run_id": null,
+        "sha": "",
+        "title": "",
+        "ts": "2026-12-17T21:45:11Z"
+      },
+      {
+        "detail": "attempt 1 sha=b30f144e",
+        "kind": "run.spawned",
+        "number": 2558,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "run_id": 21724,
+        "ts": "2026-12-17T21:45:08Z"
+      },
       {
         "author": "",
         "detail": null,
@@ -873,22 +895,6 @@
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "run_id": 21720,
         "ts": "2026-12-17T21:24:11Z"
-      },
-      {
-        "detail": "attempt 1 sha=5b62e27d",
-        "kind": "run.spawned",
-        "number": 2559,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": 21720,
-        "ts": "2026-12-17T21:21:43Z"
-      },
-      {
-        "detail": null,
-        "kind": "head.review_reply",
-        "number": 2559,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": null,
-        "ts": "2026-12-17T21:21:40Z"
       }
     ],
     "tokens_by_effort": [
@@ -1524,14 +1530,182 @@
       "findings_posted": 24793,
       "reviews": 17178,
       "reviews_imported": 2245,
-      "runs": 21723,
+      "runs": 21724,
       "tokens_in": 187012784929,
       "tokens_out": 1989351343,
       "tokens_total": 189002136272
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-18T03:45:08Z",
+        "deadline_in_seconds": 21547,
+        "degraded": false,
+        "elapsed_seconds": 53,
+        "findings": null,
+        "heartbeat_age_seconds": 7,
+        "heartbeat_at": "2026-12-17T21:45:54Z",
+        "id": 21724,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "opencode-deepseek-v4.1-flash",
+            "phase": "phase1",
+            "pool": "opencode",
+            "role": "general",
+            "since_seconds": 32,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "opencode-deepseek-v4.1-flash",
+            "phase": "phase1",
+            "pool": "opencode",
+            "role": "rust-quality",
+            "since_seconds": 32,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 30,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "rust-quality",
+            "since_seconds": 32,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 31,
+            "state": "running"
+          }
+        ],
+        "number": 2558,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase2",
+        "position": 1,
+        "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2558",
+        "priority": false,
+        "progress": 0.035,
+        "queue": "live",
+        "queued_at": "2026-12-17T21:14:47Z",
+        "remaining_seconds": 3637,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "sha": "b30f144e9523954a0f3ccaf3882749e0726f8de8",
+        "started_at": "2026-12-17T21:45:08Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 6,
+            "started_at": "2026-12-17T21:45:09Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 8,
+            "started_at": "2026-12-17T21:45:15Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, cross-cutting change that alters funds-movement authorization gates in files such as rust/crates/dw-engine/src/platform/platform_moves.rs and rust/crates/dw-engine/src/masternodes/protx.rs, while also changing peer-facing WalletConnect protocol validation and deserialization in rust/crates/dw-walletconnect/src/protocol.rs.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 8,
+            "started_at": "2026-12-17T21:45:15Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 6,
+            "started_at": "2026-12-17T21:45:23Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 32,
+            "started_at": "2026-12-17T21:45:29Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality",
+              "security-auditor"
+            ],
+            "lanes_total": 3,
+            "name": "phase2",
+            "seconds": 32,
+            "started_at": "2026-12-17T21:45:29Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "feat(settings): expose all experimental and network-gated overrides in Settings",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1821
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1547,7 +1721,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 6,
       "priority_overflow": 2,
@@ -1578,7 +1752,8 @@
       "closed": 1871,
       "done": 16905,
       "failed": 120,
-      "queued": 4,
+      "queued": 3,
+      "running": 1,
       "superseded": 5964
     },
     "ingest_error_streak": 0,
@@ -1604,7 +1779,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 3,
         "slots": 6,
         "waiting": 0
       },
@@ -1622,46 +1797,27 @@
       },
       {
         "pool": "opencode",
-        "running": 0,
+        "running": 2,
         "slots": 10,
         "waiting": 0
       }
     ],
     "last_run_done_at": "2026-12-17T21:36:36Z",
-    "last_run_started_at": "2026-12-17T21:34:11Z",
+    "last_run_started_at": "2026-12-17T21:45:08Z",
     "median_run_minutes": 8.966666666666667,
     "notify_last_at": "2026-12-17T21:44:51Z",
-    "oldest_queued_at": "2026-12-17T21:14:47Z",
+    "oldest_queued_at": "2026-12-17T21:18:02Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1814,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": true,
-        "eligible_at": "2026-12-17T21:44:47Z",
-        "eligible_in_seconds": 0,
-        "number": 2558,
-        "position": 1,
-        "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2558",
-        "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2558#issuecomment-7819926872",
-        "priority": false,
-        "queued_at": "2026-12-17T21:14:47Z",
-        "reason": "waiting for a review slot",
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "sha": "b30f144e9523954a0f3ccaf3882749e0726f8de8",
-        "title": "feat(settings): expose all experimental and network-gated overrides in Settings",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1619,
+        "age_seconds": 1679,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-17T21:48:02Z",
-        "eligible_in_seconds": 181,
+        "eligible_in_seconds": 121,
         "number": 2561,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2561",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2561#issuecomment-7820871927",
         "priority": false,
@@ -1673,14 +1829,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 890,
+        "age_seconds": 950,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-17T22:00:11Z",
-        "eligible_in_seconds": 910,
+        "eligible_in_seconds": 850,
         "number": 2556,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2556",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2556#issuecomment-7819356596",
         "priority": false,
@@ -1692,14 +1848,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 14,
+        "age_seconds": 74,
         "attempts": 0,
         "author": "",
         "eligible": false,
         "eligible_at": "2026-12-17T22:14:47Z",
-        "eligible_in_seconds": 1786,
+        "eligible_in_seconds": 1726,
         "number": null,
-        "position": 4,
+        "position": 3,
         "pr_url": "",
         "priority": false,
         "private": true,
@@ -1719,7 +1875,7 @@
       "reviews": 211,
       "tokens": 1624659638
     },
-    "ts": "2026-12-17T21:45:01Z",
+    "ts": "2026-12-17T21:46:01Z",
     "typical_minutes_by_tier": {
       "critical": 19.3,
       "low": 7.5,
@@ -1728,9 +1884,9 @@
       "unknown": 0.6
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 10.85,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 0.9,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1738,7 +1894,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-17T21:45:01Z",
+    "generated_at": "2026-12-17T21:46:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
