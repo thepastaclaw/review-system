@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-18T03:24:02Z",
-  "generated_at": "2026-12-18T03:24:04Z",
+  "data_as_of": "2026-12-18T03:25:02Z",
+  "generated_at": "2026-12-18T03:25:04Z",
   "history": {
     "daily": [
       {
@@ -543,7 +543,7 @@
           },
           "wait": {
             "median_seconds": 1821,
-            "n": 1400,
+            "n": 1402,
             "p90_seconds": 1963
           }
         },
@@ -569,6 +569,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 1 sha=d31965cb",
+        "kind": "run.spawned",
+        "number": 6886,
+        "repo": "dashpay/platform",
+        "run_id": 21780,
+        "ts": "2026-12-18T03:24:12Z"
+      },
+      {
+        "detail": "attempt 1 sha=ccca3c2c",
+        "kind": "run.spawned",
+        "number": 6891,
+        "repo": "dashpay/platform",
+        "run_id": 21779,
+        "ts": "2026-12-18T03:24:12Z"
+      },
       {
         "detail": null,
         "kind": "gc.run",
@@ -872,22 +888,6 @@
         "repo": "dashpay/dash",
         "run_id": null,
         "ts": "2026-12-18T02:32:24Z"
-      },
-      {
-        "detail": "ok in 1187s",
-        "kind": "run.done",
-        "number": 2573,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": 21771,
-        "ts": "2026-12-18T02:32:06Z"
-      },
-      {
-        "detail": null,
-        "kind": "ci.watch",
-        "number": 2573,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": 21771,
-        "ts": "2026-12-18T02:32:06Z"
       }
     ],
     "tokens_by_effort": [
@@ -1523,14 +1523,366 @@
       "findings_posted": 24841,
       "reviews": 17220,
       "reviews_imported": 2245,
-      "runs": 21778,
+      "runs": 21780,
       "tokens_in": 187443099931,
       "tokens_out": 1991745367,
       "tokens_total": 189434845298
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-18T09:24:12Z",
+        "deadline_in_seconds": 21550,
+        "degraded": false,
+        "elapsed_seconds": 50,
+        "findings": null,
+        "heartbeat_age_seconds": 4,
+        "heartbeat_at": "2026-12-18T03:24:58Z",
+        "id": 21779,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "opencode-deepseek-v4.1-flash",
+            "phase": "phase1",
+            "pool": "opencode",
+            "role": "general",
+            "since_seconds": 6,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "opencode-deepseek-v4.1-flash",
+            "phase": "phase1",
+            "pool": "opencode",
+            "role": "rust-quality",
+            "since_seconds": 6,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "architecture-layering",
+            "since_seconds": 6,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 6,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 6,
+            "state": "running"
+          }
+        ],
+        "number": 6891,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase2",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/6891",
+        "priority": false,
+        "progress": 0.044,
+        "queue": "live",
+        "queued_at": "2026-12-18T02:53:44Z",
+        "remaining_seconds": 916,
+        "repo": "dashpay/platform",
+        "sha": "ccca3c2c797884ece23022e02a240a351b265a0c",
+        "started_at": "2026-12-18T03:24:12Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 18,
+            "started_at": "2026-12-18T03:24:13Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 13,
+            "started_at": "2026-12-18T03:24:31Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, intricate diff that changes funds movement, coin selection, payment retries and recovery, key handling, and concurrent wallet lifecycle code, including functions in platform_wallet/binding.rs, funding.rs, spending.rs, and shielded operations.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 12,
+            "started_at": "2026-12-18T03:24:32Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 12,
+            "started_at": "2026-12-18T03:24:44Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "architecture-layering",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "architecture-layering",
+              "security-auditor"
+            ],
+            "lanes_total": 3,
+            "name": "phase2",
+            "seconds": 6,
+            "started_at": "2026-12-18T03:24:56Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 6,
+            "started_at": "2026-12-18T03:24:56Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "refactor(platform-wallet): share wallet sessions and unify sync and spend lifecycles",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1828
+      },
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-18T09:24:12Z",
+        "deadline_in_seconds": 21550,
+        "degraded": false,
+        "elapsed_seconds": 50,
+        "findings": null,
+        "heartbeat_age_seconds": 4,
+        "heartbeat_at": "2026-12-18T03:24:58Z",
+        "id": 21780,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "opencode-deepseek-v4.1-flash",
+            "phase": "phase1",
+            "pool": "opencode",
+            "role": "general",
+            "since_seconds": 5,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "opencode-deepseek-v4.1-flash",
+            "phase": "phase1",
+            "pool": "opencode",
+            "role": "rust-quality",
+            "since_seconds": 5,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "architecture-layering",
+            "since_seconds": 5,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_length": 2,
+            "line_position": 1,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "ffi-engineer",
+            "since_seconds": 5,
+            "state": "waiting"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 5,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_length": 2,
+            "line_position": 2,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 5,
+            "state": "waiting"
+          }
+        ],
+        "number": 6886,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase2",
+        "position": 2,
+        "pr_url": "https://github.com/dashpay/platform/pull/6886",
+        "priority": false,
+        "progress": 0.043,
+        "queue": "live",
+        "queued_at": "2026-12-18T02:53:44Z",
+        "remaining_seconds": 917,
+        "repo": "dashpay/platform",
+        "sha": "d31965cb8e234fcf171b97664ae0a4c503bcb218",
+        "started_at": "2026-12-18T03:24:12Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 17,
+            "started_at": "2026-12-18T03:24:13Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "ffi-engineer",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 15,
+            "started_at": "2026-12-18T03:24:30Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The large diff changes shielded wallet activity reconstruction and persistence across Rust wallet logic and Swift/Kotlin/FFI storage boundaries, directly affecting transaction/history classification and persisted financial records.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 14,
+            "started_at": "2026-12-18T03:24:31Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 12,
+            "started_at": "2026-12-18T03:24:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "architecture-layering",
+                "ffi-engineer",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "architecture-layering",
+              "ffi-engineer",
+              "security-auditor"
+            ],
+            "lanes_total": 4,
+            "name": "phase2",
+            "seconds": 5,
+            "started_at": "2026-12-18T03:24:57Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 5,
+            "started_at": "2026-12-18T03:24:57Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "fix(platform-wallet): keep shielded receipts separate from sends in the same scan",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1828
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1546,7 +1898,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 2,
       "max_runs": 30,
       "maximum": 6,
       "priority_overflow": 2,
@@ -1577,7 +1929,8 @@
       "closed": 1876,
       "done": 16944,
       "failed": 120,
-      "queued": 4,
+      "queued": 2,
+      "running": 2,
       "superseded": 5972
     },
     "ingest_error_streak": 0,
@@ -1603,9 +1956,9 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 5,
         "slots": 6,
-        "waiting": 0
+        "waiting": 2
       },
       {
         "pool": "grok",
@@ -1621,65 +1974,27 @@
       },
       {
         "pool": "opencode",
-        "running": 0,
+        "running": 4,
         "slots": 10,
         "waiting": 0
       }
     ],
     "last_run_done_at": "2026-12-18T03:05:54Z",
-    "last_run_started_at": "2026-12-18T03:05:38Z",
+    "last_run_started_at": "2026-12-18T03:24:12Z",
     "median_run_minutes": 7.933333333333334,
     "notify_last_at": "2026-12-18T03:23:55Z",
-    "oldest_queued_at": "2026-12-18T02:53:44Z",
+    "oldest_queued_at": "2026-12-18T03:04:45Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1818,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": true,
-        "eligible_at": "2026-12-18T03:23:44Z",
-        "eligible_in_seconds": 0,
-        "number": 6891,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/6891",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/6891#issuecomment-7649200083",
-        "priority": false,
-        "queued_at": "2026-12-18T02:53:44Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "ccca3c2c797884ece23022e02a240a351b265a0c",
-        "title": "refactor(platform-wallet): share wallet sessions and unify sync and spend lifecycles",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1818,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": true,
-        "eligible_at": "2026-12-18T03:23:44Z",
-        "eligible_in_seconds": 0,
-        "number": 6886,
-        "position": 2,
-        "pr_url": "https://github.com/dashpay/platform/pull/6886",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/6886#issuecomment-7641852917",
-        "priority": false,
-        "queued_at": "2026-12-18T02:53:44Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "d31965cb8e234fcf171b97664ae0a4c503bcb218",
-        "title": "fix(platform-wallet): keep shielded receipts separate from sends in the same scan",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1157,
+        "age_seconds": 1217,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-18T03:34:45Z",
-        "eligible_in_seconds": 643,
+        "eligible_in_seconds": 583,
         "number": 2577,
-        "position": 3,
+        "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2577",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2577#issuecomment-7828825157",
         "priority": false,
@@ -1691,14 +2006,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 1157,
+        "age_seconds": 1217,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-18T03:34:45Z",
-        "eligible_in_seconds": 643,
+        "eligible_in_seconds": 583,
         "number": 2576,
-        "position": 4,
+        "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2576",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2576#issuecomment-7828825513",
         "priority": false,
@@ -1717,7 +2032,7 @@
       "reviews": 36,
       "tokens": 226285483
     },
-    "ts": "2026-12-18T03:24:02Z",
+    "ts": "2026-12-18T03:25:02Z",
     "typical_minutes_by_tier": {
       "critical": 18.2,
       "low": 6.5,
@@ -1726,9 +2041,9 @@
       "unknown": 0.7
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 2,
-      "idle_minutes": 18.4,
+      "active": 2,
+      "eligible": 0,
+      "idle_minutes": 0.8333333333333334,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1736,7 +2051,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-18T03:24:02Z",
+    "generated_at": "2026-12-18T03:25:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
