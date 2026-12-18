@@ -371,6 +371,23 @@ def test_blocker_gate_publishes_preliminary_request_changes(cfg, conn, gh, lanes
     )
 
 
+def test_a_posted_finding_keeps_its_impact_for_disputes_to_quote(cfg, conn, gh, lanes):
+    """The router recognises a top-level dispute by a quoted title or impact line
+    (router._quotes_bot_finding), so the posted row keeps both."""
+    impact = "Every send under-pays its fee and is stuck in the mempool."
+    lanes.reviewer["default"] = {
+        "summary": "ok",
+        "findings": [_blocking()],
+        "out_of_scope_findings": [],
+    }
+    lanes.verifier["preliminary"] = _verifier([{**_blocking(), "impact": impact}])
+    rid, _status = _run(cfg, conn, gh, lanes)
+    row = conn.execute(
+        "SELECT impact FROM findings WHERE run_id=? AND stage='posted'", (rid,)
+    ).fetchone()
+    assert row["impact"] == impact
+
+
 def test_own_pr_downgrades_to_comment(cfg, conn, gh, lanes):
     gh.pr = {**gh.pr, "user": {"login": "thepastaclaw"}}
     lanes.reviewer["default"] = {

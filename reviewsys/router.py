@@ -50,6 +50,14 @@ DEFER_MAX = timedelta(hours=6)  # how long an inbox row may wait on a retryable 
 TRUSTED_ASSOCIATIONS = frozenset({"MEMBER", "COLLABORATOR", "CONTRIBUTOR", "OWNER"})
 ALLOWED_BOTS = ALLOWED_BOT_LOGINS
 _MARKUP_RE = re.compile(r"[`*_]")
+# a repository's autolink (dashpay/dash: `bitcoin#123`) is copied from the page as its URL
+_GITHUB_REF_RE = re.compile(
+    r"https?://github\.com/[\w.-]+/([\w.-]+)/(?:pull|issues)/(\d+)(?:[/#?][^\s)]*[^\s).,;:!?])?"
+)
+# `owner/repo#N` reads as `repo#N`, the form the URL above is rewritten to
+_OWNER_REF_RE = re.compile(r"\b[\w.-]+/([\w.-]+#\d+)")
+# an impact this short is too common a phrase to tell which finding a quote is of
+_MIN_IMPACT_QUOTE = 20
 
 
 def _mention_re(bot: str) -> re.Pattern[str]:
@@ -309,20 +317,28 @@ def _queue_reply(
 
 
 def _plain(text: str) -> str:
-    return " ".join(_MARKUP_RE.sub("", text).split()).lower()
+    refs = _OWNER_REF_RE.sub(r"\1", _GITHUB_REF_RE.sub(r"\1#\2", text))
+    return " ".join(_MARKUP_RE.sub("", refs).split()).lower()
 
 
 def _quotes_bot_finding(conn: sqlite3.Connection, repo: str, number: int, body: str) -> bool:
-    """The comment quotes ("> ...") the title of one of the bot's posted findings on this PR."""
+    """The comment quotes ("> ...") the title or the impact line of one of the bot's posted
+    findings on this PR (dashpay/dash#8493: a dispute quoting only the impact went unread)."""
     quoted = _plain(" ".join(ln.lstrip()[1:] for ln in body.splitlines() if ln.lstrip()[:1] == ">"))
     if not quoted:
         return False
     rows = conn.execute(
-        "SELECT DISTINCT f.title FROM posted_findings pf JOIN findings f "
+        "SELECT DISTINCT f.title, f.impact FROM posted_findings pf JOIN findings f "
         "ON f.hash=pf.hash AND f.stage='posted' WHERE pf.repo=? AND pf.number=?",
         (repo, number),
     )
-    return any(t and t in quoted for t in (_plain(str(r[0] or "")) for r in rows))
+    for title, impact in rows:
+        texts = [_plain(str(title or "")), _plain(str(impact or ""))]
+        if texts[1] and len(texts[1]) < _MIN_IMPACT_QUOTE:
+            texts.pop()
+        if any(t and t in quoted for t in texts):
+            return True
+    return False
 
 
 def _already_routed(conn: sqlite3.Connection, row: sqlite3.Row, action: str) -> bool:

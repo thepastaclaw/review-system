@@ -644,7 +644,7 @@ def _lane_row(
 
 
 _FINDINGS_INSERT = "INSERT INTO findings (run_id, phase, stage, hash, file, line_start, line_end, severity, confidence, category, title, body, candidate_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)"
-_FINDINGS_INSERT_STATUS = "INSERT INTO findings (run_id, phase, stage, hash, file, line_start, line_end, severity, confidence, category, title, body, candidate_id, code_status, prior_hash) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+_FINDINGS_INSERT_STATUS = "INSERT INTO findings (run_id, phase, stage, hash, file, line_start, line_end, severity, confidence, category, title, body, candidate_id, code_status, prior_hash, impact) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
 
 
 def _insert_findings(ctx: RunContext, phase: str, stage: str, findings: list[Finding]) -> None:
@@ -670,6 +670,7 @@ def _insert_findings(ctx: RunContext, phase: str, stage: str, findings: list[Fin
                 f.candidate_id,
                 f.extra.get("code_status"),
                 f.prior_hash,
+                f.impact,
             )
             for f in findings
         ],
