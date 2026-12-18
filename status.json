@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-18T19:51:02Z",
-  "generated_at": "2026-12-18T19:51:03Z",
+  "data_as_of": "2026-12-18T19:52:02Z",
+  "generated_at": "2026-12-18T19:52:03Z",
   "history": {
     "daily": [
       {
@@ -543,7 +543,7 @@
           },
           "wait": {
             "median_seconds": 1820,
-            "n": 1386,
+            "n": 1387,
             "p90_seconds": 1947
           }
         },
@@ -569,6 +569,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 7052,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-18T19:51:19Z"
+      },
+      {
+        "detail": "attempt 1 sha=a7c3196c",
+        "kind": "run.spawned",
+        "number": 7052,
+        "repo": "dashpay/platform",
+        "run_id": 21985,
+        "ts": "2026-12-18T19:51:19Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -872,22 +888,6 @@
         "repo": null,
         "run_id": null,
         "ts": "2026-12-18T19:26:14Z"
-      },
-      {
-        "detail": null,
-        "kind": "phase1.skipped_repo",
-        "number": 1153,
-        "repo": "PastaPastaPasta/yappr",
-        "run_id": 21983,
-        "ts": "2026-12-18T19:25:51Z"
-      },
-      {
-        "detail": "attempt 1 sha=20e219e3",
-        "kind": "run.spawned",
-        "number": 1153,
-        "repo": "PastaPastaPasta/yappr",
-        "run_id": 21983,
-        "ts": "2026-12-18T19:25:35Z"
       }
     ],
     "tokens_by_effort": [
@@ -1523,14 +1523,196 @@
       "findings_posted": 25003,
       "reviews": 17375,
       "reviews_imported": 2245,
-      "runs": 21984,
+      "runs": 21985,
       "tokens_in": 188770419883,
       "tokens_out": 2001278122,
       "tokens_total": 190771698005
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "HashEngineering",
+        "deadline_at": "2026-12-19T01:51:19Z",
+        "deadline_in_seconds": 21557,
+        "degraded": false,
+        "elapsed_seconds": 43,
+        "findings": null,
+        "heartbeat_age_seconds": 13,
+        "heartbeat_at": "2026-12-18T19:51:49Z",
+        "id": 21985,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 10,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 9,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "architecture-layering",
+            "since_seconds": 9,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "ffi-engineer",
+            "since_seconds": 10,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 8,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 8,
+            "state": "running"
+          }
+        ],
+        "number": 7052,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase2",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/7052",
+        "priority": false,
+        "progress": 0.033,
+        "queue": "live",
+        "queued_at": "2026-12-18T19:18:16Z",
+        "remaining_seconds": 2283,
+        "repo": "dashpay/platform",
+        "sha": "a7c3196ca664e72749d717666f64c2bed393510b",
+        "started_at": "2026-12-18T19:51:19Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 15,
+            "started_at": "2026-12-18T19:51:19Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "ffi-engineer",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 9,
+            "started_at": "2026-12-18T19:51:34Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large cross-language change that modifies mnemonic handling, key derivation, address-private-key retrieval, and secret memory ownership in rs-unified-sdk-jni and Kotlin FFI wrappers, directly affecting cryptographic key handling and funds-related wallet operations.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 8,
+            "started_at": "2026-12-18T19:51:35Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 9,
+            "started_at": "2026-12-18T19:51:43Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "architecture-layering",
+                "ffi-engineer",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "architecture-layering",
+              "ffi-engineer",
+              "security-auditor"
+            ],
+            "lanes_total": 4,
+            "name": "phase2",
+            "seconds": 10,
+            "started_at": "2026-12-18T19:51:52Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 10,
+            "started_at": "2026-12-18T19:51:52Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "feat(kotlin-sdk): add mnemonic, address and key derivation helpers",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1983
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1546,7 +1728,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 6,
       "priority_overflow": 2,
@@ -1577,7 +1759,8 @@
       "closed": 1890,
       "done": 17091,
       "failed": 120,
-      "queued": 6,
+      "queued": 5,
+      "running": 1,
       "superseded": 6022
     },
     "ingest_error_streak": 0,
@@ -1603,7 +1786,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 4,
         "slots": 6,
         "waiting": 0
       },
@@ -1615,7 +1798,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       },
@@ -1627,40 +1810,21 @@
       }
     ],
     "last_run_done_at": "2026-12-18T19:40:59Z",
-    "last_run_started_at": "2026-12-18T19:28:59Z",
+    "last_run_started_at": "2026-12-18T19:51:19Z",
     "median_run_minutes": 30.616666666666667,
     "notify_last_at": "2026-12-18T19:50:57Z",
-    "oldest_queued_at": "2026-12-18T19:18:16Z",
+    "oldest_queued_at": "2026-12-18T19:33:50Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1966,
-        "attempts": 0,
-        "author": "HashEngineering",
-        "eligible": true,
-        "eligible_at": "2026-12-18T19:48:16Z",
-        "eligible_in_seconds": 0,
-        "number": 7052,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/7052",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/7052#issuecomment-7747848581",
-        "priority": false,
-        "queued_at": "2026-12-18T19:18:16Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "a7c3196ca664e72749d717666f64c2bed393510b",
-        "title": "feat(kotlin-sdk): add mnemonic, address and key derivation helpers",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1032,
+        "age_seconds": 1092,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-18T20:03:50Z",
-        "eligible_in_seconds": 768,
+        "eligible_in_seconds": 708,
         "number": 1156,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1156",
         "prioritize_url": "https://github.com/PastaPastaPasta/yappr/issues/1156#issuecomment-7851236339",
         "priority": false,
@@ -1672,14 +1836,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 874,
+        "age_seconds": 934,
         "attempts": 0,
         "author": "romchornyi",
         "eligible": false,
         "eligible_at": "2026-12-18T20:06:28Z",
-        "eligible_in_seconds": 926,
+        "eligible_in_seconds": 866,
         "number": 6519,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/6519",
         "prioritize_url": "https://github.com/dashpay/platform/issues/6519#issuecomment-7421427363",
         "priority": false,
@@ -1691,14 +1855,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 699,
+        "age_seconds": 759,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-18T20:09:23Z",
-        "eligible_in_seconds": 1101,
+        "eligible_in_seconds": 1041,
         "number": 1157,
-        "position": 4,
+        "position": 3,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1157",
         "prioritize_url": "https://github.com/PastaPastaPasta/yappr/issues/1157#issuecomment-7851487824",
         "priority": false,
@@ -1710,14 +1874,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 697,
+        "age_seconds": 757,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-18T20:09:25Z",
-        "eligible_in_seconds": 1103,
+        "eligible_in_seconds": 1043,
         "number": 2594,
-        "position": 5,
+        "position": 4,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2594",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2594#issuecomment-7851488312",
         "priority": false,
@@ -1729,14 +1893,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 372,
+        "age_seconds": 432,
         "attempts": 0,
         "author": "romchornyi",
         "eligible": false,
         "eligible_at": "2026-12-18T20:14:50Z",
-        "eligible_in_seconds": 1428,
+        "eligible_in_seconds": 1368,
         "number": 7165,
-        "position": 6,
+        "position": 5,
         "pr_url": "https://github.com/dashpay/platform/pull/7165",
         "prioritize_url": "https://github.com/dashpay/platform/issues/7165#issuecomment-7851622996",
         "priority": false,
@@ -1755,7 +1919,7 @@
       "reviews": 208,
       "tokens": 1450866352
     },
-    "ts": "2026-12-18T19:51:02Z",
+    "ts": "2026-12-18T19:52:02Z",
     "typical_minutes_by_tier": {
       "critical": 18.2,
       "low": 6.5,
@@ -1764,9 +1928,9 @@
       "unknown": 0.7
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 22.05,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 0.7166666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1774,7 +1938,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-18T19:51:02Z",
+    "generated_at": "2026-12-18T19:52:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
