@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-18T22:24:02Z",
-  "generated_at": "2026-12-18T22:24:04Z",
+  "data_as_of": "2026-12-18T22:25:01Z",
+  "generated_at": "2026-12-18T22:25:03Z",
   "history": {
     "daily": [
       {
@@ -543,7 +543,7 @@
           },
           "wait": {
             "median_seconds": 1820,
-            "n": 1385,
+            "n": 1386,
             "p90_seconds": 1948
           }
         },
@@ -569,6 +569,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 6519,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-18T22:24:47Z"
+      },
+      {
+        "detail": "attempt 1 sha=1c509d56",
+        "kind": "run.spawned",
+        "number": 6519,
+        "repo": "dashpay/platform",
+        "run_id": 22012,
+        "ts": "2026-12-18T22:24:25Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -872,22 +888,6 @@
         "repo": "PastaPastaPasta/yappr",
         "run_id": 22010,
         "ts": "2026-12-18T22:10:26Z"
-      },
-      {
-        "detail": "attempt 1 sha=43e0e1d7",
-        "kind": "run.spawned",
-        "number": 6139,
-        "repo": "dashpay/platform",
-        "run_id": 22009,
-        "ts": "2026-12-18T22:10:26Z"
-      },
-      {
-        "detail": "ok in 357s",
-        "kind": "run.done",
-        "number": 2594,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": 22008,
-        "ts": "2026-12-18T22:09:58Z"
       }
     ],
     "tokens_by_effort": [
@@ -1523,14 +1523,97 @@
       "findings_posted": 25019,
       "reviews": 17395,
       "reviews_imported": 2245,
-      "runs": 22011,
+      "runs": 22012,
       "tokens_in": 188848205145,
       "tokens_out": 2001924705,
       "tokens_total": 190850129850
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "romchornyi",
+        "deadline_at": "2026-12-19T04:24:25Z",
+        "deadline_in_seconds": 21564,
+        "degraded": false,
+        "elapsed_seconds": 36,
+        "findings": null,
+        "heartbeat_age_seconds": 5,
+        "heartbeat_at": "2026-12-18T22:24:56Z",
+        "id": 22012,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 6519,
+        "overdue": false,
+        "own_key": null,
+        "phase": "context",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/6519",
+        "priority": false,
+        "progress": 0.028,
+        "queue": "live",
+        "queued_at": "2026-12-18T21:51:15Z",
+        "remaining_seconds": 1716,
+        "repo": "dashpay/platform",
+        "sha": "1c509d56d3e8ab976df1e25d713bcac5795f50de",
+        "started_at": "2026-12-18T22:24:25Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 17,
+            "started_at": "2026-12-18T22:24:26Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "ffi-engineer",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2026-12-18T22:24:43Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The diff substantially changes wallet asset-lock persistence, recovery state reconstruction, and FFI callback contracts, directly affecting funds movement and storage migrations in files such as `packages/rs-platform-wallet/src/wallet/asset_lock` and `packages/rs-platform-wallet-storage/src/sqlite/schema/asset_locks.rs`.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-18T22:24:44Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 12,
+            "started_at": "2026-12-18T22:24:49Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "feat(platform-wallet)!: store the Platform-address recipients of an asset lock",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "phase1",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1990
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1546,7 +1629,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 6,
       "priority_overflow": 2,
@@ -1577,11 +1660,12 @@
       "closed": 1895,
       "done": 17110,
       "failed": 120,
-      "queued": 4,
+      "queued": 3,
+      "running": 1,
       "superseded": 6035
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-18T22:18:22Z",
+    "ingest_last_at": "2026-12-18T22:24:06Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1627,40 +1711,21 @@
       }
     ],
     "last_run_done_at": "2026-12-18T22:22:25Z",
-    "last_run_started_at": "2026-12-18T22:18:43Z",
+    "last_run_started_at": "2026-12-18T22:24:25Z",
     "median_run_minutes": 5.366666666666666,
-    "notify_last_at": "2026-12-18T22:20:46Z",
-    "oldest_queued_at": "2026-12-18T21:51:15Z",
+    "notify_last_at": "2026-12-18T22:24:06Z",
+    "oldest_queued_at": "2026-12-18T22:07:33Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1967,
-        "attempts": 0,
-        "author": "romchornyi",
-        "eligible": true,
-        "eligible_at": "2026-12-18T22:21:15Z",
-        "eligible_in_seconds": 0,
-        "number": 6519,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/6519",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/6519#issuecomment-7421427363",
-        "priority": false,
-        "queued_at": "2026-12-18T21:51:15Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "1c509d56d3e8ab976df1e25d713bcac5795f50de",
-        "title": "feat(platform-wallet)!: store the Platform-address recipients of an asset lock",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 989,
+        "age_seconds": 1048,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-18T22:37:33Z",
-        "eligible_in_seconds": 811,
+        "eligible_in_seconds": 752,
         "number": 1161,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1161",
         "prioritize_url": "https://github.com/PastaPastaPasta/yappr/issues/1161#issuecomment-7854321069",
         "priority": false,
@@ -1672,14 +1737,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 343,
+        "age_seconds": 402,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-18T22:48:19Z",
-        "eligible_in_seconds": 1457,
+        "eligible_in_seconds": 1398,
         "number": 1160,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/yappr/pull/1160",
         "prioritize_url": "https://github.com/PastaPastaPasta/yappr/issues/1160#issuecomment-7853106605",
         "priority": false,
@@ -1691,14 +1756,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 342,
+        "age_seconds": 401,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-18T22:48:20Z",
-        "eligible_in_seconds": 1458,
+        "eligible_in_seconds": 1399,
         "number": 2602,
-        "position": 4,
+        "position": 3,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2602",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/issues/2602#issuecomment-7855004650",
         "priority": false,
@@ -1717,7 +1782,7 @@
       "reviews": 234,
       "tokens": 1529298197
     },
-    "ts": "2026-12-18T22:24:02Z",
+    "ts": "2026-12-18T22:25:01Z",
     "typical_minutes_by_tier": {
       "critical": 18.0,
       "low": 6.5,
@@ -1726,9 +1791,9 @@
       "unknown": 0.7
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 5.316666666666666,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 0.6,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1736,7 +1801,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-18T22:24:02Z",
+    "generated_at": "2026-12-18T22:25:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
