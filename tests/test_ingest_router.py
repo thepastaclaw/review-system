@@ -1,6 +1,9 @@
 import dataclasses
 from datetime import timedelta
 
+import pytest
+
+from reviewsys import router
 from reviewsys.db import kv_get, kv_set, now, parse_ts, tx
 from reviewsys.ingest import enqueue_head, ingest_notifications, ingest_prs
 from reviewsys.models import Trigger
@@ -1543,6 +1546,68 @@ def test_a_hand_typed_quote_of_a_title_with_markup_still_matches(cfg, conn, gh, 
     gh.pr = {**gh.pr, "head": {"sha": sha}}
     _issue_comment_row(conn, gh, "n:1", 100, body="> accept CRLF in the reference vectors\n\nno")
     assert _route_reply_at(conn, cfg, gh, "2026-09-08T12:01:00Z", "n:1") == "review_reply"
+
+
+def test_a_quote_of_only_the_impact_line_is_a_dispute(cfg, conn, gh, notifier):
+    """dashpay/dash#8493: the maintainer quoted only the finding's impact line, copied from
+    the page, where the repository's autolink had turned `bitcoin#28922` into its URL."""
+    sha = "f" * 40
+    _reviewed(conn, cfg, 7, sha)
+    _posted_summary_finding(conn)
+    with tx(conn):
+        conn.execute(
+            "UPDATE findings SET impact='The claimed bitcoin#28922 backport lacks the upstream "
+            "Txid conversions, leaving that part of the upstream change absent from Dash.'"
+        )
+    gh.pr = {**gh.pr, "head": {"sha": sha}}
+    body = (
+        "> Impact: The claimed https://github.com/bitcoin/bitcoin/pull/28922 backport lacks "
+        "the upstream Txid conversions, leaving that part of the upstream change absent from "
+        "Dash.\r\n\r\nMissing chunks will be enforced by the compiler."
+    )
+    _issue_comment_row(conn, gh, "n:1", 100, body=body)
+    assert _route_reply_at(conn, cfg, gh, "2026-09-08T12:01:00Z", "n:1") == "review_reply"
+    assert _action(conn, "n:1") == "discussion_reply"
+
+    # an impact quoted only in part is no quote of it
+    _issue_comment_row(conn, gh, "n:2", 101, body="> The claimed bitcoin#28922 backport\n\nok")
+    assert _route_reply_at(conn, cfg, gh, "2026-09-08T12:02:00Z", "n:2") == "ignored"
+
+
+@pytest.mark.parametrize(
+    ("bot", "quoted"),
+    [
+        ("bitcoin#28922 lacks", "https://github.com/bitcoin/bitcoin/pull/28922 lacks"),
+        ("bitcoin/bitcoin#28922 lacks", "https://github.com/bitcoin/bitcoin/pull/28922 lacks"),
+        ("see bitcoin#1.", "see https://github.com/bitcoin/bitcoin/pull/1/files#diff-ab."),
+        ("issue dash#7, then", "issue https://github.com/dashpay/dash/issues/7, then"),
+    ],
+)
+def test_a_github_reference_reads_the_same_as_its_url(bot, quoted):
+    assert router._plain(bot) == router._plain(quoted)
+
+
+def test_a_title_naming_a_pr_matches_a_quote_of_its_url(cfg, conn, gh, notifier):
+    sha = "f" * 40
+    _reviewed(conn, cfg, 7, sha)
+    _posted_summary_finding(conn)
+    with tx(conn):
+        conn.execute("UPDATE findings SET title='The bitcoin#28922 backport omits test changes'")
+    gh.pr = {**gh.pr, "head": {"sha": sha}}
+    body = "> The https://github.com/bitcoin/bitcoin/pull/28922 backport omits test changes\n\nno"
+    _issue_comment_row(conn, gh, "n:1", 100, body=body)
+    assert _route_reply_at(conn, cfg, gh, "2026-09-08T12:01:00Z", "n:1") == "review_reply"
+
+
+def test_a_short_impact_is_no_quote_of_its_finding(cfg, conn, gh, notifier):
+    sha = "f" * 40
+    _reviewed(conn, cfg, 7, sha)
+    _posted_summary_finding(conn)
+    with tx(conn):
+        conn.execute("UPDATE findings SET impact='Build fails.'")
+    gh.pr = {**gh.pr, "head": {"sha": sha}}
+    _issue_comment_row(conn, gh, "n:1", 100, body="> Build fails.\n\nonly on my machine")
+    assert _route_reply_at(conn, cfg, gh, "2026-09-08T12:01:00Z", "n:1") == "ignored"
 
 
 def test_top_level_dispute_after_a_push_leaves_that_push_to_its_own_review(cfg, conn, gh, notifier):

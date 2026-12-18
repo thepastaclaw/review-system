@@ -10,7 +10,7 @@ from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
-SCHEMA_VERSION = 14
+SCHEMA_VERSION = 15
 
 MIGRATIONS: dict[int, str] = {
     1: """
@@ -199,6 +199,10 @@ MIGRATIONS: dict[int, str] = {
     # why the owner's endpoint failed the run's latest fallen-back lane (never the key)
     14: """
     ALTER TABLE runs ADD COLUMN own_key_fallback_reason TEXT;
+    """,
+    # the finding's one-sentence impact, which a top-level dispute may quote instead of its title
+    15: """
+    ALTER TABLE findings ADD COLUMN impact TEXT;
     """,
 }
 
