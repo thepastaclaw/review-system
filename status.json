@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-19T10:29:01Z",
-  "generated_at": "2026-12-19T10:29:02Z",
+  "data_as_of": "2026-12-19T10:30:01Z",
+  "generated_at": "2026-12-19T10:30:03Z",
   "history": {
     "daily": [
       {
@@ -575,6 +575,14 @@
     },
     "recent_events": [
       {
+        "detail": "pr_closed",
+        "kind": "head.closed",
+        "number": 14,
+        "repo": "dashpay/codeql-rust",
+        "run_id": null,
+        "ts": "2026-12-19T10:29:32Z"
+      },
+      {
         "detail": null,
         "kind": "ci.watch_dropped",
         "number": 14,
@@ -885,14 +893,6 @@
         "repo": "dashpay/codeql-rust",
         "run_id": 22088,
         "ts": "2026-12-19T09:59:36Z"
-      },
-      {
-        "detail": null,
-        "kind": "ci.watch_dropped",
-        "number": 167,
-        "repo": "dashpay/base-sdk",
-        "run_id": 22089,
-        "ts": "2026-12-19T09:59:35Z"
       }
     ],
     "tokens_by_effort": [
@@ -1569,7 +1569,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-19T10:24:32Z",
+        "at": "2026-12-19T10:29:04Z",
         "quota_exhausted": false,
         "reason": "gpt-6.3-astra answered"
       },
@@ -1579,14 +1579,14 @@
     },
     "failed_heads_24h": 0,
     "heads": {
-      "closed": 1909,
+      "closed": 1910,
       "done": 17180,
       "failed": 120,
-      "queued": 3,
+      "queued": 2,
       "superseded": 6057
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-19T10:24:10Z",
+    "ingest_last_at": "2026-12-19T10:29:32Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1634,17 +1634,17 @@
     "last_run_done_at": "2026-12-19T10:19:08Z",
     "last_run_started_at": "2026-12-19T10:15:28Z",
     "median_run_minutes": 5.116666666666666,
-    "notify_last_at": "2026-12-19T10:26:45Z",
+    "notify_last_at": "2026-12-19T10:29:33Z",
     "oldest_queued_at": "2026-12-19T10:16:11Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 770,
+        "age_seconds": 830,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-19T10:46:11Z",
-        "eligible_in_seconds": 1030,
+        "eligible_in_seconds": 970,
         "number": 2629,
         "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2629",
@@ -1658,12 +1658,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 292,
+        "age_seconds": 352,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-19T10:54:09Z",
-        "eligible_in_seconds": 1508,
+        "eligible_in_seconds": 1448,
         "number": 2627,
         "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2627",
@@ -1675,25 +1675,6 @@
         "sha": "eca07eb7ce9134682cff1bb1c858d8c847e3919d",
         "title": "fix(pay): keep the Send sheet in one place from review to result on a phone",
         "trigger": "new_push"
-      },
-      {
-        "age_seconds": 292,
-        "attempts": 0,
-        "author": "kwvg",
-        "eligible": false,
-        "eligible_at": "2026-12-19T10:54:09Z",
-        "eligible_in_seconds": 1508,
-        "number": 14,
-        "position": 3,
-        "pr_url": "https://github.com/dashpay/codeql-rust/pull/14",
-        "prioritize_url": "https://github.com/dashpay/codeql-rust/issues/14#issuecomment-7836915589",
-        "priority": false,
-        "queued_at": "2026-12-19T10:24:09Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/codeql-rust",
-        "sha": "9b5b05e8e0fb01fd6b5feceadceee2be4e3504b6",
-        "title": "feat: follow secrets through adapters, short-circuits, division and lent buffers",
-        "trigger": "new_push"
       }
     ],
     "today": {
@@ -1703,7 +1684,7 @@
       "reviews": 70,
       "tokens": 277463005
     },
-    "ts": "2026-12-19T10:29:01Z",
+    "ts": "2026-12-19T10:30:01Z",
     "typical_minutes_by_tier": {
       "critical": 17.0,
       "low": 6.5,
@@ -1714,7 +1695,7 @@
     "watchdog": {
       "active": 0,
       "eligible": 0,
-      "idle_minutes": 13.55,
+      "idle_minutes": 14.566666666666666,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1722,16 +1703,16 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-19T10:29:01Z",
+    "generated_at": "2026-12-19T10:30:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
       "above_target": false,
-      "approved_n": 1289,
+      "approved_n": 1291,
       "max": 70,
       "mean": 3.38,
       "median": 2.0,
-      "n": 1758,
+      "n": 1760,
       "p90": 7,
       "share_over_5": 0.148,
       "to_approve_mean": 2.08,
@@ -1755,16 +1736,16 @@
       {
         "above_ceiling": false,
         "above_target": false,
-        "approved_n": 264,
+        "approved_n": 265,
         "max": 10,
-        "mean": 1.8,
-        "median": 1.0,
-        "n": 522,
+        "mean": 1.79,
+        "median": 1,
+        "n": 523,
         "p90": 3,
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "share_over_5": 0.029,
         "to_approve_mean": 1.52,
-        "to_approve_median": 1.0
+        "to_approve_median": 1
       },
       {
         "above_ceiling": false,
@@ -1881,16 +1862,16 @@
       {
         "above_ceiling": false,
         "above_target": false,
-        "approved_n": 8,
-        "max": 5,
-        "mean": 3.5,
-        "median": 3.5,
-        "n": 10,
+        "approved_n": 9,
+        "max": 6,
+        "mean": 3.73,
+        "median": 4,
+        "n": 11,
         "p90": 5,
         "repo": "dashpay/codeql-rust",
-        "share_over_5": 0.0,
-        "to_approve_mean": 2.75,
-        "to_approve_median": 3.0
+        "share_over_5": 0.091,
+        "to_approve_mean": 2.78,
+        "to_approve_median": 3
       },
       {
         "above_ceiling": false,
@@ -1926,13 +1907,13 @@
         "overall": {
           "mean": 3.38,
           "median": 2.0,
-          "n": 1758
+          "n": 1760
         },
         "repos": {
           "PastaPastaPasta/dashwallet-desktop": {
-            "mean": 1.8,
-            "median": 1.0,
-            "n": 522
+            "mean": 1.79,
+            "median": 1,
+            "n": 523
           },
           "PastaPastaPasta/yappr": {
             "mean": 3.05,
@@ -1945,9 +1926,9 @@
             "n": 18
           },
           "dashpay/codeql-rust": {
-            "mean": 3.5,
-            "median": 3.5,
-            "n": 10
+            "mean": 3.73,
+            "median": 4,
+            "n": 11
           },
           "dashpay/dash": {
             "mean": 4.73,
@@ -1998,15 +1979,15 @@
       },
       "7d": {
         "overall": {
-          "mean": 2.75,
+          "mean": 2.76,
           "median": 2,
-          "n": 499
+          "n": 501
         },
         "repos": {
           "PastaPastaPasta/dashwallet-desktop": {
             "mean": 1.67,
-            "median": 1.0,
-            "n": 132
+            "median": 1,
+            "n": 133
           },
           "PastaPastaPasta/yappr": {
             "mean": 1.59,
@@ -2019,9 +2000,9 @@
             "n": 12
           },
           "dashpay/codeql-rust": {
-            "mean": 3.5,
-            "median": 3.5,
-            "n": 10
+            "mean": 3.73,
+            "median": 4,
+            "n": 11
           },
           "dashpay/dash": {
             "mean": 2.99,
@@ -2117,9 +2098,9 @@
           "week": "2026-W50"
         },
         {
-          "mean": 2.7,
+          "mean": 2.71,
           "median": 2,
-          "n": 437,
+          "n": 439,
           "week": "2026-W51"
         }
       ],
@@ -2171,8 +2152,8 @@
             },
             {
               "mean": 1.66,
-              "median": 1,
-              "n": 121,
+              "median": 1.0,
+              "n": 122,
               "week": "2026-W51"
             }
           ]
@@ -2382,9 +2363,9 @@
               "week": "2026-W50"
             },
             {
-              "mean": 3.5,
-              "median": 3.5,
-              "n": 10,
+              "mean": 3.73,
+              "median": 4,
+              "n": 11,
               "week": "2026-W51"
             }
           ]
@@ -3269,12 +3250,6 @@
         "rounds": 7
       },
       {
-        "author": "kwvg",
-        "number": 14,
-        "repo": "dashpay/codeql-rust",
-        "rounds": 6
-      },
-      {
         "author": "lklimek",
         "number": 1307,
         "repo": "dashpay/dash-evo-tool",
@@ -3497,13 +3472,13 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 741,
+          "approved_n": 743,
           "max": 38,
           "mean": 3.03,
           "median": 2.0,
-          "n": 900,
+          "n": 902,
           "p90": 6,
-          "share_over_5": 0.119,
+          "share_over_5": 0.12,
           "to_approve_mean": 1.84,
           "to_approve_median": 1
         },
@@ -3525,16 +3500,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 120,
+            "approved_n": 121,
             "max": 10,
-            "mean": 1.64,
-            "median": 1,
-            "n": 193,
+            "mean": 1.63,
+            "median": 1.0,
+            "n": 194,
             "p90": 3,
             "repo": "PastaPastaPasta/dashwallet-desktop",
-            "share_over_5": 0.016,
-            "to_approve_mean": 1.41,
-            "to_approve_median": 1.0
+            "share_over_5": 0.015,
+            "to_approve_mean": 1.4,
+            "to_approve_median": 1
           },
           {
             "above_ceiling": false,
@@ -3637,16 +3612,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 8,
-            "max": 5,
-            "mean": 3.5,
-            "median": 3.5,
-            "n": 10,
+            "approved_n": 9,
+            "max": 6,
+            "mean": 3.73,
+            "median": 4,
+            "n": 11,
             "p90": 5,
             "repo": "dashpay/codeql-rust",
-            "share_over_5": 0.0,
-            "to_approve_mean": 2.75,
-            "to_approve_median": 3.0
+            "share_over_5": 0.091,
+            "to_approve_mean": 2.78,
+            "to_approve_median": 3
           },
           {
             "above_ceiling": false,
@@ -3696,11 +3671,11 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 2715,
+          "approved_n": 2717,
           "max": 70,
           "mean": 3.27,
           "median": 2,
-          "n": 3849,
+          "n": 3851,
           "p90": 7,
           "share_over_5": 0.142,
           "to_approve_mean": 2.14,
@@ -3738,16 +3713,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 299,
+            "approved_n": 300,
             "max": 12,
             "mean": 1.84,
-            "median": 1.0,
-            "n": 600,
+            "median": 1,
+            "n": 601,
             "p90": 3,
             "repo": "PastaPastaPasta/dashwallet-desktop",
             "share_over_5": 0.03,
             "to_approve_mean": 1.51,
-            "to_approve_median": 1
+            "to_approve_median": 1.0
           },
           {
             "above_ceiling": false,
@@ -3864,16 +3839,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 8,
-            "max": 5,
-            "mean": 3.5,
-            "median": 3.5,
-            "n": 10,
+            "approved_n": 9,
+            "max": 6,
+            "mean": 3.73,
+            "median": 4,
+            "n": 11,
             "p90": 5,
             "repo": "dashpay/codeql-rust",
-            "share_over_5": 0.0,
-            "to_approve_mean": 2.75,
-            "to_approve_median": 3.0
+            "share_over_5": 0.091,
+            "to_approve_mean": 2.78,
+            "to_approve_median": 3
           },
           {
             "above_ceiling": false,
@@ -3937,11 +3912,11 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 1289,
+          "approved_n": 1291,
           "max": 70,
           "mean": 3.38,
           "median": 2.0,
-          "n": 1758,
+          "n": 1760,
           "p90": 7,
           "share_over_5": 0.148,
           "to_approve_mean": 2.08,
@@ -3965,16 +3940,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 264,
+            "approved_n": 265,
             "max": 10,
-            "mean": 1.8,
-            "median": 1.0,
-            "n": 522,
+            "mean": 1.79,
+            "median": 1,
+            "n": 523,
             "p90": 3,
             "repo": "PastaPastaPasta/dashwallet-desktop",
             "share_over_5": 0.029,
             "to_approve_mean": 1.52,
-            "to_approve_median": 1.0
+            "to_approve_median": 1
           },
           {
             "above_ceiling": false,
@@ -4091,16 +4066,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 8,
-            "max": 5,
-            "mean": 3.5,
-            "median": 3.5,
-            "n": 10,
+            "approved_n": 9,
+            "max": 6,
+            "mean": 3.73,
+            "median": 4,
+            "n": 11,
             "p90": 5,
             "repo": "dashpay/codeql-rust",
-            "share_over_5": 0.0,
-            "to_approve_mean": 2.75,
-            "to_approve_median": 3.0
+            "share_over_5": 0.091,
+            "to_approve_mean": 2.78,
+            "to_approve_median": 3
           },
           {
             "above_ceiling": false,
@@ -4136,11 +4111,11 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 2715,
+          "approved_n": 2717,
           "max": 70,
           "mean": 3.27,
           "median": 2,
-          "n": 3849,
+          "n": 3851,
           "p90": 7,
           "share_over_5": 0.142,
           "to_approve_mean": 2.14,
@@ -4178,16 +4153,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 299,
+            "approved_n": 300,
             "max": 12,
             "mean": 1.84,
-            "median": 1.0,
-            "n": 600,
+            "median": 1,
+            "n": 601,
             "p90": 3,
             "repo": "PastaPastaPasta/dashwallet-desktop",
             "share_over_5": 0.03,
             "to_approve_mean": 1.51,
-            "to_approve_median": 1
+            "to_approve_median": 1.0
           },
           {
             "above_ceiling": false,
@@ -4304,16 +4279,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 8,
-            "max": 5,
-            "mean": 3.5,
-            "median": 3.5,
-            "n": 10,
+            "approved_n": 9,
+            "max": 6,
+            "mean": 3.73,
+            "median": 4,
+            "n": 11,
             "p90": 5,
             "repo": "dashpay/codeql-rust",
-            "share_over_5": 0.0,
-            "to_approve_mean": 2.75,
-            "to_approve_median": 3.0
+            "share_over_5": 0.091,
+            "to_approve_mean": 2.78,
+            "to_approve_median": 3
           },
           {
             "above_ceiling": false,
@@ -4377,11 +4352,11 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 1942,
+          "approved_n": 1944,
           "max": 70,
           "mean": 3.52,
           "median": 2.0,
-          "n": 2708,
+          "n": 2710,
           "p90": 7,
           "share_over_5": 0.159,
           "to_approve_mean": 2.16,
@@ -4405,16 +4380,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 299,
+            "approved_n": 300,
             "max": 12,
             "mean": 1.84,
-            "median": 1.0,
-            "n": 600,
+            "median": 1,
+            "n": 601,
             "p90": 3,
             "repo": "PastaPastaPasta/dashwallet-desktop",
             "share_over_5": 0.03,
             "to_approve_mean": 1.51,
-            "to_approve_median": 1
+            "to_approve_median": 1.0
           },
           {
             "above_ceiling": false,
@@ -4545,16 +4520,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 8,
-            "max": 5,
-            "mean": 3.5,
-            "median": 3.5,
-            "n": 10,
+            "approved_n": 9,
+            "max": 6,
+            "mean": 3.73,
+            "median": 4,
+            "n": 11,
             "p90": 5,
             "repo": "dashpay/codeql-rust",
-            "share_over_5": 0.0,
-            "to_approve_mean": 2.75,
-            "to_approve_median": 3.0
+            "share_over_5": 0.091,
+            "to_approve_mean": 2.78,
+            "to_approve_median": 3
           },
           {
             "above_ceiling": false,
@@ -4604,14 +4579,14 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 424,
+          "approved_n": 426,
           "max": 34,
-          "mean": 2.75,
+          "mean": 2.76,
           "median": 2,
-          "n": 499,
+          "n": 501,
           "p90": 5,
-          "share_over_5": 0.094,
-          "to_approve_mean": 1.67,
+          "share_over_5": 0.096,
+          "to_approve_mean": 1.68,
           "to_approve_median": 1.0
         },
         "repos": [
@@ -4632,16 +4607,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 96,
+            "approved_n": 97,
             "max": 10,
             "mean": 1.67,
-            "median": 1.0,
-            "n": 132,
+            "median": 1,
+            "n": 133,
             "p90": 3,
             "repo": "PastaPastaPasta/dashwallet-desktop",
             "share_over_5": 0.008,
-            "to_approve_mean": 1.42,
-            "to_approve_median": 1.0
+            "to_approve_mean": 1.41,
+            "to_approve_median": 1
           },
           {
             "above_ceiling": false,
@@ -4730,16 +4705,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 8,
-            "max": 5,
-            "mean": 3.5,
-            "median": 3.5,
-            "n": 10,
+            "approved_n": 9,
+            "max": 6,
+            "mean": 3.73,
+            "median": 4,
+            "n": 11,
             "p90": 5,
             "repo": "dashpay/codeql-rust",
-            "share_over_5": 0.0,
-            "to_approve_mean": 2.75,
-            "to_approve_median": 3.0
+            "share_over_5": 0.091,
+            "to_approve_mean": 2.78,
+            "to_approve_median": 3
           },
           {
             "above_ceiling": false,
@@ -4803,11 +4778,11 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 2511,
+          "approved_n": 2513,
           "max": 70,
           "mean": 3.39,
           "median": 2,
-          "n": 3585,
+          "n": 3587,
           "p90": 7,
           "share_over_5": 0.15,
           "to_approve_mean": 2.2,
@@ -4845,16 +4820,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 299,
+            "approved_n": 300,
             "max": 12,
             "mean": 1.84,
-            "median": 1.0,
-            "n": 600,
+            "median": 1,
+            "n": 601,
             "p90": 3,
             "repo": "PastaPastaPasta/dashwallet-desktop",
             "share_over_5": 0.03,
             "to_approve_mean": 1.51,
-            "to_approve_median": 1
+            "to_approve_median": 1.0
           },
           {
             "above_ceiling": false,
@@ -4971,16 +4946,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 8,
-            "max": 5,
-            "mean": 3.5,
-            "median": 3.5,
-            "n": 10,
+            "approved_n": 9,
+            "max": 6,
+            "mean": 3.73,
+            "median": 4,
+            "n": 11,
             "p90": 5,
             "repo": "dashpay/codeql-rust",
-            "share_over_5": 0.0,
-            "to_approve_mean": 2.75,
-            "to_approve_median": 3.0
+            "share_over_5": 0.091,
+            "to_approve_mean": 2.78,
+            "to_approve_median": 3
           },
           {
             "above_ceiling": false,
