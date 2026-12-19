@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-19T09:29:02Z",
-  "generated_at": "2026-12-19T09:29:03Z",
+  "data_as_of": "2026-12-19T09:30:02Z",
+  "generated_at": "2026-12-19T09:30:03Z",
   "history": {
     "daily": [
       {
@@ -565,7 +565,7 @@
           },
           "wait": {
             "median_seconds": 31,
-            "n": 297,
+            "n": 298,
             "p90_seconds": 390
           }
         }
@@ -574,6 +574,46 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 167,
+        "repo": "dashpay/base-sdk",
+        "run_id": null,
+        "ts": "2026-12-19T09:29:53Z"
+      },
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 14,
+        "repo": "dashpay/codeql-rust",
+        "run_id": null,
+        "ts": "2026-12-19T09:29:52Z"
+      },
+      {
+        "detail": "attempt 1 sha=3048e395",
+        "kind": "run.spawned",
+        "number": 14,
+        "repo": "dashpay/codeql-rust",
+        "run_id": 22088,
+        "ts": "2026-12-19T09:29:51Z"
+      },
+      {
+        "detail": "3048e395 trigger=new_push priority=0",
+        "kind": "head.queued",
+        "number": 14,
+        "repo": "dashpay/codeql-rust",
+        "run_id": null,
+        "ts": "2026-12-19T09:29:31Z"
+      },
+      {
+        "detail": "632af9b9 trigger=new_pr priority=0",
+        "kind": "head.queued",
+        "number": 167,
+        "repo": "dashpay/base-sdk",
+        "run_id": null,
+        "ts": "2026-12-19T09:29:30Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -853,46 +893,6 @@
         "repo": "dashpay/dash-wallet",
         "run_id": null,
         "ts": "2026-12-19T08:47:52Z"
-      },
-      {
-        "detail": "12d7223a trigger=new_push priority=0",
-        "kind": "head.queued",
-        "number": 1870,
-        "repo": "dashpay/dash-wallet",
-        "run_id": null,
-        "ts": "2026-12-19T08:47:23Z"
-      },
-      {
-        "detail": "ok in 375s",
-        "kind": "run.done",
-        "number": 2603,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": 22083,
-        "ts": "2026-12-19T08:43:32Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 2603,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": 22083,
-        "ts": "2026-12-19T08:43:30Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 2603,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": 22083,
-        "ts": "2026-12-19T08:43:30Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 2603,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": 22083,
-        "ts": "2026-12-19T08:43:30Z"
       }
     ],
     "tokens_by_effort": [
@@ -1528,14 +1528,96 @@
       "findings_posted": 25119,
       "reviews": 17462,
       "reviews_imported": 2245,
-      "runs": 22087,
+      "runs": 22088,
       "tokens_in": 189154572295,
       "tokens_out": 2004712316,
       "tokens_total": 191159284611
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "kwvg",
+        "deadline_at": "2026-12-19T15:29:51Z",
+        "deadline_in_seconds": 21589,
+        "degraded": false,
+        "elapsed_seconds": 11,
+        "findings": null,
+        "heartbeat_age_seconds": 11,
+        "heartbeat_at": "2026-12-19T09:29:51Z",
+        "id": 22088,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 14,
+        "overdue": false,
+        "own_key": null,
+        "phase": "context",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/codeql-rust/pull/14",
+        "priority": true,
+        "progress": 0.065,
+        "queue": "live",
+        "queued_at": "2026-12-19T09:29:31Z",
+        "remaining_seconds": 544,
+        "repo": "dashpay/codeql-rust",
+        "sha": "3048e395e4dd2a0b933027af2c374e518dbe88b0",
+        "started_at": "2026-12-19T09:29:51Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 3,
+            "started_at": "2026-12-19T09:29:51Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2026-12-19T09:29:54Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a sizable and intricate change to secret-flow and constant-time analysis across multiple query and dataflow components, but it does not directly alter cryptography, key handling, consensus, funds movement, or runtime security behavior.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 6,
+            "started_at": "2026-12-19T09:29:54Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 2,
+            "started_at": "2026-12-19T09:30:00Z",
+            "status": "running"
+          }
+        ],
+        "tier": "normal",
+        "title": "feat: follow secrets through adapters, short-circuits, division and lent buffers",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "review_requested",
+        "upcoming": [
+          "phase1",
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 20
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1551,7 +1633,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 6,
       "priority_overflow": 2,
@@ -1569,7 +1651,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-19T09:26:57Z",
+        "at": "2026-12-19T09:29:55Z",
         "quota_exhausted": false,
         "reason": "gpt-6.3-astra answered"
       },
@@ -1582,10 +1664,12 @@
       "closed": 1906,
       "done": 17176,
       "failed": 120,
+      "queued": 1,
+      "running": 1,
       "superseded": 6057
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-19T09:24:21Z",
+    "ingest_last_at": "2026-12-19T09:29:32Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1631,12 +1715,32 @@
       }
     ],
     "last_run_done_at": "2026-12-19T09:23:32Z",
-    "last_run_started_at": "2026-12-19T09:20:18Z",
+    "last_run_started_at": "2026-12-19T09:29:51Z",
     "median_run_minutes": 5.65,
-    "notify_last_at": "2026-12-19T09:26:40Z",
-    "oldest_queued_at": null,
+    "notify_last_at": "2026-12-19T09:29:32Z",
+    "oldest_queued_at": "2026-12-19T09:29:30Z",
     "priority_queued": 0,
-    "queued": [],
+    "queued": [
+      {
+        "age_seconds": 32,
+        "attempts": 0,
+        "author": "kwvg",
+        "eligible": false,
+        "eligible_at": "2026-12-19T09:59:30Z",
+        "eligible_in_seconds": 1768,
+        "number": 167,
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/base-sdk/pull/167",
+        "prioritize_url": "https://github.com/dashpay/base-sdk/pull/167#issuecomment-new",
+        "priority": false,
+        "queued_at": "2026-12-19T09:29:30Z",
+        "reason": "debounce (more pushes may follow)",
+        "repo": "dashpay/base-sdk",
+        "sha": "632af9b9a6ace214b5b35a03a033485e35131a59",
+        "title": "bells%perf: instantiate curve operations with `impl_curve_ops!` within `bells` to propagate package-level optimisation level",
+        "trigger": "new_pr"
+      }
+    ],
     "today": {
       "day": "2026-12-19",
       "failed": 0,
@@ -1644,7 +1748,7 @@
       "reviews": 65,
       "tokens": 264112561
     },
-    "ts": "2026-12-19T09:29:02Z",
+    "ts": "2026-12-19T09:30:02Z",
     "typical_minutes_by_tier": {
       "critical": 17.1,
       "low": 6.5,
@@ -1653,9 +1757,9 @@
       "unknown": 0.7
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 8.733333333333333,
+      "idle_minutes": 0.18333333333333332,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1663,35 +1767,35 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-19T09:29:02Z",
+    "generated_at": "2026-12-19T09:30:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
       "above_target": false,
-      "approved_n": 1285,
+      "approved_n": 1284,
       "max": 70,
       "mean": 3.38,
-      "median": 2,
-      "n": 1755,
+      "median": 2.0,
+      "n": 1754,
       "p90": 7,
       "share_over_5": 0.148,
       "to_approve_mean": 2.08,
-      "to_approve_median": 1
+      "to_approve_median": 1.0
     },
     "repos": [
       {
         "above_ceiling": false,
         "above_target": true,
-        "approved_n": 453,
+        "approved_n": 452,
         "max": 35,
-        "mean": 4.26,
-        "median": 3,
-        "n": 567,
+        "mean": 4.27,
+        "median": 3.0,
+        "n": 566,
         "p90": 8,
         "repo": "dashpay/platform",
-        "share_over_5": 0.238,
+        "share_over_5": 0.239,
         "to_approve_mean": 2.27,
-        "to_approve_median": 2
+        "to_approve_median": 2.0
       },
       {
         "above_ceiling": false,
@@ -1866,8 +1970,8 @@
       "28d": {
         "overall": {
           "mean": 3.38,
-          "median": 2,
-          "n": 1755
+          "median": 2.0,
+          "n": 1754
         },
         "repos": {
           "PastaPastaPasta/dashwallet-desktop": {
@@ -1921,9 +2025,9 @@
             "n": 16
           },
           "dashpay/platform": {
-            "mean": 4.26,
-            "median": 3,
-            "n": 567
+            "mean": 4.27,
+            "median": 3.0,
+            "n": 566
           },
           "dashpay/rs-tenderdash-abci": {
             "mean": 1.0,
@@ -1940,8 +2044,8 @@
       "7d": {
         "overall": {
           "mean": 2.75,
-          "median": 2.0,
-          "n": 496
+          "median": 2,
+          "n": 495
         },
         "repos": {
           "PastaPastaPasta/dashwallet-desktop": {
@@ -1996,8 +2100,8 @@
           },
           "dashpay/platform": {
             "mean": 3.48,
-            "median": 2.0,
-            "n": 156
+            "median": 2,
+            "n": 155
           },
           "dashpay/rs-tenderdash-abci": {
             "mean": 1.0,
@@ -3878,30 +3982,30 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 1285,
+          "approved_n": 1284,
           "max": 70,
           "mean": 3.38,
-          "median": 2,
-          "n": 1755,
+          "median": 2.0,
+          "n": 1754,
           "p90": 7,
           "share_over_5": 0.148,
           "to_approve_mean": 2.08,
-          "to_approve_median": 1
+          "to_approve_median": 1.0
         },
         "repos": [
           {
             "above_ceiling": false,
             "above_target": true,
-            "approved_n": 453,
+            "approved_n": 452,
             "max": 35,
-            "mean": 4.26,
-            "median": 3,
-            "n": 567,
+            "mean": 4.27,
+            "median": 3.0,
+            "n": 566,
             "p90": 8,
             "repo": "dashpay/platform",
-            "share_over_5": 0.238,
+            "share_over_5": 0.239,
             "to_approve_mean": 2.27,
-            "to_approve_median": 2
+            "to_approve_median": 2.0
           },
           {
             "above_ceiling": false,
@@ -4545,30 +4649,30 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 421,
+          "approved_n": 420,
           "max": 34,
           "mean": 2.75,
-          "median": 2.0,
-          "n": 496,
+          "median": 2,
+          "n": 495,
           "p90": 5,
           "share_over_5": 0.095,
           "to_approve_mean": 1.67,
-          "to_approve_median": 1
+          "to_approve_median": 1.0
         },
         "repos": [
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 148,
+            "approved_n": 147,
             "max": 34,
             "mean": 3.48,
-            "median": 2.0,
-            "n": 156,
+            "median": 2,
+            "n": 155,
             "p90": 7,
             "repo": "dashpay/platform",
-            "share_over_5": 0.147,
-            "to_approve_mean": 1.75,
-            "to_approve_median": 1.0
+            "share_over_5": 0.148,
+            "to_approve_mean": 1.74,
+            "to_approve_median": 1
           },
           {
             "above_ceiling": false,
