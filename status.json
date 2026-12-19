@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-19T23:52:02Z",
-  "generated_at": "2026-12-19T23:52:03Z",
+  "data_as_of": "2026-12-19T23:53:02Z",
+  "generated_at": "2026-12-19T23:53:03Z",
   "history": {
     "daily": [
       {
@@ -537,18 +537,18 @@
       "paths": {
         "normal": {
           "duration": {
-            "median_seconds": 978,
-            "n": 1116,
-            "p90_seconds": 5298
+            "median_seconds": 977,
+            "n": 1115,
+            "p90_seconds": 5303
           },
           "slot_wait": {
             "median_seconds": 59,
-            "n": 1116,
-            "p90_seconds": 4094
+            "n": 1115,
+            "p90_seconds": 4097
           },
           "wait": {
             "median_seconds": 1818,
-            "n": 1344,
+            "n": 1343,
             "p90_seconds": 1946
           }
         },
@@ -574,6 +574,14 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 7186,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-19T23:52:20Z"
+      },
       {
         "detail": "attempt 1 sha=e3a44821",
         "kind": "run.spawned",
@@ -885,14 +893,6 @@
         "repo": "dashpay/platform",
         "run_id": 22185,
         "ts": "2026-12-19T22:33:05Z"
-      },
-      {
-        "detail": null,
-        "kind": "lane.corrected",
-        "number": 5934,
-        "repo": "dashpay/platform",
-        "run_id": 22185,
-        "ts": "2026-12-19T22:31:17Z"
       }
     ],
     "tokens_by_effort": [
@@ -1540,26 +1540,97 @@
         "attempt": 1,
         "author": "QuantumExplorer",
         "deadline_at": "2026-12-20T05:51:59Z",
-        "deadline_in_seconds": 21597,
+        "deadline_in_seconds": 21537,
         "degraded": false,
-        "elapsed_seconds": 3,
+        "elapsed_seconds": 63,
         "findings": null,
         "heartbeat_age_seconds": 3,
-        "heartbeat_at": "2026-12-19T23:51:59Z",
+        "heartbeat_at": "2026-12-19T23:52:59Z",
         "id": 22193,
         "lanes": [],
-        "live_lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 33,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 32,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "architecture-layering",
+            "since_seconds": 32,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "ffi-engineer",
+            "since_seconds": 31,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 32,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "platform-versioning",
+            "since_seconds": 32,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 31,
+            "state": "running"
+          }
+        ],
         "number": 7186,
         "overdue": false,
         "own_key": null,
-        "phase": "worktree",
+        "phase": "phase2",
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7186",
         "priority": true,
-        "progress": 0.005,
+        "progress": 0.078,
         "queue": "live",
         "queued_at": "2026-12-19T23:51:53Z",
-        "remaining_seconds": 278,
+        "remaining_seconds": 819,
         "repo": "dashpay/platform",
         "sha": "e3a448215f47976a377e11de703e709dcd321806",
         "started_at": "2026-12-19T23:51:59Z",
@@ -1568,24 +1639,92 @@
           {
             "info": {},
             "name": "worktree",
-            "seconds": 3,
+            "seconds": 12,
             "started_at": "2026-12-19T23:51:59Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "ffi-engineer",
+                "platform-versioning",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 10,
+            "started_at": "2026-12-19T23:52:11Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, intricate change that modifies proof construction and verification in `rs-drive-proof-verifier` and `rs-drive` while extending peer-facing proof-result serialization, directly affecting proof-system soundness and network data handling.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 9,
+            "started_at": "2026-12-19T23:52:12Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 8,
+            "started_at": "2026-12-19T23:52:21Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "architecture-layering",
+                "ffi-engineer",
+                "platform-versioning",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "architecture-layering",
+              "ffi-engineer",
+              "platform-versioning",
+              "security-auditor"
+            ],
+            "lanes_total": 5,
+            "name": "phase2",
+            "seconds": 33,
+            "started_at": "2026-12-19T23:52:29Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 33,
+            "started_at": "2026-12-19T23:52:29Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "feat(drive): read the state before a block for 21 more kinds of state transition, as cells",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_push",
         "upcoming": [
-          "select",
-          "triage",
-          "context",
-          "phase1",
-          "verify1",
-          "gate",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1625,7 +1764,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-19T23:50:23Z",
+        "at": "2026-12-19T23:52:42Z",
         "quota_exhausted": false,
         "reason": "gpt-6.3-astra answered"
       },
@@ -1664,7 +1803,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 5,
         "slots": 9,
         "waiting": 0
       },
@@ -1676,7 +1815,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       },
@@ -1690,7 +1829,7 @@
     "last_run_done_at": "2026-12-19T23:48:18Z",
     "last_run_started_at": "2026-12-19T23:51:59Z",
     "median_run_minutes": 6.516666666666667,
-    "notify_last_at": "2026-12-19T23:50:44Z",
+    "notify_last_at": "2026-12-19T23:53:02Z",
     "oldest_queued_at": null,
     "priority_queued": 0,
     "queued": [],
@@ -1701,7 +1840,7 @@
       "reviews": 149,
       "tokens": 686908220
     },
-    "ts": "2026-12-19T23:52:02Z",
+    "ts": "2026-12-19T23:53:02Z",
     "typical_minutes_by_tier": {
       "critical": 17.4,
       "low": 6.5,
@@ -1712,7 +1851,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 0.05,
+      "idle_minutes": 1.05,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1720,7 +1859,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-19T23:52:02Z",
+    "generated_at": "2026-12-19T23:53:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
