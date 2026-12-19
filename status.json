@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-19T08:55:01Z",
-  "generated_at": "2026-12-19T08:55:02Z",
+  "data_as_of": "2026-12-19T08:56:01Z",
+  "generated_at": "2026-12-19T08:56:02Z",
   "history": {
     "daily": [
       {
@@ -548,7 +548,7 @@
           },
           "wait": {
             "median_seconds": 1819,
-            "n": 1357,
+            "n": 1359,
             "p90_seconds": 1947
           }
         },
@@ -574,6 +574,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 1 sha=196b6365",
+        "kind": "run.spawned",
+        "number": 1869,
+        "repo": "dashpay/dash-wallet",
+        "run_id": 22086,
+        "ts": "2026-12-19T08:55:40Z"
+      },
+      {
+        "detail": "attempt 1 sha=52f7f0c9",
+        "kind": "run.spawned",
+        "number": 1750,
+        "repo": "dashpay/dash-wallet",
+        "run_id": 22085,
+        "ts": "2026-12-19T08:55:40Z"
+      },
       {
         "detail": null,
         "kind": "ci.watch_green",
@@ -876,22 +892,6 @@
         "number": 13,
         "repo": "dashpay/codeql-rust",
         "run_id": 22081,
-        "ts": "2026-12-19T08:31:56Z"
-      },
-      {
-        "detail": "attempt 1 sha=e99206ce",
-        "kind": "run.spawned",
-        "number": 12,
-        "repo": "dashpay/codeql-rust",
-        "run_id": 22080,
-        "ts": "2026-12-19T08:31:56Z"
-      },
-      {
-        "detail": "bf9f2b0e trigger=review_requested priority=1",
-        "kind": "head.queued",
-        "number": 14,
-        "repo": "dashpay/codeql-rust",
-        "run_id": null,
         "ts": "2026-12-19T08:31:56Z"
       }
     ],
@@ -1528,14 +1528,263 @@
       "findings_posted": 25117,
       "reviews": 17459,
       "reviews_imported": 2245,
-      "runs": 22084,
+      "runs": 22086,
       "tokens_in": 189150659159,
       "tokens_out": 2004636654,
       "tokens_total": 191155295813
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-19T14:55:40Z",
+        "deadline_in_seconds": 21579,
+        "degraded": false,
+        "elapsed_seconds": 21,
+        "findings": null,
+        "heartbeat_age_seconds": 5,
+        "heartbeat_at": "2026-12-19T08:55:56Z",
+        "id": 22085,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 7,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 6,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 7,
+            "state": "running"
+          }
+        ],
+        "number": 1750,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase2",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/dash-wallet/pull/1750",
+        "priority": false,
+        "progress": 0.053,
+        "queue": "live",
+        "queued_at": "2026-12-19T08:25:33Z",
+        "remaining_seconds": 454,
+        "repo": "dashpay/dash-wallet",
+        "sha": "52f7f0c9f3177464744a70967a06b71094963e84",
+        "started_at": "2026-12-19T08:55:40Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 4,
+            "started_at": "2026-12-19T08:55:41Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 5,
+            "started_at": "2026-12-19T08:55:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The intricate changes in TopUpRepository.checkTopUps and topUpIdentity directly construct and submit asset-lock proofs to credit identities, moving funds while coordinating cancellation, wallet-reset barriers, chain-lock verification, and key handling.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-19T08:55:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 4,
+            "started_at": "2026-12-19T08:55:50Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "security-auditor"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 7,
+            "started_at": "2026-12-19T08:55:54Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 7,
+            "started_at": "2026-12-19T08:55:54Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "fix(dashpay): credit registration asset locks that never registered an identity",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1807
+      },
+      {
+        "attempt": 1,
+        "author": "HashEngineering",
+        "deadline_at": "2026-12-19T14:55:40Z",
+        "deadline_in_seconds": 21579,
+        "degraded": false,
+        "elapsed_seconds": 21,
+        "findings": null,
+        "heartbeat_age_seconds": 5,
+        "heartbeat_at": "2026-12-19T08:55:56Z",
+        "id": 22086,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 8,
+            "state": "running"
+          }
+        ],
+        "number": 1869,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "position": 2,
+        "pr_url": "https://github.com/dashpay/dash-wallet/pull/1869",
+        "priority": false,
+        "progress": 0.071,
+        "queue": "live",
+        "queued_at": "2026-12-19T08:25:33Z",
+        "remaining_seconds": 331,
+        "repo": "dashpay/dash-wallet",
+        "sha": "196b636548c60839dd4eb9f19948b242cd6d0001",
+        "started_at": "2026-12-19T08:55:40Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 4,
+            "started_at": "2026-12-19T08:55:41Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": []
+            },
+            "name": "select",
+            "seconds": 4,
+            "started_at": "2026-12-19T08:55:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a broad but contained change to gift-card purchase error handling, order-status parsing, polling, UI state, provider support reporting, and localization, without changing funds movement, cryptography, key handling, consensus, or storage migrations.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 4,
+            "started_at": "2026-12-19T08:55:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 4,
+            "started_at": "2026-12-19T08:55:49Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 8,
+            "started_at": "2026-12-19T08:55:53Z",
+            "status": "running"
+          }
+        ],
+        "tier": "normal",
+        "title": "fix(explore-dash): understand CTX's keyed errors and the expired order status",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "fresh_phase2",
+          "publish"
+        ],
+        "wait_seconds": 1807
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1551,7 +1800,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 2,
       "max_runs": 30,
       "maximum": 6,
       "priority_overflow": 2,
@@ -1582,7 +1831,8 @@
       "closed": 1906,
       "done": 17173,
       "failed": 120,
-      "queued": 3,
+      "queued": 1,
+      "running": 2,
       "superseded": 6057
     },
     "ingest_error_streak": 0,
@@ -1608,7 +1858,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 2,
         "slots": 6,
         "waiting": 0
       },
@@ -1620,7 +1870,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       },
@@ -1632,59 +1882,21 @@
       }
     ],
     "last_run_done_at": "2026-12-19T08:49:36Z",
-    "last_run_started_at": "2026-12-19T08:42:26Z",
+    "last_run_started_at": "2026-12-19T08:55:40Z",
     "median_run_minutes": 5.65,
-    "notify_last_at": "2026-12-19T08:52:46Z",
-    "oldest_queued_at": "2026-12-19T08:25:33Z",
+    "notify_last_at": "2026-12-19T08:55:05Z",
+    "oldest_queued_at": "2026-12-19T08:47:23Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1768,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": false,
-        "eligible_at": "2026-12-19T08:55:33Z",
-        "eligible_in_seconds": 32,
-        "number": 1750,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/dash-wallet/pull/1750",
-        "prioritize_url": "https://github.com/dashpay/dash-wallet/issues/1750#issuecomment-7150786267",
-        "priority": false,
-        "queued_at": "2026-12-19T08:25:33Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/dash-wallet",
-        "sha": "52f7f0c9f3177464744a70967a06b71094963e84",
-        "title": "fix(dashpay): credit registration asset locks that never registered an identity",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1768,
-        "attempts": 0,
-        "author": "HashEngineering",
-        "eligible": false,
-        "eligible_at": "2026-12-19T08:55:33Z",
-        "eligible_in_seconds": 32,
-        "number": 1869,
-        "position": 2,
-        "pr_url": "https://github.com/dashpay/dash-wallet/pull/1869",
-        "prioritize_url": "https://github.com/dashpay/dash-wallet/issues/1869#issuecomment-7860316805",
-        "priority": false,
-        "queued_at": "2026-12-19T08:25:33Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/dash-wallet",
-        "sha": "196b636548c60839dd4eb9f19948b242cd6d0001",
-        "title": "fix(explore-dash): understand CTX's keyed errors and the expired order status",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 458,
+        "age_seconds": 518,
         "attempts": 0,
         "author": "HashEngineering",
         "eligible": false,
         "eligible_at": "2026-12-19T09:17:23Z",
-        "eligible_in_seconds": 1342,
+        "eligible_in_seconds": 1282,
         "number": 1870,
-        "position": 3,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/dash-wallet/pull/1870",
         "prioritize_url": "https://github.com/dashpay/dash-wallet/issues/1870#issuecomment-7860388309",
         "priority": false,
@@ -1703,7 +1915,7 @@
       "reviews": 62,
       "tokens": 260123763
     },
-    "ts": "2026-12-19T08:55:01Z",
+    "ts": "2026-12-19T08:56:01Z",
     "typical_minutes_by_tier": {
       "critical": 17.0,
       "low": 6.5,
@@ -1712,9 +1924,9 @@
       "unknown": 0.7
     },
     "watchdog": {
-      "active": 0,
+      "active": 2,
       "eligible": 0,
-      "idle_minutes": 12.583333333333334,
+      "idle_minutes": 0.35,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1722,7 +1934,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-19T08:55:01Z",
+    "generated_at": "2026-12-19T08:56:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
