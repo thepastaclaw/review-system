@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-19T10:49:02Z",
-  "generated_at": "2026-12-19T10:49:03Z",
+  "data_as_of": "2026-12-19T10:50:02Z",
+  "generated_at": "2026-12-19T10:50:03Z",
   "history": {
     "daily": [
       {
@@ -525,11 +525,11 @@
         "severity": "blocking"
       },
       {
-        "count": 8670,
+        "count": 8671,
         "severity": "nitpick"
       },
       {
-        "count": 125914,
+        "count": 125916,
         "severity": "suggestion"
       }
     ],
@@ -916,9 +916,9 @@
       },
       {
         "effort": "medium",
-        "lanes": 14611,
-        "tokens_in": 3269121877,
-        "tokens_out": 30461737
+        "lanes": 14613,
+        "tokens_in": 3269357385,
+        "tokens_out": 30465425
       },
       {
         "effort": "high",
@@ -1005,11 +1005,11 @@
         "tokens_out": 6933601
       },
       {
-        "avg_tokens_per_lane": 866497.0,
-        "lanes": 7215,
+        "avg_tokens_per_lane": 866290.0,
+        "lanes": 7217,
         "model": "gpt-6.3-astra",
-        "tokens_in": 6216302336,
-        "tokens_out": 35473057
+        "tokens_in": 6216537844,
+        "tokens_out": 35476745
       },
       {
         "avg_tokens_per_lane": 1924188.0,
@@ -1022,8 +1022,8 @@
     "tokens_by_run": [
       {
         "run_id": 22093,
-        "tokens_in": 2659856,
-        "tokens_out": 23594
+        "tokens_in": 2895364,
+        "tokens_out": 27282
       },
       {
         "run_id": 22092,
@@ -1522,16 +1522,16 @@
       }
     ],
     "totals": {
-      "avg_tokens_per_completed_review": 11017480,
+      "avg_tokens_per_completed_review": 11017494,
       "completed_reviews": 17352,
-      "findings": 229361,
+      "findings": 229364,
       "findings_posted": 25126,
       "reviews": 17466,
       "reviews_imported": 2245,
       "runs": 22093,
-      "tokens_in": 189170378512,
-      "tokens_out": 2004939993,
-      "tokens_total": 191175318505
+      "tokens_in": 189170614020,
+      "tokens_out": 2004943681,
+      "tokens_total": 191175557701
     }
   },
   "live": {
@@ -1540,12 +1540,16 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-19T16:46:11Z",
-        "deadline_in_seconds": 21429,
+        "deadline_in_seconds": 21369,
         "degraded": false,
-        "elapsed_seconds": 171,
-        "findings": null,
+        "elapsed_seconds": 231,
+        "findings": {
+          "blocking": 0,
+          "nitpick": 1,
+          "suggestion": 2
+        },
         "heartbeat_age_seconds": 5,
-        "heartbeat_at": "2026-12-19T10:48:57Z",
+        "heartbeat_at": "2026-12-19T10:49:57Z",
         "id": 22093,
         "lanes": [
           {
@@ -1557,6 +1561,26 @@
             "status": "completed",
             "tokens_in": 2659856,
             "tokens_out": 23594
+          },
+          {
+            "attempt": 1,
+            "effort": "medium",
+            "model": "gpt-6.3-astra",
+            "phase": "verify1",
+            "role": "verifier",
+            "status": "completed",
+            "tokens_in": 127000,
+            "tokens_out": 1874
+          },
+          {
+            "attempt": 1,
+            "effort": "medium",
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "role": "security-auditor",
+            "status": "completed",
+            "tokens_in": 108508,
+            "tokens_out": 1814
           }
         ],
         "live_lanes": [
@@ -1564,24 +1588,24 @@
             "effort": "medium",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "verify1",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "verifier",
-            "since_seconds": 42,
+            "role": "general",
+            "since_seconds": 49,
             "state": "running"
           }
         ],
         "number": 2629,
         "overdue": false,
         "own_key": null,
-        "phase": "verify1",
+        "phase": "phase2",
         "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2629",
         "priority": false,
-        "progress": 0.386,
+        "progress": 0.51,
         "queue": "live",
         "queued_at": "2026-12-19T10:16:11Z",
-        "remaining_seconds": 195,
+        "remaining_seconds": 152,
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "sha": "f320970cd549a12be4319e1456ad124f2fdcde0c",
         "started_at": "2026-12-19T10:46:11Z",
@@ -1638,21 +1662,51 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "blockers": 0,
+              "findings": 3
+            },
             "name": "verify1",
-            "seconds": 42,
+            "seconds": 53,
             "started_at": "2026-12-19T10:48:20Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "admit_phase2": true,
+              "blockers": 0,
+              "phase2_effort": "medium",
+              "tier": "normal"
+            },
+            "name": "gate",
+            "seconds": 0,
+            "started_at": "2026-12-19T10:49:13Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 1,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 49,
+            "started_at": "2026-12-19T10:49:13Z",
             "status": "running"
           }
         ],
         "tier": "normal",
         "title": "fix(mobile): Home's hide balance adds and removes nothing",
-        "tokens_in": 2659856,
-        "tokens_out": 23594,
+        "tokens_in": 2895364,
+        "tokens_out": 27282,
         "trigger": "new_pr",
         "upcoming": [
-          "gate",
-          "phase2",
           "verify2",
           "fresh_phase2",
           "publish"
@@ -1769,7 +1823,7 @@
       "reviews": 70,
       "tokens": 277463005
     },
-    "ts": "2026-12-19T10:49:02Z",
+    "ts": "2026-12-19T10:50:02Z",
     "typical_minutes_by_tier": {
       "critical": 17.1,
       "low": 6.5,
@@ -1780,7 +1834,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 2.85,
+      "idle_minutes": 3.85,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1788,7 +1842,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-19T10:49:02Z",
+    "generated_at": "2026-12-19T10:50:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
@@ -3561,7 +3615,7 @@
           "max": 38,
           "mean": 3.03,
           "median": 2,
-          "n": 903,
+          "n": 901,
           "p90": 6,
           "share_over_5": 0.12,
           "to_approve_mean": 1.84,
@@ -3589,10 +3643,10 @@
             "max": 10,
             "mean": 1.63,
             "median": 1,
-            "n": 195,
+            "n": 193,
             "p90": 3,
             "repo": "PastaPastaPasta/dashwallet-desktop",
-            "share_over_5": 0.015,
+            "share_over_5": 0.016,
             "to_approve_mean": 1.4,
             "to_approve_median": 1.0
           },
