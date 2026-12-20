@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-20T10:17:01Z",
-  "generated_at": "2026-12-20T10:17:02Z",
+  "data_as_of": "2026-12-20T10:18:01Z",
+  "generated_at": "2026-12-20T10:18:03Z",
   "history": {
     "daily": [
       {
@@ -553,7 +553,7 @@
           },
           "wait": {
             "median_seconds": 1818,
-            "n": 1308,
+            "n": 1309,
             "p90_seconds": 1946
           }
         },
@@ -579,6 +579,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 7204,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-20T10:17:46Z"
+      },
+      {
+        "detail": "attempt 1 sha=3e863eb9",
+        "kind": "run.spawned",
+        "number": 7204,
+        "repo": "dashpay/platform",
+        "run_id": 22254,
+        "ts": "2026-12-20T10:17:45Z"
+      },
       {
         "detail": null,
         "kind": "ci.watch_green",
@@ -882,22 +898,6 @@
         "repo": "dashpay/dash",
         "run_id": 22252,
         "ts": "2026-12-20T09:47:48Z"
-      },
-      {
-        "detail": "3e863eb9 trigger=new_push priority=0",
-        "kind": "head.queued",
-        "number": 7204,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-20T09:47:42Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 5934,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-20T09:46:42Z"
       }
     ],
     "tokens_by_effort": [
@@ -1533,14 +1533,93 @@
       "findings_posted": 25258,
       "reviews": 17591,
       "reviews_imported": 2245,
-      "runs": 22253,
+      "runs": 22254,
       "tokens_in": 189925467830,
       "tokens_out": 2010352348,
       "tokens_total": 191935820178
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "shumkov",
+        "deadline_at": "2026-12-20T16:17:45Z",
+        "deadline_in_seconds": 21584,
+        "degraded": false,
+        "elapsed_seconds": 16,
+        "findings": null,
+        "heartbeat_age_seconds": 1,
+        "heartbeat_at": "2026-12-20T10:18:00Z",
+        "id": 22254,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "low",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "prep",
+            "pool": "gpt",
+            "role": "prep",
+            "since_seconds": 3,
+            "state": "running"
+          }
+        ],
+        "number": 7204,
+        "overdue": false,
+        "own_key": null,
+        "phase": "triage",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/7204",
+        "priority": false,
+        "progress": 0.037,
+        "queue": "live",
+        "queued_at": "2026-12-20T09:47:42Z",
+        "remaining_seconds": 256,
+        "repo": "dashpay/platform",
+        "sha": "3e863eb9907a80020d5ce61e96408d74389454b1",
+        "started_at": "2026-12-20T10:17:45Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 13,
+            "started_at": "2026-12-20T10:17:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "select",
+            "seconds": 3,
+            "started_at": "2026-12-20T10:17:58Z",
+            "status": "running"
+          },
+          {
+            "info": {},
+            "name": "triage",
+            "seconds": 3,
+            "started_at": "2026-12-20T10:17:58Z",
+            "status": "running"
+          }
+        ],
+        "tier": null,
+        "title": "fix: include the archive fee in document create estimates",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "context",
+          "phase1",
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1803
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1556,7 +1635,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 9,
       "priority_overflow": 3,
@@ -1587,7 +1666,8 @@
       "closed": 1932,
       "done": 17305,
       "failed": 127,
-      "queued": 3,
+      "queued": 2,
+      "running": 1,
       "superseded": 6084
     },
     "ingest_error_streak": 0,
@@ -1613,7 +1693,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 1,
         "slots": 9,
         "waiting": 0
       },
@@ -1637,40 +1717,21 @@
       }
     ],
     "last_run_done_at": "2026-12-20T09:51:24Z",
-    "last_run_started_at": "2026-12-20T09:50:19Z",
+    "last_run_started_at": "2026-12-20T10:17:45Z",
     "median_run_minutes": 4.65,
     "notify_last_at": "2026-12-20T10:16:16Z",
-    "oldest_queued_at": "2026-12-20T09:47:42Z",
+    "oldest_queued_at": "2026-12-20T09:58:20Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1759,
-        "attempts": 0,
-        "author": "shumkov",
-        "eligible": false,
-        "eligible_at": "2026-12-20T10:17:42Z",
-        "eligible_in_seconds": 41,
-        "number": 7204,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/7204",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/7204#issuecomment-7883848040",
-        "priority": false,
-        "queued_at": "2026-12-20T09:47:42Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/platform",
-        "sha": "3e863eb9907a80020d5ce61e96408d74389454b1",
-        "title": "fix: include the archive fee in document create estimates",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1121,
+        "age_seconds": 1181,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-20T10:28:20Z",
-        "eligible_in_seconds": 679,
+        "eligible_in_seconds": 619,
         "number": 7206,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7206",
         "prioritize_url": "https://github.com/dashpay/platform/issues/7206#issuecomment-7883995417",
         "priority": false,
@@ -1682,14 +1743,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 368,
+        "age_seconds": 428,
         "attempts": 0,
         "author": "DCG-Claude",
         "eligible": false,
         "eligible_at": "2026-12-20T10:40:53Z",
-        "eligible_in_seconds": 1432,
+        "eligible_in_seconds": 1372,
         "number": 8497,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/dashpay/dash/pull/8497",
         "prioritize_url": "https://github.com/dashpay/dash/issues/8497#issuecomment-7825003815",
         "priority": false,
@@ -1708,7 +1769,7 @@
       "reviews": 55,
       "tokens": 241901017
     },
-    "ts": "2026-12-20T10:17:01Z",
+    "ts": "2026-12-20T10:18:01Z",
     "typical_minutes_by_tier": {
       "critical": 17.7,
       "low": 6.5,
@@ -1717,9 +1778,9 @@
       "unknown": 0.7
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 26.7,
+      "idle_minutes": 0.26666666666666666,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1727,7 +1788,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-20T10:17:01Z",
+    "generated_at": "2026-12-20T10:18:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
