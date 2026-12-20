@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-20T23:10:01Z",
-  "generated_at": "2026-12-20T23:10:02Z",
+  "data_as_of": "2026-12-20T23:11:01Z",
+  "generated_at": "2026-12-20T23:11:03Z",
   "history": {
     "daily": [
       {
@@ -553,7 +553,7 @@
           },
           "wait": {
             "median_seconds": 1818,
-            "n": 1316,
+            "n": 1317,
             "p90_seconds": 1948
           }
         },
@@ -579,6 +579,14 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 1 sha=66516f26",
+        "kind": "run.spawned",
+        "number": 6911,
+        "repo": "dashpay/platform",
+        "run_id": 22496,
+        "ts": "2026-12-20T23:10:15Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -890,14 +898,6 @@
         "repo": "dashpay/base-sdk",
         "run_id": 22492,
         "ts": "2026-12-20T21:40:24Z"
-      },
-      {
-        "detail": null,
-        "kind": "verdict.approve_nonblocking",
-        "number": 156,
-        "repo": "dashpay/base-sdk",
-        "run_id": 22492,
-        "ts": "2026-12-20T21:40:15Z"
       }
     ],
     "tokens_by_effort": [
@@ -1533,14 +1533,170 @@
       "findings_posted": 25492,
       "reviews": 17741,
       "reviews_imported": 2245,
-      "runs": 22495,
+      "runs": 22496,
       "tokens_in": 191332017014,
       "tokens_out": 2018771447,
       "tokens_total": 193350788461
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-21T05:10:15Z",
+        "deadline_in_seconds": 21554,
+        "degraded": false,
+        "elapsed_seconds": 46,
+        "findings": null,
+        "heartbeat_age_seconds": 1,
+        "heartbeat_at": "2026-12-20T23:11:00Z",
+        "id": 22496,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 16,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 16,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 16,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 15,
+            "state": "running"
+          }
+        ],
+        "number": 6911,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase2",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/6911",
+        "priority": false,
+        "progress": 0.081,
+        "queue": "live",
+        "queued_at": "2026-12-20T22:40:12Z",
+        "remaining_seconds": 420,
+        "repo": "dashpay/platform",
+        "sha": "66516f2609a6bd28eba428e4dff72cf1defb69fb",
+        "started_at": "2026-12-20T23:10:15Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 13,
+            "started_at": "2026-12-20T23:10:15Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 8,
+            "started_at": "2026-12-20T23:10:28Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This extensive concurrency refactor directly changes private-key access in wallet/core_address_key.rs by replacing wallet-ID lookups with registration-validated ledger guards before key derivation.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 7,
+            "started_at": "2026-12-20T23:10:29Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 9,
+            "started_at": "2026-12-20T23:10:36Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "security-auditor"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 16,
+            "started_at": "2026-12-20T23:10:45Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 16,
+            "started_at": "2026-12-20T23:10:45Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "refactor(platform-wallet): give each wallet registration one owner for its state",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1803
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1556,7 +1712,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 6,
       "priority_overflow": 2,
@@ -1587,7 +1743,8 @@
       "closed": 1948,
       "done": 17459,
       "failed": 127,
-      "queued": 2,
+      "queued": 1,
+      "running": 1,
       "superseded": 6147
     },
     "ingest_error_streak": 0,
@@ -1613,7 +1770,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 2,
         "slots": 6,
         "waiting": 0
       },
@@ -1625,7 +1782,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       },
@@ -1637,40 +1794,21 @@
       }
     ],
     "last_run_done_at": "2026-12-20T22:44:47Z",
-    "last_run_started_at": "2026-12-20T22:40:35Z",
+    "last_run_started_at": "2026-12-20T23:10:15Z",
     "median_run_minutes": 8.85,
     "notify_last_at": "2026-12-20T23:09:59Z",
-    "oldest_queued_at": "2026-12-20T22:40:12Z",
+    "oldest_queued_at": "2026-12-20T22:51:06Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1789,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": false,
-        "eligible_at": "2026-12-20T23:10:12Z",
-        "eligible_in_seconds": 11,
-        "number": 6911,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/6911",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/6911#issuecomment-7662699284",
-        "priority": false,
-        "queued_at": "2026-12-20T22:40:12Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/platform",
-        "sha": "66516f2609a6bd28eba428e4dff72cf1defb69fb",
-        "title": "refactor(platform-wallet): give each wallet registration one owner for its state",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1135,
+        "age_seconds": 1195,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-20T23:21:06Z",
-        "eligible_in_seconds": 665,
+        "eligible_in_seconds": 605,
         "number": 5934,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/5934",
         "prioritize_url": "https://github.com/dashpay/platform/issues/5934#issuecomment-6891635590",
         "priority": false,
@@ -1689,7 +1827,7 @@
       "reviews": 235,
       "tokens": 1358957738
     },
-    "ts": "2026-12-20T23:10:01Z",
+    "ts": "2026-12-20T23:11:01Z",
     "typical_minutes_by_tier": {
       "critical": 16.5,
       "low": 6.5,
@@ -1698,9 +1836,9 @@
       "unknown": 0.6
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 29.433333333333334,
+      "idle_minutes": 0.7833333333333333,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1708,7 +1846,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-20T23:10:01Z",
+    "generated_at": "2026-12-20T23:11:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
