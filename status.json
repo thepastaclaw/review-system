@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-20T14:10:01Z",
-  "generated_at": "2026-12-20T14:10:02Z",
+  "data_as_of": "2026-12-20T14:11:01Z",
+  "generated_at": "2026-12-20T14:11:02Z",
   "history": {
     "daily": [
       {
@@ -553,7 +553,7 @@
           },
           "wait": {
             "median_seconds": 1818,
-            "n": 1308,
+            "n": 1309,
             "p90_seconds": 1946
           }
         },
@@ -579,6 +579,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 7207,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-20T14:10:45Z"
+      },
+      {
+        "detail": "attempt 1 sha=686a97e3",
+        "kind": "run.spawned",
+        "number": 7207,
+        "repo": "dashpay/platform",
+        "run_id": 22282,
+        "ts": "2026-12-20T14:10:24Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -882,22 +898,6 @@
         "repo": "dashpay/dash",
         "run_id": null,
         "ts": "2026-12-20T12:36:10Z"
-      },
-      {
-        "detail": null,
-        "kind": "ci.watch_green",
-        "number": 8518,
-        "repo": "dashpay/dash",
-        "run_id": 22275,
-        "ts": "2026-12-20T12:31:25Z"
-      },
-      {
-        "detail": null,
-        "kind": "label.synced",
-        "number": 8519,
-        "repo": "dashpay/dash",
-        "run_id": null,
-        "ts": "2026-12-20T12:31:11Z"
       }
     ],
     "tokens_by_effort": [
@@ -1533,14 +1533,120 @@
       "findings_posted": 25268,
       "reviews": 17613,
       "reviews_imported": 2245,
-      "runs": 22281,
+      "runs": 22282,
       "tokens_in": 189998552326,
       "tokens_out": 2011097280,
       "tokens_total": 192009649606
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "shumkov",
+        "deadline_at": "2026-12-20T20:10:24Z",
+        "deadline_in_seconds": 21563,
+        "degraded": false,
+        "elapsed_seconds": 37,
+        "findings": null,
+        "heartbeat_age_seconds": 7,
+        "heartbeat_at": "2026-12-20T14:10:54Z",
+        "id": 22282,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 11,
+            "state": "running"
+          }
+        ],
+        "number": 7207,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/7207",
+        "priority": false,
+        "progress": 0.108,
+        "queue": "live",
+        "queued_at": "2026-12-20T13:38:43Z",
+        "remaining_seconds": 221,
+        "repo": "dashpay/platform",
+        "sha": "686a97e34fad9cb2593e0993a82dbd509fb2c392",
+        "started_at": "2026-12-20T14:10:24Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 12,
+            "started_at": "2026-12-20T14:10:24Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": []
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2026-12-20T14:10:36Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a contained but cross-cutting behavioral change to Dashmate configuration rendering, migration defaults, status reporting, and tests, without changing consensus, funds, cryptography, storage migrations, or other critical surfaces.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-20T14:10:37Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 8,
+            "started_at": "2026-12-20T14:10:42Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 11,
+            "started_at": "2026-12-20T14:10:50Z",
+            "status": "running"
+          }
+        ],
+        "tier": "normal",
+        "title": "feat(dashmate): support Tenderdash witness settings and status",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1901
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1556,7 +1662,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 9,
       "priority_overflow": 3,
@@ -1587,11 +1693,12 @@
       "closed": 1936,
       "done": 17328,
       "failed": 127,
-      "queued": 2,
+      "queued": 1,
+      "running": 1,
       "superseded": 6087
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-20T14:04:41Z",
+    "ingest_last_at": "2026-12-20T14:10:08Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1625,7 +1732,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       },
@@ -1637,40 +1744,21 @@
       }
     ],
     "last_run_done_at": "2026-12-20T13:23:32Z",
-    "last_run_started_at": "2026-12-20T13:23:19Z",
+    "last_run_started_at": "2026-12-20T14:10:24Z",
     "median_run_minutes": 3.966666666666667,
-    "notify_last_at": "2026-12-20T14:07:05Z",
-    "oldest_queued_at": "2026-12-20T13:38:43Z",
+    "notify_last_at": "2026-12-20T14:10:08Z",
+    "oldest_queued_at": "2026-12-20T13:49:05Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1878,
-        "attempts": 0,
-        "author": "shumkov",
-        "eligible": true,
-        "eligible_at": "2026-12-20T14:08:43Z",
-        "eligible_in_seconds": 0,
-        "number": 7207,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/7207",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/7207#issuecomment-7887546297",
-        "priority": false,
-        "queued_at": "2026-12-20T13:38:43Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "686a97e34fad9cb2593e0993a82dbd509fb2c392",
-        "title": "feat(dashmate): support Tenderdash witness settings and status",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1256,
+        "age_seconds": 1316,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-20T14:19:05Z",
-        "eligible_in_seconds": 544,
+        "eligible_in_seconds": 484,
         "number": 7208,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7208",
         "prioritize_url": "https://github.com/dashpay/platform/issues/7208#issuecomment-7887623018",
         "priority": false,
@@ -1689,7 +1777,7 @@
       "reviews": 79,
       "tokens": 312615821
     },
-    "ts": "2026-12-20T14:10:01Z",
+    "ts": "2026-12-20T14:11:01Z",
     "typical_minutes_by_tier": {
       "critical": 18.1,
       "low": 6.5,
@@ -1698,17 +1786,17 @@
       "unknown": 0.7
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 46.71666666666667,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 0.6166666666666667,
       "ingest_stale": false,
-      "stuck": true
+      "stuck": false
     }
   },
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-20T14:10:01Z",
+    "generated_at": "2026-12-20T14:11:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
