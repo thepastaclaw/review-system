@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-20T02:12:01Z",
-  "generated_at": "2026-12-20T02:12:02Z",
+  "data_as_of": "2026-12-20T02:13:00Z",
+  "generated_at": "2026-12-20T02:13:01Z",
   "history": {
     "daily": [
       {
@@ -570,8 +570,8 @@
           },
           "wait": {
             "median_seconds": 30,
-            "n": 333,
-            "p90_seconds": 370
+            "n": 334,
+            "p90_seconds": 369
           }
         }
       },
@@ -579,6 +579,46 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "ci.watch_dropped",
+        "number": 7187,
+        "repo": "dashpay/platform",
+        "run_id": 22202,
+        "ts": "2026-12-20T02:12:46Z"
+      },
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 7187,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-20T02:12:35Z"
+      },
+      {
+        "detail": "attempt 1 sha=45036c8b",
+        "kind": "run.spawned",
+        "number": 7187,
+        "repo": "dashpay/platform",
+        "run_id": 22204,
+        "ts": "2026-12-20T02:12:33Z"
+      },
+      {
+        "detail": null,
+        "kind": "head.review_reply",
+        "number": 7187,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-20T02:12:33Z"
+      },
+      {
+        "detail": "45036c8b trigger=new_push priority=1",
+        "kind": "head.queued",
+        "number": 7187,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-20T02:12:10Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -858,46 +898,6 @@
         "repo": "dashpay/codeql-rust",
         "run_id": null,
         "ts": "2026-12-20T00:54:30Z"
-      },
-      {
-        "detail": "ok in 585s",
-        "kind": "run.done",
-        "number": 19,
-        "repo": "dashpay/codeql-rust",
-        "run_id": 22197,
-        "ts": "2026-12-20T00:53:30Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 19,
-        "repo": "dashpay/codeql-rust",
-        "run_id": 22197,
-        "ts": "2026-12-20T00:53:28Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 19,
-        "repo": "dashpay/codeql-rust",
-        "run_id": 22197,
-        "ts": "2026-12-20T00:53:28Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 19,
-        "repo": "dashpay/codeql-rust",
-        "run_id": 22197,
-        "ts": "2026-12-20T00:53:28Z"
-      },
-      {
-        "detail": null,
-        "kind": "discussion.settled",
-        "number": 19,
-        "repo": "dashpay/codeql-rust",
-        "run_id": 22197,
-        "ts": "2026-12-20T00:53:18Z"
       }
     ],
     "tokens_by_effort": [
@@ -1533,14 +1533,98 @@
       "findings_posted": 25216,
       "reviews": 17551,
       "reviews_imported": 2245,
-      "runs": 22203,
+      "runs": 22204,
       "tokens_in": 189735348072,
       "tokens_out": 2009108678,
       "tokens_total": 191744456750
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "QuantumExplorer",
+        "deadline_at": "2026-12-20T08:12:33Z",
+        "deadline_in_seconds": 21573,
+        "degraded": false,
+        "elapsed_seconds": 27,
+        "findings": null,
+        "heartbeat_age_seconds": 11,
+        "heartbeat_at": "2026-12-20T02:12:49Z",
+        "id": 22204,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 7187,
+        "overdue": false,
+        "own_key": null,
+        "phase": "context",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/7187",
+        "priority": true,
+        "progress": 0.046,
+        "queue": "live",
+        "queued_at": "2026-12-20T02:12:10Z",
+        "remaining_seconds": 705,
+        "repo": "dashpay/platform",
+        "sha": "45036c8b149222d8e5a482de22b2616602203196",
+        "started_at": "2026-12-20T02:12:33Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 11,
+            "started_at": "2026-12-20T02:12:34Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "ffi-engineer",
+                "platform-versioning",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 8,
+            "started_at": "2026-12-20T02:12:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large cross-layer change to state-transition proof generation and verification, identity key handling, and shielded balance/top-up proofs in files such as `rs-drive/src/prove/prove_state_transition/v2/mod.rs` and `rs-drive/src/verify/state_transition/verify_state_transition_was_executed_with_proof/v0/mod.rs`, affecting cryptographic proof soundness and funds-related state.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 8,
+            "started_at": "2026-12-20T02:12:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 7,
+            "started_at": "2026-12-20T02:12:53Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "feat(drive): prove an identity's create, update and shielded top-up as the keys they name",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "phase1",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 23
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1556,7 +1640,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 9,
       "priority_overflow": 3,
@@ -1567,14 +1651,14 @@
     },
     "ci_watches": {
       "queued": 0,
-      "watching": 1
+      "watching": 0
     },
     "degraded": {
       "active": false,
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-20T02:09:09Z",
+        "at": "2026-12-20T02:12:47Z",
         "quota_exhausted": false,
         "reason": "gpt-6.3-astra answered"
       },
@@ -1587,10 +1671,11 @@
       "closed": 1929,
       "done": 17265,
       "failed": 127,
+      "running": 1,
       "superseded": 6078
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-20T02:08:27Z",
+    "ingest_last_at": "2026-12-20T02:12:16Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1626,7 +1711,7 @@
         "pool": "muse",
         "running": 0,
         "slots": 20,
-        "waiting": 0
+        "waiting": 1
       },
       {
         "pool": "opencode",
@@ -1636,9 +1721,9 @@
       }
     ],
     "last_run_done_at": "2026-12-20T02:07:01Z",
-    "last_run_started_at": "2026-12-20T02:01:54Z",
+    "last_run_started_at": "2026-12-20T02:12:33Z",
     "median_run_minutes": 6.516666666666667,
-    "notify_last_at": "2026-12-20T02:09:29Z",
+    "notify_last_at": "2026-12-20T02:12:17Z",
     "oldest_queued_at": null,
     "priority_queued": 0,
     "queued": [],
@@ -1649,7 +1734,7 @@
       "reviews": 9,
       "tokens": 67716881
     },
-    "ts": "2026-12-20T02:12:01Z",
+    "ts": "2026-12-20T02:13:00Z",
     "typical_minutes_by_tier": {
       "critical": 17.6,
       "low": 6.5,
@@ -1658,9 +1743,9 @@
       "unknown": 0.7
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 10.116666666666667,
+      "idle_minutes": 0.45,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1668,7 +1753,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-20T02:12:01Z",
+    "generated_at": "2026-12-20T02:13:00Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
