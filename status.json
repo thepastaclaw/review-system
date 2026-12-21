@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-21T00:53:02Z",
-  "generated_at": "2026-12-21T00:53:03Z",
+  "data_as_of": "2026-12-21T00:54:02Z",
+  "generated_at": "2026-12-21T00:54:03Z",
   "history": {
     "daily": [
       {
@@ -531,7 +531,7 @@
     ],
     "findings_by_severity": [
       {
-        "count": 96438,
+        "count": 96441,
         "severity": "blocking"
       },
       {
@@ -539,7 +539,7 @@
         "severity": "nitpick"
       },
       {
-        "count": 128582,
+        "count": 128583,
         "severity": "suggestion"
       }
     ],
@@ -547,18 +547,18 @@
       "paths": {
         "normal": {
           "duration": {
-            "median_seconds": 996,
-            "n": 1076,
-            "p90_seconds": 5375
+            "median_seconds": 992,
+            "n": 1075,
+            "p90_seconds": 5376
           },
           "slot_wait": {
             "median_seconds": 107,
-            "n": 1076,
-            "p90_seconds": 4206
+            "n": 1075,
+            "p90_seconds": 4207
           },
           "wait": {
             "median_seconds": 1818,
-            "n": 1308,
+            "n": 1307,
             "p90_seconds": 1948
           }
         },
@@ -926,9 +926,9 @@
       },
       {
         "effort": "medium",
-        "lanes": 15624,
-        "tokens_in": 3531734735,
-        "tokens_out": 32804303
+        "lanes": 15625,
+        "tokens_in": 3531897500,
+        "tokens_out": 32808372
       },
       {
         "effort": "high",
@@ -1015,11 +1015,11 @@
         "tokens_out": 6933601
       },
       {
-        "avg_tokens_per_lane": 848923.0,
-        "lanes": 8884,
+        "avg_tokens_per_lane": 848846.0,
+        "lanes": 8885,
         "model": "gpt-6.3-astra",
-        "tokens_in": 7499037031,
-        "tokens_out": 42794750
+        "tokens_in": 7499199796,
+        "tokens_out": 42798819
       },
       {
         "avg_tokens_per_lane": 1924188.0,
@@ -1032,8 +1032,8 @@
     "tokens_by_run": [
       {
         "run_id": 22503,
-        "tokens_in": 10339232,
-        "tokens_out": 54656
+        "tokens_in": 10501997,
+        "tokens_out": 58725
       },
       {
         "run_id": 22502,
@@ -1532,16 +1532,16 @@
       }
     ],
     "totals": {
-      "avg_tokens_per_completed_review": 10947994,
+      "avg_tokens_per_completed_review": 10948003,
       "completed_reviews": 17674,
-      "findings": 234067,
+      "findings": 234071,
       "findings_posted": 25504,
       "reviews": 17745,
       "reviews_imported": 2245,
       "runs": 22503,
-      "tokens_in": 191475637943,
-      "tokens_out": 2019202442,
-      "tokens_total": 193494840385
+      "tokens_in": 191475800708,
+      "tokens_out": 2019206511,
+      "tokens_total": 193495007219
     }
   },
   "live": {
@@ -1550,12 +1550,16 @@
         "attempt": 1,
         "author": "QuantumExplorer",
         "deadline_at": "2026-12-21T06:45:57Z",
-        "deadline_in_seconds": 21175,
+        "deadline_in_seconds": 21115,
         "degraded": false,
-        "elapsed_seconds": 425,
-        "findings": null,
+        "elapsed_seconds": 485,
+        "findings": {
+          "blocking": 3,
+          "nitpick": 0,
+          "suggestion": 1
+        },
         "heartbeat_age_seconds": 5,
-        "heartbeat_at": "2026-12-21T00:52:57Z",
+        "heartbeat_at": "2026-12-21T00:53:57Z",
         "id": 22503,
         "lanes": [
           {
@@ -1607,6 +1611,16 @@
             "status": "completed",
             "tokens_in": 2866576,
             "tokens_out": 13265
+          },
+          {
+            "attempt": 1,
+            "effort": "medium",
+            "model": "gpt-6.3-astra",
+            "phase": "verify2",
+            "role": "verifier",
+            "status": "completed",
+            "tokens_in": 162765,
+            "tokens_out": 4069
           }
         ],
         "live_lanes": [
@@ -1614,24 +1628,24 @@
             "effort": "medium",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "verify2",
+            "phase": "confirm",
             "pool": "gpt",
-            "role": "verifier",
-            "since_seconds": 54,
+            "role": "confirm",
+            "since_seconds": 19,
             "state": "running"
           }
         ],
         "number": 7247,
         "overdue": false,
         "own_key": null,
-        "phase": "verify2",
+        "phase": "confirm",
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7247",
         "priority": true,
-        "progress": 0.89,
+        "progress": 0.916,
         "queue": "live",
         "queued_at": "2026-12-21T00:45:33Z",
-        "remaining_seconds": 37,
+        "remaining_seconds": 42,
         "repo": "dashpay/platform",
         "sha": "e3dc0982827393513aaa6ad2ac4256f050b55c99",
         "started_at": "2026-12-21T00:45:57Z",
@@ -1707,17 +1721,27 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "blockers": 3,
+              "findings": 4
+            },
             "name": "verify2",
-            "seconds": 54,
+            "seconds": 91,
             "started_at": "2026-12-21T00:52:08Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "confirm",
+            "seconds": 20,
+            "started_at": "2026-12-21T00:53:42Z",
             "status": "running"
           }
         ],
         "tier": "critical",
         "title": "feat: close the swift and kotlin sdk gaps found by the react native port",
-        "tokens_in": 10339232,
-        "tokens_out": 54656,
+        "tokens_in": 10501997,
+        "tokens_out": 58725,
         "trigger": "new_push",
         "upcoming": [
           "publish"
@@ -1823,7 +1847,7 @@
     "last_run_done_at": "2026-12-21T00:00:59Z",
     "last_run_started_at": "2026-12-21T00:45:57Z",
     "median_run_minutes": 8.85,
-    "notify_last_at": "2026-12-21T00:50:45Z",
+    "notify_last_at": "2026-12-21T00:53:13Z",
     "oldest_queued_at": null,
     "priority_queued": 0,
     "queued": [],
@@ -1834,7 +1858,7 @@
       "reviews": 2,
       "tokens": 81571266
     },
-    "ts": "2026-12-21T00:53:02Z",
+    "ts": "2026-12-21T00:54:02Z",
     "typical_minutes_by_tier": {
       "critical": 16.4,
       "low": 6.7,
@@ -1845,7 +1869,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 7.083333333333333,
+      "idle_minutes": 8.083333333333334,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1853,7 +1877,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-21T00:53:02Z",
+    "generated_at": "2026-12-21T00:54:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
