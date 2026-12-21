@@ -814,3 +814,197 @@ def test_a_saved_transcript_keeps_no_secret(tmp_path, monkeypatch):
     for path in (art / lane_mod.TRANSCRIPT, art / lane_mod.SUBAGENT_TRANSCRIPTS / "a.jsonl.gz"):
         text = gzip.decompress(path.read_bytes()).decode()
         assert KEY not in text and lane_mod.REDACTED in text
+
+
+class _Waiting:
+    """A GPT lane of a priority-eligible run, gated by the real pool code while every shared
+    gpt slot is taken by other runs; `tick` stands for the box being ticked."""
+
+    def __init__(self, cfg, conn, tmp_path, inner=None):
+        import threading
+
+        from reviewsys.db import connect
+
+        self.rid, owner = _scheduled_run(cfg, conn)
+        self.slots = cfg.work_dir / "lane-slots"
+        self.slots.mkdir(parents=True, exist_ok=True)
+        n = lanepool.limit(conn, cfg, "gpt") or 1
+        self.held = [lanepool._try_slots(self.slots, "gpt", range(i, i + 1)) for i in range(n)]
+        self.tick = threading.Event()
+        self.calls: list[str | None] = []
+        local = threading.local()
+
+        def conn_here():
+            if not hasattr(local, "c"):
+                local.c = connect(cfg.db_path)
+            return local.c
+
+        def ran(spec, artifact_dir, worktree):
+            self.calls.append(spec.pool)
+            return LaneResult(exit_code=0, stdout="", stderr="", duration_s=0, result_text="ok")
+
+        gated = lanepool.gated(
+            inner or ran,
+            conn_here,
+            cfg,
+            run_stopped=lambda: False,
+            queue="priority",
+            run_id=self.rid,
+        )
+        self.routed = author_lanes.routed(
+            gated, conn_here, cfg, self.rid, owner, eligible=self.tick.is_set
+        )
+        self.result: list[LaneResult] = []
+        self.thread = threading.Thread(
+            target=lambda: self.result.append(
+                self.routed(_spec(tmp_path), tmp_path / "a", tmp_path)
+            )
+        )
+
+    def start_and_wait_in_line(self):
+        import time
+
+        self.thread.start()
+        deadline = time.monotonic() + 10
+        while not lanepool.waiting_line(self.slots, "gpt"):
+            assert time.monotonic() < deadline, "the lane never lined up"
+            time.sleep(0.01)
+
+    def free_shared_slots(self):
+        for fd in self.held:
+            if fd is not None:
+                lanepool.release(fd)
+        self.held = []
+
+    def finish(self) -> LaneResult:
+        self.thread.join(10)
+        self.free_shared_slots()
+        assert not self.thread.is_alive()
+        (res,) = self.result
+        return res
+
+
+def test_a_gpt_lane_waiting_for_a_shared_slot_moves_to_the_owner_when_the_box_is_ticked(
+    owned, conn, tmp_path, monkeypatch
+):
+    """tenderdash#1711/#1715: a normal review's Phase 2 GPT lane waits in the shared gpt line;
+    the author ticks the box: it leaves the line and runs on the owner's endpoint."""
+    monkeypatch.setattr(author_lanes, "REROUTE_SECONDS", 0.0)
+    lane = _Waiting(owned, conn, tmp_path)
+    lane.start_and_wait_in_line()
+    lane.tick.set()
+    res = lane.finish()
+    assert res.ok and lane.calls == ["author-lklimek"]
+    assert not lanepool.waiting_line(lane.slots, "gpt"), "its shared ticket is gone"
+    (detail,) = conn.execute(
+        "SELECT detail FROM events WHERE kind='author_lanes.promoted' AND run_id=?", (lane.rid,)
+    ).fetchone()
+    assert detail == "lklimek general: left the shared line for the owner's endpoint"
+    run = conn.execute("SELECT * FROM runs WHERE id=?", (lane.rid,)).fetchone()
+    assert (run["own_key_owner"], run["own_key_lanes"]) == ("lklimek", 1)
+
+
+def test_a_waiting_lane_stays_in_the_shared_line_while_the_owner_cools_down(
+    owned, conn, tmp_path, monkeypatch
+):
+    monkeypatch.setattr(author_lanes, "REROUTE_SECONDS", 0.0)
+    lane = _Waiting(owned, conn, tmp_path)
+    author_lanes._cool(conn, owned, "lklimek")
+    lane.start_and_wait_in_line()
+    lane.tick.set()
+    import time
+
+    time.sleep(0.2)  # many polls: it may not leave while the owner is down
+    assert lane.thread.is_alive() and not lane.calls
+    lane.free_shared_slots()
+    res = lane.finish()
+    assert res.ok and lane.calls == [None]
+    assert not conn.execute("SELECT 1 FROM events WHERE kind='author_lanes.promoted'").fetchone()
+
+
+def test_a_promoted_lane_the_owner_fails_reruns_on_the_shared_pool(
+    owned, conn, tmp_path, monkeypatch
+):
+    monkeypatch.setattr(author_lanes, "REROUTE_SECONDS", 0.0)
+    holder: list[_Waiting] = []
+
+    def flaky(spec, artifact_dir, worktree):
+        holder[0].calls.append(spec.pool)
+        if spec.pool == "author-lklimek":
+            holder[0].free_shared_slots()  # the shared pool has room by the time it falls back
+            return LaneResult(
+                exit_code=1, stdout="", stderr="", duration_s=0, result_text="API Error: 502 bad"
+            )
+        return LaneResult(exit_code=0, stdout="", stderr="", duration_s=0, result_text="ok")
+
+    lane = _Waiting(owned, conn, tmp_path, inner=flaky)
+    holder.append(lane)
+    lane.start_and_wait_in_line()
+    lane.tick.set()
+    res = lane.finish()
+    assert res.ok and lane.calls == ["author-lklimek", None]
+    assert author_lanes.down_until(conn, "lklimek") is not None
+
+
+def test_a_gpt_lane_already_running_on_the_shared_pool_is_left_alone(
+    owned, conn, tmp_path, monkeypatch
+):
+    """A box ticked while the lane runs moves nothing: it finishes in its shared slot."""
+    monkeypatch.setattr(author_lanes, "REROUTE_SECONDS", 0.0)
+    holder: list[_Waiting] = []
+
+    def running(spec, artifact_dir, worktree):
+        import time
+
+        holder[0].calls.append(spec.pool)
+        holder[0].tick.set()  # ticked mid-lane
+        time.sleep(0.1)
+        return LaneResult(exit_code=0, stdout="", stderr="", duration_s=0, result_text="ok")
+
+    lane = _Waiting(owned, conn, tmp_path, inner=running)
+    holder.append(lane)
+    lane.free_shared_slots()  # a shared slot is free: the lane starts at once
+    lane.thread.start()
+    res = lane.finish()
+    assert res.ok and lane.calls == [None]
+    assert not conn.execute("SELECT 1 FROM events WHERE kind='author_lanes.promoted'").fetchone()
+
+
+def _gated(cfg, conn, inner, *, stopped=lambda: False):
+    return lanepool.gated(inner, lambda: conn, cfg, run_stopped=stopped, queue="priority", run_id=1)
+
+
+def test_a_lane_stopped_as_it_would_leave_the_line_comes_back_cancelled(owned, conn, tmp_path):
+    """A run cancelled while its waiting lane is being moved: the lane is stopped, not moved."""
+    slots = owned.work_dir / "lane-slots"
+    slots.mkdir(parents=True, exist_ok=True)
+    n = lanepool.limit(conn, owned, "gpt") or 1
+    held = [lanepool._try_slots(slots, "gpt", range(i, i + 1)) for i in range(n)]
+    calls = iter((False,))  # not stopped when the lane asks to leave, stopped right after
+
+    try:
+        spec = dataclasses.replace(_spec(tmp_path), leave_line=lambda: True)
+        res = _gated(
+            owned,
+            conn,
+            lambda *_: pytest.fail("never runs"),
+            stopped=lambda: next(calls, True),
+        )(spec, tmp_path / "a", tmp_path)
+    finally:
+        for fd in held:
+            if fd is not None:
+                lanepool.release(fd)
+    assert res.cancelled and not res.left_line and not res.started
+
+
+def test_leave_line_is_never_asked_once_the_lane_has_its_slot(owned, conn, tmp_path):
+    asked: list[bool] = []
+
+    def leave() -> bool:
+        asked.append(True)
+        return True
+
+    spec = dataclasses.replace(_spec(tmp_path), leave_line=leave)
+    ok = LaneResult(exit_code=0, stdout="", stderr="", duration_s=0, result_text="ok")
+    res = _gated(owned, conn, lambda *_: ok)(spec, tmp_path / "a", tmp_path)
+    assert res.ok and res.started and not asked

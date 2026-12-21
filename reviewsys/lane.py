@@ -91,6 +91,9 @@ class LaneSpec:
     # polled while the lane runs: True stops it (the run was cancelled, or a sibling lane of
     # the same phase failed and the phase is being abandoned)
     should_stop: Callable[[], bool] | None = None
+    # asked while the lane waits for a pool slot or out a paused pool, never once it runs:
+    # True takes it out of line unstarted (`LaneResult.left_line`), to run elsewhere
+    leave_line: Callable[[], bool] | None = None
     parallel: bool = False  # a reviewer lane running beside its siblings (lanepool lines these up)
     # the lane-slot pool when it is not the model family's (comparison lanes: lanepool.COMPARE_POOL)
     pool: str | None = None
@@ -140,6 +143,7 @@ class LaneResult:
     subtype: str | None = None
     cancelled: bool = False  # stopped by `LaneSpec.should_stop`, not by the model or a timeout
     started: bool = True  # False: stopped while waiting for a lane slot, never ran
+    left_line: bool = False  # never ran: `LaneSpec.leave_line` took it out of the slot line
     session_id: str | None = None  # the envelope's, when the CLI reported one
     structured: dict[str, Any] | None = None  # the envelope's schema-validated answer, if any
     errors: list[str] = field(default_factory=list)  # an error envelope's `errors`, if any

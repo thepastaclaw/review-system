@@ -176,6 +176,32 @@ def test_a_primary_lane_waits_while_paused_and_others_start_at_once(conn, paused
     assert out[0].ok and ran == ["glm-5.3-flash", "gpt-5.6-sol"]
 
 
+def test_a_lane_held_by_a_pause_leaves_when_its_caller_moves_it(conn, paused_cfg, tmp_path):
+    """A GPT lane held by a paused pool is taken out unstarted once `leave_line` says so (a box
+    ticked for an author's own key, author_lanes.routed), and never runs here."""
+    ran: list[str] = []
+    move = threading.Event()
+    gated = lanepool.gated(
+        lambda spec, a, w: (ran.append(spec.model), _ok())[1],
+        _conns(paused_cfg),
+        paused_cfg,
+        run_stopped=lambda: False,
+        queue="live",
+        run_id=0,
+    )
+    _pause(conn)
+    art = tmp_path / "gpt"
+    out: list[LaneResult] = []
+    spec = dataclasses.replace(_spec(tmp_path, "gpt-5.6-sol"), leave_line=move.is_set)
+    t = threading.Thread(target=lambda: out.append(gated(spec, art, tmp_path)))
+    t.start()
+    _until(lambda: _state(art) == "waiting")
+    move.set()
+    t.join(10)
+    (res,) = out
+    assert res.left_line and not res.started and not res.cancelled and not ran
+
+
 def test_a_lane_in_line_when_the_pause_begins_waits_it_out(conn, paused_cfg, tmp_path, monkeypatch):
     monkeypatch.setattr(lanepool, "limit", lambda *_: 1)
     ran: list[str] = []
