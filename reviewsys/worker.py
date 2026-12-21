@@ -389,6 +389,8 @@ class RunContext:
     # the standing verdict a degraded same-sha re-review left in place (`_verdict_update`):
     # recorded again after its informational summary, whose canonical event is only COMMENT
     kept_verdict: str = ""
+    # the inline part of a same-sha verdict update (`_verdict_update`), for the v12 ledger
+    update_inline: publish.ReviewModel | None = None
     reviewers: list[dict[str, Any]] = field(default_factory=list)
     lane_runner: LaneRunner = run_claude_lane
     dry_run: bool = False
@@ -4606,6 +4608,24 @@ def _verdict_update(
             if h in lifted and t.get("title") and t.get("severity") == "blocking"
         ]
     disputed = [f.title for f in _newly_disputed(ctx, verified)]
+    # dashpay/dash#8513: a finding without a thread of its own goes inline with the follow-up
+    threaded = ctx.thread_index.keys() | ctx.open_threads.keys()
+    unthreaded = [
+        f
+        for f in verified.findings
+        if f.extra.get("revives")
+        or f.extra.get("regression_of")
+        or not {f.hash, f.prior_hash} & threaded
+    ]
+    inline = ctx.update_inline = _build_review(
+        ctx,
+        phase=phase,
+        verified=dataclasses.replace(verified, findings=unthreaded),
+        verifier_lm=verifier_lm,
+        phase2_skipped=phase2_skipped,
+        rereview=True,
+        batch=batch,
+    )
     result = publish.publish_verdict_update(
         ctx.gh,
         repo=ctx.repo,
@@ -4620,6 +4640,7 @@ def _verdict_update(
         note=f"Disputed, left to the maintainers: {'; '.join(disputed)}." if disputed else "",
         dry_run=ctx.dry_run,
         batch=batch,
+        comments=inline.comments,
     )
     if not result.posted:
         _record_dry_publication(ctx, phase, result, verified.findings, verdict_update=True)
@@ -8401,6 +8422,9 @@ def _publish12(
                                 source="verifier",
                             ),
                         )
+                if ctx.update_inline is not None:
+                    _record_folds(ctx, ctx.update_inline)
+                _record_revivals(ctx, verified)
                 return update
         model, result = _publish_review(
             ctx,

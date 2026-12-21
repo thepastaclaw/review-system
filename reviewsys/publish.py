@@ -2649,6 +2649,7 @@ def render_verdict_update(
     new_event: str,
     lifted_blockers: list[str],
     note: str = "",
+    inline: int = 0,
 ) -> str:
     n = verified.blocker_count
     summary = "\n".join(
@@ -2683,8 +2684,13 @@ def render_verdict_update(
     if verified.followups:
         parts += [*_followups_block(verified.followups)[1:], ""]
     parts += [
-        "_Same commit as the standing review; the inline threads above carry the per-finding "
-        "outcome. This follow-up exists only to correct the verdict._",
+        (
+            f"_Same commit as the standing review; {inline} finding(s) that had no thread are "
+            "posted inline with this follow-up, which corrects the verdict._"
+            if inline
+            else "_Same commit as the standing review; the inline threads above carry the "
+            "per-finding outcome. This follow-up exists only to correct the verdict._"
+        ),
         "",
         "<details>",
         "<summary>Review provenance</summary>",
@@ -2835,7 +2841,11 @@ def publish_verdict_update(
     note: str = "",
     dry_run: bool = False,
     batch: ReviewBatch | None = None,
+    comments: list[dict[str, Any]] | None = None,
 ) -> PublishResult:
+    """`comments`: inline comments for the findings this re-review raised that have no thread
+    yet (`build`), posted with the follow-up so they can be answered and resolved."""
+    comments = list(comments or [])
     event = verdict_event(verified, provenance)
     body = render_verdict_update(
         head_sha=head_sha,
@@ -2846,6 +2856,7 @@ def publish_verdict_update(
         new_event=event,
         lifted_blockers=lifted_blockers,
         note=note,
+        inline=len(comments),
     )
     own = github.pr_meta(gh, repo, number).author.lower() == bot_login.lower()
     transport = transport_event(event, own_pr=own)
@@ -2857,16 +2868,19 @@ def publish_verdict_update(
             event=event,
             transport_event=transport,
             body=body,
+            comments=comments,
             skipped_reason="dry_run",
         )
     if batch is not None:
-        resp = batch.submit_review(commit_id=head_sha, event=transport, body=body, comments=[])
+        resp = batch.submit_review(
+            commit_id=head_sha, event=transport, body=body, comments=comments
+        )
     else:
         resp = github.post_review(
             gh,
             repo,
             number,
-            {"commit_id": head_sha, "body": body, "event": transport, "comments": []},
+            {"commit_id": head_sha, "body": body, "event": transport, "comments": comments},
         )
     return PublishResult(
         posted=True,
@@ -2876,6 +2890,7 @@ def publish_verdict_update(
         review_id=int(resp["id"]),
         review_url=str(resp.get("html_url") or "") or None,
         review_node_id=str(resp.get("node_id") or "") or None,
+        comments=comments,
     )
 
 

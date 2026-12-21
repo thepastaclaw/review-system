@@ -496,3 +496,52 @@ def test_a_reworded_refind_of_an_issue_conceded_this_round_is_a_conflict(v12, co
         "outcome": "WITHDRAWN",
         "verdict": "CONFIRMED",
     }
+
+
+def test_a_same_sha_update_posts_its_new_blocker_inline(v12, conn, gh, lanes, git):
+    """dashpay/dash#8513: a same-commit re-review that turns the verdict into a request for
+    changes posts the new blocker inline with the follow-up, and only that one."""
+    lanes.verify12 = confirm_matches
+    lanes.candidates["default"] = []
+    lanes.candidates["general"] = [cand("Add a regression test", severity="suggestion", line=20)]
+    run_round(v12, conn, gh, lanes, A)
+    publish_threads(gh)
+    lanes.candidates["general"] = [cand("Fee estimate omits drainage")]
+    before = len(gh.posted_reviews)
+    run_round(v12, conn, gh, lanes, A, Trigger.MANUAL)
+    upd = gh.posted_reviews[before]
+    assert "Standing review was `COMMENTED`; this re-review is `REQUEST_CHANGES`" in upd["body"]
+    (comment,) = upd["comments"]
+    assert "Fee estimate omits drainage" in comment["body"]
+    assert "1 finding(s) that had no thread are posted inline" in upd["body"]
+
+
+def _approved_after_settling(v12, conn, gh, lanes, git, status):
+    fee, root = _fixed_blocker(v12, conn, gh, lanes, git, status=status)
+    git.change("f.rs", 11, at="d" * 40)
+    run_round(v12, conn, gh, lanes, "d" * 40)
+    assert gh.posted_reviews[-1]["event"] == "APPROVE"
+    return fee, root
+
+
+def test_a_same_sha_update_gives_a_revival_a_thread_of_its_own(v12, conn, gh, lanes, git):
+    fee, _ = _approved_after_settling(v12, conn, gh, lanes, git, "WITHDRAWN")
+    lanes.candidates["general"] = [cand(f"Fee estimate omits drainage [settled:{fee}]")]
+    before = len(gh.posted_reviews)
+    run_round(v12, conn, gh, lanes, "d" * 40, Trigger.MANUAL)
+    upd = gh.posted_reviews[before]
+    assert upd["event"] == "REQUEST_CHANGES"
+    (comment,) = upd["comments"]
+    assert "Fee estimate omits drainage" in comment["body"]
+    assert by_title(conn)["Fee estimate omits drainage"].status == "open"
+
+
+def test_a_same_sha_update_records_a_fold_onto_a_closed_thread(v12, conn, gh, lanes, git):
+    _, root = _approved_after_settling(v12, conn, gh, lanes, git, "FIXED")
+    lanes.candidates["general"] = [cand("Fee estimate still omits the drainage cost")]
+    before = len(gh.posted_reviews)
+    run_round(v12, conn, gh, lanes, "d" * 40, Trigger.MANUAL)
+    upd = gh.posted_reviews[before]
+    assert upd["event"] == "REQUEST_CHANGES" and upd["comments"] == []
+    issue = by_title(conn)["Fee estimate omits drainage"]
+    assert issue.status == "open" and issue.comment_id == root
