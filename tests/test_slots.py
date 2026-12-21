@@ -1,4 +1,4 @@
-"""Review slots scale with the usable OpenAI accounts: 2 + 1 per account, at most 3 accounts."""
+"""The gpt lane pool scales with the usable OpenAI accounts: 2 + 1 per account."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from dataclasses import replace
 from typing import Any
 
 from reviewsys import slots
+from reviewsys.daemon import Daemon
 from reviewsys.db import fmt_ts, kv_set, now_dt, tx
 from reviewsys.notify import Notifier
 from reviewsys.scheduler import schedule
@@ -91,12 +92,15 @@ def _refresh(conn, cfg, mgmt) -> slots.Capacity:
     return slots.refresh(conn, cfg, mgmt)[0]
 
 
-def test_capacity_is_two_plus_one_per_usable_account_capped_at_three(cfg, conn):
+def test_capacity_is_two_plus_one_per_usable_account(cfg, conn):
     assert slots.capacity(conn, cfg).ceiling == 3, "no reading yet: the static 2 + 1"
-    for usable, expect in ((0, (2, 1)), (1, (2, 1)), (2, (4, 2)), (3, (6, 3)), (5, (6, 3))):
+    for usable, expect in ((0, (2, 1)), (1, (2, 1)), (2, (4, 2)), (3, (6, 3)), (6, (12, 6))):
         cap = _refresh(conn, cfg, _Mgmt(_accounts(usable, n_spent=2)))
         assert (cap.normal, cap.priority) == expect, usable
-    assert "5 of 7 OpenAI accounts usable, capped at 3" in cap.reason
+    assert cap.reason == "6 of 8 OpenAI accounts usable"
+    bounded = _refresh(conn, replace(cfg, account_scale_max=3), _Mgmt(_accounts(5, n_spent=2)))
+    assert bounded.ceiling == 9
+    assert bounded.reason == "5 of 7 OpenAI accounts usable, capped at 3"
     disabled = _file("off", disabled=True, quota=_quota(0))
     cap = _refresh(conn, cfg, _Mgmt([*_accounts(1), disabled]))
     assert cap.usable == 1, "a credential disabled in the proxy is not an account"
@@ -218,6 +222,13 @@ def test_scaling_disabled_keeps_static_slots(cfg, conn):
     static = replace(cfg, account_scale_max=1)
     _refresh(conn, static, _Mgmt(_accounts(3)))
     assert slots.capacity(conn, static).ceiling == 3
+
+
+def test_daemon_reads_the_accounts_unless_scaling_is_off(cfg, conn, gh, notifier):
+    for scale_max, reads in ((0, True), (3, True), (1, False)):
+        c = replace(cfg, account_scale_max=scale_max)
+        names = {t.name for t in Daemon(c, conn, gh=gh, notifier=notifier).tasks}
+        assert ("accounts" in names) == reads, scale_max
 
 
 def test_accounts_scale_the_gpt_lane_pool_not_the_runs(cfg, conn):
@@ -378,7 +389,7 @@ def test_brief_transient_cooldown_stays_usable_but_quota_and_long_cooldowns_bloc
     assert not long_transient.usable
 
     parked = _classify(_file("zero", quota=_quota(10), weight=0))
-    assert not parked.usable and parked.weight == 0 and "weight 0" in parked.reason
+    assert not parked.usable and "weight 0" in parked.reason
 
     neg = _classify(_file("neg", quota=_quota(10), weight=-5))
     assert not neg.usable
@@ -416,83 +427,10 @@ def test_brief_transient_cooldown_stays_usable_but_quota_and_long_cooldowns_bloc
     assert not dead_unavail.usable, "unavailable with no next_retry_after must stay unusable"
 
 
-def test_capacity_scales_by_effective_weight_to_protect_single_healthy_seat(cfg, conn):
-    # 1 healthy seat + 2 overloaded/derated seats: effective = 1
-    cap = _refresh(
-        conn,
-        cfg,
-        _Mgmt(
-            [
-                _file("healthy", quota=_quota(13), weight=218),
-                _file("ov1", quota=_quota(35), weight=55),
-                _file("ov2", quota=_quota(8), weight=33),
-            ]
-        ),
-    )
-    assert (cap.usable, cap.scale, cap.ceiling) == (3, 1, 3)
-    assert "3 of 3 OpenAI accounts usable (effective 1 by weight)" in cap.reason
-
-    # 1 healthy seat (200) + 2 overloaded seats (50, 50): still effective 1
-    cap_ov = _refresh(
-        conn,
-        cfg,
-        _Mgmt(
-            [
-                _file("healthy", quota=_quota(10), weight=200),
-                _file("ov1", quota=_quota(35), weight=50),
-                _file("ov2", quota=_quota(35), weight=50),
-            ]
-        ),
-    )
-    assert (cap_ov.usable, cap_ov.scale, cap_ov.ceiling) == (3, 1, 3)
-
-    # 1 healthy seat + 2 post-restart weight-1 spent seats (or one missing weight)
-    cap2 = _refresh(
-        conn,
-        cfg,
-        _Mgmt(
-            [
-                _file("healthy", quota=_quota(10), weight=218),
-                _file("spent1", quota={"signals": {}}, weight=1),
-                _file("spent2", quota={"signals": {}}),
-            ]
-        ),
-    )
-    assert (cap2.usable, cap2.scale, cap2.ceiling) == (3, 1, 3)
-
-    # 2 healthy skewed seats: normal pacing skew keeps full scale=2
-    cap_skew2 = _refresh(
-        conn,
-        cfg,
-        _Mgmt(
-            [
-                _file("h1", quota=_quota(10), weight=210),
-                _file("h2", quota=_quota(15), weight=190),
-            ]
-        ),
-    )
-    assert (cap_skew2.usable, cap_skew2.scale, cap_skew2.ceiling) == (2, 2, 6)
-
-    # 3 healthy skewed seats (including at quotabal's max_share=0.35): keeps full scale=3
-    for weights in ((220, 200, 180), (350, 325, 325), (200, 200, 200)):
-        cap_skew3 = _refresh(
-            conn,
-            cfg,
-            _Mgmt([_file(f"h{i}", quota=_quota(10), weight=w) for i, w in enumerate(weights)]),
-        )
-        assert (cap_skew3.usable, cap_skew3.scale, cap_skew3.ceiling) == (3, 3, 9), weights
-        assert "by weight" not in cap_skew3.reason
-
-    # 2 healthy seats + 1 overloaded seat: effective = 2
-    cap3 = _refresh(
-        conn,
-        cfg,
-        _Mgmt(
-            [
-                _file("h1", quota=_quota(10), weight=200),
-                _file("h2", quota=_quota(10), weight=200),
-                _file("ov", quota=_quota(35), weight=50),
-            ]
-        ),
-    )
-    assert (cap3.usable, cap3.scale, cap3.ceiling) == (3, 2, 6)
+def test_account_weights_do_not_shrink_the_pool(cfg, conn):
+    """2026-12-21: one account weighted to be spent by a deadline cut six accounts to 3 lanes."""
+    weights = (7217, 479, 280, 272, 150, 62)
+    files = [_file(f"a{i}", quota=_quota(20), weight=w) for i, w in enumerate(weights)]
+    cap = _refresh(conn, cfg, _Mgmt(files))
+    assert (cap.usable, cap.ceiling) == (6, 18)
+    assert cap.reason == "6 of 6 OpenAI accounts usable"
