@@ -3182,8 +3182,10 @@ def test_a_deferral_is_stated_once_on_a_thread_that_last_said_still_applies(cfg,
 
 
 def test_same_sha_rereview_that_finds_a_blocker_updates_final_verdict(cfg, conn, gh, lanes):
-    """The standing review is a clean FINAL; the re-review finds a blocker at Phase 1. Instead of
-    stacking a full preliminary review on the same commit, the final verdict gets a follow-up."""
+    """The standing review is a clean FINAL; the re-review finds blockers at Phase 1. Instead of
+    stacking a full preliminary review on the same commit, the final verdict gets a follow-up,
+    which carries the new blockers as inline threads: on their own lines, or anchored on the
+    file's first change when theirs are outside the diff (dashpay/dash#8513)."""
     s = _sugg()
     fh = _seed_prior(conn, s)
     human = {
@@ -3203,15 +3205,20 @@ def test_same_sha_rereview_that_finds_a_blocker_updates_final_verdict(cfg, conn,
         }
     )
     b = _blocking()
+    off = {
+        **_blocking("Migration aborts on a large redeem script"),
+        "line_start": 300,
+        "line_end": 305,
+    }
     lanes.reviewer["default"] = {
         "summary": "found a real problem",
-        "findings": [b],
+        "findings": [b, off],
         "out_of_scope_findings": [],
         "prior_finding_reconciliation": [
             {"finding_hash": fh, "status": "FIXED", "reason": "Addressed."}
         ],
     }
-    lanes.verifier["default"] = _verifier([b])
+    lanes.verifier["default"] = _verifier([b, off])
     with tx(conn):
         conn.execute("UPDATE heads SET sha=?, status='done'", (HEAD,))
         enqueue_head(conn, cfg, "dashpay/platform", 1, HEAD, Trigger.MANUAL)
@@ -3219,10 +3226,54 @@ def test_same_sha_rereview_that_finds_a_blocker_updates_final_verdict(cfg, conn,
     assert worker.main(cfg, conn, rid, gh=gh, lane_runner=lanes, heartbeat=False) == RunStatus.DONE
     assert len(gh.posted_reviews) == 2
     upd = gh.posted_reviews[1]
-    assert upd["event"] == "REQUEST_CHANGES" and upd["comments"] == []
+    assert upd["event"] == "REQUEST_CHANGES"
     assert "Standing review was `COMMENTED`; this re-review is `REQUEST_CHANGES`" in upd["body"]
-    assert "1 blocking finding(s) now stand" in upd["body"]
+    assert "2 blocking finding(s) now stand" in upd["body"]
+    at = {(c["path"], c["line"]): c["body"] for c in upd["comments"]}
+    assert set(at) == {("f.rs", 12), ("f.rs", 10)}
+    assert f"**🔴 Blocking: {b['title']}**" in at[("f.rs", 12)]
+    assert f"**🔴 Blocking: {off['title']}**" in at[("f.rs", 10)]
+    assert "_About `f.rs:300-305`, outside this PR's diff" in at[("f.rs", 10)]
+    assert " at=f.rs lines=300-305 -->" in at[("f.rs", 10)]
+    assert "2 finding(s) that had no thread are posted inline with this follow-up" in upd["body"]
+    assert "inline threads above" not in upd["body"]
     assert any("**Resolved**" in r["body"] for r in gh.replies)
+
+
+def test_a_verdict_update_posts_only_the_findings_without_a_thread(cfg, conn, gh, lanes):
+    """A carried finding that still stands keeps its own thread; the follow-up opens a thread
+    only for the new blocker."""
+    s = _sugg()
+    fh = _seed_prior(conn, s)
+    human = {"id": 901, "author": "knst", "body": "?", "created_at": "x", "association": "MEMBER"}
+    gh.threads = [_prior_thread(fh, replies=[human])]
+    gh.posted_reviews.append(
+        {
+            "id": 4242,
+            "event": "COMMENT",
+            "html_url": "https://gh/r/4242",
+            "body": f"<!-- thepastaclaw-review-phase v1 phase=final sha={HEAD} policy=x -->",
+        }
+    )
+    carried, b = {**s, "finding_hash": fh}, _blocking()
+    lanes.reviewer["default"] = {
+        "summary": "ok",
+        "findings": [carried, b],
+        "out_of_scope_findings": [],
+        "prior_finding_reconciliation": [
+            {"finding_hash": fh, "status": "STILL_VALID", "reason": "Yes."}
+        ],
+    }
+    lanes.verifier["default"] = _verifier([carried, b])
+    with tx(conn):
+        conn.execute("UPDATE heads SET sha=?, status='done'", (HEAD,))
+        enqueue_head(conn, cfg, "dashpay/platform", 1, HEAD, Trigger.MANUAL)
+    (rid,) = schedule(conn, cfg, spawn=False)
+    assert worker.main(cfg, conn, rid, gh=gh, lane_runner=lanes, heartbeat=False) == RunStatus.DONE
+    upd = gh.posted_reviews[1]
+    assert upd["event"] == "REQUEST_CHANGES"
+    (comment,) = upd["comments"]
+    assert f"**🔴 Blocking: {b['title']}**" in comment["body"]
 
 
 def test_verdict_update_converges_on_bot_authored_pr(cfg, conn, gh, lanes):
