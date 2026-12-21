@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-21T08:32:02Z",
-  "generated_at": "2026-12-21T08:32:03Z",
+  "data_as_of": "2026-12-21T08:33:02Z",
+  "generated_at": "2026-12-21T08:33:03Z",
   "history": {
     "daily": [
       {
@@ -558,7 +558,7 @@
           },
           "wait": {
             "median_seconds": 1817,
-            "n": 1286,
+            "n": 1287,
             "p90_seconds": 1945
           }
         },
@@ -584,6 +584,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 1707,
+        "repo": "dashpay/dash-wallet",
+        "run_id": null,
+        "ts": "2026-12-21T08:32:16Z"
+      },
+      {
+        "detail": "attempt 1 sha=3928eb38",
+        "kind": "run.spawned",
+        "number": 1707,
+        "repo": "dashpay/dash-wallet",
+        "run_id": 22542,
+        "ts": "2026-12-21T08:32:15Z"
+      },
       {
         "detail": null,
         "kind": "ci.watch_green",
@@ -887,22 +903,6 @@
         "repo": "dashpay/dash",
         "run_id": null,
         "ts": "2026-12-21T07:57:16Z"
-      },
-      {
-        "detail": "dad649e3 trigger=new_push priority=0",
-        "kind": "head.queued",
-        "number": 8513,
-        "repo": "dashpay/dash",
-        "run_id": null,
-        "ts": "2026-12-21T07:57:03Z"
-      },
-      {
-        "detail": "head 26631 superseded by dad649e3",
-        "kind": "head.superseded",
-        "number": 8513,
-        "repo": "dashpay/dash",
-        "run_id": null,
-        "ts": "2026-12-21T07:57:03Z"
       }
     ],
     "tokens_by_effort": [
@@ -1538,14 +1538,157 @@
       "findings_posted": 25544,
       "reviews": 17775,
       "reviews_imported": 2245,
-      "runs": 22541,
+      "runs": 22542,
       "tokens_in": 191706663616,
       "tokens_out": 2020487003,
       "tokens_total": 193727150619
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "HashEngineering",
+        "deadline_at": "2026-12-21T14:32:15Z",
+        "deadline_in_seconds": 21553,
+        "degraded": false,
+        "elapsed_seconds": 47,
+        "findings": null,
+        "heartbeat_age_seconds": 2,
+        "heartbeat_at": "2026-12-21T08:33:00Z",
+        "id": 22542,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 32,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 32,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 32,
+            "state": "running"
+          }
+        ],
+        "number": 1707,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase2",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/dash-wallet/pull/1707",
+        "priority": false,
+        "progress": 0.107,
+        "queue": "live",
+        "queued_at": "2026-12-21T08:00:32Z",
+        "remaining_seconds": 429,
+        "repo": "dashpay/dash-wallet",
+        "sha": "3928eb382432276487755d1d1027370a7b04996d",
+        "started_at": "2026-12-21T08:32:15Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 5,
+            "started_at": "2026-12-21T08:32:15Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2026-12-21T08:32:20Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, intricate migration that changes identity/app-key handling, encryption-key validation, signing-key registration, and Platform writes in ConnectPlatform and related connection flows.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-21T08:32:21Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 4,
+            "started_at": "2026-12-21T08:32:26Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "security-auditor"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 32,
+            "started_at": "2026-12-21T08:32:30Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 32,
+            "started_at": "2026-12-21T08:32:30Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "feat(connect): move DashConnect onto the Kotlin SDK",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1903
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1561,7 +1704,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 6,
       "priority_overflow": 2,
@@ -1592,7 +1735,8 @@
       "closed": 1948,
       "done": 17497,
       "failed": 128,
-      "queued": 3,
+      "queued": 2,
+      "running": 1,
       "superseded": 6150
     },
     "ingest_error_streak": 0,
@@ -1618,7 +1762,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 2,
         "slots": 6,
         "waiting": 0
       },
@@ -1630,7 +1774,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       },
@@ -1642,40 +1786,21 @@
       }
     ],
     "last_run_done_at": "2026-12-21T08:08:11Z",
-    "last_run_started_at": "2026-12-21T08:01:18Z",
+    "last_run_started_at": "2026-12-21T08:32:15Z",
     "median_run_minutes": 5.566666666666666,
     "notify_last_at": "2026-12-21T08:31:59Z",
-    "oldest_queued_at": "2026-12-21T08:00:32Z",
+    "oldest_queued_at": "2026-12-21T08:05:42Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1890,
-        "attempts": 0,
-        "author": "HashEngineering",
-        "eligible": true,
-        "eligible_at": "2026-12-21T08:30:32Z",
-        "eligible_in_seconds": 0,
-        "number": 1707,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/dash-wallet/pull/1707",
-        "prioritize_url": "https://github.com/dashpay/dash-wallet/issues/1707#issuecomment-6881964188",
-        "priority": false,
-        "queued_at": "2026-12-21T08:00:32Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/dash-wallet",
-        "sha": "3928eb382432276487755d1d1027370a7b04996d",
-        "title": "feat(connect): move DashConnect onto the Kotlin SDK",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1580,
+        "age_seconds": 1640,
         "attempts": 0,
         "author": "Claudius-Maginificent",
         "eligible": false,
         "eligible_at": "2026-12-21T08:35:42Z",
-        "eligible_in_seconds": 220,
+        "eligible_in_seconds": 160,
         "number": 1353,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/dash-evo-tool/pull/1353",
         "prioritize_url": "https://github.com/dashpay/dash-evo-tool/issues/1353#issuecomment-7839873855",
         "priority": false,
@@ -1687,14 +1812,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 1258,
+        "age_seconds": 1318,
         "attempts": 0,
         "author": "HashEngineering",
         "eligible": false,
         "eligible_at": "2026-12-21T08:41:04Z",
-        "eligible_in_seconds": 542,
+        "eligible_in_seconds": 482,
         "number": 1846,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/dashpay/dash-wallet/pull/1846",
         "prioritize_url": "https://github.com/dashpay/dash-wallet/issues/1846#issuecomment-7759996638",
         "priority": false,
@@ -1713,7 +1838,7 @@
       "reviews": 38,
       "tokens": 301568847
     },
-    "ts": "2026-12-21T08:32:02Z",
+    "ts": "2026-12-21T08:33:02Z",
     "typical_minutes_by_tier": {
       "critical": 15.7,
       "low": 6.5,
@@ -1722,17 +1847,17 @@
       "unknown": 0.6
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 30.733333333333334,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 0.7833333333333333,
       "ingest_stale": false,
-      "stuck": true
+      "stuck": false
     }
   },
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-21T08:32:02Z",
+    "generated_at": "2026-12-21T08:33:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
