@@ -570,11 +570,12 @@ class Config:
     # by the per-model lane pools (lanepool.py)
     max_runs: int
     # the gpt lane pool: (max_concurrent + priority_overflow) streams per usable OpenAI
-    # account, over at most account_scale_max accounts (see slots.py). The names predate
-    # model-slot scheduling, when they sized the run slots; the box config.toml uses them.
+    # account (see slots.py). The names predate model-slot scheduling, when they sized the
+    # run slots; the box config.toml uses them.
     max_concurrent: int
     priority_overflow: int
-    account_scale_max: int  # 1 = no scaling: the gpt pool stays at one account's budget
+    # accounts the gpt pool scales over: 0 = every usable one, 1 = no scaling (one account's budget)
+    account_scale_max: int
     # OpenAI account (email) -> fraction of its quota nobody may spend; unlisted = 0
     account_reserves: dict[str, float]
     debounce_minutes: int
@@ -793,11 +794,12 @@ additional_repos = []
 # model's pool (lane_pools below, gpt from the three keys after this one)
 max_runs = 30
 # the gpt lane pool: max_concurrent + priority_overflow streams per usable OpenAI account,
-# times the accounts with quota left (at most account_scale_max), never less than one unit.
+# times the accounts with quota left (at most account_scale_max; 0 = all of them, 1 = no
+# scaling), never less than one unit.
 # The names are historical (they used to size the run slots); only their sum counts now.
 max_concurrent = 2
 priority_overflow = 1
-account_scale_max = 3
+account_scale_max = 0
 # fraction of an account's quota to leave untouched, keyed by account email; at the floor
 # the account is disabled in the proxy (for every client) until its window resets.
 # Unlisted accounts are spent to the end. Set on the box only: this repository is public.
@@ -1432,7 +1434,7 @@ def load(path: Path | None = None, *, skills_override: Path | None = None) -> Co
         priority_overflow=max(
             0, int(s.get("priority_overflow", settings.get("priority_review_overflow_slots", 1)))
         ),
-        account_scale_max=max(1, int(s.get("account_scale_max", 3))),
+        account_scale_max=max(0, int(s.get("account_scale_max", 0))),
         account_reserves={
             str(k).lower(): min(1.0, max(0.0, float(v)))
             for k, v in (s.get("account_reserves") or {}).items()

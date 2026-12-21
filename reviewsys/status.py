@@ -32,10 +32,9 @@ def slots_summary(cfg: Config, cap: slots.Capacity | None) -> str:
     """`runs: max N (0 = unlimited); lane pools: gpt ..., muse 8, ...` for `status` and
     `doctor`. `cap` None (no database at hand): the gpt pool as configured, per account."""
     if cap is None:
-        gpt = (
-            f"gpt {cfg.max_concurrent + cfg.priority_overflow} per usable OpenAI account, "
-            f"up to {cfg.account_scale_max} accounts"
-        )
+        gpt = f"gpt {cfg.max_concurrent + cfg.priority_overflow} per usable OpenAI account"
+        if cfg.account_scale_max:
+            gpt += f", up to {cfg.account_scale_max} accounts"
     else:
         gpt = f"gpt {cap.ceiling} ({cap.reason})"
     pools = {lanepool.COMPARE_POOL: lanepool.COMPARE_POOL_SLOTS, **cfg.lane_pools}

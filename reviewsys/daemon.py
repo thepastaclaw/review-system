@@ -131,7 +131,7 @@ class Daemon:
                 ]
         # the reserves protect accounts other clients share, so they are enforced even in
         # shadow mode; slot scaling only matters to a daemon that schedules
-        if cfg.account_reserves or (spawn and cfg.account_scale_max > 1):
+        if cfg.account_reserves or (spawn and cfg.account_scale_max != 1):
             self.tasks.append(Task("accounts", 120, self.t_accounts))
         if cfg.policy.degraded is not None:
             self.tasks.append(Task("degraded", 120, self.t_degraded))

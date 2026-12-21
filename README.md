@@ -2323,8 +2323,10 @@ when no live head is left waiting.
 The `gpt` pool scales with the OpenAI (Codex) accounts that can take work, because the
 primary models are limited per ChatGPT account (~3 concurrent streams, weekly
 quota), not globally. Each usable account adds `max_concurrent + priority_overflow`
-streams (2 + 1; the names are historical, from when they sized the run slots), for at
-most `account_scale_max` accounts (3, so 9). Every 2 min the daemon reads the proxy's `auth-files`
+streams (2 + 1; the names are historical, from when they sized the run slots): six
+usable accounts give 18. `account_scale_max` can bound the number of accounts counted
+(default 0 = all of them). The proxy's account weights do not change the size (weight 0
+parks an account). Every 2 min the daemon reads the proxy's `auth-files`
 (its record of each credential's cooldowns and `X-Codex-*-Used-Percent` quota
 headers; nothing is sent to OpenAI). An account is usable when it is enabled, not
 parked, and not cooling down for itself or for the sentinel model: it is spent to
@@ -2476,7 +2478,8 @@ Where to look when something is off, in order:
 Config knobs (`~/.reviewsys/config.toml`, restart the daemon after editing):
 `max_runs` (safety cap on runs in flight, live + audit; 0 = none),
 `max_concurrent` / `priority_overflow` (their sum is the `gpt` lane streams per usable
-OpenAI account), `account_scale_max` (1 = no scaling), `account_reserves`,
+OpenAI account), `account_scale_max` (accounts counted: 0 = every usable one, 1 = no
+scaling), `account_reserves`,
 `page_target` / `page_mentions` (`[identity]`, degraded-mode pages), `debounce_minutes`,
 `phase_parallelism` (reviewer lanes per phase per run, 0 = all), `lane_pools` (lanes in flight per
 model family across all runs; `gpt` always follows the per-account budget),
