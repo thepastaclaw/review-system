@@ -63,6 +63,7 @@ import shutil
 import sqlite3
 import stat
 import subprocess
+import time
 import tomllib
 import urllib.error
 import urllib.parse
@@ -95,6 +96,8 @@ WIRE_APIS = ("responses",)
 DEFAULT_BASE_URL = "https://api.openai.com/v1"
 POOL_PREFIX = "author-"
 POOL_SLOTS = 3
+# how often a GPT lane waiting in the shared line asks whether it may move to the owner
+REROUTE_SECONDS = 5.0
 MARKER_ENV = "REVIEWSYS_AUTHOR_LANE"
 # what a lane sends the relay, which copies it upstream; "authorization" in every name makes
 # CLIProxyAPI mask the value in any log it writes
@@ -588,22 +591,49 @@ def routed(
     eligible: Callable[[], bool],
 ) -> LaneRunner:
     """`runner` (the gated one), with every GPT lane of the shared pool sent to `owner`'s
-    endpoint while `eligible()` (asked as each lane starts: a box ticked mid-review counts from
-    the next lane on) and the owner is not cooling down. A failed owner lane reruns on the
-    shared pool. Comparison lanes (their own pool) and other models are never routed."""
+    endpoint while `eligible()` and the owner is not cooling down. It is asked as each lane
+    starts, and every REROUTE_SECONDS while a lane waits for a shared slot or out a paused
+    pool: a box ticked mid-review moves the waiting lanes too (`LaneSpec.leave_line`), never
+    one already running.
+    A failed owner lane reruns on the shared pool. Comparison lanes (their own pool) and other
+    models are never routed."""
     if owner is None:
         return runner
+
+    def use_owner() -> bool:
+        try:
+            return eligible() and down_until(conn(), owner.name) is None
+        except sqlite3.Error as exc:
+            log.warning("run %s: author lane check failed (%s); shared pool", run_id, exc)
+            return False
 
     def run(spec: LaneSpec, artifact_dir: Path, worktree: Path) -> LaneResult:
         if spec.pool is not None or not _is_gpt(spec.model):
             return runner(spec, artifact_dir, worktree)
-        try:
-            use = eligible() and down_until(conn(), owner.name) is None
-        except sqlite3.Error as exc:
-            log.warning("run %s: author lane check failed (%s); shared pool", run_id, exc)
-            use = False
-        if not use:
-            return runner(spec, artifact_dir, worktree)
+        if not use_owner():
+            asked = [time.monotonic()]
+
+            def leave() -> bool:
+                if time.monotonic() - asked[0] < REROUTE_SECONDS:
+                    return False
+                asked[0] = time.monotonic()
+                return use_owner()
+
+            res = runner(dataclasses.replace(spec, leave_line=leave), artifact_dir, worktree)
+            if not res.left_line:
+                return res
+            try:
+                c = conn()
+                with tx(c):
+                    event(
+                        c,
+                        "author_lanes.promoted",
+                        run_id=run_id,
+                        detail=f"{owner.name} {spec.role}: left the shared line for the "
+                        "owner's endpoint",
+                    )
+            except sqlite3.Error as exc:
+                log.warning("run %s: could not record the lane promotion: %s", run_id, exc)
         own = dataclasses.replace(
             spec,
             model=owner.model(spec.model),

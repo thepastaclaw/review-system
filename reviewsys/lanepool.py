@@ -651,10 +651,11 @@ def gated(
         unread[0] = False
         return now_paused
 
-    def wait_paused(spec: LaneSpec, artifact_dir: Path, pool: str) -> bool:
-        """Hold a lane on a paused pool until it answers again. False once it was stopped."""
+    def wait_paused(spec: LaneSpec, artifact_dir: Path, pool: str) -> str:
+        """Hold a lane on a paused pool until it answers again: `go`, `stop` once it was
+        stopped, or `leave` once `spec.leave_line` took it out."""
         if not held_by_pause(cfg, spec.model) or not paused(False):
-            return True
+            return "go"
         stop = spec.should_stop or run_stopped
         _mark(artifact_dir, spec, pool, "waiting")
         credit(stall.pause_started())
@@ -662,12 +663,14 @@ def gated(
             still, read_at = True, time.monotonic()
             while still:
                 if stop():
-                    return False
+                    return "stop"
+                if spec.leave_line is not None and spec.leave_line():
+                    return "stop" if stop() else "leave"
                 credit(stall.flush())
                 time.sleep(POLL_SECONDS)
                 if time.monotonic() - read_at >= PAUSE_READ_SECONDS:
                     still, read_at = paused(True), time.monotonic()
-            return not stop()
+            return "stop" if stop() else "go"
         finally:
             credit(stall.pause_ended())
 
@@ -675,15 +678,17 @@ def gated(
         pool = spec.pool or pool_of(spec.model)
         try:
             while True:
-                if not wait_paused(spec, artifact_dir, pool):
+                held = wait_paused(spec, artifact_dir, pool)
+                if held != "go":
                     _mark(artifact_dir, spec, pool, None)
                     return LaneResult(
                         exit_code=None,
                         stdout="",
                         stderr="",
                         duration_s=0,
-                        cancelled=True,
+                        cancelled=held == "stop",
                         started=False,
+                        left_line=held == "leave",
                     )
                 res = _run(spec, artifact_dir, worktree, pool)
                 if res is not None:
@@ -749,6 +754,14 @@ def gated(
             )
         _mark(artifact_dir, spec, pool, "waiting")
         stop = spec.should_stop or run_stopped
+        left = [False]
+
+        def stop_or_leave() -> bool:
+            if stop():
+                return True
+            left[0] = spec.leave_line is not None and spec.leave_line()
+            return left[0]
+
         credit(stall.wait_started())
         fd: int | None = None
         again = False  # paused while it stood in line: the slot goes back and the lane waits
@@ -771,7 +784,7 @@ def gated(
                     slot_dir,
                     pool,
                     lambda: limit(conn(), cfg, pool) or 1,
-                    stop,
+                    stop_or_leave,
                     rank=(
                         (lambda: rank_of(queue(), side=not spec.parallel))
                         if callable(queue)
@@ -793,8 +806,15 @@ def gated(
             return None
         if fd is None:
             _mark(artifact_dir, spec, pool, None)
+            moved = left[0] and not stop()
             return LaneResult(
-                exit_code=None, stdout="", stderr="", duration_s=0, cancelled=True, started=False
+                exit_code=None,
+                stdout="",
+                stderr="",
+                duration_s=0,
+                cancelled=not moved,
+                started=False,
+                left_line=moved,
             )
         if queue != "replay":
             try:
