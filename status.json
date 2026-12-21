@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-21T00:46:01Z",
-  "generated_at": "2026-12-21T00:46:03Z",
+  "data_as_of": "2026-12-21T00:47:01Z",
+  "generated_at": "2026-12-21T00:47:03Z",
   "history": {
     "daily": [
       {
@@ -1550,26 +1550,77 @@
         "attempt": 1,
         "author": "QuantumExplorer",
         "deadline_at": "2026-12-21T06:45:57Z",
-        "deadline_in_seconds": 21596,
+        "deadline_in_seconds": 21536,
         "degraded": false,
-        "elapsed_seconds": 4,
+        "elapsed_seconds": 64,
         "findings": null,
         "heartbeat_age_seconds": 4,
-        "heartbeat_at": "2026-12-21T00:45:57Z",
+        "heartbeat_at": "2026-12-21T00:46:57Z",
         "id": 22503,
         "lanes": [],
-        "live_lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 36,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "architecture-layering",
+            "since_seconds": 35,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "ffi-engineer",
+            "since_seconds": 33,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 34,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 36,
+            "state": "running"
+          }
+        ],
         "number": 7247,
         "overdue": false,
         "own_key": null,
-        "phase": "worktree",
+        "phase": "phase2",
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7247",
         "priority": true,
-        "progress": 0.004,
+        "progress": 0.119,
         "queue": "live",
         "queued_at": "2026-12-21T00:45:33Z",
-        "remaining_seconds": 558,
+        "remaining_seconds": 468,
         "repo": "dashpay/platform",
         "sha": "e3dc0982827393513aaa6ad2ac4256f050b55c99",
         "started_at": "2026-12-21T00:45:57Z",
@@ -1578,22 +1629,86 @@
           {
             "info": {},
             "name": "worktree",
-            "seconds": 4,
+            "seconds": 14,
             "started_at": "2026-12-21T00:45:57Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "ffi-engineer",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2026-12-21T00:46:11Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large cross-layer change that directly modifies funds movement, wallet/key handling, cryptographic address flows, and a Room storage migration, including Kotlin/Swift FFI boundaries.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-21T00:46:12Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 8,
+            "started_at": "2026-12-21T00:46:17Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "architecture-layering",
+                "ffi-engineer",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "architecture-layering",
+              "ffi-engineer",
+              "security-auditor"
+            ],
+            "lanes_total": 4,
+            "name": "phase2",
+            "seconds": 36,
+            "started_at": "2026-12-21T00:46:25Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 36,
+            "started_at": "2026-12-21T00:46:25Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "feat: close the swift and kotlin sdk gaps found by the react native port",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_push",
         "upcoming": [
-          "select",
-          "triage",
-          "context",
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1633,7 +1748,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-21T00:42:02Z",
+        "at": "2026-12-21T00:46:11Z",
         "quota_exhausted": false,
         "reason": "gpt-6.3-astra answered"
       },
@@ -1672,7 +1787,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 4,
         "slots": 6,
         "waiting": 0
       },
@@ -1684,7 +1799,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       },
@@ -1709,7 +1824,7 @@
       "reviews": 2,
       "tokens": 81571266
     },
-    "ts": "2026-12-21T00:46:01Z",
+    "ts": "2026-12-21T00:47:01Z",
     "typical_minutes_by_tier": {
       "critical": 16.4,
       "low": 6.7,
@@ -1720,7 +1835,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 0.08333333333333333,
+      "idle_minutes": 1.0833333333333333,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1728,7 +1843,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-21T00:46:01Z",
+    "generated_at": "2026-12-21T00:47:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
