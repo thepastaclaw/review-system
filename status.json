@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-22T09:22:01Z",
-  "generated_at": "2026-12-22T09:22:04Z",
+  "data_as_of": "2026-12-22T09:23:01Z",
+  "generated_at": "2026-12-22T09:23:03Z",
   "history": {
     "daily": [
       {
@@ -563,7 +563,7 @@
           },
           "wait": {
             "median_seconds": 1818,
-            "n": 1380,
+            "n": 1381,
             "p90_seconds": 1949
           }
         },
@@ -580,8 +580,8 @@
           },
           "wait": {
             "median_seconds": 26,
-            "n": 592,
-            "p90_seconds": 199
+            "n": 593,
+            "p90_seconds": 198
           }
         }
       },
@@ -589,6 +589,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 2 sha=e8730568",
+        "kind": "run.spawned",
+        "number": 2712,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "run_id": 23113,
+        "ts": "2026-12-22T09:22:27Z"
+      },
+      {
+        "detail": "attempt 1 sha=d40856bd",
+        "kind": "run.spawned",
+        "number": 7357,
+        "repo": "dashpay/platform",
+        "run_id": 23112,
+        "ts": "2026-12-22T09:22:27Z"
+      },
       {
         "detail": "d40856bd trigger=new_push priority=1",
         "kind": "head.queued",
@@ -892,22 +908,6 @@
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "run_id": 23107,
         "ts": "2026-12-22T09:09:57Z"
-      },
-      {
-        "detail": "attempt 2 sha=9b65ecac",
-        "kind": "run.spawned",
-        "number": 2715,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": 23106,
-        "ts": "2026-12-22T09:09:57Z"
-      },
-      {
-        "detail": "ok in 128s",
-        "kind": "run.done",
-        "number": 1650,
-        "repo": "dashpay/dashwallet-ios",
-        "run_id": 23099,
-        "ts": "2026-12-22T09:06:59Z"
       }
     ],
     "tokens_by_effort": [
@@ -1543,7 +1543,7 @@
       "findings_posted": 25999,
       "reviews": 18136,
       "reviews_imported": 2245,
-      "runs": 23111,
+      "runs": 23113,
       "tokens_in": 194666629746,
       "tokens_out": 2039391287,
       "tokens_total": 196706021033
@@ -1553,14 +1553,95 @@
     "active": [
       {
         "attempt": 1,
+        "author": "QuantumExplorer",
+        "deadline_at": "2026-12-22T15:22:27Z",
+        "deadline_in_seconds": 21566,
+        "degraded": false,
+        "elapsed_seconds": 34,
+        "findings": null,
+        "heartbeat_age_seconds": 4,
+        "heartbeat_at": "2026-12-22T09:22:57Z",
+        "id": 23112,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 7357,
+        "overdue": false,
+        "own_key": null,
+        "phase": "context",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/7357",
+        "priority": true,
+        "progress": 0.061,
+        "queue": "live",
+        "queued_at": "2026-12-22T09:21:51Z",
+        "remaining_seconds": 538,
+        "repo": "dashpay/platform",
+        "sha": "d40856bd8c7e9aa447b5ed8732af9057c524d5f8",
+        "started_at": "2026-12-22T09:22:27Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 22,
+            "started_at": "2026-12-22T09:22:27Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2026-12-22T09:22:49Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, intricate change to key-exchange signature validation and wallet signing/key-handling behavior in packages/rs-sdk/src/platform/key_exchange.rs and packages/rs-platform-wallet/src/wallet/identity/network/key_exchange_send.rs.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-22T09:22:50Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 6,
+            "started_at": "2026-12-22T09:22:55Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "feat(sdk): refuse key exchanges appended once ECDSA P-384 is turned off",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "phase1",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 36
+      },
+      {
+        "attempt": 1,
         "author": "shumkov",
         "deadline_at": "2026-12-22T15:17:10Z",
-        "deadline_in_seconds": 21309,
+        "deadline_in_seconds": 21249,
         "degraded": false,
-        "elapsed_seconds": 291,
+        "elapsed_seconds": 351,
         "findings": null,
         "heartbeat_age_seconds": 5,
-        "heartbeat_at": "2026-12-22T09:21:56Z",
+        "heartbeat_at": "2026-12-22T09:22:56Z",
         "id": 23110,
         "lanes": [
           {
@@ -1592,7 +1673,7 @@
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 221,
+            "since_seconds": 281,
             "state": "running"
           }
         ],
@@ -1600,13 +1681,13 @@
         "overdue": false,
         "own_key": null,
         "phase": "phase2",
-        "position": 1,
+        "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/6531",
         "priority": false,
-        "progress": 0.524,
+        "progress": 0.565,
         "queue": "live",
         "queued_at": "2026-12-22T08:44:36Z",
-        "remaining_seconds": 112,
+        "remaining_seconds": 74,
         "repo": "dashpay/platform",
         "sha": "0724bdf842cb0fef04e7d116f4c9b28e9fe5611b",
         "started_at": "2026-12-22T09:17:10Z",
@@ -1675,7 +1756,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 221,
+            "seconds": 281,
             "started_at": "2026-12-22T09:18:20Z",
             "status": "running"
           }
@@ -1690,6 +1771,186 @@
           "publish"
         ],
         "wait_seconds": 1954
+      },
+      {
+        "attempt": 2,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-22T15:22:27Z",
+        "deadline_in_seconds": 21566,
+        "degraded": false,
+        "elapsed_seconds": 34,
+        "findings": null,
+        "heartbeat_age_seconds": 4,
+        "heartbeat_at": "2026-12-22T09:22:57Z",
+        "id": 23113,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 3,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 3,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "ffi-engineer",
+            "since_seconds": 3,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 3,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "rust-quality",
+            "since_seconds": 3,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 3,
+            "state": "running"
+          }
+        ],
+        "number": 2712,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase2",
+        "position": 3,
+        "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2712",
+        "priority": false,
+        "progress": 0.106,
+        "queue": "live",
+        "queued_at": "2026-12-22T08:34:22Z",
+        "remaining_seconds": 330,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "sha": "e87305681f7b22c98731f98d2366353eaeb6b2bb",
+        "started_at": "2026-12-22T09:22:27Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 6,
+            "started_at": "2026-12-22T09:22:27Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "ffi-engineer",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 9,
+            "started_at": "2026-12-22T09:22:33Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, cross-cutting change to PIN authentication, attempt counters, device-bound key storage, and vault persistence in files such as rust/crates/dw-app/src/pin_unlock.rs and rust/crates/dw-app/src/device_unlock.rs, directly affecting key handling.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 8,
+            "started_at": "2026-12-22T09:22:34Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 16,
+            "started_at": "2026-12-22T09:22:42Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "ffi-engineer",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "ffi-engineer",
+              "rust-quality",
+              "security-auditor"
+            ],
+            "lanes_total": 4,
+            "name": "phase2",
+            "seconds": 3,
+            "started_at": "2026-12-22T09:22:58Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 3,
+            "started_at": "2026-12-22T09:22:58Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "feat(mobile): a PIN has 6 or 4 digits, or the wallet takes a passphrase, also on Android 10",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 325
       }
     ],
     "audit": {
@@ -1707,7 +1968,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 1,
+      "live_in_flight": 3,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1738,8 +1999,8 @@
       "closed": 1968,
       "done": 17846,
       "failed": 161,
-      "queued": 10,
-      "running": 1,
+      "queued": 8,
+      "running": 3,
       "superseded": 6273
     },
     "ingest_error_streak": 0,
@@ -1765,7 +2026,7 @@
       },
       {
         "pool": "gpt",
-        "running": 1,
+        "running": 5,
         "slots": 18,
         "waiting": 0
       },
@@ -1777,7 +2038,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       },
@@ -1789,59 +2050,21 @@
       }
     ],
     "last_run_done_at": "2026-12-22T09:21:17Z",
-    "last_run_started_at": "2026-12-22T09:17:10Z",
+    "last_run_started_at": "2026-12-22T09:22:27Z",
     "median_run_minutes": 3.6333333333333333,
     "notify_last_at": "2026-12-22T09:21:59Z",
-    "oldest_queued_at": "2026-12-22T08:34:22Z",
-    "priority_queued": 1,
+    "oldest_queued_at": "2026-12-22T08:55:29Z",
+    "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 10,
-        "attempts": 0,
-        "author": "QuantumExplorer",
-        "eligible": true,
-        "eligible_at": "2026-12-22T09:21:51Z",
-        "eligible_in_seconds": 0,
-        "number": 7357,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/7357",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/7357#issuecomment-7938528579",
-        "priority": true,
-        "queued_at": "2026-12-22T09:21:51Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "d40856bd8c7e9aa447b5ed8732af9057c524d5f8",
-        "title": "feat(sdk): refuse key exchanges appended once ECDSA P-384 is turned off",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 2859,
-        "attempts": 1,
-        "author": "PastaPastaPasta",
-        "eligible": true,
-        "eligible_at": "2026-12-22T09:22:02Z",
-        "eligible_in_seconds": 1,
-        "number": 2712,
-        "position": 2,
-        "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2712",
-        "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2712#issuecomment-new",
-        "priority": false,
-        "queued_at": "2026-12-22T08:34:22Z",
-        "reason": "waiting for a review slot",
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "sha": "e87305681f7b22c98731f98d2366353eaeb6b2bb",
-        "title": "feat(mobile): a PIN has 6 or 4 digits, or the wallet takes a passphrase, also on Android 10",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1592,
+        "age_seconds": 1652,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-22T09:25:29Z",
-        "eligible_in_seconds": 208,
+        "eligible_in_seconds": 148,
         "number": 2710,
-        "position": 3,
+        "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2710",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2710#issuecomment-new",
         "priority": false,
@@ -1853,14 +2076,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1409,
+        "age_seconds": 1469,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-22T09:28:32Z",
-        "eligible_in_seconds": 391,
+        "eligible_in_seconds": 331,
         "number": 7355,
-        "position": 4,
+        "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/7355",
         "prioritize_url": "https://github.com/dashpay/platform/issues/7355#issuecomment-7936796210",
         "priority": false,
@@ -1872,14 +2095,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1305,
+        "age_seconds": 1365,
         "attempts": 0,
         "author": "Claudius-Maginificent",
         "eligible": false,
         "eligible_at": "2026-12-22T09:30:16Z",
-        "eligible_in_seconds": 495,
+        "eligible_in_seconds": 435,
         "number": 1739,
-        "position": 5,
+        "position": 3,
         "pr_url": "https://github.com/dashpay/tenderdash/pull/1739",
         "prioritize_url": "https://github.com/dashpay/tenderdash/issues/1739#issuecomment-7774516884",
         "priority": false,
@@ -1891,14 +2114,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1305,
+        "age_seconds": 1365,
         "attempts": 0,
         "author": "Claudius-Maginificent",
         "eligible": false,
         "eligible_at": "2026-12-22T09:30:16Z",
-        "eligible_in_seconds": 495,
+        "eligible_in_seconds": 435,
         "number": 1737,
-        "position": 6,
+        "position": 4,
         "pr_url": "https://github.com/dashpay/tenderdash/pull/1737",
         "prioritize_url": "https://github.com/dashpay/tenderdash/issues/1737#issuecomment-7772549688",
         "priority": false,
@@ -1910,14 +2133,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1305,
+        "age_seconds": 1365,
         "attempts": 0,
         "author": "Claudius-Maginificent",
         "eligible": false,
         "eligible_at": "2026-12-22T09:30:16Z",
-        "eligible_in_seconds": 495,
+        "eligible_in_seconds": 435,
         "number": 1720,
-        "position": 7,
+        "position": 5,
         "pr_url": "https://github.com/dashpay/tenderdash/pull/1720",
         "prioritize_url": "https://github.com/dashpay/tenderdash/issues/1720#issuecomment-7699648836",
         "priority": false,
@@ -1929,14 +2152,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1062,
+        "age_seconds": 1122,
         "attempts": 0,
         "author": "Claudius-Maginificent",
         "eligible": false,
         "eligible_at": "2026-12-22T09:34:19Z",
-        "eligible_in_seconds": 738,
+        "eligible_in_seconds": 678,
         "number": 1673,
-        "position": 8,
+        "position": 6,
         "pr_url": "https://github.com/dashpay/tenderdash/pull/1673",
         "prioritize_url": "https://github.com/dashpay/tenderdash/issues/1673#issuecomment-7411604820",
         "priority": false,
@@ -1948,14 +2171,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 343,
+        "age_seconds": 403,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-22T09:46:18Z",
-        "eligible_in_seconds": 1457,
+        "eligible_in_seconds": 1397,
         "number": 7362,
-        "position": 9,
+        "position": 7,
         "pr_url": "https://github.com/dashpay/platform/pull/7362",
         "prioritize_url": "https://github.com/dashpay/platform/issues/7362#issuecomment-7943528812",
         "priority": false,
@@ -1967,14 +2190,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 10,
+        "age_seconds": 70,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-22T09:51:51Z",
-        "eligible_in_seconds": 1790,
+        "eligible_in_seconds": 1730,
         "number": 7361,
-        "position": 10,
+        "position": 8,
         "pr_url": "https://github.com/dashpay/platform/pull/7361",
         "prioritize_url": "https://github.com/dashpay/platform/issues/7361#issuecomment-7942613448",
         "priority": false,
@@ -1993,7 +2216,7 @@
       "reviews": 162,
       "tokens": 671015392
     },
-    "ts": "2026-12-22T09:22:01Z",
+    "ts": "2026-12-22T09:23:01Z",
     "typical_minutes_by_tier": {
       "critical": 14.4,
       "low": 5.6,
@@ -2002,9 +2225,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 1,
-      "eligible": 2,
-      "idle_minutes": 4.866666666666666,
+      "active": 3,
+      "eligible": 0,
+      "idle_minutes": 0.5666666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -2012,7 +2235,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-22T09:22:01Z",
+    "generated_at": "2026-12-22T09:23:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
