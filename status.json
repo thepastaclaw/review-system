@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-22T17:35:02Z",
-  "generated_at": "2026-12-22T17:35:04Z",
+  "data_as_of": "2026-12-22T17:36:02Z",
+  "generated_at": "2026-12-22T17:36:05Z",
   "history": {
     "daily": [
       {
@@ -563,7 +563,7 @@
           },
           "wait": {
             "median_seconds": 1818,
-            "n": 1426,
+            "n": 1428,
             "p90_seconds": 1951
           }
         },
@@ -589,6 +589,30 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 173,
+        "repo": "dashpay/base-sdk",
+        "run_id": null,
+        "ts": "2026-12-22T17:35:52Z"
+      },
+      {
+        "detail": "attempt 1 sha=0fdf51e6",
+        "kind": "run.spawned",
+        "number": 2730,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "run_id": 23278,
+        "ts": "2026-12-22T17:35:50Z"
+      },
+      {
+        "detail": "attempt 1 sha=f2227f54",
+        "kind": "run.spawned",
+        "number": 173,
+        "repo": "dashpay/base-sdk",
+        "run_id": 23277,
+        "ts": "2026-12-22T17:35:50Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -884,30 +908,6 @@
         "repo": "dashpay/dash",
         "run_id": null,
         "ts": "2026-12-22T17:05:54Z"
-      },
-      {
-        "detail": "attempt 1 sha=5221a0dd",
-        "kind": "run.spawned",
-        "number": 1185,
-        "repo": "PastaPastaPasta/yappr",
-        "run_id": 23273,
-        "ts": "2026-12-22T17:05:52Z"
-      },
-      {
-        "detail": "0fdf51e6 trigger=new_push priority=0",
-        "kind": "head.queued",
-        "number": 2730,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": null,
-        "ts": "2026-12-22T17:05:24Z"
-      },
-      {
-        "detail": "head 27307 superseded by 0fdf51e6",
-        "kind": "head.superseded",
-        "number": 2730,
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "run_id": null,
-        "ts": "2026-12-22T17:05:24Z"
       }
     ],
     "tokens_by_effort": [
@@ -1543,14 +1543,174 @@
       "findings_posted": 26129,
       "reviews": 18241,
       "reviews_imported": 2245,
-      "runs": 23276,
+      "runs": 23278,
       "tokens_in": 195300064050,
       "tokens_out": 2043845432,
       "tokens_total": 197343909482
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "kwvg",
+        "deadline_at": "2026-12-22T23:35:50Z",
+        "deadline_in_seconds": 21588,
+        "degraded": false,
+        "elapsed_seconds": 12,
+        "findings": null,
+        "heartbeat_age_seconds": 11,
+        "heartbeat_at": "2026-12-22T17:35:51Z",
+        "id": 23277,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 173,
+        "overdue": false,
+        "own_key": null,
+        "phase": "context",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/base-sdk/pull/173",
+        "priority": false,
+        "progress": 0.065,
+        "queue": "live",
+        "queued_at": "2026-12-22T17:05:24Z",
+        "remaining_seconds": 467,
+        "repo": "dashpay/base-sdk",
+        "sha": "f2227f54cc7b7a8d5e1470640490126a487a60c7",
+        "started_at": "2026-12-22T17:35:50Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 4,
+            "started_at": "2026-12-22T17:35:51Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2026-12-22T17:35:55Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This large, intricate diff changes BLS24 signature generation, aggregation, verification, key handling, and caching in files such as pkgs/pkc/ffi/cxx/src/bls24/context.cpp and pkgs/pkc/ffi/rust/src/bls24/exports.rs, directly affecting cryptographic signature correctness and verification safety.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-22T17:35:56Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 1,
+            "started_at": "2026-12-22T17:36:01Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "pkc%feat(ffi): add batched verification support for BLS24, add init-time sanity checks to C++ FFI, implement opt-in caching layer with `ENABLE_DASHPKC_STATEFUL` with compile-time tunables",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "phase1",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1826
+      },
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-22T23:35:50Z",
+        "deadline_in_seconds": 21588,
+        "degraded": false,
+        "elapsed_seconds": 12,
+        "findings": null,
+        "heartbeat_age_seconds": 11,
+        "heartbeat_at": "2026-12-22T17:35:51Z",
+        "id": 23278,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 2730,
+        "overdue": false,
+        "own_key": null,
+        "phase": "context",
+        "position": 2,
+        "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2730",
+        "priority": false,
+        "progress": 0.106,
+        "queue": "live",
+        "queued_at": "2026-12-22T17:05:24Z",
+        "remaining_seconds": 160,
+        "repo": "PastaPastaPasta/dashwallet-desktop",
+        "sha": "0fdf51e6d4a28ce1b580bda88c2a3e4276cd8777",
+        "started_at": "2026-12-22T17:35:50Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 6,
+            "started_at": "2026-12-22T17:35:51Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": []
+            },
+            "name": "select",
+            "seconds": 5,
+            "started_at": "2026-12-22T17:35:57Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a contained release-version, documentation, and CI-test update with no runtime behavior or critical-surface changes, and its correctness is straightforward to verify.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 4,
+            "started_at": "2026-12-22T17:35:58Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 0,
+            "started_at": "2026-12-22T17:36:02Z",
+            "status": "running"
+          }
+        ],
+        "tier": "low",
+        "title": "chore(release): 1.0.1 version bump and release notes",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "phase1",
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1826
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1566,7 +1726,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 2,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1584,7 +1744,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-22T17:30:43Z",
+        "at": "2026-12-22T17:35:30Z",
         "quota_exhausted": false,
         "reason": "gpt-6.3-astra answered"
       },
@@ -1597,7 +1757,8 @@
       "closed": 1973,
       "done": 17959,
       "failed": 174,
-      "queued": 4,
+      "queued": 2,
+      "running": 2,
       "superseded": 6292
     },
     "ingest_error_streak": 0,
@@ -1647,59 +1808,21 @@
       }
     ],
     "last_run_done_at": "2026-12-22T17:33:46Z",
-    "last_run_started_at": "2026-12-22T17:26:26Z",
+    "last_run_started_at": "2026-12-22T17:35:50Z",
     "median_run_minutes": 5.3,
     "notify_last_at": "2026-12-22T17:34:35Z",
-    "oldest_queued_at": "2026-12-22T17:05:24Z",
+    "oldest_queued_at": "2026-12-22T17:12:40Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1778,
-        "attempts": 0,
-        "author": "kwvg",
-        "eligible": false,
-        "eligible_at": "2026-12-22T17:35:24Z",
-        "eligible_in_seconds": 22,
-        "number": 173,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/base-sdk/pull/173",
-        "prioritize_url": "https://github.com/dashpay/base-sdk/issues/173#issuecomment-7913289762",
-        "priority": false,
-        "queued_at": "2026-12-22T17:05:24Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/base-sdk",
-        "sha": "f2227f54cc7b7a8d5e1470640490126a487a60c7",
-        "title": "pkc%feat(ffi): add batched verification support for BLS24, add init-time sanity checks to C++ FFI, implement opt-in caching layer with `ENABLE_DASHPKC_STATEFUL` with compile-time tunables",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1778,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": false,
-        "eligible_at": "2026-12-22T17:35:24Z",
-        "eligible_in_seconds": 22,
-        "number": 2730,
-        "position": 2,
-        "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2730",
-        "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2730#issuecomment-new",
-        "priority": false,
-        "queued_at": "2026-12-22T17:05:24Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "PastaPastaPasta/dashwallet-desktop",
-        "sha": "0fdf51e6d4a28ce1b580bda88c2a3e4276cd8777",
-        "title": "chore(release): 1.0.1 version bump and release notes",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1342,
+        "age_seconds": 1402,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-22T17:42:40Z",
-        "eligible_in_seconds": 458,
+        "eligible_in_seconds": 398,
         "number": 7364,
-        "position": 3,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7364",
         "prioritize_url": "https://github.com/dashpay/platform/issues/7364#issuecomment-7945502221",
         "priority": false,
@@ -1711,14 +1834,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1082,
+        "age_seconds": 1142,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-22T17:47:00Z",
-        "eligible_in_seconds": 718,
+        "eligible_in_seconds": 658,
         "number": 2732,
-        "position": 4,
+        "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2732",
         "prioritize_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2732#issuecomment-new",
         "priority": false,
@@ -1737,7 +1860,7 @@
       "reviews": 297,
       "tokens": 1185561176
     },
-    "ts": "2026-12-22T17:35:02Z",
+    "ts": "2026-12-22T17:36:02Z",
     "typical_minutes_by_tier": {
       "critical": 13.8,
       "low": 5.4,
@@ -1746,9 +1869,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
+      "active": 2,
       "eligible": 0,
-      "idle_minutes": 8.6,
+      "idle_minutes": 0.21666666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1756,7 +1879,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-22T17:35:02Z",
+    "generated_at": "2026-12-22T17:36:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
