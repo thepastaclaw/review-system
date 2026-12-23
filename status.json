@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-23T06:02:02Z",
-  "generated_at": "2026-12-23T06:02:05Z",
+  "data_as_of": "2026-12-23T06:03:00Z",
+  "generated_at": "2026-12-23T06:03:03Z",
   "history": {
     "daily": [
       {
@@ -568,7 +568,7 @@
           },
           "wait": {
             "median_seconds": 1819,
-            "n": 1517,
+            "n": 1518,
             "p90_seconds": 1951
           }
         },
@@ -594,6 +594,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 7420,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-23T06:02:38Z"
+      },
+      {
+        "detail": "attempt 1 sha=9511db6d",
+        "kind": "run.spawned",
+        "number": 7420,
+        "repo": "dashpay/platform",
+        "run_id": 23537,
+        "ts": "2026-12-23T06:02:16Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -897,22 +913,6 @@
         "repo": "dashpay/dash-wallet",
         "run_id": null,
         "ts": "2026-12-23T05:38:54Z"
-      },
-      {
-        "detail": "ok in 267s",
-        "kind": "run.done",
-        "number": 1868,
-        "repo": "dashpay/dash-wallet",
-        "run_id": 23529,
-        "ts": "2026-12-23T05:38:09Z"
-      },
-      {
-        "detail": null,
-        "kind": "ci.watch",
-        "number": 1868,
-        "repo": "dashpay/dash-wallet",
-        "run_id": 23529,
-        "ts": "2026-12-23T05:38:09Z"
       }
     ],
     "tokens_by_effort": [
@@ -1548,14 +1548,135 @@
       "findings_posted": 26238,
       "reviews": 18367,
       "reviews_imported": 2245,
-      "runs": 23536,
+      "runs": 23537,
       "tokens_in": 196584135671,
       "tokens_out": 2053354250,
       "tokens_total": 198637489921
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-23T12:02:16Z",
+        "deadline_in_seconds": 21556,
+        "degraded": false,
+        "elapsed_seconds": 44,
+        "findings": null,
+        "heartbeat_age_seconds": 13,
+        "heartbeat_at": "2026-12-23T06:02:47Z",
+        "id": 23537,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 3,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 2,
+            "state": "running"
+          }
+        ],
+        "number": 7420,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/7420",
+        "priority": false,
+        "progress": 0.074,
+        "queue": "live",
+        "queued_at": "2026-12-23T05:32:11Z",
+        "remaining_seconds": 297,
+        "repo": "dashpay/platform",
+        "sha": "9511db6dc6b7ec954c95251419d65eaf7da0f7fb",
+        "started_at": "2026-12-23T06:02:16Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 22,
+            "started_at": "2026-12-23T06:02:17Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "rust-quality"
+              ]
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2026-12-23T06:02:39Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, cross-cutting CI and test-selection change, but it modifies build automation and tooling rather than a critical surface such as consensus, funds, cryptography, networking deserialization, or storage migration.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-23T06:02:40Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 11,
+            "started_at": "2026-12-23T06:02:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 4,
+            "started_at": "2026-12-23T06:02:56Z",
+            "status": "running"
+          }
+        ],
+        "tier": "normal",
+        "title": "ci: cut CI compute by half with pull request, merge and nightly tiers",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1805
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1571,7 +1692,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1602,7 +1723,8 @@
       "closed": 1983,
       "done": 18088,
       "failed": 225,
-      "queued": 4,
+      "queued": 3,
+      "running": 1,
       "superseded": 6331
     },
     "ingest_error_streak": 0,
@@ -1640,7 +1762,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       },
@@ -1652,40 +1774,21 @@
       }
     ],
     "last_run_done_at": "2026-12-23T05:58:29Z",
-    "last_run_started_at": "2026-12-23T05:51:59Z",
+    "last_run_started_at": "2026-12-23T06:02:16Z",
     "median_run_minutes": 5.083333333333333,
-    "notify_last_at": "2026-12-23T06:00:26Z",
-    "oldest_queued_at": "2026-12-23T05:32:11Z",
+    "notify_last_at": "2026-12-23T06:02:58Z",
+    "oldest_queued_at": "2026-12-23T05:55:31Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1791,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": false,
-        "eligible_at": "2026-12-23T06:02:11Z",
-        "eligible_in_seconds": 9,
-        "number": 7420,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/7420",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/7420#issuecomment-7979200457",
-        "priority": false,
-        "queued_at": "2026-12-23T05:32:11Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/platform",
-        "sha": "9511db6dc6b7ec954c95251419d65eaf7da0f7fb",
-        "title": "ci: cut CI compute by half with pull request, merge and nightly tiers",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 391,
+        "age_seconds": 449,
         "attempts": 0,
         "author": "HashEngineering",
         "eligible": false,
         "eligible_at": "2026-12-23T06:25:31Z",
-        "eligible_in_seconds": 1409,
+        "eligible_in_seconds": 1351,
         "number": 1884,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/dash-wallet/pull/1884",
         "prioritize_url": "https://github.com/dashpay/dash-wallet/issues/1884#issuecomment-7973102231",
         "priority": false,
@@ -1697,14 +1800,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 390,
+        "age_seconds": 448,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-23T06:25:32Z",
-        "eligible_in_seconds": 1410,
+        "eligible_in_seconds": 1352,
         "number": 7423,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/7423",
         "prioritize_url": "https://github.com/dashpay/platform/issues/7423#issuecomment-7981527382",
         "priority": false,
@@ -1716,14 +1819,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 104,
+        "age_seconds": 162,
         "attempts": 0,
         "author": "HashEngineering",
         "eligible": false,
         "eligible_at": "2026-12-23T06:30:18Z",
-        "eligible_in_seconds": 1696,
+        "eligible_in_seconds": 1638,
         "number": 7052,
-        "position": 4,
+        "position": 3,
         "pr_url": "https://github.com/dashpay/platform/pull/7052",
         "prioritize_url": "https://github.com/dashpay/platform/issues/7052#issuecomment-7747848581",
         "priority": false,
@@ -1742,7 +1845,7 @@
       "reviews": 53,
       "tokens": 115346146
     },
-    "ts": "2026-12-23T06:02:02Z",
+    "ts": "2026-12-23T06:03:00Z",
     "typical_minutes_by_tier": {
       "critical": 12.3,
       "low": 4.8,
@@ -1751,9 +1854,9 @@
       "unknown": 0.4
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 10.066666666666666,
+      "idle_minutes": 0.75,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1761,7 +1864,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-23T06:02:02Z",
+    "generated_at": "2026-12-23T06:03:00Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
