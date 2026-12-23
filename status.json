@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-23T05:51:01Z",
-  "generated_at": "2026-12-23T05:51:04Z",
+  "data_as_of": "2026-12-23T05:52:01Z",
+  "generated_at": "2026-12-23T05:52:03Z",
   "history": {
     "daily": [
       {
@@ -568,7 +568,7 @@
           },
           "wait": {
             "median_seconds": 1818,
-            "n": 1518,
+            "n": 1520,
             "p90_seconds": 1951
           }
         },
@@ -594,6 +594,30 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 1 sha=2e4f0069",
+        "kind": "run.spawned",
+        "number": 254,
+        "repo": "dashpay/rs-tenderdash-abci",
+        "run_id": 23536,
+        "ts": "2026-12-23T05:51:59Z"
+      },
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 1775,
+        "repo": "dashpay/tenderdash",
+        "run_id": null,
+        "ts": "2026-12-23T05:51:39Z"
+      },
+      {
+        "detail": "attempt 1 sha=34da7a4b",
+        "kind": "run.spawned",
+        "number": 1775,
+        "repo": "dashpay/tenderdash",
+        "run_id": 23535,
+        "ts": "2026-12-23T05:51:38Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -889,30 +913,6 @@
         "repo": "dashpay/dash-wallet",
         "run_id": null,
         "ts": "2026-12-23T05:34:01Z"
-      },
-      {
-        "detail": "attempt 1 sha=031092bf",
-        "kind": "run.spawned",
-        "number": 7344,
-        "repo": "dashpay/platform",
-        "run_id": 23531,
-        "ts": "2026-12-23T05:34:01Z"
-      },
-      {
-        "detail": "attempt 1 sha=69bdca5a",
-        "kind": "run.spawned",
-        "number": 7421,
-        "repo": "dashpay/platform",
-        "run_id": 23530,
-        "ts": "2026-12-23T05:34:01Z"
-      },
-      {
-        "detail": "attempt 1 sha=5732ac39",
-        "kind": "run.spawned",
-        "number": 1868,
-        "repo": "dashpay/dash-wallet",
-        "run_id": 23529,
-        "ts": "2026-12-23T05:33:41Z"
       }
     ],
     "tokens_by_effort": [
@@ -1548,14 +1548,212 @@
       "findings_posted": 26235,
       "reviews": 18365,
       "reviews_imported": 2245,
-      "runs": 23534,
+      "runs": 23536,
       "tokens_in": 196578225554,
       "tokens_out": 2053315849,
       "tokens_total": 198631541403
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "shumkov",
+        "deadline_at": "2026-12-23T11:51:38Z",
+        "deadline_in_seconds": 21577,
+        "degraded": false,
+        "elapsed_seconds": 23,
+        "findings": null,
+        "heartbeat_age_seconds": 8,
+        "heartbeat_at": "2026-12-23T05:51:53Z",
+        "id": 23535,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 0,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 0,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "tenderdash-consensus-security",
+            "since_seconds": 0,
+            "state": "running"
+          }
+        ],
+        "number": 1775,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase2",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/tenderdash/pull/1775",
+        "priority": false,
+        "progress": 0.064,
+        "queue": "live",
+        "queued_at": "2026-12-23T05:21:37Z",
+        "remaining_seconds": 370,
+        "repo": "dashpay/tenderdash",
+        "sha": "34da7a4b515b2e7d4bc292d61b20f70006867315",
+        "started_at": "2026-12-23T05:51:38Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 11,
+            "started_at": "2026-12-23T05:51:38Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "tenderdash-consensus-security"
+              ]
+            },
+            "name": "select",
+            "seconds": 8,
+            "started_at": "2026-12-23T05:51:49Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, intricate release diff that substantially changes consensus state handling and peer-facing P2P, mempool, and resource-limit logic, including critical DoS and protocol-correctness surfaces.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 6,
+            "started_at": "2026-12-23T05:51:51Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 5,
+            "started_at": "2026-12-23T05:51:57Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "tenderdash-consensus-security"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "tenderdash-consensus-security"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 0,
+            "started_at": "2026-12-23T05:52:02Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 0,
+            "started_at": "2026-12-23T05:52:02Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "chore(release)!: prepare Tenderdash v2.1.0",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_pr",
+        "upcoming": [
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1801
+      },
+      {
+        "attempt": 1,
+        "author": "shumkov",
+        "deadline_at": "2026-12-23T11:51:59Z",
+        "deadline_in_seconds": 21598,
+        "degraded": false,
+        "elapsed_seconds": 2,
+        "findings": null,
+        "heartbeat_age_seconds": 1,
+        "heartbeat_at": "2026-12-23T05:52:00Z",
+        "id": 23536,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 254,
+        "overdue": false,
+        "own_key": null,
+        "phase": "worktree",
+        "position": 2,
+        "pr_url": "https://github.com/dashpay/rs-tenderdash-abci/pull/254",
+        "priority": false,
+        "progress": 0.002,
+        "queue": "live",
+        "queued_at": "2026-12-23T05:21:40Z",
+        "remaining_seconds": 286,
+        "repo": "dashpay/rs-tenderdash-abci",
+        "sha": "2e4f0069e2f6c21dce7f362db00404462b648fc2",
+        "started_at": "2026-12-23T05:51:59Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 1,
+            "started_at": "2026-12-23T05:52:00Z",
+            "status": "running"
+          }
+        ],
+        "tier": null,
+        "title": "chore(release): prepare rs-tenderdash-abci v2.1.0",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_pr",
+        "upcoming": [
+          "select",
+          "triage",
+          "context",
+          "phase1",
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1819
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1571,7 +1769,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 2,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1602,7 +1800,8 @@
       "closed": 1983,
       "done": 18086,
       "failed": 225,
-      "queued": 3,
+      "queued": 1,
+      "running": 2,
       "superseded": 6331
     },
     "ingest_error_streak": 0,
@@ -1628,7 +1827,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 2,
         "slots": 18,
         "waiting": 0
       },
@@ -1640,7 +1839,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       },
@@ -1652,59 +1851,21 @@
       }
     ],
     "last_run_done_at": "2026-12-23T05:46:28Z",
-    "last_run_started_at": "2026-12-23T05:40:44Z",
+    "last_run_started_at": "2026-12-23T05:51:59Z",
     "median_run_minutes": 5.083333333333333,
     "notify_last_at": "2026-12-23T05:49:49Z",
-    "oldest_queued_at": "2026-12-23T05:21:37Z",
+    "oldest_queued_at": "2026-12-23T05:32:11Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1764,
-        "attempts": 0,
-        "author": "shumkov",
-        "eligible": false,
-        "eligible_at": "2026-12-23T05:51:37Z",
-        "eligible_in_seconds": 36,
-        "number": 1775,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/tenderdash/pull/1775",
-        "prioritize_url": "https://github.com/dashpay/tenderdash/issues/1775#issuecomment-7980720253",
-        "priority": false,
-        "queued_at": "2026-12-23T05:21:37Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/tenderdash",
-        "sha": "34da7a4b515b2e7d4bc292d61b20f70006867315",
-        "title": "chore(release)!: prepare Tenderdash v2.1.0",
-        "trigger": "new_pr"
-      },
-      {
-        "age_seconds": 1761,
-        "attempts": 0,
-        "author": "shumkov",
-        "eligible": false,
-        "eligible_at": "2026-12-23T05:51:40Z",
-        "eligible_in_seconds": 39,
-        "number": 254,
-        "position": 2,
-        "pr_url": "https://github.com/dashpay/rs-tenderdash-abci/pull/254",
-        "prioritize_url": "https://github.com/dashpay/rs-tenderdash-abci/issues/254#issuecomment-7980720881",
-        "priority": false,
-        "queued_at": "2026-12-23T05:21:40Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/rs-tenderdash-abci",
-        "sha": "2e4f0069e2f6c21dce7f362db00404462b648fc2",
-        "title": "chore(release): prepare rs-tenderdash-abci v2.1.0",
-        "trigger": "new_pr"
-      },
-      {
-        "age_seconds": 1130,
+        "age_seconds": 1190,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-23T06:02:11Z",
-        "eligible_in_seconds": 670,
+        "eligible_in_seconds": 610,
         "number": 7420,
-        "position": 3,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7420",
         "prioritize_url": "https://github.com/dashpay/platform/issues/7420#issuecomment-7979200457",
         "priority": false,
@@ -1723,7 +1884,7 @@
       "reviews": 51,
       "tokens": 109397628
     },
-    "ts": "2026-12-23T05:51:01Z",
+    "ts": "2026-12-23T05:52:01Z",
     "typical_minutes_by_tier": {
       "critical": 12.3,
       "low": 4.8,
@@ -1732,9 +1893,9 @@
       "unknown": 0.4
     },
     "watchdog": {
-      "active": 0,
+      "active": 2,
       "eligible": 0,
-      "idle_minutes": 10.3,
+      "idle_minutes": 0.05,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1742,7 +1903,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-23T05:51:01Z",
+    "generated_at": "2026-12-23T05:52:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
