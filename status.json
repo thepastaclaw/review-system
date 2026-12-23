@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-23T23:30:02Z",
-  "generated_at": "2026-12-23T23:30:04Z",
+  "data_as_of": "2026-12-23T23:31:02Z",
+  "generated_at": "2026-12-23T23:31:04Z",
   "history": {
     "daily": [
       {
@@ -1632,16 +1632,16 @@
         "attempt": 2,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-24T05:26:31Z",
-        "deadline_in_seconds": 21389,
+        "deadline_in_seconds": 21329,
         "degraded": false,
-        "elapsed_seconds": 211,
+        "elapsed_seconds": 271,
         "findings": {
           "blocking": 0,
           "nitpick": 0,
           "suggestion": 2
         },
         "heartbeat_age_seconds": 0,
-        "heartbeat_at": "2026-12-23T23:30:02Z",
+        "heartbeat_at": "2026-12-23T23:31:02Z",
         "id": 23939,
         "lanes": [
           {
@@ -1673,7 +1673,7 @@
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 36,
+            "since_seconds": 96,
             "state": "running"
           },
           {
@@ -1683,7 +1683,7 @@
             "phase": "phase2",
             "pool": "gpt",
             "role": "security-auditor",
-            "since_seconds": 35,
+            "since_seconds": 95,
             "state": "running"
           }
         ],
@@ -1694,10 +1694,10 @@
         "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2846",
         "priority": false,
-        "progress": 0.5,
+        "progress": 0.573,
         "queue": "live",
         "queued_at": "2026-12-23T22:41:59Z",
-        "remaining_seconds": 159,
+        "remaining_seconds": 107,
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "sha": "f426605898f5770d9a65306bed4cf3949eb07379",
         "started_at": "2026-12-23T23:26:31Z",
@@ -1789,7 +1789,7 @@
             ],
             "lanes_total": 2,
             "name": "phase2",
-            "seconds": 36,
+            "seconds": 96,
             "started_at": "2026-12-23T23:29:26Z",
             "status": "running"
           }
@@ -1810,37 +1810,37 @@
         "attempt": 2,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-24T05:29:52Z",
-        "deadline_in_seconds": 21590,
+        "deadline_in_seconds": 21530,
         "degraded": false,
-        "elapsed_seconds": 10,
+        "elapsed_seconds": 70,
         "findings": null,
         "heartbeat_age_seconds": 10,
-        "heartbeat_at": "2026-12-23T23:29:52Z",
+        "heartbeat_at": "2026-12-23T23:30:52Z",
         "id": 23940,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "max",
             "line_position": null,
-            "model": "gpt-6.3-astra",
-            "phase": "prep",
-            "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 4,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 42,
             "state": "running"
           }
         ],
         "number": 2854,
         "overdue": false,
         "own_key": null,
-        "phase": "triage",
+        "phase": "phase1",
         "position": 2,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2854",
         "priority": false,
-        "progress": 0.081,
+        "progress": 0.172,
         "queue": "live",
         "queued_at": "2026-12-23T22:41:59Z",
-        "remaining_seconds": 294,
+        "remaining_seconds": 257,
         "repo": "PastaPastaPasta/dashwallet-desktop",
         "sha": "22f4b548a3d5f885625ab2818a65842f2e794d0d",
         "started_at": "2026-12-23T23:29:52Z",
@@ -1854,29 +1854,60 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": []
+            },
             "name": "select",
-            "seconds": 4,
+            "seconds": 5,
             "started_at": "2026-12-23T23:29:58Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a substantial cross-cutting UI and payment-source selection change affecting DashPay registration state logic, balance handling, localization, and broad end-to-end coverage, but it does not itself change funds movement, cryptography, key handling, or other critical surfaces.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-23T23:29:58Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 4,
-            "started_at": "2026-12-23T23:29:58Z",
+            "name": "context",
+            "seconds": 17,
+            "started_at": "2026-12-23T23:30:03Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 42,
+            "started_at": "2026-12-23T23:30:20Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "normal",
         "title": "fix(dashpay): lead a wallet with no Dash to Receive, not into Create username",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_pr",
         "upcoming": [
-          "context",
+          "verify1",
+          "gate",
           "phase2",
           "verify2",
+          "fresh_phase2",
           "publish"
         ],
         "wait_seconds": 379
@@ -1915,7 +1946,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-23T23:25:18Z",
+        "at": "2026-12-23T23:30:23Z",
         "quota_exhausted": false,
         "reason": "gpt-6.3-astra answered"
       },
@@ -1923,7 +1954,7 @@
       "sentinel": "gpt-6.3-astra",
       "since": null
     },
-    "failed_heads_24h": 106,
+    "failed_heads_24h": 105,
     "heads": {
       "closed": 2002,
       "done": 18287,
@@ -1955,7 +1986,7 @@
       },
       {
         "pool": "gpt",
-        "running": 3,
+        "running": 2,
         "slots": 18,
         "waiting": 0
       },
@@ -1967,7 +1998,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       },
@@ -1986,12 +2017,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1675,
+        "age_seconds": 1735,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-23T23:32:07Z",
-        "eligible_in_seconds": 125,
+        "eligible_in_seconds": 65,
         "number": 2855,
         "position": 1,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2855",
@@ -2005,12 +2036,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 1351,
+        "age_seconds": 1411,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-23T23:37:31Z",
-        "eligible_in_seconds": 449,
+        "eligible_in_seconds": 389,
         "number": 7475,
         "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/7475",
@@ -2024,12 +2055,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 1344,
+        "age_seconds": 1404,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-23T23:37:38Z",
-        "eligible_in_seconds": 456,
+        "eligible_in_seconds": 396,
         "number": 2853,
         "position": 3,
         "pr_url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/2853",
@@ -2043,12 +2074,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 944,
+        "age_seconds": 1004,
         "attempts": 0,
         "author": "",
         "eligible": false,
         "eligible_at": "2026-12-23T23:44:18Z",
-        "eligible_in_seconds": 856,
+        "eligible_in_seconds": 796,
         "number": null,
         "position": 4,
         "pr_url": "",
@@ -2063,12 +2094,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 903,
+        "age_seconds": 963,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-23T23:44:59Z",
-        "eligible_in_seconds": 897,
+        "eligible_in_seconds": 837,
         "number": 1767,
         "position": 5,
         "pr_url": "https://github.com/dashpay/dashwallet-ios/pull/1767",
@@ -2089,7 +2120,7 @@
       "reviews": 292,
       "tokens": 1268762536
     },
-    "ts": "2026-12-23T23:30:02Z",
+    "ts": "2026-12-23T23:31:02Z",
     "typical_minutes_by_tier": {
       "critical": 9.9,
       "low": 3.9,
@@ -2100,7 +2131,7 @@
     "watchdog": {
       "active": 2,
       "eligible": 0,
-      "idle_minutes": 0.16666666666666666,
+      "idle_minutes": 1.1666666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -2108,7 +2139,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-23T23:30:02Z",
+    "generated_at": "2026-12-23T23:31:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
