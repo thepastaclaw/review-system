@@ -137,6 +137,17 @@ class HeadObsolete(Exception):
         self.reason = reason
 
 
+def _require_name(ctx: RunContext, live: github.PrMeta) -> None:
+    """Raise a fatal ReviewError when the repo was renamed: GitHub redirects reads of the old
+    name but refuses the review (HTTP 307). A dry run posts nothing."""
+    if live.repo and live.repo.lower() != ctx.repo.lower() and not ctx.dry_run:
+        raise ReviewError(
+            FailKind.FATAL,
+            f"{ctx.repo} is now {live.repo}: stop the daemon, run `reviewsys rename-repo`, "
+            "then update the skills config",
+        )
+
+
 def _require_live(ctx: RunContext, live: github.PrMeta) -> None:
     """Raise HeadObsolete unless the PR is open and `live` is still the run's head."""
     if live.state != "open" or live.merged:
@@ -147,6 +158,7 @@ def _require_live(ctx: RunContext, live: github.PrMeta) -> None:
         raise HeadObsolete(
             HeadStatus.SUPERSEDED, f"live head {live.head_sha[:8]} != assigned {ctx.sha[:8]}"
         )
+    _require_name(ctx, live)
 
 
 class LaneStopped(Exception):
@@ -1032,6 +1044,7 @@ def _audit_worktree(ctx: RunContext, meta: github.PrMeta) -> None:
     assert ctx.audit is not None
     if not meta.merged:
         raise ReviewError(FailKind.FATAL, f"audit of a PR that is not merged (state {meta.state})")
+    _require_name(ctx, meta)
     ctx.meta = meta
     ctx.worktree = _checkout_head(ctx)
     merge = str(ctx.audit.get("merge_commit") or "")

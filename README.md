@@ -2457,6 +2457,9 @@ records live/shadow for the watchdog.
     $R enqueue OWNER/REPO N       # priority review of a PR's live head
     $R cancel --run-id N          # cooperative cancel of an active run
     $R retry OWNER/REPO N         # re-queue a PR whose head ended `failed`
+    $R rename-repo OLD NEW        # after a GitHub rename: stop the daemon, run this, update the
+                                  # skills config (and config.toml where it names the repo), start
+                                  # it, `retry` the heads that failed meanwhile
     $R degraded [on|off|auto]     # show / force the stand-in-models mode (see above)
     $R author-lanes [--probe]     # key owners' endpoints for priority lanes (no keys shown)
     $R import-legacy PATH         # one-off: mark legacy queue.json `done` rows as reviewed
@@ -2502,7 +2505,8 @@ only per-lane record for later analysis; with lane transcripts a few hundred MB 
 `[retention] event_days` (0 = keep the `events` table forever, the default: thread outcomes
 and verdict updates exist nowhere else; a positive value makes `gc` delete older events;
 handled inbox rows are still pruned after 30 days),
-`worktree_budget_gb` (run worktrees and shared sister checkouts together).
+`worktree_budget_gb` (run worktrees and shared sister checkouts together),
+`min_free_gb` (an hourly alert while the work volume has less free, default 20; 0 = never).
 `[context] sister_owners`, `sister_max_repos` (0 = no sister checkouts),
 `sister_budget_minutes` (see [Review context](#review-context-sister-repos-and-base-drift)).
 `[deferral] file_owners` / `file_repos` (where the bot may file a deferral's tracking

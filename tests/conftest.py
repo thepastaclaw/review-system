@@ -155,8 +155,8 @@ def cfg(tmp_path: Path, skills_dir: Path) -> cfg_mod.Config:
     p = tmp_path / "config.toml"
     p.write_text(toml)
     # ageing (scheduler.age_heads) off: tests queue heads long in the past; its own tests
-    # turn it on
-    return dataclasses.replace(cfg_mod.load(p), priority_after_hours=0)
+    # turn it on. The disk alert likewise: it would read the real volume
+    return dataclasses.replace(cfg_mod.load(p), priority_after_hours=0, min_free_gb=0)
 
 
 @pytest.fixture
