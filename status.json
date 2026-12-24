@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-24T18:49:01Z",
-  "generated_at": "2026-12-24T18:49:04Z",
+  "data_as_of": "2026-12-24T18:50:01Z",
+  "generated_at": "2026-12-24T18:50:04Z",
   "history": {
     "daily": [
       {
@@ -563,17 +563,17 @@
         "normal": {
           "duration": {
             "median_seconds": 408,
-            "n": 1085,
-            "p90_seconds": 2524
+            "n": 1084,
+            "p90_seconds": 2508
           },
           "slot_wait": {
             "median_seconds": 0,
-            "n": 1085,
-            "p90_seconds": 1623
+            "n": 1084,
+            "p90_seconds": 1555
           },
           "wait": {
             "median_seconds": 1815,
-            "n": 1619,
+            "n": 1618,
             "p90_seconds": 1949
           }
         },
@@ -941,15 +941,15 @@
       },
       {
         "effort": "medium",
-        "lanes": 19711,
-        "tokens_in": 4509928106,
-        "tokens_out": 42349890
+        "lanes": 19712,
+        "tokens_in": 4509962791,
+        "tokens_out": 42351619
       },
       {
         "effort": "high",
-        "lanes": 66758,
-        "tokens_in": 76342446775,
-        "tokens_out": 555161298
+        "lanes": 66759,
+        "tokens_in": 76342605079,
+        "tokens_out": 555163546
       },
       {
         "effort": "low",
@@ -1030,11 +1030,11 @@
         "tokens_out": 6933601
       },
       {
-        "avg_tokens_per_lane": 837284.0,
-        "lanes": 15837,
+        "avg_tokens_per_lane": 837191.0,
+        "lanes": 15839,
         "model": "gpt-6.3-astra",
-        "tokens_in": 13184487233,
-        "tokens_out": 75578564
+        "tokens_in": 13184680222,
+        "tokens_out": 75582541
       },
       {
         "avg_tokens_per_lane": 1924188.0,
@@ -1046,9 +1046,14 @@
     ],
     "tokens_by_run": [
       {
+        "run_id": 24435,
+        "tokens_in": 158304,
+        "tokens_out": 2248
+      },
+      {
         "run_id": 24434,
-        "tokens_in": 12045379,
-        "tokens_out": 59900
+        "tokens_in": 12080064,
+        "tokens_out": 61629
       },
       {
         "run_id": 24433,
@@ -1539,24 +1544,19 @@
         "run_id": 24303,
         "tokens_in": 3455638,
         "tokens_out": 29111
-      },
-      {
-        "run_id": 24302,
-        "tokens_in": 2807314,
-        "tokens_out": 18905
       }
     ],
     "totals": {
-      "avg_tokens_per_completed_review": 10683549,
+      "avg_tokens_per_completed_review": 10683560,
       "completed_reviews": 19059,
       "findings": 250875,
       "findings_posted": 27063,
       "reviews": 18874,
       "reviews_imported": 2245,
       "runs": 24435,
-      "tokens_in": 201533414796,
-      "tokens_out": 2084349131,
-      "tokens_total": 203617763927
+      "tokens_in": 201533607785,
+      "tokens_out": 2084353108,
+      "tokens_total": 203617960893
     }
   },
   "live": {
@@ -1565,12 +1565,16 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-25T00:43:45Z",
-        "deadline_in_seconds": 21284,
+        "deadline_in_seconds": 21224,
         "degraded": false,
-        "elapsed_seconds": 316,
-        "findings": null,
+        "elapsed_seconds": 376,
+        "findings": {
+          "blocking": 0,
+          "nitpick": 0,
+          "suggestion": 0
+        },
         "heartbeat_age_seconds": 0,
-        "heartbeat_at": "2026-12-24T18:49:01Z",
+        "heartbeat_at": "2026-12-24T18:50:01Z",
         "id": 24434,
         "lanes": [
           {
@@ -1592,6 +1596,16 @@
             "status": "completed",
             "tokens_in": 10071686,
             "tokens_out": 42373
+          },
+          {
+            "attempt": 1,
+            "effort": "medium",
+            "model": "gpt-6.3-astra",
+            "phase": "verify1",
+            "role": "verifier",
+            "status": "completed",
+            "tokens_in": 34685,
+            "tokens_out": 1729
           }
         ],
         "live_lanes": [
@@ -1599,24 +1613,44 @@
             "effort": "medium",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "verify1",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "verifier",
-            "since_seconds": 14,
+            "role": "general",
+            "since_seconds": 36,
+            "state": "running"
+          },
+          {
+            "effort": "medium",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "rust-quality",
+            "since_seconds": 36,
+            "state": "running"
+          },
+          {
+            "effort": "medium",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 36,
             "state": "running"
           }
         ],
         "number": 2898,
         "overdue": false,
         "own_key": null,
-        "phase": "verify1",
+        "phase": "phase2",
         "position": 1,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/2898",
         "priority": true,
-        "progress": 0.388,
+        "progress": 0.521,
         "queue": "live",
         "queued_at": "2026-12-24T18:42:55Z",
-        "remaining_seconds": 258,
+        "remaining_seconds": 192,
         "repo": "dashpay/dashpay-desktop",
         "sha": "8fbf42685b68efecc0443090299d44c6a5cd19e9",
         "started_at": "2026-12-24T18:43:45Z",
@@ -1675,21 +1709,54 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "blockers": 0,
+              "findings": 0
+            },
             "name": "verify1",
-            "seconds": 14,
+            "seconds": 38,
             "started_at": "2026-12-24T18:48:47Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "admit_phase2": true,
+              "blockers": 0,
+              "phase2_effort": "medium",
+              "tier": "normal"
+            },
+            "name": "gate",
+            "seconds": 0,
+            "started_at": "2026-12-24T18:49:25Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality",
+              "security-auditor"
+            ],
+            "lanes_total": 3,
+            "name": "phase2",
+            "seconds": 36,
+            "started_at": "2026-12-24T18:49:25Z",
             "status": "running"
           }
         ],
         "tier": "normal",
         "title": "feat(i18n): every error in the user's language, and the computer's menus and dialogs",
-        "tokens_in": 12045379,
-        "tokens_out": 59900,
+        "tokens_in": 12080064,
+        "tokens_out": 61629,
         "trigger": "mention",
         "upcoming": [
-          "gate",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1699,14 +1766,25 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-25T00:48:34Z",
-        "deadline_in_seconds": 21573,
+        "deadline_in_seconds": 21513,
         "degraded": false,
-        "elapsed_seconds": 27,
+        "elapsed_seconds": 87,
         "findings": null,
         "heartbeat_age_seconds": 11,
-        "heartbeat_at": "2026-12-24T18:48:50Z",
+        "heartbeat_at": "2026-12-24T18:49:50Z",
         "id": 24435,
-        "lanes": [],
+        "lanes": [
+          {
+            "attempt": 1,
+            "effort": "high",
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "role": "security-auditor",
+            "status": "completed",
+            "tokens_in": 158304,
+            "tokens_out": 2248
+          }
+        ],
         "live_lanes": [
           {
             "effort": "max",
@@ -1715,7 +1793,7 @@
             "phase": "phase1",
             "pool": "muse",
             "role": "general",
-            "since_seconds": 2,
+            "since_seconds": 62,
             "state": "running"
           },
           {
@@ -1725,7 +1803,7 @@
             "phase": "phase1",
             "pool": "muse",
             "role": "rust-quality",
-            "since_seconds": 2,
+            "since_seconds": 62,
             "state": "running"
           },
           {
@@ -1735,7 +1813,7 @@
             "phase": "phase2",
             "pool": "gpt",
             "role": "general",
-            "since_seconds": 1,
+            "since_seconds": 61,
             "state": "running"
           },
           {
@@ -1745,17 +1823,7 @@
             "phase": "phase2",
             "pool": "gpt",
             "role": "rust-quality",
-            "since_seconds": 2,
-            "state": "running"
-          },
-          {
-            "effort": "high",
-            "line_position": null,
-            "model": "gpt-6.3-astra",
-            "phase": "phase2",
-            "pool": "gpt",
-            "role": "security-auditor",
-            "since_seconds": 2,
+            "since_seconds": 62,
             "state": "running"
           }
         ],
@@ -1766,10 +1834,10 @@
         "position": 2,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/2754",
         "priority": true,
-        "progress": 0.078,
+        "progress": 0.188,
         "queue": "live",
         "queued_at": "2026-12-24T18:48:07Z",
-        "remaining_seconds": 408,
+        "remaining_seconds": 348,
         "repo": "dashpay/dashpay-desktop",
         "sha": "c45924d4e77b9266cf24d7e76fc799a3b6bf007c",
         "started_at": "2026-12-24T18:48:34Z",
@@ -1820,15 +1888,14 @@
                 "security-auditor"
               ]
             },
-            "lanes_done": 0,
+            "lanes_done": 1,
             "lanes_left": [
               "general",
-              "rust-quality",
-              "security-auditor"
+              "rust-quality"
             ],
             "lanes_total": 3,
             "name": "phase2",
-            "seconds": 2,
+            "seconds": 62,
             "started_at": "2026-12-24T18:48:59Z",
             "status": "running"
           },
@@ -1846,15 +1913,15 @@
             ],
             "lanes_total": 2,
             "name": "phase1",
-            "seconds": 2,
+            "seconds": 62,
             "started_at": "2026-12-24T18:48:59Z",
             "status": "running"
           }
         ],
         "tier": "critical",
         "title": "fix(gift-cards): don't move Dash from Shielded twice for a card after a restart",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "tokens_in": 158304,
+        "tokens_out": 2248,
         "trigger": "review_requested",
         "upcoming": [
           "verify2",
@@ -1936,7 +2003,7 @@
       },
       {
         "pool": "gpt",
-        "running": 4,
+        "running": 5,
         "slots": 18,
         "waiting": 0
       },
@@ -1967,12 +2034,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1367,
+        "age_seconds": 1427,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-24T18:56:14Z",
-        "eligible_in_seconds": 433,
+        "eligible_in_seconds": 373,
         "number": 7537,
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7537",
@@ -1986,12 +2053,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 968,
+        "age_seconds": 1028,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-24T19:02:53Z",
-        "eligible_in_seconds": 832,
+        "eligible_in_seconds": 772,
         "number": 7538,
         "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/7538",
@@ -2005,12 +2072,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 373,
+        "age_seconds": 433,
         "attempts": 0,
         "author": "HashEngineering",
         "eligible": false,
         "eligible_at": "2026-12-24T19:12:48Z",
-        "eligible_in_seconds": 1427,
+        "eligible_in_seconds": 1367,
         "number": 1874,
         "position": 3,
         "pr_url": "https://github.com/dashpay/dash-wallet/pull/1874",
@@ -2031,7 +2098,7 @@
       "reviews": 396,
       "tokens": 2190261906
     },
-    "ts": "2026-12-24T18:49:01Z",
+    "ts": "2026-12-24T18:50:01Z",
     "typical_minutes_by_tier": {
       "critical": 8.5,
       "low": 3.6,
@@ -2042,7 +2109,7 @@
     "watchdog": {
       "active": 2,
       "eligible": 0,
-      "idle_minutes": 0.4666666666666667,
+      "idle_minutes": 1.4666666666666666,
       "ingest_stale": false,
       "stuck": false
     }
@@ -2050,7 +2117,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-24T18:49:01Z",
+    "generated_at": "2026-12-24T18:50:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
@@ -2058,8 +2125,8 @@
       "approved_n": 1384,
       "max": 74,
       "mean": 3.35,
-      "median": 2.0,
-      "n": 1716,
+      "median": 2,
+      "n": 1715,
       "p90": 7,
       "share_over_5": 0.141,
       "to_approve_mean": 1.92,
@@ -2086,8 +2153,8 @@
         "approved_n": 226,
         "max": 10,
         "mean": 1.72,
-        "median": 1.0,
-        "n": 418,
+        "median": 1,
+        "n": 417,
         "p90": 3,
         "repo": "dashpay/dashpay-desktop",
         "share_over_5": 0.026,
@@ -2253,8 +2320,8 @@
       "28d": {
         "overall": {
           "mean": 3.35,
-          "median": 2.0,
-          "n": 1716
+          "median": 2,
+          "n": 1715
         },
         "repos": {
           "dashpay/base-sdk": {
@@ -2284,8 +2351,8 @@
           },
           "dashpay/dashpay-desktop": {
             "mean": 1.72,
-            "median": 1.0,
-            "n": 418
+            "median": 1,
+            "n": 417
           },
           "dashpay/dashwallet-ios": {
             "mean": 5.04,
@@ -4077,8 +4144,8 @@
           "approved_n": 1384,
           "max": 74,
           "mean": 3.35,
-          "median": 2.0,
-          "n": 1716,
+          "median": 2,
+          "n": 1715,
           "p90": 7,
           "share_over_5": 0.141,
           "to_approve_mean": 1.92,
@@ -4105,8 +4172,8 @@
             "approved_n": 226,
             "max": 10,
             "mean": 1.72,
-            "median": 1.0,
-            "n": 418,
+            "median": 1,
+            "n": 417,
             "p90": 3,
             "repo": "dashpay/dashpay-desktop",
             "share_over_5": 0.026,
