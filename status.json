@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-24T07:45:01Z",
-  "generated_at": "2026-12-24T07:45:04Z",
+  "data_as_of": "2026-12-24T07:46:01Z",
+  "generated_at": "2026-12-24T07:46:05Z",
   "history": {
     "daily": [
       {
@@ -923,9 +923,9 @@
     "tokens_by_effort": [
       {
         "effort": "max",
-        "lanes": 4138,
-        "tokens_in": 11707311810,
-        "tokens_out": 87816921
+        "lanes": 4140,
+        "tokens_in": 11707931743,
+        "tokens_out": 87827160
       },
       {
         "effort": "unknown",
@@ -1002,11 +1002,11 @@
         "tokens_out": 71762152
       },
       {
-        "avg_tokens_per_lane": 2348898.0,
-        "lanes": 4348,
+        "avg_tokens_per_lane": 2347963.0,
+        "lanes": 4350,
         "model": "muse-ember-1.1",
-        "tokens_in": 10142028470,
-        "tokens_out": 70981589
+        "tokens_in": 10142648403,
+        "tokens_out": 70991828
       },
       {
         "avg_tokens_per_lane": 1014489.0,
@@ -1045,6 +1045,11 @@
       }
     ],
     "tokens_by_run": [
+      {
+        "run_id": 24170,
+        "tokens_in": 619933,
+        "tokens_out": 10239
+      },
       {
         "run_id": 24169,
         "tokens_in": 10203928,
@@ -1539,24 +1544,19 @@
         "run_id": 24065,
         "tokens_in": 11806784,
         "tokens_out": 66142
-      },
-      {
-        "run_id": 24064,
-        "tokens_in": 24304625,
-        "tokens_out": 83776
       }
     ],
     "totals": {
-      "avg_tokens_per_completed_review": 10764294,
+      "avg_tokens_per_completed_review": 10764327,
       "completed_reviews": 18804,
       "findings": 248780,
       "findings_posted": 26809,
       "reviews": 18694,
       "reviews_imported": 2245,
       "runs": 24170,
-      "tokens_in": 200335908700,
-      "tokens_out": 2075866963,
-      "tokens_total": 202411775663
+      "tokens_in": 200336528633,
+      "tokens_out": 2075877202,
+      "tokens_total": 202412405835
     }
   },
   "live": {
@@ -1565,37 +1565,88 @@
         "attempt": 1,
         "author": "QuantumExplorer",
         "deadline_at": "2026-12-24T13:44:35Z",
-        "deadline_in_seconds": 21574,
+        "deadline_in_seconds": 21514,
         "degraded": false,
-        "elapsed_seconds": 26,
+        "elapsed_seconds": 86,
         "findings": null,
         "heartbeat_age_seconds": 10,
-        "heartbeat_at": "2026-12-24T07:44:51Z",
+        "heartbeat_at": "2026-12-24T07:45:51Z",
         "id": 24170,
-        "lanes": [],
+        "lanes": [
+          {
+            "attempt": 1,
+            "effort": "max",
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "role": "rust-quality",
+            "status": "completed",
+            "tokens_in": 172444,
+            "tokens_out": 2633
+          },
+          {
+            "attempt": 1,
+            "effort": "max",
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "role": "general",
+            "status": "completed",
+            "tokens_in": 447489,
+            "tokens_out": 7606
+          }
+        ],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "high",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "prep",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 5,
+            "role": "architecture-layering",
+            "since_seconds": 46,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 45,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "platform-versioning",
+            "since_seconds": 45,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 45,
             "state": "running"
           }
         ],
         "number": 7495,
         "overdue": false,
         "own_key": null,
-        "phase": "triage",
+        "phase": "phase2",
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7495",
         "priority": true,
-        "progress": 0.036,
+        "progress": 0.353,
         "queue": "live",
         "queued_at": "2026-12-24T07:44:00Z",
-        "remaining_seconds": 667,
+        "remaining_seconds": 394,
         "repo": "dashpay/platform",
         "sha": "5e3f01811d243449b505814a6a58c4b32aa1eb5c",
         "started_at": "2026-12-24T07:44:35Z",
@@ -1609,29 +1660,81 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "platform-versioning",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
             "name": "select",
-            "seconds": 5,
+            "seconds": 8,
             "started_at": "2026-12-24T07:44:56Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, intricate consensus and persisted-storage behavior change in `packages/rs-drive/src/drive/contract/update/update_keywords/v1/mod.rs` and its protocol-version dispatch, affecting how contract keyword updates are applied from protocol version 16.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 8,
+            "started_at": "2026-12-24T07:44:56Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 5,
-            "started_at": "2026-12-24T07:44:56Z",
+            "name": "context",
+            "seconds": 11,
+            "started_at": "2026-12-24T07:45:04Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "architecture-layering",
+                "platform-versioning",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "architecture-layering",
+              "platform-versioning",
+              "security-auditor"
+            ],
+            "lanes_total": 4,
+            "name": "phase2",
+            "seconds": 46,
+            "started_at": "2026-12-24T07:45:15Z",
             "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 2,
+            "lanes_left": [],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 41,
+            "started_at": "2026-12-24T07:45:15Z",
+            "status": "ok"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "fix(drive)!: replace a contract's only search keyword in one update from protocol version 16",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "tokens_in": 619933,
+        "tokens_out": 10239,
         "trigger": "new_push",
         "upcoming": [
-          "context",
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1711,7 +1814,7 @@
       },
       {
         "pool": "gpt",
-        "running": 1,
+        "running": 4,
         "slots": 18,
         "waiting": 0
       },
@@ -1742,12 +1845,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1526,
+        "age_seconds": 1586,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-24T07:49:35Z",
-        "eligible_in_seconds": 274,
+        "eligible_in_seconds": 214,
         "number": 7475,
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7475",
@@ -1768,7 +1871,7 @@
       "reviews": 141,
       "tokens": 1050085730
     },
-    "ts": "2026-12-24T07:45:01Z",
+    "ts": "2026-12-24T07:46:01Z",
     "typical_minutes_by_tier": {
       "critical": 9.3,
       "low": 3.7,
@@ -1779,7 +1882,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 0.45,
+      "idle_minutes": 1.45,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1787,7 +1890,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-24T07:45:01Z",
+    "generated_at": "2026-12-24T07:46:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
