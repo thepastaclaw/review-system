@@ -20,6 +20,8 @@ SESSION_RETENTION_HOURS = 24
 # how long a conversation "chose silence" marker outlives its PR's last queued head when run
 # artifacts are kept forever (otherwise it follows the artifact retention)
 SILENCE_RETENTION_DAYS = 14
+# a pack git was still writing when it died; git itself never deletes the `.tmp-` ones
+MIRROR_TEMP_HOURS = 6
 
 
 def _dir_size(path: Path) -> int:
@@ -98,6 +100,19 @@ def sweep_lane_sessions(conn: sqlite3.Connection) -> int:
     return removed
 
 
+def sweep_mirror_temps(cfg: Config) -> int:
+    """Delete the temporary packs a dead git left in the mirrors."""
+    cutoff = time.time() - MIRROR_TEMP_HOURS * 3600
+    removed = 0
+    for p in cfg.mirrors_dir.glob("*.git/objects/pack/*"):
+        if p.name.startswith(("tmp_", ".tmp-")):
+            with contextlib.suppress(OSError):
+                if p.stat().st_mtime < cutoff:
+                    p.unlink()
+                    removed += 1
+    return removed
+
+
 def run(conn: sqlite3.Connection, cfg: Config) -> dict[str, int]:
     stats = {
         "worktrees_removed": 0,
@@ -107,6 +122,7 @@ def run(conn: sqlite3.Connection, cfg: Config) -> dict[str, int]:
         "silence_pruned": 0,
         "lane_sessions_removed": 0,
         "sister_leases_released": 0,
+        "mirror_temps_removed": sweep_mirror_temps(cfg),
     }
     active_wts = {
         r["worktree"]

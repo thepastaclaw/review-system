@@ -24,6 +24,7 @@ from . import doctor as doctor_mod
 from . import exporter as exporter_mod
 from . import ledger as ledger_mod
 from . import quality as quality_mod
+from . import rename as rename_mod
 from . import rounds as rounds_mod
 from . import slots as slots_mod
 from . import status as status_mod
@@ -351,6 +352,22 @@ def cmd_retry(args: argparse.Namespace) -> int:
         )
         db_mod.event(conn, "head.retried", repo=args.repo, number=args.number, detail="operator")
     print(f"requeued {args.repo}#{args.number}@{head['sha'][:8]}")
+    return 0
+
+
+def cmd_rename_repo(args: argparse.Namespace) -> int:
+    cfg = _cfg(args)
+    # a running daemon would write rows under the old name again
+    lock = acquire_singleton_lock(cfg.db_path.with_suffix(".daemon.lock"))
+    conn = db_mod.connect(cfg.db_path)
+    try:
+        moved = rename_mod.rename_repo(conn, args.old, args.new)
+    except (ValueError, sqlite3.IntegrityError) as exc:
+        print(f"nothing moved: {exc}", file=sys.stderr)
+        return 1
+    finally:
+        lock.close()
+    print(json.dumps(moved))
     return 0
 
 
@@ -822,6 +839,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("repo")
     s.add_argument("number", type=int)
     s.set_defaults(fn=cmd_retry)
+    s = sub.add_parser(
+        "rename-repo", help="move a repo's history to its new GitHub name (stop the daemon first)"
+    )
+    s.add_argument("old")
+    s.add_argument("new")
+    s.set_defaults(fn=cmd_rename_repo)
     s = sub.add_parser(
         "degraded", help="show or force the degraded mode (stand-in models, or paused reviews)"
     )

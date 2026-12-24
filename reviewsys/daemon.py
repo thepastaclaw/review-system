@@ -8,6 +8,7 @@ from __future__ import annotations
 import fcntl
 import logging
 import os
+import shutil
 import signal
 import sqlite3
 import threading
@@ -257,7 +258,21 @@ class Daemon:
             )
             with tx(self.conn):
                 kv_set(self.conn, key, now())
+        self._check_disk()
         return w
+
+    def _check_disk(self) -> None:
+        """Alert, at most hourly, while the work dir's volume is nearly full."""
+        try:
+            free_gb = shutil.disk_usage(self.cfg.work_dir).free / 1024**3
+        except OSError:
+            return
+        last = kv_get(self.conn, "alert.disk_at")
+        recently = last is not None and (now_dt() - parse_ts(last)).total_seconds() < 3600
+        if free_gb < self.cfg.min_free_gb and not recently:
+            self.notifier.alert(f"disk: only {free_gb:.1f} GB free on the work volume")
+            with tx(self.conn):
+                kv_set(self.conn, "alert.disk_at", now())
 
     def t_gc(self) -> object:
         return gc_mod.run(self.conn, self.cfg)

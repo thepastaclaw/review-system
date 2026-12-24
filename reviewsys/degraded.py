@@ -84,7 +84,7 @@ SPENT_PATTERNS = tuple(
         r"usage limit has been reached",
         r"usage_limit",
         r"insufficient_quota",
-        r"quota[ _]exceeded",
+        r"(?<!disk )quota[ _]exceeded",
     )
 )
 KV_FORCE = "degraded.force"  # on | off | absent (auto)
@@ -104,7 +104,7 @@ QUOTA_PATTERNS = tuple(
         r"rate_limit_error",
         r"model_cooldown",
         r"insufficient_quota",
-        r"quota[ _]exceeded",
+        r"(?<!disk )quota[ _]exceeded",
         r"request rejected \(429\)",
         r"api error:? 429\b",
         r"\b(?:http|status|error) 429\b",

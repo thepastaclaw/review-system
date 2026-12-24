@@ -60,6 +60,7 @@ class PrMeta:
     url: str
     merged: bool
     base_sha: str = ""
+    repo: str = ""  # its name now: reads of a renamed repo's old name are redirected
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -90,6 +91,7 @@ def pr_meta(gh: Gh, repo: str, number: int) -> PrMeta:
         is_draft=bool(d.get("draft")),
         url=str(d.get("html_url") or ""),
         merged=bool(d.get("merged")),
+        repo=str(((d.get("base") or {}).get("repo") or {}).get("full_name") or ""),
     )
 
 

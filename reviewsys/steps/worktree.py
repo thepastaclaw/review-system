@@ -30,7 +30,9 @@ def _git(
     """git's stdout; a ReviewError on a timeout or an exit code not in `ok`."""
     try:
         proc = subprocess.run(
-            ["git", *args],
+            # a blob-less mirror never has a bitmap's full closure: auto gc would die writing it
+            # and leave a copy of the whole pack behind on every fetch
+            ["git", "-c", "repack.writeBitmaps=false", *args],
             cwd=str(cwd) if cwd else None,
             capture_output=True,
             text=True,
@@ -41,7 +43,8 @@ def _git(
     except subprocess.TimeoutExpired as exc:
         raise ReviewError(FailKind.INFRA, f"git {args[0]} timed out") from exc
     if proc.returncode not in ok:
-        err = (proc.stderr or proc.stdout).strip()
+        lines = (proc.stderr or proc.stdout).strip().splitlines()
+        err = "\n".join(ln for ln in lines if not ln.startswith("Updating files:"))
         kind = (
             FailKind.INFRA
             if any(
@@ -52,11 +55,13 @@ def _git(
                     "timed out",
                     "early eof",
                     "remote end hung up",
+                    "disk quota exceeded",
+                    "no space left on device",
                 )
             )
             else FailKind.CONTRACT
         )
-        raise ReviewError(kind, f"git {' '.join(args[:2])} failed: {err[:300]}")
+        raise ReviewError(kind, f"git {' '.join(args[:2])} failed: {err[-300:]}")
     return proc.stdout
 
 

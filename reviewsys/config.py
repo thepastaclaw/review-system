@@ -633,6 +633,7 @@ class Config:
     # events (the history of thread outcomes and verdict updates); 0 = never deleted
     event_retention_days: int
     worktree_budget_gb: int
+    min_free_gb: int  # alert when the work dir's volume has less free; 0 = never
     # from skills config
     repos: tuple[RepoConfig, ...]
     specialists: tuple[Specialist, ...]
@@ -897,6 +898,8 @@ artifact_days = 0
 # forever. Inbox pruning is separate and not configurable.
 event_days = 0
 worktree_budget_gb = 60
+# alert when the volume holding `work` has less than this free; 0 = never
+min_free_gb = 20
 
 [audit]
 # post-merge reviews of PRs merged without a clean review; they only use model slots live
@@ -1488,6 +1491,7 @@ def load(path: Path | None = None, *, skills_override: Path | None = None) -> Co
         # optional: a config.toml written before the key existed has none
         event_retention_days=max(0, int(r.get("event_days", 0))),
         worktree_budget_gb=int(r["worktree_budget_gb"]),
+        min_free_gb=max(0, int(r.get("min_free_gb", 20))),
         repos=repos,
         specialists=specialists,
         policy=policy,
