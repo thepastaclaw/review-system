@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-24T14:33:02Z",
-  "generated_at": "2026-12-24T14:33:05Z",
+  "data_as_of": "2026-12-24T14:34:02Z",
+  "generated_at": "2026-12-24T14:34:05Z",
   "history": {
     "daily": [
       {
@@ -573,7 +573,7 @@
           },
           "wait": {
             "median_seconds": 1816,
-            "n": 1616,
+            "n": 1617,
             "p90_seconds": 1952
           }
         },
@@ -599,6 +599,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 1778,
+        "repo": "dashpay/tenderdash",
+        "run_id": null,
+        "ts": "2026-12-24T14:33:59Z"
+      },
+      {
+        "detail": "attempt 1 sha=39c39f6f",
+        "kind": "run.spawned",
+        "number": 1778,
+        "repo": "dashpay/tenderdash",
+        "run_id": 24292,
+        "ts": "2026-12-24T14:33:38Z"
+      },
       {
         "detail": null,
         "kind": "ci.watch_green",
@@ -902,22 +918,6 @@
         "repo": "dashpay/dashpay-desktop",
         "run_id": 24288,
         "ts": "2026-12-24T14:17:37Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 7513,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-24T14:15:07Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 2866,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": null,
-        "ts": "2026-12-24T14:15:05Z"
       }
     ],
     "tokens_by_effort": [
@@ -1553,14 +1553,122 @@
       "findings_posted": 26935,
       "reviews": 18785,
       "reviews_imported": 2245,
-      "runs": 24291,
+      "runs": 24292,
       "tokens_in": 200969722312,
       "tokens_out": 2080283813,
       "tokens_total": 203050006125
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "shumkov",
+        "deadline_at": "2026-12-24T20:33:38Z",
+        "deadline_in_seconds": 21576,
+        "degraded": false,
+        "elapsed_seconds": 24,
+        "findings": null,
+        "heartbeat_age_seconds": 8,
+        "heartbeat_at": "2026-12-24T14:33:54Z",
+        "id": 24292,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 8,
+            "state": "running"
+          }
+        ],
+        "number": 1778,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/tenderdash/pull/1778",
+        "priority": false,
+        "progress": 0.168,
+        "queue": "live",
+        "queued_at": "2026-12-24T14:03:24Z",
+        "remaining_seconds": 154,
+        "repo": "dashpay/tenderdash",
+        "sha": "39c39f6fa483cb6fa2d3e115d0fbeb73dd2b6895",
+        "started_at": "2026-12-24T14:33:38Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 5,
+            "started_at": "2026-12-24T14:33:39Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "tenderdash-consensus-security"
+              ]
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2026-12-24T14:33:44Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a contained test-coverage and documentation/comment update with no production behavior or consensus-rule changes, though the activation validation and commitment tests warrant more than a trivial review.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 6,
+            "started_at": "2026-12-24T14:33:44Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 4,
+            "started_at": "2026-12-24T14:33:50Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 8,
+            "started_at": "2026-12-24T14:33:54Z",
+            "status": "running"
+          }
+        ],
+        "tier": "low",
+        "title": "test(types): validate Drive PV16 activation sets and clean consensus v3 comments",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_pr",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1814
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1576,7 +1684,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1607,7 +1715,8 @@
       "closed": 2012,
       "done": 18484,
       "failed": 280,
-      "queued": 2,
+      "queued": 1,
+      "running": 1,
       "superseded": 6418
     },
     "ingest_error_streak": 0,
@@ -1645,7 +1754,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       },
@@ -1657,40 +1766,21 @@
       }
     ],
     "last_run_done_at": "2026-12-24T14:27:36Z",
-    "last_run_started_at": "2026-12-24T14:26:27Z",
+    "last_run_started_at": "2026-12-24T14:33:38Z",
     "median_run_minutes": 5.683333333333334,
     "notify_last_at": "2026-12-24T14:31:53Z",
-    "oldest_queued_at": "2026-12-24T14:03:24Z",
+    "oldest_queued_at": "2026-12-24T14:25:53Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1778,
-        "attempts": 0,
-        "author": "shumkov",
-        "eligible": false,
-        "eligible_at": "2026-12-24T14:33:24Z",
-        "eligible_in_seconds": 22,
-        "number": 1778,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/tenderdash/pull/1778",
-        "prioritize_url": "https://github.com/dashpay/tenderdash/issues/1778#issuecomment-8035596024",
-        "priority": false,
-        "queued_at": "2026-12-24T14:03:24Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/tenderdash",
-        "sha": "39c39f6fa483cb6fa2d3e115d0fbeb73dd2b6895",
-        "title": "test(types): validate Drive PV16 activation sets and clean consensus v3 comments",
-        "trigger": "new_pr"
-      },
-      {
-        "age_seconds": 429,
+        "age_seconds": 489,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-24T14:55:53Z",
-        "eligible_in_seconds": 1371,
+        "eligible_in_seconds": 1311,
         "number": 7513,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7513",
         "prioritize_url": "https://github.com/dashpay/platform/issues/7513#issuecomment-8035782051",
         "priority": false,
@@ -1709,7 +1799,7 @@
       "reviews": 258,
       "tokens": 1646451885
     },
-    "ts": "2026-12-24T14:33:02Z",
+    "ts": "2026-12-24T14:34:02Z",
     "typical_minutes_by_tier": {
       "critical": 8.8,
       "low": 3.6,
@@ -1718,9 +1808,9 @@
       "unknown": 0.6
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 6.6,
+      "idle_minutes": 0.4166666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1728,7 +1818,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-24T14:33:02Z",
+    "generated_at": "2026-12-24T14:34:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
