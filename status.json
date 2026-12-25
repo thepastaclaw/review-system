@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-25T20:38:02Z",
-  "generated_at": "2026-12-25T20:38:05Z",
+  "data_as_of": "2026-12-25T20:39:02Z",
+  "generated_at": "2026-12-25T20:39:04Z",
   "history": {
     "daily": [
       {
@@ -595,7 +595,7 @@
           },
           "wait": {
             "median_seconds": 28,
-            "n": 1017,
+            "n": 1018,
             "p90_seconds": 114
           }
         }
@@ -604,6 +604,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "ci.watch_green",
+        "number": 7792,
+        "repo": "dashpay/platform",
+        "run_id": 25228,
+        "ts": "2026-12-25T20:38:25Z"
+      },
+      {
+        "detail": "attempt 1 sha=6c8972d6",
+        "kind": "run.spawned",
+        "number": 2966,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": 25229,
+        "ts": "2026-12-25T20:38:22Z"
+      },
       {
         "detail": "6c8972d6 trigger=new_pr priority=0",
         "kind": "head.queued",
@@ -907,22 +923,6 @@
         "repo": "dashpay/dashpay-desktop",
         "run_id": 25223,
         "ts": "2026-12-25T20:12:32Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 2959,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": 25223,
-        "ts": "2026-12-25T20:12:30Z"
-      },
-      {
-        "detail": null,
-        "kind": "verdict.approve_nonblocking",
-        "number": 2959,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": 25223,
-        "ts": "2026-12-25T20:12:20Z"
       }
     ],
     "tokens_by_effort": [
@@ -1558,14 +1558,120 @@
       "findings_posted": 27867,
       "reviews": 19485,
       "reviews_imported": 2245,
-      "runs": 25228,
+      "runs": 25229,
       "tokens_in": 205090690525,
       "tokens_out": 2108321350,
       "tokens_total": 207199011875
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-26T02:38:22Z",
+        "deadline_in_seconds": 21560,
+        "degraded": false,
+        "elapsed_seconds": 40,
+        "findings": null,
+        "heartbeat_age_seconds": 10,
+        "heartbeat_at": "2026-12-25T20:38:52Z",
+        "id": 25229,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 21,
+            "state": "running"
+          }
+        ],
+        "number": 2966,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/2966",
+        "priority": true,
+        "progress": 0.28,
+        "queue": "live",
+        "queued_at": "2026-12-25T20:37:53Z",
+        "remaining_seconds": 129,
+        "repo": "dashpay/dashpay-desktop",
+        "sha": "6c8972d6b53c71560090901ed369906dc7cfcc80",
+        "started_at": "2026-12-25T20:38:22Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 7,
+            "started_at": "2026-12-25T20:38:22Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": []
+            },
+            "name": "select",
+            "seconds": 5,
+            "started_at": "2026-12-25T20:38:29Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a small, well-contained phone CSS/layout fix accompanied by focused end-to-end coverage, with no critical wallet, funds, cryptographic, or storage behavior changed.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-25T20:38:29Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 7,
+            "started_at": "2026-12-25T20:38:34Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 21,
+            "started_at": "2026-12-25T20:38:41Z",
+            "status": "running"
+          }
+        ],
+        "tier": "low",
+        "title": "fix(phone): a long wallet name wraps inside its row",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "mention",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 29
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1581,7 +1687,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1592,7 +1698,7 @@
     },
     "ci_watches": {
       "queued": 0,
-      "watching": 24
+      "watching": 23
     },
     "degraded": {
       "active": false,
@@ -1612,7 +1718,8 @@
       "closed": 2035,
       "done": 19151,
       "failed": 281,
-      "queued": 4,
+      "queued": 3,
+      "running": 1,
       "superseded": 6496
     },
     "ingest_error_streak": 0,
@@ -1650,7 +1757,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       },
@@ -1662,19 +1769,19 @@
       }
     ],
     "last_run_done_at": "2026-12-25T20:35:31Z",
-    "last_run_started_at": "2026-12-25T20:32:47Z",
+    "last_run_started_at": "2026-12-25T20:38:22Z",
     "median_run_minutes": 4.033333333333333,
     "notify_last_at": "2026-12-25T20:37:55Z",
     "oldest_queued_at": "2026-12-25T20:13:12Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1490,
+        "age_seconds": 1550,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-25T20:43:12Z",
-        "eligible_in_seconds": 310,
+        "eligible_in_seconds": 250,
         "number": 7475,
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7475",
@@ -1688,12 +1795,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1484,
+        "age_seconds": 1544,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-25T20:43:18Z",
-        "eligible_in_seconds": 316,
+        "eligible_in_seconds": 256,
         "number": 2947,
         "position": 2,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/2947",
@@ -1707,12 +1814,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 18,
+        "age_seconds": 78,
         "attempts": 0,
         "author": "tahaersoyy",
         "eligible": false,
         "eligible_at": "2026-12-25T21:07:44Z",
-        "eligible_in_seconds": 1782,
+        "eligible_in_seconds": 1722,
         "number": 8568,
         "position": 3,
         "pr_url": "https://github.com/dashpay/dash/pull/8568",
@@ -1724,25 +1831,6 @@
         "sha": "bcf912da35527cbea883a3ec2e3347de63395b66",
         "title": "Check insight host egress i-073cce4ac3c49b6f6",
         "trigger": "new_pr"
-      },
-      {
-        "age_seconds": 9,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": false,
-        "eligible_at": "2026-12-25T21:07:53Z",
-        "eligible_in_seconds": 1791,
-        "number": 2966,
-        "position": 4,
-        "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/2966",
-        "prioritize_url": "https://github.com/dashpay/dashpay-desktop/pull/2966#issuecomment-new",
-        "priority": false,
-        "queued_at": "2026-12-25T20:37:53Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/dashpay-desktop",
-        "sha": "6c8972d6b53c71560090901ed369906dc7cfcc80",
-        "title": "fix(phone): a long wallet name wraps inside its row",
-        "trigger": "new_pr"
       }
     ],
     "today": {
@@ -1752,7 +1840,7 @@
       "reviews": 636,
       "tokens": 2932675327
     },
-    "ts": "2026-12-25T20:38:02Z",
+    "ts": "2026-12-25T20:39:02Z",
     "typical_minutes_by_tier": {
       "critical": 7.6,
       "low": 3.4,
@@ -1761,9 +1849,9 @@
       "unknown": 0.6
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 5.266666666666667,
+      "idle_minutes": 0.6666666666666666,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1771,7 +1859,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-25T20:38:02Z",
+    "generated_at": "2026-12-25T20:39:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
