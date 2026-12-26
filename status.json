@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-26T17:29:02Z",
-  "generated_at": "2026-12-26T17:29:05Z",
+  "data_as_of": "2026-12-26T17:30:02Z",
+  "generated_at": "2026-12-26T17:30:05Z",
   "history": {
     "daily": [
       {
@@ -583,7 +583,7 @@
           },
           "wait": {
             "median_seconds": 1816,
-            "n": 1731,
+            "n": 1730,
             "p90_seconds": 1952
           }
         },
@@ -1575,37 +1575,87 @@
         "attempt": 1,
         "author": "QuantumExplorer",
         "deadline_at": "2026-12-26T23:28:33Z",
-        "deadline_in_seconds": 21571,
+        "deadline_in_seconds": 21511,
         "degraded": false,
-        "elapsed_seconds": 29,
+        "elapsed_seconds": 89,
         "findings": null,
         "heartbeat_age_seconds": 13,
-        "heartbeat_at": "2026-12-26T17:28:49Z",
+        "heartbeat_at": "2026-12-26T17:29:49Z",
         "id": 25574,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 43,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 43,
+            "state": "running"
+          },
+          {
+            "effort": "high",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "prep",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 5,
+            "role": "architecture-layering",
+            "since_seconds": 43,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "ffi-engineer",
+            "since_seconds": 42,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 41,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 41,
             "state": "running"
           }
         ],
         "number": 7789,
         "overdue": false,
         "own_key": null,
-        "phase": "triage",
+        "phase": "phase2",
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7789",
         "priority": true,
-        "progress": 0.06,
+        "progress": 0.15,
         "queue": "live",
         "queued_at": "2026-12-26T17:28:27Z",
-        "remaining_seconds": 409,
+        "remaining_seconds": 400,
         "repo": "dashpay/platform",
         "sha": "be79e5209ca733c2093ad553e09d9601f82f25eb",
         "started_at": "2026-12-26T17:28:33Z",
@@ -1619,35 +1669,208 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "ffi-engineer",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
             "name": "select",
-            "seconds": 6,
+            "seconds": 12,
             "started_at": "2026-12-26T17:28:56Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The large cross-layer diff changes contact-request payment and key-exchange handling in the wallet, including send/accept operations and address-root/key material exposed through C and JNI interfaces.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 11,
+            "started_at": "2026-12-26T17:28:57Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 5,
-            "started_at": "2026-12-26T17:28:57Z",
+            "name": "context",
+            "seconds": 11,
+            "started_at": "2026-12-26T17:29:08Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "architecture-layering",
+                "ffi-engineer",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "architecture-layering",
+              "ffi-engineer",
+              "security-auditor"
+            ],
+            "lanes_total": 4,
+            "name": "phase2",
+            "seconds": 43,
+            "started_at": "2026-12-26T17:29:19Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 43,
+            "started_at": "2026-12-26T17:29:19Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "feat(platform-wallet-ffi): send and accept DashPay contact requests through a key exchange from the C interface and JNI",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_push",
         "upcoming": [
-          "context",
-          "phase1",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 6
+      },
+      {
+        "attempt": 1,
+        "author": "QuantumExplorer",
+        "deadline_at": "2026-12-26T23:29:04Z",
+        "deadline_in_seconds": 21542,
+        "degraded": false,
+        "elapsed_seconds": 58,
+        "findings": null,
+        "heartbeat_age_seconds": 13,
+        "heartbeat_at": "2026-12-26T17:29:49Z",
+        "id": 25575,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 20,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 19,
+            "state": "running"
+          }
+        ],
+        "number": 7816,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "position": 2,
+        "pr_url": "https://github.com/dashpay/platform/pull/7816",
+        "priority": true,
+        "progress": 0.146,
+        "queue": "live",
+        "queued_at": "2026-12-26T17:28:56Z",
+        "remaining_seconds": 314,
+        "repo": "dashpay/platform",
+        "sha": "ef12ae196fe5eef20d2c7d6342a7a6ff360b1395",
+        "started_at": "2026-12-26T17:29:04Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 22,
+            "started_at": "2026-12-26T17:29:04Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2026-12-26T17:29:26Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a substantial but contained Rust wallet networking change that alters concurrent page-fetching, failure handling, cursor progression, and identity-removal behavior, without changing consensus, funds movement, cryptography, key handling, or storage migrations.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-26T17:29:27Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 10,
+            "started_at": "2026-12-26T17:29:32Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 20,
+            "started_at": "2026-12-26T17:29:42Z",
+            "status": "running"
+          }
+        ],
+        "tier": "normal",
+        "title": "perf(platform-wallet): read the key exchange contact request buckets sixteen at a time",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
           "verify1",
           "gate",
           "phase2",
           "verify2",
           "publish"
         ],
-        "wait_seconds": 6
+        "wait_seconds": 8
       }
     ],
     "audit": {
@@ -1665,7 +1888,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 1,
+      "live_in_flight": 2,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1696,12 +1919,12 @@
       "closed": 2049,
       "done": 19422,
       "failed": 282,
-      "queued": 3,
-      "running": 1,
+      "queued": 2,
+      "running": 2,
       "superseded": 6528
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-26T17:25:40Z",
+    "ingest_last_at": "2026-12-26T17:29:04Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1723,7 +1946,7 @@
       },
       {
         "pool": "gpt",
-        "running": 1,
+        "running": 4,
         "slots": 18,
         "waiting": 0
       },
@@ -1735,7 +1958,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 4,
         "slots": 20,
         "waiting": 0
       },
@@ -1747,40 +1970,21 @@
       }
     ],
     "last_run_done_at": "2026-12-26T17:18:24Z",
-    "last_run_started_at": "2026-12-26T17:28:33Z",
+    "last_run_started_at": "2026-12-26T17:29:04Z",
     "median_run_minutes": 6.666666666666667,
     "notify_last_at": "2026-12-26T17:28:09Z",
     "oldest_queued_at": "2026-12-26T17:05:50Z",
-    "priority_queued": 1,
+    "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 6,
-        "attempts": 0,
-        "author": "QuantumExplorer",
-        "eligible": true,
-        "eligible_at": "2026-12-26T17:28:56Z",
-        "eligible_in_seconds": 0,
-        "number": 7816,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/7816",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/7816#issuecomment-8078677734",
-        "priority": true,
-        "queued_at": "2026-12-26T17:28:56Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "ef12ae196fe5eef20d2c7d6342a7a6ff360b1395",
-        "title": "perf(platform-wallet): read the key exchange contact request buckets sixteen at a time",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1392,
+        "age_seconds": 1452,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-26T17:35:50Z",
-        "eligible_in_seconds": 408,
+        "eligible_in_seconds": 348,
         "number": 8590,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/dash/pull/8590",
         "prioritize_url": "https://github.com/dashpay/dash/issues/8590#issuecomment-8098638017",
         "priority": false,
@@ -1792,14 +1996,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 203,
+        "age_seconds": 263,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-26T17:55:39Z",
-        "eligible_in_seconds": 1597,
+        "eligible_in_seconds": 1537,
         "number": 3008,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3008",
         "prioritize_url": "https://github.com/dashpay/dashpay-desktop/issues/3008#issuecomment-8096781950",
         "priority": false,
@@ -1818,7 +2022,7 @@
       "reviews": 275,
       "tokens": 1000720393
     },
-    "ts": "2026-12-26T17:29:02Z",
+    "ts": "2026-12-26T17:30:02Z",
     "typical_minutes_by_tier": {
       "critical": 7.6,
       "low": 3.4,
@@ -1827,9 +2031,9 @@
       "unknown": 0.6
     },
     "watchdog": {
-      "active": 1,
-      "eligible": 1,
-      "idle_minutes": 0.5,
+      "active": 2,
+      "eligible": 0,
+      "idle_minutes": 0.9833333333333333,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1837,7 +2041,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-26T17:29:02Z",
+    "generated_at": "2026-12-26T17:30:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
