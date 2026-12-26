@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-26T05:00:02Z",
-  "generated_at": "2026-12-26T05:00:05Z",
+  "data_as_of": "2026-12-26T05:01:02Z",
+  "generated_at": "2026-12-26T05:01:06Z",
   "history": {
     "daily": [
       {
@@ -573,17 +573,17 @@
         "normal": {
           "duration": {
             "median_seconds": 374,
-            "n": 1143,
-            "p90_seconds": 1007
+            "n": 1142,
+            "p90_seconds": 1010
           },
           "slot_wait": {
             "median_seconds": 0,
-            "n": 1143,
+            "n": 1142,
             "p90_seconds": 232
           },
           "wait": {
             "median_seconds": 1816,
-            "n": 1669,
+            "n": 1668,
             "p90_seconds": 1952
           }
         },
@@ -609,6 +609,14 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "02cf3b3f trigger=new_pr priority=0",
+        "kind": "head.queued",
+        "number": 7855,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-26T05:00:41Z"
+      },
       {
         "detail": null,
         "kind": "label.synced",
@@ -920,14 +928,6 @@
         "repo": "dashpay/dash-wallet",
         "run_id": 25340,
         "ts": "2026-12-26T04:40:32Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 2975,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": null,
-        "ts": "2026-12-26T04:36:43Z"
       }
     ],
     "tokens_by_effort": [
@@ -1617,11 +1617,11 @@
       "closed": 2041,
       "done": 19242,
       "failed": 281,
-      "queued": 2,
+      "queued": 3,
       "superseded": 6501
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-26T04:55:47Z",
+    "ingest_last_at": "2026-12-26T05:00:49Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1669,17 +1669,17 @@
     "last_run_done_at": "2026-12-26T04:53:33Z",
     "last_run_started_at": "2026-12-26T04:46:07Z",
     "median_run_minutes": 4.0,
-    "notify_last_at": "2026-12-26T04:56:22Z",
+    "notify_last_at": "2026-12-26T05:00:49Z",
     "oldest_queued_at": "2026-12-26T04:52:05Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 477,
+        "age_seconds": 537,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-26T05:22:05Z",
-        "eligible_in_seconds": 1323,
+        "eligible_in_seconds": 1263,
         "number": 7852,
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7852",
@@ -1693,12 +1693,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 477,
+        "age_seconds": 537,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-26T05:22:05Z",
-        "eligible_in_seconds": 1323,
+        "eligible_in_seconds": 1263,
         "number": 7850,
         "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/7850",
@@ -1710,6 +1710,25 @@
         "sha": "2d23a804f3514be7ead5e740e106976a63630b1c",
         "title": "ci: stop building the Rust workspace three times in one run",
         "trigger": "new_pr"
+      },
+      {
+        "age_seconds": 21,
+        "attempts": 0,
+        "author": "PastaPastaPasta",
+        "eligible": false,
+        "eligible_at": "2026-12-26T05:30:41Z",
+        "eligible_in_seconds": 1779,
+        "number": 7855,
+        "position": 3,
+        "pr_url": "https://github.com/dashpay/platform/pull/7855",
+        "prioritize_url": "https://github.com/dashpay/platform/pull/7855#issuecomment-new",
+        "priority": false,
+        "queued_at": "2026-12-26T05:00:41Z",
+        "reason": "debounce (more pushes may follow)",
+        "repo": "dashpay/platform",
+        "sha": "02cf3b3f14ec3cf319d85efbe0c803e8ecdff66a",
+        "title": "ci: run the release script tests in parallel",
+        "trigger": "new_pr"
       }
     ],
     "today": {
@@ -1719,7 +1738,7 @@
       "reviews": 52,
       "tokens": 199383858
     },
-    "ts": "2026-12-26T05:00:02Z",
+    "ts": "2026-12-26T05:01:02Z",
     "typical_minutes_by_tier": {
       "critical": 7.6,
       "low": 3.4,
@@ -1730,7 +1749,7 @@
     "watchdog": {
       "active": 0,
       "eligible": 0,
-      "idle_minutes": 13.916666666666666,
+      "idle_minutes": 14.933333333333334,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1738,7 +1757,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-26T05:00:02Z",
+    "generated_at": "2026-12-26T05:01:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
