@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-26T04:18:01Z",
-  "generated_at": "2026-12-26T04:18:04Z",
+  "data_as_of": "2026-12-26T04:19:01Z",
+  "generated_at": "2026-12-26T04:19:04Z",
   "history": {
     "daily": [
       {
@@ -573,17 +573,17 @@
         "normal": {
           "duration": {
             "median_seconds": 374,
-            "n": 1147,
-            "p90_seconds": 992
+            "n": 1146,
+            "p90_seconds": 996
           },
           "slot_wait": {
             "median_seconds": 0,
-            "n": 1147,
+            "n": 1146,
             "p90_seconds": 231
           },
           "wait": {
             "median_seconds": 1816,
-            "n": 1673,
+            "n": 1672,
             "p90_seconds": 1952
           }
         },
@@ -957,9 +957,9 @@
       },
       {
         "effort": "high",
-        "lanes": 68139,
-        "tokens_in": 78171316115,
-        "tokens_out": 565435725
+        "lanes": 68140,
+        "tokens_in": 78171673811,
+        "tokens_out": 565441893
       },
       {
         "effort": "low",
@@ -1012,11 +1012,11 @@
         "tokens_out": 71762152
       },
       {
-        "avg_tokens_per_lane": 2264636.0,
-        "lanes": 5548,
+        "avg_tokens_per_lane": 2264294.0,
+        "lanes": 5549,
         "model": "muse-ember-1.1",
-        "tokens_in": 12475473182,
-        "tokens_out": 88728454
+        "tokens_in": 12475830878,
+        "tokens_out": 88734622
       },
       {
         "avg_tokens_per_lane": 1014489.0,
@@ -1055,6 +1055,11 @@
       }
     ],
     "tokens_by_run": [
+      {
+        "run_id": 25333,
+        "tokens_in": 357696,
+        "tokens_out": 6168
+      },
       {
         "run_id": 25329,
         "tokens_in": 74473,
@@ -1549,24 +1554,19 @@
         "run_id": 25222,
         "tokens_in": 1336760,
         "tokens_out": 13843
-      },
-      {
-        "run_id": 25221,
-        "tokens_in": 2036144,
-        "tokens_out": 24490
       }
     ],
     "totals": {
-      "avg_tokens_per_completed_review": 10434673,
+      "avg_tokens_per_completed_review": 10434691,
       "completed_reviews": 19898,
       "findings": 257499,
       "findings_posted": 27945,
       "reviews": 19567,
       "reviews_imported": 2245,
       "runs": 25333,
-      "tokens_in": 205517616160,
-      "tokens_out": 2111503671,
-      "tokens_total": 207629119831
+      "tokens_in": 205517973856,
+      "tokens_out": 2111509839,
+      "tokens_total": 207629483695
     }
   },
   "live": {
@@ -1575,26 +1575,37 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-26T10:18:00Z",
-        "deadline_in_seconds": 21599,
+        "deadline_in_seconds": 21539,
         "degraded": false,
-        "elapsed_seconds": 1,
+        "elapsed_seconds": 61,
         "findings": null,
         "heartbeat_age_seconds": 1,
-        "heartbeat_at": "2026-12-26T04:18:00Z",
+        "heartbeat_at": "2026-12-26T04:19:00Z",
         "id": 25330,
         "lanes": [],
-        "live_lanes": [],
+        "live_lanes": [
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 34,
+            "state": "running"
+          }
+        ],
         "number": 2982,
         "overdue": false,
         "own_key": null,
-        "phase": "worktree",
+        "phase": "phase1",
         "position": 1,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/2982",
         "priority": true,
-        "progress": 0.002,
+        "progress": 0.292,
         "queue": "live",
         "queued_at": "2026-12-26T04:16:03Z",
-        "remaining_seconds": 276,
+        "remaining_seconds": 125,
         "repo": "dashpay/dashpay-desktop",
         "sha": "908fd0abc9141f1b108cbef16c0ff52e7b8b0c67",
         "started_at": "2026-12-26T04:18:00Z",
@@ -1603,21 +1614,60 @@
           {
             "info": {},
             "name": "worktree",
-            "seconds": 1,
+            "seconds": 8,
             "started_at": "2026-12-26T04:18:00Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": []
+            },
+            "name": "select",
+            "seconds": 10,
+            "started_at": "2026-12-26T04:18:08Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a small, self-contained shell-script and CI configuration change that adds bounded parallel fuzz execution, with straightforward validation and no critical-surface behavior changes.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 9,
+            "started_at": "2026-12-26T04:18:09Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 9,
+            "started_at": "2026-12-26T04:18:18Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 34,
+            "started_at": "2026-12-26T04:18:27Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "low",
         "title": "ci(nightly): fuzz four targets at a time",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "review_requested",
         "upcoming": [
-          "select",
-          "triage",
-          "context",
-          "phase1",
           "verify1",
           "gate",
           "phase2",
@@ -1630,26 +1680,37 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-26T10:18:00Z",
-        "deadline_in_seconds": 21599,
+        "deadline_in_seconds": 21539,
         "degraded": false,
-        "elapsed_seconds": 1,
+        "elapsed_seconds": 61,
         "findings": null,
         "heartbeat_age_seconds": 1,
-        "heartbeat_at": "2026-12-26T04:18:00Z",
+        "heartbeat_at": "2026-12-26T04:19:00Z",
         "id": 25331,
         "lanes": [],
-        "live_lanes": [],
+        "live_lanes": [
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 32,
+            "state": "running"
+          }
+        ],
         "number": 2981,
         "overdue": false,
         "own_key": null,
-        "phase": "worktree",
+        "phase": "phase1",
         "position": 2,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/2981",
         "priority": true,
-        "progress": 0.002,
+        "progress": 0.287,
         "queue": "live",
         "queued_at": "2026-12-26T04:16:03Z",
-        "remaining_seconds": 276,
+        "remaining_seconds": 127,
         "repo": "dashpay/dashpay-desktop",
         "sha": "a558f76ec7180b826d01c4c5dd00131bf0957f73",
         "started_at": "2026-12-26T04:18:00Z",
@@ -1658,21 +1719,60 @@
           {
             "info": {},
             "name": "worktree",
-            "seconds": 1,
+            "seconds": 8,
             "started_at": "2026-12-26T04:18:00Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": []
+            },
+            "name": "select",
+            "seconds": 10,
+            "started_at": "2026-12-26T04:18:08Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a small, self-contained CI scheduling heuristic change with accompanying shell tests and documentation, and its arithmetic behavior is straightforward to verify.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 10,
+            "started_at": "2026-12-26T04:18:08Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 11,
+            "started_at": "2026-12-26T04:18:18Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 32,
+            "started_at": "2026-12-26T04:18:29Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "low",
         "title": "ci: send short jobs to the build pool while it is the shorter wait",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "review_requested",
         "upcoming": [
-          "select",
-          "triage",
-          "context",
-          "phase1",
           "verify1",
           "gate",
           "phase2",
@@ -1685,26 +1785,37 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-26T10:18:00Z",
-        "deadline_in_seconds": 21599,
+        "deadline_in_seconds": 21539,
         "degraded": false,
-        "elapsed_seconds": 1,
+        "elapsed_seconds": 61,
         "findings": null,
         "heartbeat_age_seconds": 1,
-        "heartbeat_at": "2026-12-26T04:18:00Z",
+        "heartbeat_at": "2026-12-26T04:19:00Z",
         "id": 25332,
         "lanes": [],
-        "live_lanes": [],
+        "live_lanes": [
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 41,
+            "state": "running"
+          }
+        ],
         "number": 2980,
         "overdue": false,
         "own_key": null,
-        "phase": "worktree",
+        "phase": "phase1",
         "position": 3,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/2980",
         "priority": true,
-        "progress": 0.002,
+        "progress": 0.31,
         "queue": "live",
         "queued_at": "2026-12-26T04:16:03Z",
-        "remaining_seconds": 276,
+        "remaining_seconds": 118,
         "repo": "dashpay/dashpay-desktop",
         "sha": "25ea82cc88132a8cefffa7bca398c2b8e45aa25a",
         "started_at": "2026-12-26T04:18:00Z",
@@ -1713,21 +1824,60 @@
           {
             "info": {},
             "name": "worktree",
-            "seconds": 1,
+            "seconds": 8,
             "started_at": "2026-12-26T04:18:00Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": []
+            },
+            "name": "select",
+            "seconds": 5,
+            "started_at": "2026-12-26T04:18:08Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The change is a small, well-contained CI scheduling adjustment with supporting tests and documentation, and most added lines are timing data.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-26T04:18:08Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 7,
+            "started_at": "2026-12-26T04:18:13Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 41,
+            "started_at": "2026-12-26T04:18:20Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "low",
         "title": "ci: share out the Playwright shards by time, not file size",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "review_requested",
         "upcoming": [
-          "select",
-          "triage",
-          "context",
-          "phase1",
           "verify1",
           "gate",
           "phase2",
@@ -1740,26 +1890,48 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-26T10:18:00Z",
-        "deadline_in_seconds": 21599,
+        "deadline_in_seconds": 21539,
         "degraded": false,
-        "elapsed_seconds": 1,
+        "elapsed_seconds": 61,
         "findings": null,
         "heartbeat_age_seconds": 1,
-        "heartbeat_at": "2026-12-26T04:18:00Z",
+        "heartbeat_at": "2026-12-26T04:19:00Z",
         "id": 25333,
-        "lanes": [],
-        "live_lanes": [],
+        "lanes": [
+          {
+            "attempt": 1,
+            "effort": "high",
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "role": "general",
+            "status": "completed",
+            "tokens_in": 357696,
+            "tokens_out": 6168
+          }
+        ],
+        "live_lanes": [
+          {
+            "effort": "medium",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "verify1",
+            "pool": "gpt",
+            "role": "verifier",
+            "since_seconds": 0,
+            "state": "running"
+          }
+        ],
         "number": 2979,
         "overdue": false,
         "own_key": null,
-        "phase": "worktree",
+        "phase": "verify1",
         "position": 4,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/2979",
         "priority": true,
-        "progress": 0.002,
+        "progress": 0.41,
         "queue": "live",
         "queued_at": "2026-12-26T04:16:03Z",
-        "remaining_seconds": 276,
+        "remaining_seconds": 119,
         "repo": "dashpay/dashpay-desktop",
         "sha": "00289344ae46cb1d34c645305c484c79bbc7369c",
         "started_at": "2026-12-26T04:18:00Z",
@@ -1768,22 +1940,65 @@
           {
             "info": {},
             "name": "worktree",
-            "seconds": 1,
+            "seconds": 8,
             "started_at": "2026-12-26T04:18:00Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": []
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2026-12-26T04:18:08Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The change adjusts Playwright worker concurrency in a single CI workflow and updates its documentation, making it small and straightforward but not behavior-neutral.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 6,
+            "started_at": "2026-12-26T04:18:08Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 10,
+            "started_at": "2026-12-26T04:18:14Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 1,
+            "lanes_left": [],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 38,
+            "started_at": "2026-12-26T04:18:24Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "verify1",
+            "seconds": 0,
+            "started_at": "2026-12-26T04:19:02Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "low",
         "title": "ci: run Playwright's Chromium shards with one worker per CPU",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "tokens_in": 357696,
+        "tokens_out": 6168,
         "trigger": "review_requested",
         "upcoming": [
-          "select",
-          "triage",
-          "context",
-          "phase1",
-          "verify1",
           "gate",
           "phase2",
           "verify2",
@@ -1865,7 +2080,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 1,
         "slots": 18,
         "waiting": 0
       },
@@ -1877,7 +2092,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 3,
         "slots": 20,
         "waiting": 0
       },
@@ -1896,12 +2111,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 838,
+        "age_seconds": 898,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-26T04:34:03Z",
-        "eligible_in_seconds": 962,
+        "eligible_in_seconds": 902,
         "number": 7475,
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7475",
@@ -1915,12 +2130,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 562,
+        "age_seconds": 622,
         "attempts": 0,
         "author": "HashEngineering",
         "eligible": false,
         "eligible_at": "2026-12-26T04:38:39Z",
-        "eligible_in_seconds": 1238,
+        "eligible_in_seconds": 1178,
         "number": 1881,
         "position": 2,
         "pr_url": "https://github.com/dashpay/dash-wallet/pull/1881",
@@ -1934,12 +2149,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 127,
+        "age_seconds": 187,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-26T04:45:54Z",
-        "eligible_in_seconds": 1673,
+        "eligible_in_seconds": 1613,
         "number": 8487,
         "position": 3,
         "pr_url": "https://github.com/dashpay/dash/pull/8487",
@@ -1960,7 +2175,7 @@
       "reviews": 39,
       "tokens": 156093850
     },
-    "ts": "2026-12-26T04:18:01Z",
+    "ts": "2026-12-26T04:19:01Z",
     "typical_minutes_by_tier": {
       "critical": 7.6,
       "low": 3.4,
@@ -1971,7 +2186,7 @@
     "watchdog": {
       "active": 4,
       "eligible": 0,
-      "idle_minutes": 0.03333333333333333,
+      "idle_minutes": 1.0333333333333334,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1979,7 +2194,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-26T04:18:01Z",
+    "generated_at": "2026-12-26T04:19:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
