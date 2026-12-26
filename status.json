@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-26T02:47:02Z",
-  "generated_at": "2026-12-26T02:47:05Z",
+  "data_as_of": "2026-12-26T02:48:01Z",
+  "generated_at": "2026-12-26T02:48:04Z",
   "history": {
     "daily": [
       {
@@ -610,6 +610,30 @@
     },
     "recent_events": [
       {
+        "detail": null,
+        "kind": "ci.watch_green",
+        "number": 1211,
+        "repo": "dashpay/yappr",
+        "run_id": 25309,
+        "ts": "2026-12-26T02:48:01Z"
+      },
+      {
+        "detail": "33446ec7 trigger=new_pr priority=0",
+        "kind": "head.queued",
+        "number": 2973,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": null,
+        "ts": "2026-12-26T02:47:53Z"
+      },
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 2972,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": null,
+        "ts": "2026-12-26T02:47:18Z"
+      },
+      {
         "detail": "ok in 179s",
         "kind": "run.done",
         "number": 2972,
@@ -904,30 +928,6 @@
         "repo": "dashpay/platform",
         "run_id": null,
         "ts": "2026-12-26T01:49:06Z"
-      },
-      {
-        "detail": "ok in 239s",
-        "kind": "run.done",
-        "number": 2948,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": 25312,
-        "ts": "2026-12-26T01:48:58Z"
-      },
-      {
-        "detail": null,
-        "kind": "ci.watch",
-        "number": 2948,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": 25312,
-        "ts": "2026-12-26T01:48:58Z"
-      },
-      {
-        "detail": "ok in 205s",
-        "kind": "run.done",
-        "number": 7811,
-        "repo": "dashpay/platform",
-        "run_id": 25311,
-        "ts": "2026-12-26T01:48:25Z"
       }
     ],
     "tokens_by_effort": [
@@ -1597,7 +1597,7 @@
     },
     "ci_watches": {
       "queued": 0,
-      "watching": 3
+      "watching": 2
     },
     "degraded": {
       "active": false,
@@ -1617,11 +1617,11 @@
       "closed": 2040,
       "done": 19221,
       "failed": 281,
-      "queued": 1,
+      "queued": 2,
       "superseded": 6500
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-26T02:44:13Z",
+    "ingest_last_at": "2026-12-26T02:47:55Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1674,12 +1674,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 405,
+        "age_seconds": 464,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-26T03:10:17Z",
-        "eligible_in_seconds": 1395,
+        "eligible_in_seconds": 1336,
         "number": 7552,
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7552",
@@ -1691,6 +1691,25 @@
         "sha": "e3fa0b81f3ac97384c61644e88444608759fd8de",
         "title": "test(test-suite): run on a single-node network",
         "trigger": "new_push"
+      },
+      {
+        "age_seconds": 8,
+        "attempts": 0,
+        "author": "PastaPastaPasta",
+        "eligible": false,
+        "eligible_at": "2026-12-26T03:17:53Z",
+        "eligible_in_seconds": 1792,
+        "number": 2973,
+        "position": 2,
+        "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/2973",
+        "prioritize_url": "https://github.com/dashpay/dashpay-desktop/pull/2973#issuecomment-new",
+        "priority": false,
+        "queued_at": "2026-12-26T02:47:53Z",
+        "reason": "debounce (more pushes may follow)",
+        "repo": "dashpay/dashpay-desktop",
+        "sha": "33446ec7c4960525e0b644e3d596dd8b2276799b",
+        "title": "fix(vault): a passphrase change that is reported as failed leaves the old passphrase",
+        "trigger": "new_pr"
       }
     ],
     "today": {
@@ -1700,7 +1719,7 @@
       "reviews": 26,
       "tokens": 94827934
     },
-    "ts": "2026-12-26T02:47:02Z",
+    "ts": "2026-12-26T02:48:01Z",
     "typical_minutes_by_tier": {
       "critical": 7.6,
       "low": 3.4,
@@ -1711,7 +1730,7 @@
     "watchdog": {
       "active": 0,
       "eligible": 0,
-      "idle_minutes": 3.7333333333333334,
+      "idle_minutes": 4.733333333333333,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1719,7 +1738,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-26T02:47:02Z",
+    "generated_at": "2026-12-26T02:48:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
