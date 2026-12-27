@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-27T00:13:01Z",
-  "generated_at": "2026-12-27T00:13:03Z",
+  "data_as_of": "2026-12-27T00:14:01Z",
+  "generated_at": "2026-12-27T00:14:03Z",
   "history": {
     "daily": [
       {
@@ -588,7 +588,7 @@
           },
           "wait": {
             "median_seconds": 1816,
-            "n": 1763,
+            "n": 1764,
             "p90_seconds": 1950
           }
         },
@@ -614,6 +614,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "ci.watch_green",
+        "number": 1111,
+        "repo": "dashpay/grovedb",
+        "run_id": 25732,
+        "ts": "2026-12-27T00:13:52Z"
+      },
+      {
+        "detail": "attempt 1 sha=fe044525",
+        "kind": "run.spawned",
+        "number": 7865,
+        "repo": "dashpay/platform",
+        "run_id": 25785,
+        "ts": "2026-12-27T00:13:36Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -917,22 +933,6 @@
         "repo": "dashpay/platform",
         "run_id": 25775,
         "ts": "2026-12-27T00:03:36Z"
-      },
-      {
-        "detail": "8047f871 trigger=new_pr priority=0",
-        "kind": "head.queued",
-        "number": 1119,
-        "repo": "dashpay/grovedb",
-        "run_id": null,
-        "ts": "2026-12-27T00:03:32Z"
-      },
-      {
-        "detail": null,
-        "kind": "phase1.skipped_repo",
-        "number": 1116,
-        "repo": "dashpay/grovedb",
-        "run_id": 25780,
-        "ts": "2026-12-27T00:03:24Z"
       }
     ],
     "tokens_by_effort": [
@@ -1568,14 +1568,96 @@
       "findings_posted": 28320,
       "reviews": 19908,
       "reviews_imported": 2245,
-      "runs": 25784,
+      "runs": 25785,
       "tokens_in": 207194346598,
       "tokens_out": 2122952179,
       "tokens_total": 209317298777
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-27T06:13:36Z",
+        "deadline_in_seconds": 21575,
+        "degraded": false,
+        "elapsed_seconds": 25,
+        "findings": null,
+        "heartbeat_age_seconds": 9,
+        "heartbeat_at": "2026-12-27T00:13:52Z",
+        "id": 25785,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 7865,
+        "overdue": false,
+        "own_key": null,
+        "phase": "context",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/7865",
+        "priority": false,
+        "progress": 0.111,
+        "queue": "live",
+        "queued_at": "2026-12-26T23:42:53Z",
+        "remaining_seconds": 158,
+        "repo": "dashpay/platform",
+        "sha": "fe04452578a4d1dae2180e67d22c6c46e71b4f8d",
+        "started_at": "2026-12-27T00:13:36Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 17,
+            "started_at": "2026-12-27T00:13:37Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "rust-quality"
+              ]
+            },
+            "name": "select",
+            "seconds": 5,
+            "started_at": "2026-12-27T00:13:54Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a small, self-contained test-only change that accepts an expected socket cancellation while retaining answer validation, so its correctness is straightforward to confirm.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 4,
+            "started_at": "2026-12-27T00:13:55Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 2,
+            "started_at": "2026-12-27T00:13:59Z",
+            "status": "running"
+          }
+        ],
+        "tier": "low",
+        "title": "test(drive-abci): stop a socket test failing when its client hangs up first",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_pr",
+        "upcoming": [
+          "phase1",
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1843
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1591,7 +1673,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1602,14 +1684,14 @@
     },
     "ci_watches": {
       "queued": 0,
-      "watching": 16
+      "watching": 15
     },
     "degraded": {
       "active": false,
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-27T00:10:41Z",
+        "at": "2026-12-27T00:13:53Z",
         "quota_exhausted": false,
         "reason": "gpt-6.3-astra answered"
       },
@@ -1622,7 +1704,8 @@
       "closed": 2050,
       "done": 19577,
       "failed": 282,
-      "queued": 4,
+      "queued": 3,
+      "running": 1,
       "superseded": 6551
     },
     "ingest_error_streak": 0,
@@ -1672,40 +1755,21 @@
       }
     ],
     "last_run_done_at": "2026-12-27T00:10:21Z",
-    "last_run_started_at": "2026-12-27T00:09:04Z",
+    "last_run_started_at": "2026-12-27T00:13:36Z",
     "median_run_minutes": 3.45,
-    "notify_last_at": "2026-12-27T00:11:02Z",
-    "oldest_queued_at": "2026-12-26T23:42:53Z",
+    "notify_last_at": "2026-12-27T00:13:19Z",
+    "oldest_queued_at": "2026-12-26T23:47:00Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1808,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": true,
-        "eligible_at": "2026-12-27T00:12:53Z",
-        "eligible_in_seconds": 0,
-        "number": 7865,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/7865",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/7865#issuecomment-8085638082",
-        "priority": false,
-        "queued_at": "2026-12-26T23:42:53Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "fe04452578a4d1dae2180e67d22c6c46e71b4f8d",
-        "title": "test(drive-abci): stop a socket test failing when its client hangs up first",
-        "trigger": "new_pr"
-      },
-      {
-        "age_seconds": 1561,
+        "age_seconds": 1621,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-27T00:17:00Z",
-        "eligible_in_seconds": 239,
+        "eligible_in_seconds": 179,
         "number": 1118,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/grovedb/pull/1118",
         "prioritize_url": "https://github.com/dashpay/grovedb/issues/1118#issuecomment-8106798135",
         "priority": false,
@@ -1717,14 +1781,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 569,
+        "age_seconds": 629,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-27T00:33:32Z",
-        "eligible_in_seconds": 1231,
+        "eligible_in_seconds": 1171,
         "number": 1119,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/dashpay/grovedb/pull/1119",
         "prioritize_url": "https://github.com/dashpay/grovedb/issues/1119#issuecomment-8107101460",
         "priority": false,
@@ -1736,14 +1800,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 153,
+        "age_seconds": 213,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-27T00:40:28Z",
-        "eligible_in_seconds": 1647,
+        "eligible_in_seconds": 1587,
         "number": 1120,
-        "position": 4,
+        "position": 3,
         "pr_url": "https://github.com/dashpay/grovedb/pull/1120",
         "prioritize_url": "https://github.com/dashpay/grovedb/issues/1120#issuecomment-8107191428",
         "priority": false,
@@ -1762,7 +1826,7 @@
       "reviews": 8,
       "tokens": 13702833
     },
-    "ts": "2026-12-27T00:13:01Z",
+    "ts": "2026-12-27T00:14:01Z",
     "typical_minutes_by_tier": {
       "critical": 7.6,
       "low": 3.4,
@@ -1771,9 +1835,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 3.966666666666667,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 0.43333333333333335,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1781,7 +1845,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-27T00:13:01Z",
+    "generated_at": "2026-12-27T00:14:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
