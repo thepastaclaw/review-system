@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-27T04:12:02Z",
-  "generated_at": "2026-12-27T04:12:03Z",
+  "data_as_of": "2026-12-27T04:13:02Z",
+  "generated_at": "2026-12-27T04:13:04Z",
   "history": {
     "daily": [
       {
@@ -588,7 +588,7 @@
           },
           "wait": {
             "median_seconds": 1816,
-            "n": 1786,
+            "n": 1787,
             "p90_seconds": 1949
           }
         },
@@ -614,6 +614,14 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 1 sha=cd0dff27",
+        "kind": "run.spawned",
+        "number": 7915,
+        "repo": "dashpay/platform",
+        "run_id": 25834,
+        "ts": "2026-12-27T04:12:21Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -925,14 +933,6 @@
         "repo": "dashpay/dashwallet-ios",
         "run_id": 25824,
         "ts": "2026-12-27T03:37:52Z"
-      },
-      {
-        "detail": "ok in 65s",
-        "kind": "run.done",
-        "number": 1119,
-        "repo": "dashpay/grovedb",
-        "run_id": 25828,
-        "ts": "2026-12-27T03:34:05Z"
       }
     ],
     "tokens_by_effort": [
@@ -1568,14 +1568,157 @@
       "findings_posted": 28341,
       "reviews": 19941,
       "reviews_imported": 2245,
-      "runs": 25833,
+      "runs": 25834,
       "tokens_in": 207279864627,
       "tokens_out": 2123660162,
       "tokens_total": 209403524789
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "HashEngineering",
+        "deadline_at": "2026-12-27T10:12:21Z",
+        "deadline_in_seconds": 21559,
+        "degraded": false,
+        "elapsed_seconds": 41,
+        "findings": null,
+        "heartbeat_age_seconds": 10,
+        "heartbeat_at": "2026-12-27T04:12:52Z",
+        "id": 25834,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 9,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 9,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 8,
+            "state": "running"
+          }
+        ],
+        "number": 7915,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase2",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/7915",
+        "priority": false,
+        "progress": 0.075,
+        "queue": "live",
+        "queued_at": "2026-12-27T03:42:09Z",
+        "remaining_seconds": 355,
+        "repo": "dashpay/platform",
+        "sha": "cd0dff27e5fda6ec928a7e180616a9059158bea5",
+        "started_at": "2026-12-27T04:12:21Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 16,
+            "started_at": "2026-12-27T04:12:22Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 5,
+            "started_at": "2026-12-27T04:12:38Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The change modifies Kotlin KeystoreManager key-generation and fallback behavior for mnemonic-encrypting keys, directly affecting cryptographic key handling despite being contained to one SDK layer.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-27T04:12:38Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 10,
+            "started_at": "2026-12-27T04:12:43Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "security-auditor"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 9,
+            "started_at": "2026-12-27T04:12:53Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 9,
+            "started_at": "2026-12-27T04:12:53Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "fix(kotlin-sdk): fall back to the TEE for any StrongBox key-generation failure",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1812
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1591,7 +1734,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1622,7 +1765,8 @@
       "closed": 2050,
       "done": 19603,
       "failed": 282,
-      "queued": 2,
+      "queued": 1,
+      "running": 1,
       "superseded": 6554
     },
     "ingest_error_streak": 0,
@@ -1648,7 +1792,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 2,
         "slots": 18,
         "waiting": 0
       },
@@ -1660,7 +1804,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       },
@@ -1672,40 +1816,21 @@
       }
     ],
     "last_run_done_at": "2026-12-27T04:09:47Z",
-    "last_run_started_at": "2026-12-27T04:03:17Z",
+    "last_run_started_at": "2026-12-27T04:12:21Z",
     "median_run_minutes": 2.683333333333333,
-    "notify_last_at": "2026-12-27T04:09:27Z",
-    "oldest_queued_at": "2026-12-27T03:42:09Z",
+    "notify_last_at": "2026-12-27T04:12:04Z",
+    "oldest_queued_at": "2026-12-27T04:09:20Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1793,
-        "attempts": 0,
-        "author": "HashEngineering",
-        "eligible": false,
-        "eligible_at": "2026-12-27T04:12:09Z",
-        "eligible_in_seconds": 7,
-        "number": 7915,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/7915",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/7915#issuecomment-8109839911",
-        "priority": false,
-        "queued_at": "2026-12-27T03:42:09Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/platform",
-        "sha": "cd0dff27e5fda6ec928a7e180616a9059158bea5",
-        "title": "fix(kotlin-sdk): fall back to the TEE for any StrongBox key-generation failure",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 162,
+        "age_seconds": 222,
         "attempts": 0,
         "author": "HashEngineering",
         "eligible": false,
         "eligible_at": "2026-12-27T04:39:20Z",
-        "eligible_in_seconds": 1638,
+        "eligible_in_seconds": 1578,
         "number": 1910,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/dash-wallet/pull/1910",
         "prioritize_url": "https://github.com/dashpay/dash-wallet/pull/1910#issuecomment-new",
         "priority": false,
@@ -1724,7 +1849,7 @@
       "reviews": 54,
       "tokens": 93686851
     },
-    "ts": "2026-12-27T04:12:02Z",
+    "ts": "2026-12-27T04:13:02Z",
     "typical_minutes_by_tier": {
       "critical": 7.6,
       "low": 3.4,
@@ -1733,9 +1858,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 8.75,
+      "idle_minutes": 0.6833333333333333,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1743,7 +1868,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-27T04:12:02Z",
+    "generated_at": "2026-12-27T04:13:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
