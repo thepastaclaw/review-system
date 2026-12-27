@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-27T09:52:01Z",
-  "generated_at": "2026-12-27T09:52:04Z",
+  "data_as_of": "2026-12-27T09:53:01Z",
+  "generated_at": "2026-12-27T09:53:04Z",
   "history": {
     "daily": [
       {
@@ -956,9 +956,9 @@
       },
       {
         "effort": "medium",
-        "lanes": 23070,
-        "tokens_in": 5247041923,
-        "tokens_out": 49270630
+        "lanes": 23072,
+        "tokens_in": 5247176843,
+        "tokens_out": 49272069
       },
       {
         "effort": "high",
@@ -1045,11 +1045,11 @@
         "tokens_out": 6933601
       },
       {
-        "avg_tokens_per_lane": 787573.0,
-        "lanes": 20945,
+        "avg_tokens_per_lane": 787505.0,
+        "lanes": 20947,
         "model": "gpt-6.3-astra",
-        "tokens_in": 16400160829,
-        "tokens_out": 95564526
+        "tokens_in": 16400295749,
+        "tokens_out": 95565965
       },
       {
         "avg_tokens_per_lane": 1924188.0,
@@ -1062,8 +1062,8 @@
     "tokens_by_run": [
       {
         "run_id": 25884,
-        "tokens_in": 434028,
-        "tokens_out": 7496
+        "tokens_in": 568948,
+        "tokens_out": 8935
       },
       {
         "run_id": 25882,
@@ -1562,16 +1562,16 @@
       }
     ],
     "totals": {
-      "avg_tokens_per_completed_review": 10259384,
+      "avg_tokens_per_completed_review": 10259391,
       "completed_reviews": 20425,
       "findings": 261224,
       "findings_posted": 28392,
       "reviews": 19980,
       "reviews_imported": 2245,
       "runs": 25884,
-      "tokens_in": 207423223206,
-      "tokens_out": 2124697173,
-      "tokens_total": 209547920379
+      "tokens_in": 207423358126,
+      "tokens_out": 2124698612,
+      "tokens_total": 209548056738
     }
   },
   "live": {
@@ -1580,12 +1580,16 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-27T15:50:54Z",
-        "deadline_in_seconds": 21533,
+        "deadline_in_seconds": 21473,
         "degraded": false,
-        "elapsed_seconds": 67,
-        "findings": null,
+        "elapsed_seconds": 127,
+        "findings": {
+          "blocking": 0,
+          "nitpick": 0,
+          "suggestion": 0
+        },
         "heartbeat_age_seconds": 6,
-        "heartbeat_at": "2026-12-27T09:51:55Z",
+        "heartbeat_at": "2026-12-27T09:52:55Z",
         "id": 25884,
         "lanes": [
           {
@@ -1597,6 +1601,26 @@
             "status": "completed",
             "tokens_in": 434028,
             "tokens_out": 7496
+          },
+          {
+            "attempt": 1,
+            "effort": "medium",
+            "model": "gpt-6.3-astra",
+            "phase": "verify1",
+            "role": "verifier",
+            "status": "completed",
+            "tokens_in": 83620,
+            "tokens_out": 814
+          },
+          {
+            "attempt": 1,
+            "effort": "medium",
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "role": "dash-core-commit-history",
+            "status": "completed",
+            "tokens_in": 51300,
+            "tokens_out": 625
           }
         ],
         "live_lanes": [
@@ -1604,24 +1628,24 @@
             "effort": "medium",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "verify1",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "verifier",
-            "since_seconds": 6,
+            "role": "general",
+            "since_seconds": 33,
             "state": "running"
           }
         ],
         "number": 8599,
         "overdue": false,
         "own_key": null,
-        "phase": "verify1",
+        "phase": "phase2",
         "position": 1,
         "pr_url": "https://github.com/dashpay/dash/pull/8599",
         "priority": false,
-        "progress": 0.348,
+        "progress": 0.49,
         "queue": "live",
         "queued_at": "2026-12-27T09:19:39Z",
-        "remaining_seconds": 161,
+        "remaining_seconds": 112,
         "repo": "dashpay/dash",
         "sha": "08333a957e745aa5db3ae586899819a3d54930da",
         "started_at": "2026-12-27T09:50:54Z",
@@ -1678,20 +1702,51 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "blockers": 0,
+              "findings": 0
+            },
             "name": "verify1",
-            "seconds": 6,
+            "seconds": 33,
             "started_at": "2026-12-27T09:51:55Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "admit_phase2": true,
+              "blockers": 0,
+              "phase2_effort": "medium",
+              "tier": "normal"
+            },
+            "name": "gate",
+            "seconds": 0,
+            "started_at": "2026-12-27T09:52:28Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "dash-core-commit-history"
+              ]
+            },
+            "lanes_done": 1,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 33,
+            "started_at": "2026-12-27T09:52:28Z",
             "status": "running"
           }
         ],
         "tier": "normal",
         "title": "perf: prune all selected block files in one pass over the block index",
-        "tokens_in": 434028,
-        "tokens_out": 7496,
+        "tokens_in": 568948,
+        "tokens_out": 8935,
         "trigger": "new_push",
         "upcoming": [
-          "phase2",
           "verify2",
           "fresh_phase2",
           "publish"
@@ -1803,12 +1858,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1655,
+        "age_seconds": 1715,
         "attempts": 0,
         "author": "romchornyi",
         "eligible": false,
         "eligible_at": "2026-12-27T09:54:26Z",
-        "eligible_in_seconds": 145,
+        "eligible_in_seconds": 85,
         "number": 7921,
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7921",
@@ -1822,12 +1877,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 1384,
+        "age_seconds": 1444,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-27T09:58:57Z",
-        "eligible_in_seconds": 416,
+        "eligible_in_seconds": 356,
         "number": 3038,
         "position": 2,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3038",
@@ -1841,12 +1896,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 948,
+        "age_seconds": 1008,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-27T10:06:13Z",
-        "eligible_in_seconds": 852,
+        "eligible_in_seconds": 792,
         "number": 8610,
         "position": 3,
         "pr_url": "https://github.com/dashpay/dash/pull/8610",
@@ -1860,12 +1915,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 74,
+        "age_seconds": 134,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-27T10:20:47Z",
-        "eligible_in_seconds": 1726,
+        "eligible_in_seconds": 1666,
         "number": 7867,
         "position": 4,
         "pr_url": "https://github.com/dashpay/platform/pull/7867",
@@ -1886,7 +1941,7 @@
       "reviews": 100,
       "tokens": 222817410
     },
-    "ts": "2026-12-27T09:52:01Z",
+    "ts": "2026-12-27T09:53:01Z",
     "typical_minutes_by_tier": {
       "critical": 7.6,
       "low": 3.4,
@@ -1897,7 +1952,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 1.1333333333333333,
+      "idle_minutes": 2.1333333333333333,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1905,7 +1960,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-27T09:52:01Z",
+    "generated_at": "2026-12-27T09:53:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
