@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-27T12:08:01Z",
-  "generated_at": "2026-12-27T12:08:03Z",
+  "data_as_of": "2026-12-27T12:09:02Z",
+  "generated_at": "2026-12-27T12:09:04Z",
   "history": {
     "daily": [
       {
@@ -962,9 +962,9 @@
       },
       {
         "effort": "high",
-        "lanes": 68734,
-        "tokens_in": 78988454785,
-        "tokens_out": 569890867
+        "lanes": 68736,
+        "tokens_in": 78988636430,
+        "tokens_out": 569893540
       },
       {
         "effort": "low",
@@ -1045,11 +1045,11 @@
         "tokens_out": 6933601
       },
       {
-        "avg_tokens_per_lane": 785875.0,
-        "lanes": 21011,
+        "avg_tokens_per_lane": 785809.0,
+        "lanes": 21013,
         "model": "gpt-6.3-astra",
-        "tokens_in": 16416315769,
-        "tokens_out": 95707623
+        "tokens_in": 16416497414,
+        "tokens_out": 95710296
       },
       {
         "avg_tokens_per_lane": 1924188.0,
@@ -1060,6 +1060,16 @@
       }
     ],
     "tokens_by_run": [
+      {
+        "run_id": 25904,
+        "tokens_in": 121165,
+        "tokens_out": 843
+      },
+      {
+        "run_id": 25903,
+        "tokens_in": 60480,
+        "tokens_out": 1830
+      },
       {
         "run_id": 25902,
         "tokens_in": 324207,
@@ -1549,29 +1559,19 @@
         "run_id": 25784,
         "tokens_in": 45078,
         "tokens_out": 1579
-      },
-      {
-        "run_id": 25783,
-        "tokens_in": 1229929,
-        "tokens_out": 11230
-      },
-      {
-        "run_id": 25782,
-        "tokens_in": 730405,
-        "tokens_out": 8048
       }
     ],
     "totals": {
-      "avg_tokens_per_completed_review": 10252497,
+      "avg_tokens_per_completed_review": 10252506,
       "completed_reviews": 20443,
       "findings": 261401,
       "findings_posted": 28414,
       "reviews": 19995,
       "reviews_imported": 2245,
       "runs": 25904,
-      "tokens_in": 207466667800,
-      "tokens_out": 2125131266,
-      "tokens_total": 209591799066
+      "tokens_in": 207466849445,
+      "tokens_out": 2125133939,
+      "tokens_total": 209591983384
     }
   },
   "live": {
@@ -1580,26 +1580,58 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-27T18:07:56Z",
-        "deadline_in_seconds": 21595,
+        "deadline_in_seconds": 21534,
         "degraded": false,
-        "elapsed_seconds": 5,
+        "elapsed_seconds": 66,
         "findings": null,
-        "heartbeat_age_seconds": 4,
-        "heartbeat_at": "2026-12-27T12:07:57Z",
+        "heartbeat_age_seconds": 5,
+        "heartbeat_at": "2026-12-27T12:08:57Z",
         "id": 25903,
-        "lanes": [],
-        "live_lanes": [],
+        "lanes": [
+          {
+            "attempt": 1,
+            "effort": "high",
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "role": "dash-core-commit-history",
+            "status": "completed",
+            "tokens_in": 60480,
+            "tokens_out": 1830
+          }
+        ],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 48,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 47,
+            "state": "running"
+          }
+        ],
         "number": 8611,
         "overdue": false,
         "own_key": null,
-        "phase": "worktree",
+        "phase": "phase2",
         "position": 1,
         "pr_url": "https://github.com/dashpay/dash/pull/8611",
         "priority": false,
-        "progress": 0.008,
+        "progress": 0.149,
         "queue": "live",
         "queued_at": "2026-12-27T11:37:44Z",
-        "remaining_seconds": 234,
+        "remaining_seconds": 314,
         "repo": "dashpay/dash",
         "sha": "9c2d4d616ae4e2fa3ec23338e1ea7810db99b664",
         "started_at": "2026-12-27T12:07:56Z",
@@ -1608,22 +1640,79 @@
           {
             "info": {},
             "name": "worktree",
-            "seconds": 4,
+            "seconds": 7,
             "started_at": "2026-12-27T12:07:57Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "dash-core-commit-history"
+              ]
+            },
+            "name": "select",
+            "seconds": 7,
+            "started_at": "2026-12-27T12:08:04Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a substantial refactor of DKG cryptographic signatures and peer-facing message serialization in src/llmq/dkgmessages.h and the DKG session implementations, both critical surfaces despite the intended wire and behavior preservation.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 6,
+            "started_at": "2026-12-27T12:08:05Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 3,
+            "started_at": "2026-12-27T12:08:11Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "dash-core-commit-history"
+              ]
+            },
+            "lanes_done": 1,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 48,
+            "started_at": "2026-12-27T12:08:14Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 48,
+            "started_at": "2026-12-27T12:08:14Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "refactor: DKG messages and sessions as templates on the curve",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "tokens_in": 60480,
+        "tokens_out": 1830,
         "trigger": "new_pr",
         "upcoming": [
-          "select",
-          "triage",
-          "context",
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1633,26 +1722,88 @@
         "attempt": 1,
         "author": "Claudius-Maginificent",
         "deadline_at": "2026-12-27T18:07:56Z",
-        "deadline_in_seconds": 21595,
+        "deadline_in_seconds": 21534,
         "degraded": false,
-        "elapsed_seconds": 5,
+        "elapsed_seconds": 66,
         "findings": null,
-        "heartbeat_age_seconds": 4,
-        "heartbeat_at": "2026-12-27T12:07:57Z",
+        "heartbeat_age_seconds": 5,
+        "heartbeat_at": "2026-12-27T12:08:57Z",
         "id": 25904,
-        "lanes": [],
-        "live_lanes": [],
+        "lanes": [
+          {
+            "attempt": 1,
+            "effort": "high",
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "role": "security-auditor",
+            "status": "completed",
+            "tokens_in": 121165,
+            "tokens_out": 843
+          }
+        ],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 30,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 29,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "architecture-layering",
+            "since_seconds": 30,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "ffi-engineer",
+            "since_seconds": 30,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 30,
+            "state": "running"
+          }
+        ],
         "number": 6818,
         "overdue": false,
         "own_key": null,
-        "phase": "worktree",
+        "phase": "phase2",
         "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/6818",
         "priority": false,
-        "progress": 0.008,
+        "progress": 0.113,
         "queue": "live",
         "queued_at": "2026-12-27T11:37:46Z",
-        "remaining_seconds": 234,
+        "remaining_seconds": 332,
         "repo": "dashpay/platform",
         "sha": "a5cb0aec47c163431633e613452888d91f5a70ac",
         "started_at": "2026-12-27T12:07:56Z",
@@ -1661,22 +1812,88 @@
           {
             "info": {},
             "name": "worktree",
-            "seconds": 4,
+            "seconds": 20,
             "started_at": "2026-12-27T12:07:57Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "ffi-engineer",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2026-12-27T12:08:17Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The diff is large and intricate and changes identity wallet network document replacement, private-data decoding/re-encoding, cryptographic provider interactions, signing-related save sequencing, and concurrent save serialization in `set_contact_info_with_external_signer` and related contact-info networking code.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-27T12:08:18Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 9,
+            "started_at": "2026-12-27T12:08:23Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "architecture-layering",
+                "ffi-engineer",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 1,
+            "lanes_left": [
+              "general",
+              "architecture-layering",
+              "ffi-engineer"
+            ],
+            "lanes_total": 4,
+            "name": "phase2",
+            "seconds": 30,
+            "started_at": "2026-12-27T12:08:32Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 30,
+            "started_at": "2026-12-27T12:08:32Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "fix(platform-wallet): keep stored acceptedAccounts when replacing a contactInfo document",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "tokens_in": 121165,
+        "tokens_out": 843,
         "trigger": "new_push",
         "upcoming": [
-          "select",
-          "triage",
-          "context",
-          "phase1",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1756,7 +1973,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 4,
         "slots": 18,
         "waiting": 0
       },
@@ -1768,7 +1985,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 3,
         "slots": 20,
         "waiting": 0
       },
@@ -1782,17 +1999,17 @@
     "last_run_done_at": "2026-12-27T11:56:21Z",
     "last_run_started_at": "2026-12-27T12:07:56Z",
     "median_run_minutes": 4.116666666666666,
-    "notify_last_at": "2026-12-27T12:06:19Z",
+    "notify_last_at": "2026-12-27T12:08:39Z",
     "oldest_queued_at": "2026-12-27T11:43:03Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1498,
+        "age_seconds": 1559,
         "attempts": 0,
         "author": "romchornyi",
         "eligible": false,
         "eligible_at": "2026-12-27T12:13:03Z",
-        "eligible_in_seconds": 302,
+        "eligible_in_seconds": 241,
         "number": 7921,
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7921",
@@ -1813,7 +2030,7 @@
       "reviews": 118,
       "tokens": 267137621
     },
-    "ts": "2026-12-27T12:08:01Z",
+    "ts": "2026-12-27T12:09:02Z",
     "typical_minutes_by_tier": {
       "critical": 7.6,
       "low": 3.3,
@@ -1824,7 +2041,7 @@
     "watchdog": {
       "active": 2,
       "eligible": 0,
-      "idle_minutes": 0.08333333333333333,
+      "idle_minutes": 1.1,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1832,7 +2049,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-27T12:08:01Z",
+    "generated_at": "2026-12-27T12:09:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
