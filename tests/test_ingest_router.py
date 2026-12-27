@@ -1085,6 +1085,52 @@ def _finding_routes(gh, cid=2):
     }
 
 
+def test_review_reply_on_a_draft_is_read(cfg, conn, gh, notifier):
+    """dashpay/dash#7638 (2026-11-27): the author answered a blocking finding on a draft and
+    the reply was dropped, so the finding stood unanswered. An answer is an ask, and an ask
+    runs on a draft like a ticked box; ingest leaves the head alone while the PR stays a draft."""
+    from reviewsys.ingest import ingest_prs
+
+    reply = _reply_comment(2, 1)
+    gh.routes["repos/dashpay/platform/pulls/comments/1"] = {
+        "user": {"login": "thepastaclaw"},
+        "body": "<!-- thepastaclaw-review v1 finding=abc dedupe=x -->\n**🔴 Blocking: T**\n\nbody",
+    }
+    gh.routes["repos/dashpay/platform/pulls/comments/2"] = reply
+    _reviewed(conn, cfg, 7, "f" * 40)
+    gh.pr = {**gh.pr, "head": {"sha": "f" * 40}, "draft": True}
+    with tx(conn):
+        conn.execute(
+            "INSERT INTO inbox (source_id, kind, repo, number, actor, body, occurred_at, seen_at)"
+            " VALUES (?,?,?,?,?,?,?,?)",
+            (
+                "reply:2",
+                "review_reply",
+                "dashpay/platform",
+                7,
+                "knst",
+                "https://api.github.com/repos/dashpay/platform/pulls/comments/2",
+                now(),
+                now(),
+            ),
+        )
+    assert route_inbox(conn, cfg, gh, notifier)["review_reply"] == 1
+    gh.open_prs["dashpay/platform"] = [
+        {
+            "number": 7,
+            "headRefOid": "f" * 40,
+            "isDraft": True,
+            "title": "PR 7",
+            "updatedAt": "2026-11-27T00:00:00Z",
+            "author": {"login": "lklimek"},
+            "labels": {"nodes": []},
+        }
+    ]
+    ingest_prs(conn, cfg, gh)  # still a draft: the asked-for head is not closed
+    head = conn.execute("SELECT status, trigger FROM heads WHERE number=7 AND sha=?", ("f" * 40,))
+    assert tuple(head.fetchone()) == ("queued", "review_reply")
+
+
 def test_reply_after_a_push_leaves_that_push_to_its_own_review(cfg, conn, gh, notifier):
     """ "Fixed in <sha>" right after a push: the push is reviewed like any other (no priority,
     the debounce intact, still carryable) and its review reads and answers the reply; the row
@@ -2083,3 +2129,102 @@ def test_a_dispute_already_routed_is_no_fresh_review_ask(cfg, conn, gh, notifier
     _issue_comment_row(conn, gh, "n:2", 100, kind="mention", body=body)
     assert _route_reply_at(conn, cfg, gh, "2026-09-08T12:02:00Z", "n:2") == "mention"
     assert _requeues(conn, 7) == 1
+
+
+def _draft_mention(conn, cfg, gh, notifier, number, body, login, association="MEMBER"):
+    """`body` posted on a draft whose live head nothing has reviewed; the heads it left."""
+    sha = "b" * 40
+    gh.pr = {**gh.pr, "head": {"sha": sha}, "draft": True}
+    path = f"repos/dashpay/platform/issues/comments/{number}"
+    gh.routes[path] = {
+        "id": number,
+        "body": body,
+        "user": {"login": login},
+        "author_association": association,
+    }
+    _ask(conn, f"d{number}", "mention", number, f"https://api.github.com/{path}")
+    route_inbox(conn, cfg, gh, notifier)
+    gh.open_prs["dashpay/platform"] = [pr(number, sha, isDraft=True)]
+    ingest_prs(conn, cfg, gh)
+    rows = conn.execute("SELECT status, trigger FROM heads WHERE number=? AND sha=?", (number, sha))
+    return [tuple(r) for r in rows]
+
+
+def test_a_review_ask_on_a_draft_reviews_the_push(cfg, conn, gh, notifier):
+    """dashpay/dash#8603 (2026-12-26): kwvg pushed fixes to a draft and wrote "@thepastaclaw
+    review". It was ignored here, and the job runner told them to write what they had written."""
+    _reviewed(conn, cfg, 8603, "a" * 40)
+    heads = _draft_mention(conn, cfg, gh, notifier, 8603, "@thepastaclaw review", "kwvg")
+    assert heads == [("queued", "mention")]
+
+
+def test_only_a_trusted_humans_outright_ask_reviews_a_draft(cfg, conn, gh, notifier):
+    """An open PR's commit has a head already, so a loose mention there changes little; on a
+    draft it would start a review nobody asked for."""
+    hint = "To have it look again, comment `@thepastaclaw review` on the PR."
+    for number, body, login, association in (
+        (1, hint, "thepastaclaw", "COLLABORATOR"),
+        (2, "@thepastaclaw review", "coderabbitai[bot]", "NONE"),
+        (3, "@thepastaclaw review", "passerby", "NONE"),
+        (4, "@thepastaclaw thanks for the review", "knst", "MEMBER"),
+    ):
+        assert _draft_mention(conn, cfg, gh, notifier, number, body, login, association) == []
+
+
+def test_a_push_to_a_draft_does_not_repeat_an_answered_ask(cfg, conn, gh, notifier):
+    """The thread notifies again with the same latest comment after another push."""
+    _draft_mention(conn, cfg, gh, notifier, 5, "@thepastaclaw review", "knst")
+    _finish(conn, 5)
+    gh.pr = {**gh.pr, "head": {"sha": "c" * 40}}
+    url = "https://api.github.com/repos/dashpay/platform/issues/comments/5"
+    _ask(conn, "again", "mention", 5, url)
+    route_inbox(conn, cfg, gh, notifier)
+    heads = conn.execute("SELECT sha, status FROM heads WHERE number=5").fetchall()
+    assert [tuple(h) for h in heads] == [("b" * 40, "done")]
+
+
+@pytest.mark.parametrize("closed", [False, True])
+@pytest.mark.parametrize(
+    "said, review", [("Fixed.", False), ("Fixed. @thepastaclaw please re-review", True)]
+)
+def test_a_reply_after_a_push_to_a_draft(cfg, conn, gh, notifier, closed, said, review):
+    """ "Fixed in <sha>" on a draft: the push waits for the PR to be ready, as it would anyway,
+    unless the reply asks for a review."""
+    old, new = "e" * 40, "f" * 40
+    _reviewed(conn, cfg, 7, old)
+    if closed:
+        with tx(conn):
+            enqueue_head(conn, cfg, "dashpay/platform", 7, new, Trigger.NEW_PUSH)
+            conn.execute("UPDATE heads SET status='closed', reason='pr_draft' WHERE sha=?", (new,))
+    gh.pr = {**gh.pr, "head": {"sha": new}, "draft": True}
+    _finding_routes(gh)
+    gh.routes["repos/dashpay/platform/pulls/comments/2"]["body"] = said
+    _ask(
+        conn,
+        "r1",
+        "review_reply",
+        7,
+        "https://api.github.com/repos/dashpay/platform/pulls/comments/2",
+    )
+    assert route_inbox(conn, cfg, gh, notifier)["review_reply"] == 1
+    rows = conn.execute("SELECT status FROM heads WHERE sha=?", (new,)).fetchall()
+    assert [r["status"] for r in rows] == (["queued"] if review else ["closed"] if closed else [])
+
+
+def test_a_draft_is_reviewed_per_review_request_not_per_push(cfg, conn, gh, notifier):
+    first, second = "c" * 40, "d" * 40
+    gh.pr = {
+        **gh.pr,
+        "head": {"sha": first},
+        "draft": True,
+        "requested_reviewers": [{"login": "thepastaclaw"}],
+    }
+    _ask(conn, "n1", "review_requested", 86)
+    assert route_inbox(conn, cfg, gh, notifier)["review_requested"] == 1
+    _finish(conn, 86)
+    # the review cleared the request; the next push repeats the notification's reason
+    gh.pr = {**gh.pr, "head": {"sha": second}, "requested_reviewers": []}
+    _ask(conn, "n2", "review_requested", 86)
+    route_inbox(conn, cfg, gh, notifier)
+    heads = conn.execute("SELECT sha, trigger FROM heads WHERE number=86").fetchall()
+    assert [tuple(h) for h in heads] == [(first, "review_requested")]
