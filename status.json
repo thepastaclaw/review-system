@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-27T12:16:02Z",
-  "generated_at": "2026-12-27T12:16:03Z",
+  "data_as_of": "2026-12-27T12:17:02Z",
+  "generated_at": "2026-12-27T12:17:04Z",
   "history": {
     "daily": [
       {
@@ -569,7 +569,7 @@
         "severity": "nitpick"
       },
       {
-        "count": 145832,
+        "count": 145834,
         "severity": "suggestion"
       }
     ],
@@ -956,9 +956,9 @@
       },
       {
         "effort": "medium",
-        "lanes": 23131,
-        "tokens_in": 5259989397,
-        "tokens_out": 49389915
+        "lanes": 23132,
+        "tokens_in": 5260298426,
+        "tokens_out": 49392390
       },
       {
         "effort": "high",
@@ -1045,11 +1045,11 @@
         "tokens_out": 6933601
       },
       {
-        "avg_tokens_per_lane": 785694.0,
-        "lanes": 21019,
+        "avg_tokens_per_lane": 785671.0,
+        "lanes": 21020,
         "model": "gpt-6.3-astra",
-        "tokens_in": 16418774657,
-        "tokens_out": 95726585
+        "tokens_in": 16419083686,
+        "tokens_out": 95729060
       },
       {
         "avg_tokens_per_lane": 1924188.0,
@@ -1062,8 +1062,8 @@
     "tokens_by_run": [
       {
         "run_id": 25905,
-        "tokens_in": 5124841,
-        "tokens_out": 42500
+        "tokens_in": 5433870,
+        "tokens_out": 44975
       },
       {
         "run_id": 25904,
@@ -1562,16 +1562,16 @@
       }
     ],
     "totals": {
-      "avg_tokens_per_completed_review": 10252061,
+      "avg_tokens_per_completed_review": 10252077,
       "completed_reviews": 20445,
-      "findings": 261414,
+      "findings": 261416,
       "findings_posted": 28415,
       "reviews": 19997,
       "reviews_imported": 2245,
       "runs": 25905,
-      "tokens_in": 207478162601,
-      "tokens_out": 2125231822,
-      "tokens_total": 209603394423
+      "tokens_in": 207478471630,
+      "tokens_out": 2125234297,
+      "tokens_total": 209603705927
     }
   },
   "live": {
@@ -1580,12 +1580,16 @@
         "attempt": 1,
         "author": "romchornyi",
         "deadline_at": "2026-12-27T18:13:22Z",
-        "deadline_in_seconds": 21440,
+        "deadline_in_seconds": 21380,
         "degraded": false,
-        "elapsed_seconds": 160,
-        "findings": null,
+        "elapsed_seconds": 220,
+        "findings": {
+          "blocking": 0,
+          "nitpick": 0,
+          "suggestion": 2
+        },
         "heartbeat_age_seconds": 10,
-        "heartbeat_at": "2026-12-27T12:15:52Z",
+        "heartbeat_at": "2026-12-27T12:16:52Z",
         "id": 25905,
         "lanes": [
           {
@@ -1607,6 +1611,16 @@
             "status": "completed",
             "tokens_in": 2569231,
             "tokens_out": 20501
+          },
+          {
+            "attempt": 1,
+            "effort": "medium",
+            "model": "gpt-6.3-astra",
+            "phase": "verify1",
+            "role": "verifier",
+            "status": "completed",
+            "tokens_in": 309029,
+            "tokens_out": 2475
           }
         ],
         "live_lanes": [
@@ -1614,24 +1628,34 @@
             "effort": "medium",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "verify1",
+            "phase": "phase2",
             "pool": "gpt",
-            "role": "verifier",
+            "role": "general",
             "since_seconds": 9,
+            "state": "running"
+          },
+          {
+            "effort": "medium",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 8,
             "state": "running"
           }
         ],
         "number": 7921,
         "overdue": false,
         "own_key": null,
-        "phase": "verify1",
+        "phase": "phase2",
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/7921",
         "priority": false,
-        "progress": 0.372,
+        "progress": 0.485,
         "queue": "live",
         "queued_at": "2026-12-27T11:43:03Z",
-        "remaining_seconds": 178,
+        "remaining_seconds": 145,
         "repo": "dashpay/platform",
         "sha": "57caf11c9697117eeba5ad30f90ad106ab665137",
         "started_at": "2026-12-27T12:13:22Z",
@@ -1690,20 +1714,52 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "blockers": 0,
+              "findings": 2
+            },
             "name": "verify1",
-            "seconds": 9,
+            "seconds": 60,
             "started_at": "2026-12-27T12:15:53Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "admit_phase2": true,
+              "blockers": 0,
+              "phase2_effort": "medium",
+              "tier": "normal"
+            },
+            "name": "gate",
+            "seconds": 0,
+            "started_at": "2026-12-27T12:16:53Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "security-auditor"
+            ],
+            "lanes_total": 2,
+            "name": "phase2",
+            "seconds": 9,
+            "started_at": "2026-12-27T12:16:53Z",
             "status": "running"
           }
         ],
         "tier": "normal",
         "title": "feat(platform-wallet)!: record transfers to the wallets' identities from the stream",
-        "tokens_in": 5124841,
-        "tokens_out": 42500,
+        "tokens_in": 5433870,
+        "tokens_out": 44975,
         "trigger": "new_push",
         "upcoming": [
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1743,7 +1799,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-27T12:13:32Z",
+        "at": "2026-12-27T12:16:47Z",
         "quota_exhausted": false,
         "reason": "gpt-6.3-astra answered"
       },
@@ -1760,7 +1816,7 @@
       "superseded": 6564
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-27T12:13:02Z",
+    "ingest_last_at": "2026-12-27T12:16:24Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1782,7 +1838,7 @@
       },
       {
         "pool": "gpt",
-        "running": 1,
+        "running": 2,
         "slots": 18,
         "waiting": 0
       },
@@ -1808,7 +1864,7 @@
     "last_run_done_at": "2026-12-27T12:11:30Z",
     "last_run_started_at": "2026-12-27T12:13:22Z",
     "median_run_minutes": 3.966666666666667,
-    "notify_last_at": "2026-12-27T12:13:52Z",
+    "notify_last_at": "2026-12-27T12:16:25Z",
     "oldest_queued_at": null,
     "priority_queued": 0,
     "queued": [],
@@ -1819,7 +1875,7 @@
       "reviews": 120,
       "tokens": 273565637
     },
-    "ts": "2026-12-27T12:16:02Z",
+    "ts": "2026-12-27T12:17:02Z",
     "typical_minutes_by_tier": {
       "critical": 7.6,
       "low": 3.3,
@@ -1830,7 +1886,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 2.6666666666666665,
+      "idle_minutes": 3.683333333333333,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1838,7 +1894,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-27T12:16:02Z",
+    "generated_at": "2026-12-27T12:17:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
