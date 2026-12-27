@@ -35,7 +35,14 @@ from .config import Config
 from .db import event, fmt_ts, kv_get, kv_set, now, now_dt, parse_ts, tx
 from .dedupe import FINDING_MARKER_RE
 from .gh import Gh
-from .ingest import ALLOWED_BOT_LOGINS, AUTOMATIC_TRIGGERS, enqueue_head, push_trigger
+from .ingest import (
+    ALLOWED_BOT_LOGINS,
+    AUTOMATIC_TRIGGERS,
+    DRAFT_REASON,
+    SKIP_LABEL_REASON,
+    enqueue_head,
+    push_trigger,
+)
 from .models import HeadStatus, Trigger
 from .notify import Notifier
 
@@ -148,14 +155,22 @@ def _route_row(
     watched = repo in cfg.enabled_repos
     own_pr = str((meta.get("user") or {}).get("login") or "").lower() == cfg.bot_login.lower()
     head = str((meta.get("head") or {}).get("sha") or "")
-    # a draft counts: everything routed below is someone asking (a mention, a review request,
-    # an answer to a finding), and an ask runs on a draft as a ticked box does (Pasta,
-    # 2026-11-26: "the manual tick on a PR always overrides"); ingest keeps such a head
-    # running while the PR stays a draft. Before 2026-11-27 a reply on a draft was dropped
-    # (dashpay/dash#7638: an answer to a blocking finding was never read)
+    # a draft counts: everything routed below is someone asking, and an ask runs on a draft as
+    # a ticked box does (Pasta, 2026-11-26: "the manual tick on a PR always overrides");
+    # ingest keeps such a head running while the PR stays a draft
     is_open = meta.get("state") == "open"
+    draft = bool(meta.get("draft"))
 
-    if kind == "review_requested" and watched and is_open and head and not own_pr:
+    awaited = _review_awaited(cfg, meta)
+    if (
+        kind == "review_requested"
+        and watched
+        and is_open
+        and head
+        and not own_pr
+        # a request already answered is notified again for every later push to the draft
+        and (not draft or awaited)
+    ):
         with tx(conn):
             _ask(
                 conn,
@@ -165,7 +180,7 @@ def _route_row(
                 head,
                 Trigger.REVIEW_REQUESTED,
                 ts,
-                rereview=_review_awaited(cfg, meta),
+                rereview=awaited,
             )
             _handled(conn, row["id"], "review_requested", ts)
         return "review_requested"
@@ -211,6 +226,7 @@ def _route_row(
             cfg,
             row,
             head=head,
+            draft=draft,
             watched=True,
             ts=ts,
             trigger=Trigger.MANUAL,
@@ -225,6 +241,9 @@ def _route_row(
         and mention_re.search(body)
         and not own_pr
         and (watched or adhoc_ok)
+        # nothing else would review a draft's commit, so only a new outright ask may: the bot's
+        # own comments say "@bot review" too, and a later push can notify of an old ask again
+        and (not draft or _asks_again(conn, cfg, row, comment or {}, actor, body))
     ):
         with tx(conn):
             first = _asks_again(conn, cfg, row, comment or {}, actor, body)
@@ -250,12 +269,15 @@ def _route_row(
             with tx(conn):
                 _handled(conn, row["id"], "ignored", ts)
             return "ignored"
+        # "fixed, @bot please re-review" asks for the review a draft's push never gets by itself
+        asks = draft and bool(_rereview_re(cfg.bot_login).search(_own_words(body)))
         return _queue_reply(
             conn,
             cfg,
             row,
             head=head,
-            watched=watched,
+            draft=draft,
+            watched=watched and not asks,
             ts=ts,
             trigger=Trigger.REVIEW_REPLY,
             action="review_reply",
@@ -288,6 +310,7 @@ def _queue_reply(
     row: sqlite3.Row,
     *,
     head: str,
+    draft: bool,
     watched: bool,
     ts: str,
     trigger: Trigger,
@@ -300,7 +323,7 @@ def _queue_reply(
     repo, number = row["repo"], row["number"]
     with tx(conn):
         # only a watched repo reviews its pushes on its own; elsewhere a reply still asks
-        res = _reply_after_push(conn, cfg, repo, number, head, ts) if watched else None
+        res = _reply_after_push(conn, cfg, repo, number, head, ts, draft=draft) if watched else None
         if res is None:
             res = enqueue_head(conn, cfg, repo, number, head, trigger, ts=ts)
         if res == "running" or (res == "noop" and _head_running(conn, repo, number, head)):
@@ -387,10 +410,10 @@ def _asks_again(
     actor: str,
     body: str,
 ) -> bool:
-    """A mention that re-reviews a commit already reviewed: a trusted human's top-level
-    comment asking for a review outright, routed for the first time. A bot's comment never
-    does (the bot's own gate comment and CodeRabbit both write "@bot review"), nor a reply
-    under a finding, which is answered as a conversation."""
+    """A mention that re-reviews a commit already reviewed, or reviews a draft's: a trusted
+    human's top-level comment asking for a review outright, routed for the first time. A bot's
+    comment never does (the bot's own gate comment and CodeRabbit both write "@bot review"), nor
+    a reply under a finding, which is answered as a conversation."""
     login = actor.lower()
     return (
         "/issues/comments/" in str(row["body"])
@@ -450,18 +473,31 @@ def _ask(
 
 
 def _reply_after_push(
-    conn: sqlite3.Connection, cfg: Config, repo: str, number: int, head: str, ts: str
+    conn: sqlite3.Connection,
+    cfg: Config,
+    repo: str,
+    number: int,
+    head: str,
+    ts: str,
+    *,
+    draft: bool,
 ) -> str | None:
     """The reply landed on a push nothing has reviewed yet (typically "fixed in <sha>" right
     after it): no request to review that push sooner or harder. It keeps its automatic head
     (queued here as ingest would queue it when ingest has not seen it yet), whose review reads
     the threads and answers the reply; `worker._carry` does not carry over a reply no run has
     read. "queued", or "running" when that head's run may have read the threads before the
-    reply; None when the live head is not such a push."""
+    reply; None when the live head is not such a push. A draft's push has no automatic head:
+    "noop", and the review it gets once the PR is ready answers the reply."""
     h = conn.execute(
-        "SELECT status, trigger, queue FROM heads WHERE repo=? AND number=? AND sha=?",
+        "SELECT status, trigger, queue, reason FROM heads WHERE repo=? AND number=? AND sha=?",
         (repo, number, head),
     ).fetchone()
+    if draft and (
+        h is None
+        or (h["status"] == HeadStatus.CLOSED and h["reason"] in (DRAFT_REASON, SKIP_LABEL_REASON))
+    ):
+        return "noop"
     if h is None:
         res = enqueue_head(conn, cfg, repo, number, head, push_trigger(conn, repo, number), ts=ts)
         return "queued" if res == "created" else res  # noop: a skip label holds pushes back
