@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-28T12:44:02Z",
-  "generated_at": "2026-12-28T12:44:05Z",
+  "data_as_of": "2026-12-28T12:45:00Z",
+  "generated_at": "2026-12-28T12:45:04Z",
   "history": {
     "daily": [
       {
@@ -593,7 +593,7 @@
           },
           "wait": {
             "median_seconds": 1816,
-            "n": 1850,
+            "n": 1851,
             "p90_seconds": 1946
           }
         },
@@ -619,6 +619,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 1490,
+        "repo": "dashpay/dashwallet-ios",
+        "run_id": null,
+        "ts": "2026-12-28T12:44:33Z"
+      },
+      {
+        "detail": "attempt 1 sha=f73b5663",
+        "kind": "run.spawned",
+        "number": 1490,
+        "repo": "dashpay/dashwallet-ios",
+        "run_id": 26417,
+        "ts": "2026-12-28T12:44:10Z"
+      },
       {
         "detail": null,
         "kind": "head.review_reply",
@@ -922,22 +938,6 @@
         "repo": "dashpay/platform",
         "run_id": 26413,
         "ts": "2026-12-28T12:18:57Z"
-      },
-      {
-        "detail": null,
-        "kind": "lane.output_normalized",
-        "number": 7984,
-        "repo": "dashpay/platform",
-        "run_id": 26413,
-        "ts": "2026-12-28T12:17:52Z"
-      },
-      {
-        "detail": "ok in 34s",
-        "kind": "run.done",
-        "number": 8012,
-        "repo": "dashpay/platform",
-        "run_id": 26412,
-        "ts": "2026-12-28T12:15:06Z"
       }
     ],
     "tokens_by_effort": [
@@ -1573,14 +1573,121 @@
       "findings_posted": 28918,
       "reviews": 20395,
       "reviews_imported": 2245,
-      "runs": 26416,
+      "runs": 26417,
       "tokens_in": 209892242396,
       "tokens_out": 2142347893,
       "tokens_total": 212034590289
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "ross-dash",
+        "deadline_at": "2026-12-28T18:44:09Z",
+        "deadline_in_seconds": 21549,
+        "degraded": false,
+        "elapsed_seconds": 51,
+        "findings": null,
+        "heartbeat_age_seconds": 5,
+        "heartbeat_at": "2026-12-28T12:44:55Z",
+        "id": 26417,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 29,
+            "state": "running"
+          }
+        ],
+        "number": 1490,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/dashwallet-ios/pull/1490",
+        "priority": false,
+        "progress": 0.131,
+        "queue": "live",
+        "queued_at": "2026-12-28T12:14:02Z",
+        "remaining_seconds": 245,
+        "repo": "dashpay/dashwallet-ios",
+        "sha": "f73b56633fba9e66f36a7c9186aaad41e2c74ceb",
+        "started_at": "2026-12-28T12:44:09Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 7,
+            "started_at": "2026-12-28T12:44:10Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": []
+            },
+            "name": "select",
+            "seconds": 8,
+            "started_at": "2026-12-28T12:44:17Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a broad SwiftUI migration spanning view state, navigation, accessibility, localization, and transaction-detail actions, but it does not itself modify funds movement, cryptography, key handling, consensus, network deserialization, or storage migrations.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 7,
+            "started_at": "2026-12-28T12:44:18Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 6,
+            "started_at": "2026-12-28T12:44:25Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 29,
+            "started_at": "2026-12-28T12:44:31Z",
+            "status": "running"
+          }
+        ],
+        "tier": "normal",
+        "title": "refactor(ui): move transaction details to SwiftUI (MO-1154)",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "fresh_phase2",
+          "publish"
+        ],
+        "wait_seconds": 1807
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1596,7 +1703,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1627,7 +1734,7 @@
       "closed": 2077,
       "done": 20024,
       "failed": 283,
-      "queued": 1,
+      "running": 1,
       "superseded": 6629
     },
     "ingest_error_streak": 0,
@@ -1665,7 +1772,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       },
@@ -1677,32 +1784,12 @@
       }
     ],
     "last_run_done_at": "2026-12-28T12:33:34Z",
-    "last_run_started_at": "2026-12-28T12:30:16Z",
+    "last_run_started_at": "2026-12-28T12:44:09Z",
     "median_run_minutes": 6.033333333333333,
     "notify_last_at": "2026-12-28T12:42:19Z",
-    "oldest_queued_at": "2026-12-28T12:14:02Z",
+    "oldest_queued_at": null,
     "priority_queued": 0,
-    "queued": [
-      {
-        "age_seconds": 1800,
-        "attempts": 0,
-        "author": "ross-dash",
-        "eligible": true,
-        "eligible_at": "2026-12-28T12:44:02Z",
-        "eligible_in_seconds": 0,
-        "number": 1490,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/dashwallet-ios/pull/1490",
-        "prioritize_url": "https://github.com/dashpay/dashwallet-ios/issues/1490#issuecomment-7133034796",
-        "priority": false,
-        "queued_at": "2026-12-28T12:14:02Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/dashwallet-ios",
-        "sha": "f73b56633fba9e66f36a7c9186aaad41e2c74ceb",
-        "title": "refactor(ui): move transaction details to SwiftUI (MO-1154)",
-        "trigger": "new_push"
-      }
-    ],
+    "queued": [],
     "today": {
       "day": "2026-12-28",
       "failed": 2,
@@ -1710,7 +1797,7 @@
       "reviews": 228,
       "tokens": 1136903542
     },
-    "ts": "2026-12-28T12:44:02Z",
+    "ts": "2026-12-28T12:45:00Z",
     "typical_minutes_by_tier": {
       "critical": 7.2,
       "low": 3.3,
@@ -1719,9 +1806,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 13.783333333333333,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 0.8666666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1729,7 +1816,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-28T12:44:02Z",
+    "generated_at": "2026-12-28T12:45:00Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
@@ -2005,20 +2092,15 @@
       },
       "7d": {
         "overall": {
-          "mean": 2.86,
-          "median": 2.0,
-          "n": 948
+          "mean": 2.85,
+          "median": 2,
+          "n": 947
         },
         "repos": {
           "dashpay/base-sdk": {
             "mean": 2.67,
             "median": 2,
             "n": 15
-          },
-          "dashpay/codeql-rust": {
-            "mean": 7.0,
-            "median": 7,
-            "n": 1
           },
           "dashpay/dash": {
             "mean": 1.98,
@@ -4376,15 +4458,15 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 864,
+          "approved_n": 863,
           "max": 74,
-          "mean": 2.86,
-          "median": 2.0,
-          "n": 948,
+          "mean": 2.85,
+          "median": 2,
+          "n": 947,
           "p90": 5,
-          "share_over_5": 0.077,
-          "to_approve_mean": 1.61,
-          "to_approve_median": 1.0
+          "share_over_5": 0.076,
+          "to_approve_mean": 1.6,
+          "to_approve_median": 1
         },
         "repos": [
           {
@@ -4540,20 +4622,6 @@
             "share_over_5": 0.0,
             "to_approve_mean": 2.0,
             "to_approve_median": 2.0
-          },
-          {
-            "above_ceiling": false,
-            "above_target": false,
-            "approved_n": 1,
-            "max": 7,
-            "mean": 7.0,
-            "median": 7,
-            "n": 1,
-            "p90": 7,
-            "repo": "dashpay/codeql-rust",
-            "share_over_5": 1.0,
-            "to_approve_mean": 7.0,
-            "to_approve_median": 7
           },
           {
             "above_ceiling": false,
