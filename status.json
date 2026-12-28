@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-28T05:59:01Z",
-  "generated_at": "2026-12-28T05:59:04Z",
+  "data_as_of": "2026-12-28T06:00:01Z",
+  "generated_at": "2026-12-28T06:00:04Z",
   "history": {
     "daily": [
       {
@@ -593,7 +593,7 @@
           },
           "wait": {
             "median_seconds": 1816,
-            "n": 1854,
+            "n": 1855,
             "p90_seconds": 1946
           }
         },
@@ -619,6 +619,14 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 1 sha=ca42bd64",
+        "kind": "run.spawned",
+        "number": 1912,
+        "repo": "dashpay/dash-wallet",
+        "run_id": 26288,
+        "ts": "2026-12-28T05:59:22Z"
+      },
       {
         "detail": "ok in 25s",
         "kind": "run.done",
@@ -926,14 +934,6 @@
       {
         "detail": "ok in 224s",
         "kind": "run.done",
-        "number": 7982,
-        "repo": "dashpay/platform",
-        "run_id": 26282,
-        "ts": "2026-12-28T05:18:00Z"
-      },
-      {
-        "detail": null,
-        "kind": "ci.watch",
         "number": 7982,
         "repo": "dashpay/platform",
         "run_id": 26282,
@@ -1573,14 +1573,123 @@
       "findings_posted": 28795,
       "reviews": 20298,
       "reviews_imported": 2245,
-      "runs": 26287,
+      "runs": 26288,
       "tokens_in": 209180810720,
       "tokens_out": 2137462620,
       "tokens_total": 211318273340
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "HashEngineering",
+        "deadline_at": "2026-12-28T11:59:22Z",
+        "deadline_in_seconds": 21561,
+        "degraded": false,
+        "elapsed_seconds": 39,
+        "findings": null,
+        "heartbeat_age_seconds": 9,
+        "heartbeat_at": "2026-12-28T05:59:52Z",
+        "id": 26288,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 24,
+            "state": "running"
+          }
+        ],
+        "number": 1912,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/dash-wallet/pull/1912",
+        "priority": false,
+        "progress": 0.132,
+        "queue": "live",
+        "queued_at": "2026-12-28T05:29:22Z",
+        "remaining_seconds": 218,
+        "repo": "dashpay/dash-wallet",
+        "sha": "ca42bd6416ef1a1d44cb70e7f366cba81d160627",
+        "started_at": "2026-12-28T05:59:22Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 6,
+            "started_at": "2026-12-28T05:59:22Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2026-12-28T05:59:28Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The change is intricate and cross-cutting, but it modifies gift card metadata persistence, publication, restoration and display rather than funds movement, cryptography, storage migrations or another qualifying critical surface.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 6,
+            "started_at": "2026-12-28T05:59:28Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 3,
+            "started_at": "2026-12-28T05:59:34Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 24,
+            "started_at": "2026-12-28T05:59:37Z",
+            "status": "running"
+          }
+        ],
+        "tier": "normal",
+        "title": "fix(dashspend): restore gift cards from saved metadata (MO-1190)",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "fresh_phase2",
+          "publish"
+        ],
+        "wait_seconds": 1800
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1596,7 +1705,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1627,7 +1736,8 @@
       "closed": 2066,
       "done": 19935,
       "failed": 282,
-      "queued": 2,
+      "queued": 1,
+      "running": 1,
       "superseded": 6606
     },
     "ingest_error_streak": 0,
@@ -1665,7 +1775,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       },
@@ -1677,40 +1787,21 @@
       }
     ],
     "last_run_done_at": "2026-12-28T05:41:38Z",
-    "last_run_started_at": "2026-12-28T05:41:12Z",
+    "last_run_started_at": "2026-12-28T05:59:22Z",
     "median_run_minutes": 4.533333333333333,
-    "notify_last_at": "2026-12-28T05:56:16Z",
-    "oldest_queued_at": "2026-12-28T05:29:22Z",
+    "notify_last_at": "2026-12-28T05:59:04Z",
+    "oldest_queued_at": "2026-12-28T05:38:29Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1779,
-        "attempts": 0,
-        "author": "HashEngineering",
-        "eligible": false,
-        "eligible_at": "2026-12-28T05:59:22Z",
-        "eligible_in_seconds": 21,
-        "number": 1912,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/dash-wallet/pull/1912",
-        "prioritize_url": "https://github.com/dashpay/dash-wallet/issues/1912#issuecomment-8139875716",
-        "priority": false,
-        "queued_at": "2026-12-28T05:29:22Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/dash-wallet",
-        "sha": "ca42bd6416ef1a1d44cb70e7f366cba81d160627",
-        "title": "fix(dashspend): restore gift cards from saved metadata (MO-1190)",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1232,
+        "age_seconds": 1292,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-28T06:08:29Z",
-        "eligible_in_seconds": 568,
+        "eligible_in_seconds": 508,
         "number": 3070,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3070",
         "prioritize_url": "https://github.com/dashpay/dashpay-desktop/issues/3070#issuecomment-8140561845",
         "priority": false,
@@ -1729,7 +1820,7 @@
       "reviews": 115,
       "tokens": 485764540
     },
-    "ts": "2026-12-28T05:59:01Z",
+    "ts": "2026-12-28T06:00:01Z",
     "typical_minutes_by_tier": {
       "critical": 7.3,
       "low": 3.3,
@@ -1738,9 +1829,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 17.833333333333332,
+      "idle_minutes": 0.6666666666666666,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1748,7 +1839,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-28T05:59:01Z",
+    "generated_at": "2026-12-28T06:00:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
