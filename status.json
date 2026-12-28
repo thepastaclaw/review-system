@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-28T22:56:00Z",
-  "generated_at": "2026-12-28T22:56:03Z",
+  "data_as_of": "2026-12-28T22:57:01Z",
+  "generated_at": "2026-12-28T22:57:03Z",
   "history": {
     "daily": [
       {
@@ -583,17 +583,17 @@
         "normal": {
           "duration": {
             "median_seconds": 317,
-            "n": 1361,
-            "p90_seconds": 631
+            "n": 1359,
+            "p90_seconds": 630
           },
           "slot_wait": {
             "median_seconds": 0,
-            "n": 1361,
+            "n": 1359,
             "p90_seconds": 0
           },
           "wait": {
             "median_seconds": 1815,
-            "n": 1833,
+            "n": 1832,
             "p90_seconds": 1933
           }
         },
@@ -619,6 +619,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 3089,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": null,
+        "ts": "2026-12-28T22:56:48Z"
+      },
+      {
+        "detail": "attempt 1 sha=d3f648dd",
+        "kind": "run.spawned",
+        "number": 3089,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": 26563,
+        "ts": "2026-12-28T22:56:21Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -922,22 +938,6 @@
         "repo": "dashpay/grovedb",
         "run_id": null,
         "ts": "2026-12-28T22:41:55Z"
-      },
-      {
-        "detail": null,
-        "kind": "head.review_reply",
-        "number": 1135,
-        "repo": "dashpay/grovedb",
-        "run_id": null,
-        "ts": "2026-12-28T22:41:17Z"
-      },
-      {
-        "detail": "d7a24f38 trigger=new_push priority=0",
-        "kind": "head.queued",
-        "number": 1135,
-        "repo": "dashpay/grovedb",
-        "run_id": null,
-        "ts": "2026-12-28T22:41:17Z"
       }
     ],
     "tokens_by_effort": [
@@ -1573,14 +1573,134 @@
       "findings_posted": 29052,
       "reviews": 20520,
       "reviews_imported": 2245,
-      "runs": 26562,
+      "runs": 26563,
       "tokens_in": 210697077293,
       "tokens_out": 2147813095,
       "tokens_total": 212844890388
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-29T04:56:21Z",
+        "deadline_in_seconds": 21560,
+        "degraded": false,
+        "elapsed_seconds": 40,
+        "findings": null,
+        "heartbeat_age_seconds": 9,
+        "heartbeat_at": "2026-12-28T22:56:52Z",
+        "id": 26563,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 12,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 11,
+            "state": "running"
+          }
+        ],
+        "number": 3089,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3089",
+        "priority": false,
+        "progress": 0.167,
+        "queue": "live",
+        "queued_at": "2026-12-28T22:24:42Z",
+        "remaining_seconds": 136,
+        "repo": "dashpay/dashpay-desktop",
+        "sha": "d3f648dddbab80b142a622ff76624135af7d2eb3",
+        "started_at": "2026-12-28T22:56:21Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 7,
+            "started_at": "2026-12-28T22:56:22Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "rust-quality"
+              ]
+            },
+            "name": "select",
+            "seconds": 7,
+            "started_at": "2026-12-28T22:56:29Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a small, self-contained test-utility change that excludes SQLite shared-memory files during directory copies and adds focused coverage, with no production or critical-surface behavior changes.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 6,
+            "started_at": "2026-12-28T22:56:30Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 13,
+            "started_at": "2026-12-28T22:56:36Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 12,
+            "started_at": "2026-12-28T22:56:49Z",
+            "status": "running"
+          }
+        ],
+        "tier": "low",
+        "title": "test: leave SQLite's shared memory out of a copied data folder",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_pr",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1899
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1596,7 +1716,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1614,7 +1734,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-28T22:54:15Z",
+        "at": "2026-12-28T22:57:00Z",
         "quota_exhausted": false,
         "reason": "gpt-6.3-astra answered"
       },
@@ -1627,11 +1747,12 @@
       "closed": 2087,
       "done": 20140,
       "failed": 283,
-      "queued": 2,
+      "queued": 1,
+      "running": 1,
       "superseded": 6649
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-28T22:52:23Z",
+    "ingest_last_at": "2026-12-28T22:56:04Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1665,7 +1786,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       },
@@ -1677,40 +1798,21 @@
       }
     ],
     "last_run_done_at": "2026-12-28T22:53:20Z",
-    "last_run_started_at": "2026-12-28T22:50:16Z",
+    "last_run_started_at": "2026-12-28T22:56:21Z",
     "median_run_minutes": 3.566666666666667,
-    "notify_last_at": "2026-12-28T22:52:23Z",
-    "oldest_queued_at": "2026-12-28T22:24:42Z",
+    "notify_last_at": "2026-12-28T22:56:04Z",
+    "oldest_queued_at": "2026-12-28T22:49:04Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1878,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": true,
-        "eligible_at": "2026-12-28T22:54:42Z",
-        "eligible_in_seconds": 0,
-        "number": 3089,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3089",
-        "prioritize_url": "https://github.com/dashpay/dashpay-desktop/issues/3089#issuecomment-8166327690",
-        "priority": false,
-        "queued_at": "2026-12-28T22:24:42Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/dashpay-desktop",
-        "sha": "d3f648dddbab80b142a622ff76624135af7d2eb3",
-        "title": "test: leave SQLite's shared memory out of a copied data folder",
-        "trigger": "new_pr"
-      },
-      {
-        "age_seconds": 416,
+        "age_seconds": 477,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-28T23:19:04Z",
-        "eligible_in_seconds": 1384,
+        "eligible_in_seconds": 1323,
         "number": 1135,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/grovedb/pull/1135",
         "prioritize_url": "https://github.com/dashpay/grovedb/issues/1135#issuecomment-8130637619",
         "priority": false,
@@ -1729,7 +1831,7 @@
       "reviews": 369,
       "tokens": 1934735545
     },
-    "ts": "2026-12-28T22:56:00Z",
+    "ts": "2026-12-28T22:57:01Z",
     "typical_minutes_by_tier": {
       "critical": 7.0,
       "low": 3.3,
@@ -1738,9 +1840,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 5.75,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 0.6833333333333333,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1748,7 +1850,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-28T22:56:00Z",
+    "generated_at": "2026-12-28T22:57:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
