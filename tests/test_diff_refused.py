@@ -333,3 +333,17 @@ def test_a_verdict_update_lists_what_github_takes_nowhere(monkeypatch):
     )
     assert fake.posted[0]["comments"] == []
     assert "1 finding(s) not shown inline" in result.body
+
+
+def test_two_findings_with_one_hash_keep_a_comment_each(monkeypatch):
+    fake = FakeGitHub("f0.txt")
+    gh = Gh(runner=fake)
+    diff = _many(1).replace("@@ -1,2 +1,2 @@", "@@ -1,60 +1,60 @@", 1)
+    same = [_finding("Same", "ok.txt", line) for line in (2, 50)]
+    assert same[0].hash == same[1].hash
+    m = _model(gh, monkeypatch, diff, same[0], _finding("Big", "f0.txt", 1), same[1])
+    batch = _batch(gh)
+    batch.stage_replies()
+    result = publish.publish(gh, m, bot_login="bot", dry_run=False, batch=batch)
+    assert _where(fake.threads) == [("ok.txt", 2), ("ok.txt", 1), ("ok.txt", 50)]
+    assert _where(result.comments) == _where(fake.threads)

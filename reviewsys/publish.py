@@ -405,7 +405,7 @@ class ReviewModel:
     commit_files: Callable[[str], list[str] | None] | None = None
     refused: set[str] = field(default_factory=set)
     refusals: int = 0
-    placed: dict[str, dict[str, Any]] = field(default_factory=dict)  # comments by finding hash
+    placed: dict[int, dict[str, Any]] = field(default_factory=dict)  # comments by id(finding)
 
     @property
     def canonical_event(self) -> str:
@@ -416,7 +416,7 @@ class ReviewModel:
         A comment in `taken` is on GitHub already and stays."""
         self.comments, self.skipped = [], []
         for f in self.kept:
-            c = self.placed.pop(f.hash, None)
+            c = self.placed.pop(id(f), None)
             if c is not None and c in (taken or []):
                 pass
             elif self.refusals < MAX_REFUSALS:
@@ -425,7 +425,7 @@ class ReviewModel:
                 c = map_comment(f, self.parsed)
             if c:
                 self.comments.append(c)
-                self.placed[f.hash] = c
+                self.placed[id(f)] = c
             else:
                 self.skipped.append(f)
 
