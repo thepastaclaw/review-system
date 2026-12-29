@@ -10,7 +10,7 @@ import contextlib
 import dataclasses
 import re
 import urllib.parse
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Collection, Iterable
 from dataclasses import dataclass, field
 from textwrap import indent
 from typing import Any
@@ -260,6 +260,7 @@ def anchor_for(
     f: Finding,
     parsed: dict[str, list[dict[str, int]]],
     commit_files: Callable[[str], list[str] | None] | None = None,
+    refused: Collection[str] = (),
 ) -> tuple[str, int, str] | None:
     """(path, line, what it is about) where a finding with no line of its own in the diff is
     posted, so every finding is a thread that can be answered and resolved (knst, 2026-12-17):
@@ -268,7 +269,8 @@ def anchor_for(
     - a line outside the diff of a file the PR changes: that file's first changed line;
     - anything else (a file the PR does not touch, the PR description, a commit nothing of
       which is left): the PR's first changed line.
-    None when the diff has no line at all (only deletions or binaries)."""
+    None when the diff has no line at all (only deletions or binaries). `refused`: the files
+    GitHub takes no comment on, whose hunks are gone from `parsed`."""
     m = COMMIT_FILE_RE.match(f.file or "")
     everything = _first_changed(parsed, parsed)
     if m:
@@ -285,6 +287,8 @@ def anchor_for(
         return None
     if not f.file:
         what = "the PR as a whole"
+    elif f.file in refused:
+        what = f"`{_location(f)}`, where GitHub takes no inline comment"
     elif f.file in parsed:  # binary, deleted or only renamed
         what = f"`{_location(f)}`, which has no text lines in this diff"
     else:
@@ -296,13 +300,14 @@ def place_comment(
     f: Finding,
     parsed: dict[str, list[dict[str, int]]],
     commit_files: Callable[[str], list[str] | None] | None = None,
+    refused: Collection[str] = (),
 ) -> dict[str, Any] | None:
     """`f`'s inline comment: on its own lines when the diff has them (`map_comment`), else on
     its anchor (`anchor_for`); None only when the diff has no line to anchor on."""
     c = map_comment(f, parsed)
     if c is not None:
         return c
-    at = anchor_for(f, parsed, commit_files)
+    at = anchor_for(f, parsed, commit_files, refused)
     if at is None:
         return None
     path, line, about = at
@@ -360,6 +365,11 @@ class Provenance:
     late: dict[str, Any] | None = None
 
 
+# refusals after which a finding with no line of its own goes to the body instead of being
+# anchored on yet another file
+MAX_REFUSALS = 5
+
+
 @dataclass(slots=True)
 class ReviewModel:
     repo: str
@@ -389,10 +399,51 @@ class ReviewModel:
     # every blocking finding left to the maintainers as disputed (not only this head's): the
     # count that withholds an approval (`worker._settle_discussions`)
     disputed_blockers: int = 0
+    # what the inline comments are placed with: the PR's hunks by file (`parse_diff`), the
+    # files of a commit, and the files GitHub refused a comment on
+    parsed: dict[str, list[dict[str, int]]] = field(default_factory=dict)
+    commit_files: Callable[[str], list[str] | None] | None = None
+    refused: set[str] = field(default_factory=set)
+    refusals: int = 0
+    placed: dict[int, dict[str, Any]] = field(default_factory=dict)  # comments by id(finding)
 
     @property
     def canonical_event(self) -> str:
         return verdict_event(self.verified, self.provenance)
+
+    def place(self, taken: list[dict[str, Any]] | None = None) -> None:
+        """Place every kept finding inline, or in the body when the diff has no line for it.
+        A comment in `taken` is on GitHub already and stays."""
+        self.comments, self.skipped = [], []
+        for f in self.kept:
+            c = self.placed.pop(id(f), None)
+            if c is not None and c in (taken or []):
+                pass
+            elif self.refusals < MAX_REFUSALS:
+                c = place_comment(f, self.parsed, self.commit_files, self.refused)
+            else:
+                c = map_comment(f, self.parsed)
+            if c:
+                self.comments.append(c)
+                self.placed[id(f)] = c
+            else:
+                self.skipped.append(f)
+
+    def move_off(self, paths: set[str], taken: list[dict[str, Any]]) -> bool:
+        """Place the findings not yet `taken` again without the files GitHub refused a comment
+        on; False when none is on one, so posting again would fail the same way."""
+        paths = paths & {str(c["path"]) for c in self.comments if c not in taken}
+        if not paths:
+            return False
+        self.refusals += 1
+        for p in paths:
+            hunks = self.parsed.get(p)
+            # a renamed file's old name shares its hunks
+            for q in [q for q, h in self.parsed.items() if h is hunks]:
+                self.parsed[q] = []
+                self.refused.add(q)
+        self.place(taken)
+        return True
 
 
 def _location(f: Finding) -> str:
@@ -874,6 +925,25 @@ def _blocker_lead(m: ReviewModel) -> list[str]:
     return [LEAD_MARKER, *lines, ""] if lines else []
 
 
+def _not_inline_block(m: ReviewModel) -> list[str]:
+    """The findings GitHub cannot take inline, which still have to reach the developer in full."""
+    if not m.skipped:
+        return []
+    why = (
+        "GitHub refused the PR diff as too large"
+        if m.body_only
+        else "GitHub takes no inline comment on the files they are about"
+        if m.refused
+        else "the PR's diff has no line to anchor them on"
+    )
+    return [
+        "",
+        f"### {len(m.skipped)} finding(s) not shown inline ({why})",
+        "",
+        *(_finding_block(f) for f in m.skipped),
+    ]
+
+
 def render(m: ReviewModel) -> str:
     if m.phase == "preliminary":
         title = "Preliminary review — Phase 1 blocker gate"
@@ -933,19 +1003,7 @@ def render(m: ReviewModel) -> str:
             "optional: fix them forward, in this PR or a follow-up, without waiting for "
             "another review round.",
         ]
-    if m.skipped:
-        # findings GitHub cannot take inline still have to reach the developer in full
-        why = (
-            "GitHub refused the PR diff as too large"
-            if m.body_only
-            else "the PR's diff has no line to anchor them on"
-        )
-        parts += [
-            "",
-            f"### {len(m.skipped)} finding(s) not shown inline ({why})",
-            "",
-        ]
-        parts += [_finding_block(f) for f in m.skipped]
+    parts += _not_inline_block(m)
     folded = [_folded(s) for s in m.suppressed if s.action not in _BATCH_ALIASES]
     earlier = [*folded, *m.verified.carried]
     still_open = [f for f in earlier if not _awaiting(f)]
@@ -1100,6 +1158,7 @@ class ReviewBatch:
         self._replies: list[_QueuedReply] = []
         self._post_hooks: list[Callable[[], None]] = []
         self._pending_id: str | None = None
+        self.taken: list[dict[str, Any]] = []  # comments the pending review has
 
     def queue_reply(
         self,
@@ -1227,6 +1286,7 @@ class ReviewBatch:
         if self._pending_id is None:
             return
         rid, self._pending_id = self._pending_id, None
+        self.taken = []
         with contextlib.suppress(ReviewError):
             github.delete_pending_review(self.gh, rid)
 
@@ -1238,7 +1298,9 @@ class ReviewBatch:
         body: str,
         comments: list[dict[str, Any]],
     ) -> dict[str, Any]:
-        """Publish the review together with every queued reply as one GitHub review."""
+        """Publish the review together with every queued reply as one GitHub review. After a
+        `DiffRefused` a pending review stays open with what it already took, to call this
+        again with the refused comments moved (`_submit`)."""
         unhandled = [r for r in self._replies if not r.attached and not r.failed and not r.fallback]
         if self._pending_id is None:
             batchable = False
@@ -1268,10 +1330,14 @@ class ReviewBatch:
             return resp
         try:
             for c in comments:
-                github.add_pending_thread(self.gh, self._pending_id, c)
+                if c not in self.taken:
+                    github.add_pending_thread(self.gh, self._pending_id, c)
+                    self.taken.append(c)
             self._attach_pending_replies()
             resp = github.submit_pending_review(self.gh, self._pending_id, event=event, body=body)
             self._pending_id = None
+        except github.DiffRefused:
+            raise
         except Exception:
             self.abort()
             raise
@@ -1471,19 +1537,7 @@ def build(
             FailKind.CONTRACT, "same-root duplicates survived collapse; refusing to publish"
         )
     body_only = diff_text is None
-    comments: list[dict[str, Any]] = []
-    skipped: list[Finding] = []
-    if body_only:
-        skipped = list(findings)
-    else:
-        parsed = parse_diff(diff_text or "")
-        for f in kept:
-            c = place_comment(f, parsed, commit_files)
-            if c:
-                comments.append(c)
-            else:
-                skipped.append(f)
-    return ReviewModel(
+    model = ReviewModel(
         repo=repo,
         number=number,
         head_sha=head_sha,
@@ -1491,13 +1545,54 @@ def build(
         verified=verified,
         provenance=provenance,
         kept=kept,
-        skipped=skipped,
+        skipped=list(findings) if body_only else [],
         suppressed=suppressed,
-        comments=comments,
+        comments=[],
         body_only=body_only,
         superseded_note=superseded_note,
         rereview=rereview,
+        parsed=parse_diff(diff_text or ""),
+        commit_files=commit_files,
     )
+    if not body_only:
+        model.place()
+    return model
+
+
+def _submit(
+    gh: Gh,
+    *,
+    repo: str,
+    number: int,
+    commit_id: str,
+    event: str,
+    render_body: Callable[[], str],
+    inline: ReviewModel | None,
+    batch: ReviewBatch | None,
+) -> tuple[dict[str, Any], str]:
+    """Post a review with `inline`'s comments, moving those GitHub refuses until it takes the
+    rest; returns the response and the body posted."""
+    while True:
+        body = render_body()
+        comments = inline.comments if inline else []
+        try:
+            if batch is not None:
+                resp = batch.submit_review(
+                    commit_id=commit_id, event=event, body=body, comments=comments
+                )
+            else:
+                resp = github.post_review(
+                    gh,
+                    repo,
+                    number,
+                    {"commit_id": commit_id, "body": body, "event": event, "comments": comments},
+                )
+            return resp, body
+        except github.DiffRefused as exc:
+            if inline is None or not inline.move_off(exc.paths, batch.taken if batch else []):
+                if batch is not None:
+                    batch.abort()
+                raise
 
 
 def publish(
@@ -1509,33 +1604,36 @@ def publish(
     force_comment: bool = False,
     batch: ReviewBatch | None = None,
 ) -> PublishResult:
-    body = render(m)
+    note = ""
     event = m.canonical_event
     transport = "COMMENT" if force_comment else event
     if not force_comment and event in {"APPROVE", "REQUEST_CHANGES"}:
         author = github.pr_meta(gh, m.repo, m.number).author
         if author.lower() == bot_login.lower():
             transport = "COMMENT"
-            body += f"\n\n_Canonical verifier result: `{event}`. GitHub does not allow authors to approve or request changes on their own pull requests, so this review was submitted using `COMMENT` transport. The findings and blocker status above are unchanged._"
+            note = f"\n\n_Canonical verifier result: `{event}`. GitHub does not allow authors to approve or request changes on their own pull requests, so this review was submitted using `COMMENT` transport. The findings and blocker status above are unchanged._"
     elif force_comment and event != "COMMENT":
-        body += f"\n\n_Canonical verifier result: `{event}`; this re-review summary is informational and does not change the standing review state._"
-    payload = {"commit_id": m.head_sha, "body": body, "event": transport, "comments": m.comments}
+        note = f"\n\n_Canonical verifier result: `{event}`; this re-review summary is informational and does not change the standing review state._"
     if dry_run:
         return PublishResult(
             posted=False,
             event=event,
             transport_event=transport,
-            body=body,
+            body=render(m) + note,
             comments=m.comments,
             suppressed=m.suppressed,
             skipped_reason="dry_run",
         )
-    if batch is not None:
-        resp = batch.submit_review(
-            commit_id=m.head_sha, event=transport, body=body, comments=m.comments
-        )
-    else:
-        resp = github.post_review(gh, m.repo, m.number, payload)
+    resp, body = _submit(
+        gh,
+        repo=m.repo,
+        number=m.number,
+        commit_id=m.head_sha,
+        event=transport,
+        render_body=lambda: render(m) + note,
+        inline=m,
+        batch=batch,
+    )
     return PublishResult(
         posted=True,
         event=event,
@@ -2649,7 +2747,7 @@ def render_verdict_update(
     new_event: str,
     lifted_blockers: list[str],
     note: str = "",
-    inline: int = 0,
+    inline: ReviewModel | None = None,
 ) -> str:
     n = verified.blocker_count
     summary = "\n".join(
@@ -2683,11 +2781,13 @@ def render_verdict_update(
         parts += [summary, ""]
     if verified.followups:
         parts += [*_followups_block(verified.followups)[1:], ""]
+    if inline and inline.skipped:
+        parts += [*_not_inline_block(inline)[1:], ""]
     parts += [
         (
-            f"_Same commit as the standing review; {inline} finding(s) that had no thread are "
+            f"_Same commit as the standing review; {len(inline.comments)} finding(s) that had no thread are "
             "posted inline with this follow-up, which corrects the verdict._"
-            if inline
+            if inline and inline.comments
             else "_Same commit as the standing review; the inline threads above carry the "
             "per-finding outcome. This follow-up exists only to correct the verdict._"
         ),
@@ -2841,47 +2941,52 @@ def publish_verdict_update(
     note: str = "",
     dry_run: bool = False,
     batch: ReviewBatch | None = None,
-    comments: list[dict[str, Any]] | None = None,
+    inline: ReviewModel | None = None,
 ) -> PublishResult:
-    """`comments`: inline comments for the findings this re-review raised that have no thread
-    yet (`build`), posted with the follow-up so they can be answered and resolved."""
-    comments = list(comments or [])
+    """`inline`: the findings this re-review raised that have no thread yet (`build`), whose
+    comments are posted with the follow-up so they can be answered and resolved."""
     event = verdict_event(verified, provenance)
-    body = render_verdict_update(
-        head_sha=head_sha,
-        phase=phase,
-        verified=verified,
-        provenance=provenance,
-        previous_event=previous_event,
-        new_event=event,
-        lifted_blockers=lifted_blockers,
-        note=note,
-        inline=len(comments),
-    )
+    suffix = ""
+
+    def render_body() -> str:
+        return (
+            render_verdict_update(
+                head_sha=head_sha,
+                phase=phase,
+                verified=verified,
+                provenance=provenance,
+                previous_event=previous_event,
+                new_event=event,
+                lifted_blockers=lifted_blockers,
+                note=note,
+                inline=inline,
+            )
+            + suffix
+        )
+
     own = github.pr_meta(gh, repo, number).author.lower() == bot_login.lower()
     transport = transport_event(event, own_pr=own)
     if transport != event:
-        body += f"\n\n_Canonical verifier result: `{event}`; submitted as `COMMENT` because GitHub does not allow authors to approve or request changes on their own pull requests._"
+        suffix = f"\n\n_Canonical verifier result: `{event}`; submitted as `COMMENT` because GitHub does not allow authors to approve or request changes on their own pull requests._"
     if dry_run:
         return PublishResult(
             posted=False,
             event=event,
             transport_event=transport,
-            body=body,
-            comments=comments,
+            body=render_body(),
+            comments=inline.comments if inline else [],
             skipped_reason="dry_run",
         )
-    if batch is not None:
-        resp = batch.submit_review(
-            commit_id=head_sha, event=transport, body=body, comments=comments
-        )
-    else:
-        resp = github.post_review(
-            gh,
-            repo,
-            number,
-            {"commit_id": head_sha, "body": body, "event": transport, "comments": comments},
-        )
+    resp, body = _submit(
+        gh,
+        repo=repo,
+        number=number,
+        commit_id=head_sha,
+        event=transport,
+        render_body=render_body,
+        inline=inline,
+        batch=batch,
+    )
     return PublishResult(
         posted=True,
         event=event,
@@ -2890,7 +2995,7 @@ def publish_verdict_update(
         review_id=int(resp["id"]),
         review_url=str(resp.get("html_url") or "") or None,
         review_node_id=str(resp.get("node_id") or "") or None,
-        comments=comments,
+        comments=inline.comments if inline else [],
     )
 
 

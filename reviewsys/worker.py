@@ -4653,7 +4653,7 @@ def _verdict_update(
         note=f"Disputed, left to the maintainers: {'; '.join(disputed)}." if disputed else "",
         dry_run=ctx.dry_run,
         batch=batch,
-        comments=inline.comments,
+        inline=inline,
     )
     if not result.posted:
         _record_dry_publication(ctx, phase, result, verified.findings, verdict_update=True)
