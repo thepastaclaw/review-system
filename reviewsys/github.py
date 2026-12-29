@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Any
 
@@ -399,8 +401,34 @@ def existing_review_for_sha(
     return None
 
 
+class DiffRefused(ReviewError):
+    """GitHub takes no inline comment on `paths`, though the PR changes them."""
+
+    def __init__(self, kind: FailKind, message: str, paths: set[str]) -> None:
+        super().__init__(kind, message)
+        self.paths = paths
+
+
+_DIFF_TOO_LARGE_RE = re.compile(r"Diff entry (.+?) diff is too large")
+
+
+@contextlib.contextmanager
+def _diff_refusals() -> Iterator[None]:
+    """One comment on a file whose diff is too large fails the whole review; the error names
+    every such file. The files API cannot tell beforehand: it leaves out the patch of files
+    that do take comments."""
+    try:
+        yield
+    except ReviewError as exc:
+        paths = set(_DIFF_TOO_LARGE_RE.findall(exc.message))
+        if not paths:
+            raise
+        raise DiffRefused(exc.kind, exc.message, paths) from exc
+
+
 def post_review(gh: Gh, repo: str, number: int, payload: dict[str, Any]) -> dict[str, Any]:
-    d = gh.api(f"repos/{repo}/pulls/{number}/reviews", method="POST", body=payload, timeout=300)
+    with _diff_refusals():
+        d = gh.api(f"repos/{repo}/pulls/{number}/reviews", method="POST", body=payload, timeout=300)
     if not isinstance(d, dict) or not d.get("id"):
         raise ReviewError(
             FailKind.INFRA, f"review POST returned unexpected payload: {json.dumps(d)[:200]}"
@@ -608,12 +636,13 @@ def start_pending_review(
         inp["commitOID"] = commit_oid
     if comments:
         inp["threads"] = [_draft_thread(c) for c in comments]
-    data = gh.graphql(
-        "mutation($input: AddPullRequestReviewInput!) { "
-        "addPullRequestReview(input: $input) { pullRequestReview { id state } } }",
-        {"input": inp},
-        timeout=timeout,
-    )
+    with _diff_refusals():
+        data = gh.graphql(
+            "mutation($input: AddPullRequestReviewInput!) { "
+            "addPullRequestReview(input: $input) { pullRequestReview { id state } } }",
+            {"input": inp},
+            timeout=timeout,
+        )
     prr = ((data or {}).get("addPullRequestReview") or {}).get("pullRequestReview") or {}
     rid = str(prr.get("id") or "")
     if not rid:
@@ -625,12 +654,19 @@ def start_pending_review(
 
 
 def add_pending_thread(gh: Gh, review_node_id: str, comment: dict[str, Any]) -> None:
-    """Attach a new inline comment thread to an open PENDING review."""
-    gh.graphql(
-        "mutation($input: AddPullRequestReviewThreadInput!) { "
-        "addPullRequestReviewThread(input: $input) { thread { id } } }",
-        {"input": {"pullRequestReviewId": review_node_id, **_draft_thread(comment)}},
-    )
+    """Attach a new inline comment thread to an open PENDING review. A comment GitHub refuses
+    here is no error: the mutation succeeds with a null thread."""
+    with _diff_refusals():
+        data = gh.graphql(
+            "mutation($input: AddPullRequestReviewThreadInput!) { "
+            "addPullRequestReviewThread(input: $input) { thread { id } } }",
+            {"input": {"pullRequestReviewId": review_node_id, **_draft_thread(comment)}},
+        )
+    if not ((data or {}).get("addPullRequestReviewThread") or {}).get("thread"):
+        path = str(comment["path"])
+        raise DiffRefused(
+            FailKind.CONTRACT, f"GitHub made no thread on {path}:{comment.get('line')}", {path}
+        )
 
 
 def add_pending_reply(gh: Gh, review_node_id: str, thread_id: str, body: str) -> None:

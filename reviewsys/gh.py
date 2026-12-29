@@ -98,6 +98,21 @@ def read_only_runner(inner: GhRunner | None = None) -> GhRunner:
     return runner
 
 
+def _error_detail(stdout: str) -> str:
+    """The `errors` of an API error response, which gh prints to stdout and leaves out of its
+    own message (`gh: Unprocessable Entity (HTTP 422)`)."""
+    try:
+        data = json.loads(stdout)
+    except ValueError:
+        return ""
+    errors = data.get("errors") if isinstance(data, dict) else None
+    if not isinstance(errors, list):
+        return ""
+    return "; ".join(
+        str(e.get("message") or json.dumps(e)) if isinstance(e, dict) else str(e) for e in errors
+    )
+
+
 class Gh:
     def __init__(
         self, bin_path: str = "gh", runner: GhRunner | None = None, *, default_timeout: int = 120
@@ -139,6 +154,9 @@ class Gh:
                 if any(m in err.lower() for m in _TRANSIENT_MARKERS)
                 else FailKind.CONTRACT
             )
+            detail = _error_detail(stdout or "")
+            if detail and detail not in err:
+                err = f"{err}: {detail}"
             raise ReviewError(kind, f"gh {' '.join(args[:3])} rc={proc.returncode}: {err[:400]}")
         return stdout
 
