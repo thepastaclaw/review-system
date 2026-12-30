@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-30T19:03:02Z",
-  "generated_at": "2026-12-30T19:03:04Z",
+  "data_as_of": "2026-12-30T19:04:02Z",
+  "generated_at": "2026-12-30T19:04:05Z",
   "history": {
     "daily": [
       {
@@ -630,6 +630,14 @@
     },
     "recent_events": [
       {
+        "detail": "attempt 1 sha=86950fe2",
+        "kind": "run.spawned",
+        "number": 3247,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": 27443,
+        "ts": "2026-12-30T19:03:34Z"
+      },
+      {
         "detail": null,
         "kind": "check.synced",
         "number": 8686,
@@ -940,14 +948,6 @@
         "repo": "dashpay/dash",
         "run_id": null,
         "ts": "2026-12-30T18:37:45Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 8684,
-        "repo": "dashpay/dash",
-        "run_id": null,
-        "ts": "2026-12-30T18:37:43Z"
       }
     ],
     "tokens_by_effort": [
@@ -1583,14 +1583,120 @@
       "findings_posted": 29879,
       "reviews": 21200,
       "reviews_imported": 2245,
-      "runs": 27442,
+      "runs": 27443,
       "tokens_in": 214446334101,
       "tokens_out": 2173172206,
       "tokens_total": 216619506307
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-31T01:03:34Z",
+        "deadline_in_seconds": 21572,
+        "degraded": false,
+        "elapsed_seconds": 28,
+        "findings": null,
+        "heartbeat_age_seconds": 13,
+        "heartbeat_at": "2026-12-30T19:03:49Z",
+        "id": 27443,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 10,
+            "state": "running"
+          }
+        ],
+        "number": 3247,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3247",
+        "priority": false,
+        "progress": 0.18,
+        "queue": "live",
+        "queued_at": "2026-12-30T18:33:16Z",
+        "remaining_seconds": 136,
+        "repo": "dashpay/dashpay-desktop",
+        "sha": "86950fe247894dd37e6b3e356ed692c977774d6e",
+        "started_at": "2026-12-30T19:03:34Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 6,
+            "started_at": "2026-12-30T19:03:34Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": []
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2026-12-30T19:03:40Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a small, well-contained UI behavior fix that conditionally hides an available balance in an existing Platform cancellation message, with focused tests and no critical-surface changes.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 6,
+            "started_at": "2026-12-30T19:03:40Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 6,
+            "started_at": "2026-12-30T19:03:46Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 10,
+            "started_at": "2026-12-30T19:03:52Z",
+            "status": "running"
+          }
+        ],
+        "tier": "low",
+        "title": "fix(platform): a refused cancel doesn't name your balance while balances are hidden",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_pr",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1818
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1606,7 +1712,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 15,
       "priority_overflow": 5,
@@ -1637,7 +1743,8 @@
       "closed": 2127,
       "done": 20767,
       "failed": 283,
-      "queued": 6,
+      "queued": 5,
+      "running": 1,
       "superseded": 6750
     },
     "ingest_error_streak": 0,
@@ -1675,7 +1782,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       },
@@ -1687,40 +1794,21 @@
       }
     ],
     "last_run_done_at": "2026-12-30T19:01:53Z",
-    "last_run_started_at": "2026-12-30T18:58:54Z",
+    "last_run_started_at": "2026-12-30T19:03:34Z",
     "median_run_minutes": 4.783333333333333,
-    "notify_last_at": "2026-12-30T19:00:54Z",
-    "oldest_queued_at": "2026-12-30T18:33:16Z",
+    "notify_last_at": "2026-12-30T19:03:15Z",
+    "oldest_queued_at": "2026-12-30T18:46:51Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1786,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": false,
-        "eligible_at": "2026-12-30T19:03:16Z",
-        "eligible_in_seconds": 14,
-        "number": 3247,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3247",
-        "prioritize_url": "https://github.com/dashpay/dashpay-desktop/issues/3247#issuecomment-8230882082",
-        "priority": false,
-        "queued_at": "2026-12-30T18:33:16Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/dashpay-desktop",
-        "sha": "86950fe247894dd37e6b3e356ed692c977774d6e",
-        "title": "fix(platform): a refused cancel doesn't name your balance while balances are hidden",
-        "trigger": "new_pr"
-      },
-      {
-        "age_seconds": 971,
+        "age_seconds": 1031,
         "attempts": 0,
         "author": "knst",
         "eligible": false,
         "eligible_at": "2026-12-30T19:16:51Z",
-        "eligible_in_seconds": 829,
+        "eligible_in_seconds": 769,
         "number": 8670,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/dash/pull/8670",
         "prioritize_url": "https://github.com/dashpay/dash/issues/8670#issuecomment-8199823027",
         "priority": false,
@@ -1732,14 +1820,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 971,
+        "age_seconds": 1031,
         "attempts": 0,
         "author": "knst",
         "eligible": false,
         "eligible_at": "2026-12-30T19:16:51Z",
-        "eligible_in_seconds": 829,
+        "eligible_in_seconds": 769,
         "number": 8668,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/dashpay/dash/pull/8668",
         "prioritize_url": "https://github.com/dashpay/dash/issues/8668#issuecomment-8199475130",
         "priority": false,
@@ -1751,14 +1839,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 355,
+        "age_seconds": 415,
         "attempts": 0,
         "author": "knst",
         "eligible": false,
         "eligible_at": "2026-12-30T19:27:07Z",
-        "eligible_in_seconds": 1445,
+        "eligible_in_seconds": 1385,
         "number": 8685,
-        "position": 4,
+        "position": 3,
         "pr_url": "https://github.com/dashpay/dash/pull/8685",
         "prioritize_url": "https://github.com/dashpay/dash/issues/8685#issuecomment-8231471754",
         "priority": false,
@@ -1770,14 +1858,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 354,
+        "age_seconds": 414,
         "attempts": 0,
         "author": "HashEngineering",
         "eligible": false,
         "eligible_at": "2026-12-30T19:27:08Z",
-        "eligible_in_seconds": 1446,
+        "eligible_in_seconds": 1386,
         "number": 1921,
-        "position": 5,
+        "position": 4,
         "pr_url": "https://github.com/dashpay/dash-wallet/pull/1921",
         "prioritize_url": "https://github.com/dashpay/dash-wallet/issues/1921#issuecomment-8228895529",
         "priority": false,
@@ -1789,14 +1877,14 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 137,
+        "age_seconds": 197,
         "attempts": 0,
         "author": "knst",
         "eligible": false,
         "eligible_at": "2026-12-30T19:30:45Z",
-        "eligible_in_seconds": 1663,
+        "eligible_in_seconds": 1603,
         "number": 8686,
-        "position": 6,
+        "position": 5,
         "pr_url": "https://github.com/dashpay/dash/pull/8686",
         "prioritize_url": "https://github.com/dashpay/dash/pull/8686#issuecomment-new",
         "priority": false,
@@ -1815,7 +1903,7 @@
       "reviews": 383,
       "tokens": 1941797856
     },
-    "ts": "2026-12-30T19:03:02Z",
+    "ts": "2026-12-30T19:04:02Z",
     "typical_minutes_by_tier": {
       "critical": 6.9,
       "low": 3.0,
@@ -1824,9 +1912,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 4.133333333333334,
+      "idle_minutes": 0.4666666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1834,7 +1922,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-30T19:03:02Z",
+    "generated_at": "2026-12-30T19:04:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
