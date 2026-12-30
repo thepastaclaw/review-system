@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-30T09:34:01Z",
-  "generated_at": "2026-12-30T09:34:03Z",
+  "data_as_of": "2026-12-30T09:35:01Z",
+  "generated_at": "2026-12-30T09:35:02Z",
   "history": {
     "daily": [
       {
@@ -603,7 +603,7 @@
           },
           "wait": {
             "median_seconds": 1815,
-            "n": 1601,
+            "n": 1602,
             "p90_seconds": 1924
           }
         },
@@ -629,6 +629,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 8053,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-30T09:34:13Z"
+      },
+      {
+        "detail": "attempt 1 sha=b5ff2736",
+        "kind": "run.spawned",
+        "number": 8053,
+        "repo": "dashpay/platform",
+        "run_id": 27199,
+        "ts": "2026-12-30T09:34:13Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -932,22 +948,6 @@
         "repo": "dashpay/yappr",
         "run_id": 27196,
         "ts": "2026-12-30T09:12:26Z"
-      },
-      {
-        "detail": "attempt 1 sha=447a7a62",
-        "kind": "run.spawned",
-        "number": 1252,
-        "repo": "dashpay/yappr",
-        "run_id": 27196,
-        "ts": "2026-12-30T09:12:15Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 3219,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": null,
-        "ts": "2026-12-30T09:09:24Z"
       }
     ],
     "tokens_by_effort": [
@@ -1583,14 +1583,196 @@
       "findings_posted": 29636,
       "reviews": 21022,
       "reviews_imported": 2245,
-      "runs": 27198,
+      "runs": 27199,
       "tokens_in": 213263278375,
       "tokens_out": 2165243042,
       "tokens_total": 215428521417
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "llbartekll",
+        "deadline_at": "2026-12-30T15:34:13Z",
+        "deadline_in_seconds": 21552,
+        "degraded": false,
+        "elapsed_seconds": 48,
+        "findings": null,
+        "heartbeat_age_seconds": 3,
+        "heartbeat_at": "2026-12-30T09:34:58Z",
+        "id": 27199,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 7,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 6,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "architecture-layering",
+            "since_seconds": 5,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "ffi-engineer",
+            "since_seconds": 4,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 6,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 5,
+            "state": "running"
+          }
+        ],
+        "number": 8053,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase2",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/8053",
+        "priority": false,
+        "progress": 0.057,
+        "queue": "live",
+        "queued_at": "2026-12-30T09:03:38Z",
+        "remaining_seconds": 382,
+        "repo": "dashpay/platform",
+        "sha": "b5ff27363922c9ba5ebdf9c5475a92c528c8dc18",
+        "started_at": "2026-12-30T09:34:13Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 22,
+            "started_at": "2026-12-30T09:34:13Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "ffi-engineer",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 7,
+            "started_at": "2026-12-30T09:34:35Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The large, intricate change modifies wallet restore and coin-selection behavior that determines which funds remain spendable, including Rust/Kotlin/JNI/FFI state and ownership boundaries.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 7,
+            "started_at": "2026-12-30T09:34:35Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 12,
+            "started_at": "2026-12-30T09:34:42Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "architecture-layering",
+                "ffi-engineer",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "architecture-layering",
+              "ffi-engineer",
+              "security-auditor"
+            ],
+            "lanes_total": 4,
+            "name": "phase2",
+            "seconds": 7,
+            "started_at": "2026-12-30T09:34:54Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 7,
+            "started_at": "2026-12-30T09:34:54Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "fix(platform-wallet): replay a send no block holds yet after a restart on Android",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1835
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1606,7 +1788,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 15,
       "priority_overflow": 5,
@@ -1637,7 +1819,8 @@
       "closed": 2115,
       "done": 20594,
       "failed": 283,
-      "queued": 2,
+      "queued": 1,
+      "running": 1,
       "superseded": 6731
     },
     "ingest_error_streak": 0,
@@ -1663,7 +1846,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 4,
         "slots": 15,
         "waiting": 0
       },
@@ -1675,7 +1858,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       },
@@ -1687,40 +1870,21 @@
       }
     ],
     "last_run_done_at": "2026-12-30T09:22:58Z",
-    "last_run_started_at": "2026-12-30T09:17:34Z",
+    "last_run_started_at": "2026-12-30T09:34:13Z",
     "median_run_minutes": 4.616666666666666,
     "notify_last_at": "2026-12-30T09:33:55Z",
-    "oldest_queued_at": "2026-12-30T09:03:38Z",
+    "oldest_queued_at": "2026-12-30T09:07:28Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1823,
-        "attempts": 0,
-        "author": "llbartekll",
-        "eligible": true,
-        "eligible_at": "2026-12-30T09:33:38Z",
-        "eligible_in_seconds": 0,
-        "number": 8053,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/8053",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/8053#issuecomment-8179872434",
-        "priority": false,
-        "queued_at": "2026-12-30T09:03:38Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "b5ff27363922c9ba5ebdf9c5475a92c528c8dc18",
-        "title": "fix(platform-wallet): replay a send no block holds yet after a restart on Android",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1593,
+        "age_seconds": 1653,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-30T09:37:28Z",
-        "eligible_in_seconds": 207,
+        "eligible_in_seconds": 147,
         "number": 8121,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/8121",
         "prioritize_url": "https://github.com/dashpay/platform/issues/8121#issuecomment-8216023889",
         "priority": false,
@@ -1739,7 +1903,7 @@
       "reviews": 154,
       "tokens": 840431721
     },
-    "ts": "2026-12-30T09:34:01Z",
+    "ts": "2026-12-30T09:35:01Z",
     "typical_minutes_by_tier": {
       "critical": 6.9,
       "low": 3.0,
@@ -1748,9 +1912,9 @@
       "unknown": 0.6
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 16.45,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 0.8,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1758,7 +1922,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-30T09:34:01Z",
+    "generated_at": "2026-12-30T09:35:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
