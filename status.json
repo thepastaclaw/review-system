@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-30T00:38:01Z",
-  "generated_at": "2026-12-30T00:38:03Z",
+  "data_as_of": "2026-12-30T00:39:01Z",
+  "generated_at": "2026-12-30T00:39:03Z",
   "history": {
     "daily": [
       {
@@ -630,6 +630,22 @@
     },
     "recent_events": [
       {
+        "detail": "d9295745 trigger=new_push priority=0",
+        "kind": "head.queued",
+        "number": 3183,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": null,
+        "ts": "2026-12-30T00:38:40Z"
+      },
+      {
+        "detail": "14a8dfec trigger=new_push priority=0",
+        "kind": "head.queued",
+        "number": 8110,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2026-12-30T00:38:35Z"
+      },
+      {
         "detail": "ok in 50s",
         "kind": "run.done",
         "number": 1947,
@@ -932,22 +948,6 @@
         "repo": "dashpay/dashwallet-ios",
         "run_id": null,
         "ts": "2026-12-30T00:17:11Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 3173,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": null,
-        "ts": "2026-12-30T00:17:10Z"
-      },
-      {
-        "detail": "ok in 312s",
-        "kind": "run.done",
-        "number": 3173,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": 27041,
-        "ts": "2026-12-30T00:15:38Z"
       }
     ],
     "tokens_by_effort": [
@@ -1637,10 +1637,11 @@
       "closed": 2112,
       "done": 20487,
       "failed": 282,
+      "queued": 2,
       "superseded": 6718
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-30T00:34:15Z",
+    "ingest_last_at": "2026-12-30T00:38:42Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1689,9 +1690,48 @@
     "last_run_started_at": "2026-12-30T00:37:07Z",
     "median_run_minutes": 4.466666666666667,
     "notify_last_at": "2026-12-30T00:36:45Z",
-    "oldest_queued_at": null,
+    "oldest_queued_at": "2026-12-30T00:38:35Z",
     "priority_queued": 0,
-    "queued": [],
+    "queued": [
+      {
+        "age_seconds": 26,
+        "attempts": 0,
+        "author": "romchornyi",
+        "eligible": false,
+        "eligible_at": "2026-12-30T01:08:35Z",
+        "eligible_in_seconds": 1774,
+        "number": 8110,
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/8110",
+        "prioritize_url": "https://github.com/dashpay/platform/issues/8110#issuecomment-8203216975",
+        "priority": false,
+        "queued_at": "2026-12-30T00:38:35Z",
+        "reason": "debounce (more pushes may follow)",
+        "repo": "dashpay/platform",
+        "sha": "14a8dfec30b25cf5f7bbdbbfe13343be7c0b2396",
+        "title": "feat(platform-wallet)!: return a shielded spend plan's nullifiers in FFI and Swift",
+        "trigger": "new_push"
+      },
+      {
+        "age_seconds": 21,
+        "attempts": 0,
+        "author": "PastaPastaPasta",
+        "eligible": false,
+        "eligible_at": "2026-12-30T01:08:40Z",
+        "eligible_in_seconds": 1779,
+        "number": 3183,
+        "position": 2,
+        "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3183",
+        "prioritize_url": "https://github.com/dashpay/dashpay-desktop/issues/3183#issuecomment-8199359827",
+        "priority": false,
+        "queued_at": "2026-12-30T00:38:40Z",
+        "reason": "debounce (more pushes may follow)",
+        "repo": "dashpay/dashpay-desktop",
+        "sha": "d9295745aa2eaa3e472732b2215bf730bb93c6dc",
+        "title": "fix(transfer): hide Mixing when CoinJoin is disabled",
+        "trigger": "new_push"
+      }
+    ],
     "today": {
       "day": "2026-12-30",
       "failed": 0,
@@ -1699,7 +1739,7 @@
       "reviews": 11,
       "tokens": 22334179
     },
-    "ts": "2026-12-30T00:38:01Z",
+    "ts": "2026-12-30T00:39:01Z",
     "typical_minutes_by_tier": {
       "critical": 6.9,
       "low": 3.0,
@@ -1710,7 +1750,7 @@
     "watchdog": {
       "active": 0,
       "eligible": 0,
-      "idle_minutes": 0.9166666666666666,
+      "idle_minutes": 1.9166666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1718,7 +1758,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-30T00:38:01Z",
+    "generated_at": "2026-12-30T00:39:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
