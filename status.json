@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-31T22:32:01Z",
-  "generated_at": "2026-12-31T22:32:03Z",
+  "data_as_of": "2026-12-31T22:33:02Z",
+  "generated_at": "2026-12-31T22:33:03Z",
   "history": {
     "daily": [
       {
@@ -635,6 +635,22 @@
     },
     "recent_events": [
       {
+        "detail": "b51a89ce checkbox ticked by squishflat",
+        "kind": "head.priority_requested",
+        "number": 208,
+        "repo": "dashpay/base-sdk",
+        "run_id": null,
+        "ts": "2026-12-31T22:32:11Z"
+      },
+      {
+        "detail": null,
+        "kind": "watch.hit",
+        "number": null,
+        "repo": null,
+        "run_id": null,
+        "ts": "2026-12-31T22:32:10Z"
+      },
+      {
         "detail": "a7b7652c trigger=new_pr priority=0",
         "kind": "head.queued",
         "number": 3323,
@@ -937,22 +953,6 @@
         "repo": "dashpay/dashpay-desktop",
         "run_id": 28023,
         "ts": "2026-12-31T22:07:42Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 3312,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": 28023,
-        "ts": "2026-12-31T22:07:39Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 3312,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": 28023,
-        "ts": "2026-12-31T22:07:39Z"
       }
     ],
     "tokens_by_effort": [
@@ -1600,12 +1600,12 @@
         "attempt": 1,
         "author": "QuantumExplorer",
         "deadline_at": "2027-01-01T04:27:37Z",
-        "deadline_in_seconds": 21336,
+        "deadline_in_seconds": 21275,
         "degraded": false,
-        "elapsed_seconds": 264,
+        "elapsed_seconds": 325,
         "findings": null,
-        "heartbeat_age_seconds": 9,
-        "heartbeat_at": "2026-12-31T22:31:52Z",
+        "heartbeat_age_seconds": 10,
+        "heartbeat_at": "2026-12-31T22:32:52Z",
         "id": 28028,
         "lanes": [
           {
@@ -1627,7 +1627,7 @@
             "phase": "phase1",
             "pool": "muse",
             "role": "general",
-            "since_seconds": 231,
+            "since_seconds": 292,
             "state": "running"
           }
         ],
@@ -1699,7 +1699,7 @@
             ],
             "lanes_total": 2,
             "name": "phase1",
-            "seconds": 231,
+            "seconds": 292,
             "started_at": "2026-12-31T22:28:10Z",
             "status": "running"
           }
@@ -1820,34 +1820,34 @@
     "median_run_minutes": 2.3666666666666667,
     "notify_last_at": "2026-12-31T22:31:53Z",
     "oldest_queued_at": "2026-12-31T22:27:35Z",
-    "priority_queued": 0,
+    "priority_queued": 1,
     "queued": [
       {
-        "age_seconds": 266,
+        "age_seconds": 327,
         "attempts": 0,
         "author": "squishflat",
-        "eligible": false,
-        "eligible_at": "2026-12-31T22:57:35Z",
-        "eligible_in_seconds": 1534,
+        "eligible": true,
+        "eligible_at": "2026-12-31T22:32:11Z",
+        "eligible_in_seconds": 0,
         "number": 208,
         "position": 1,
         "pr_url": "https://github.com/dashpay/base-sdk/pull/208",
         "prioritize_url": "https://github.com/dashpay/base-sdk/issues/208#issuecomment-8235998535",
-        "priority": false,
+        "priority": true,
         "queued_at": "2026-12-31T22:27:35Z",
-        "reason": "debounce (more pushes may follow)",
+        "reason": "waiting for a review slot",
         "repo": "dashpay/base-sdk",
         "sha": "b51a89ce8907c31b2a5c203e7a239a66000c8ca6",
         "title": "pkc%feat(ffi): expose batch verification of digests and secret key shares to C, C++ and Go",
-        "trigger": "new_push"
+        "trigger": "priority_request"
       },
       {
-        "age_seconds": 10,
+        "age_seconds": 71,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-31T23:01:51Z",
-        "eligible_in_seconds": 1790,
+        "eligible_in_seconds": 1729,
         "number": 3323,
         "position": 2,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3323",
@@ -1868,7 +1868,7 @@
       "reviews": 402,
       "tokens": 2210586792
     },
-    "ts": "2026-12-31T22:32:01Z",
+    "ts": "2026-12-31T22:33:02Z",
     "typical_minutes_by_tier": {
       "critical": 6.8,
       "low": 3.0,
@@ -1878,8 +1878,8 @@
     },
     "watchdog": {
       "active": 1,
-      "eligible": 0,
-      "idle_minutes": 4.416666666666667,
+      "eligible": 1,
+      "idle_minutes": 5.416666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1887,7 +1887,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-31T22:32:01Z",
+    "generated_at": "2026-12-31T22:33:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
