@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-31T04:18:01Z",
-  "generated_at": "2026-12-31T04:18:03Z",
+  "data_as_of": "2026-12-31T04:19:01Z",
+  "generated_at": "2026-12-31T04:19:04Z",
   "history": {
     "daily": [
       {
@@ -1699,50 +1699,50 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1788,
+        "age_seconds": 1848,
         "attempts": 0,
         "author": "HashEngineering",
-        "eligible": false,
+        "eligible": true,
         "eligible_at": "2026-12-31T04:18:13Z",
-        "eligible_in_seconds": 12,
+        "eligible_in_seconds": 0,
         "number": 1924,
         "position": 1,
         "pr_url": "https://github.com/dashpay/dash-wallet/pull/1924",
         "prioritize_url": "https://github.com/dashpay/dash-wallet/issues/1924#issuecomment-8242626110",
         "priority": false,
         "queued_at": "2026-12-31T03:48:13Z",
-        "reason": "debounce (more pushes may follow)",
+        "reason": "waiting for a review slot",
         "repo": "dashpay/dash-wallet",
         "sha": "34ef883449992a34ede3457dae7e7735ebd5fff1",
         "title": "build: SDK 5.2.0-int11",
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1787,
+        "age_seconds": 1847,
         "attempts": 0,
         "author": "llbartekll",
-        "eligible": false,
+        "eligible": true,
         "eligible_at": "2026-12-31T04:18:14Z",
-        "eligible_in_seconds": 13,
+        "eligible_in_seconds": 0,
         "number": 8147,
         "position": 2,
         "pr_url": "https://github.com/dashpay/platform/pull/8147",
         "prioritize_url": "https://github.com/dashpay/platform/issues/8147#issuecomment-8225274037",
         "priority": false,
         "queued_at": "2026-12-31T03:48:14Z",
-        "reason": "debounce (more pushes may follow)",
+        "reason": "waiting for a review slot",
         "repo": "dashpay/platform",
         "sha": "89f2a07b1e681a7302fe57049635c4b0bf74ced0",
         "title": "feat(platform-wallet-ffi)!: name the recipient of a pending credit transfer",
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1083,
+        "age_seconds": 1143,
         "attempts": 0,
         "author": "shumkov",
         "eligible": false,
         "eligible_at": "2026-12-31T04:29:58Z",
-        "eligible_in_seconds": 717,
+        "eligible_in_seconds": 657,
         "number": 8229,
         "position": 3,
         "pr_url": "https://github.com/dashpay/platform/pull/8229",
@@ -1756,12 +1756,12 @@
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1083,
+        "age_seconds": 1143,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-31T04:29:58Z",
-        "eligible_in_seconds": 717,
+        "eligible_in_seconds": 657,
         "number": 8232,
         "position": 4,
         "pr_url": "https://github.com/dashpay/platform/pull/8232",
@@ -1775,12 +1775,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 452,
+        "age_seconds": 512,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-31T04:40:29Z",
-        "eligible_in_seconds": 1348,
+        "eligible_in_seconds": 1288,
         "number": 8233,
         "position": 5,
         "pr_url": "https://github.com/dashpay/platform/pull/8233",
@@ -1794,16 +1794,16 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 180,
+        "age_seconds": 240,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-31T04:45:01Z",
-        "eligible_in_seconds": 1620,
+        "eligible_in_seconds": 1560,
         "number": 3280,
         "position": 6,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3280",
-        "prioritize_url": "https://github.com/dashpay/dashpay-desktop/pull/3280#issuecomment-new",
+        "prioritize_url": "https://github.com/dashpay/dashpay-desktop/issues/3280#issuecomment-8243992976",
         "priority": false,
         "queued_at": "2026-12-31T04:15:01Z",
         "reason": "debounce (more pushes may follow)",
@@ -1820,7 +1820,7 @@
       "reviews": 102,
       "tokens": 669414896
     },
-    "ts": "2026-12-31T04:18:01Z",
+    "ts": "2026-12-31T04:19:01Z",
     "typical_minutes_by_tier": {
       "critical": 6.9,
       "low": 3.0,
@@ -1830,8 +1830,8 @@
     },
     "watchdog": {
       "active": 0,
-      "eligible": 0,
-      "idle_minutes": 6.983333333333333,
+      "eligible": 2,
+      "idle_minutes": 7.983333333333333,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1839,7 +1839,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-31T04:18:01Z",
+    "generated_at": "2026-12-31T04:19:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
