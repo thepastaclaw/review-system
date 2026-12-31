@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-31T01:50:02Z",
-  "generated_at": "2026-12-31T01:50:04Z",
+  "data_as_of": "2026-12-31T01:51:02Z",
+  "generated_at": "2026-12-31T01:51:04Z",
   "history": {
     "daily": [
       {
@@ -1600,26 +1600,97 @@
         "attempt": 1,
         "author": "QuantumExplorer",
         "deadline_at": "2026-12-31T07:49:46Z",
-        "deadline_in_seconds": 21584,
+        "deadline_in_seconds": 21524,
         "degraded": false,
-        "elapsed_seconds": 16,
+        "elapsed_seconds": 76,
         "findings": null,
         "heartbeat_age_seconds": 1,
-        "heartbeat_at": "2026-12-31T01:50:01Z",
+        "heartbeat_at": "2026-12-31T01:51:01Z",
         "id": 27648,
         "lanes": [],
-        "live_lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 39,
+            "state": "running"
+          },
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "rust-quality",
+            "since_seconds": 39,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "architecture-layering",
+            "since_seconds": 39,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "ffi-engineer",
+            "since_seconds": 38,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "general",
+            "since_seconds": 37,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "platform-versioning",
+            "since_seconds": 38,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "pool": "gpt",
+            "role": "security-auditor",
+            "since_seconds": 36,
+            "state": "running"
+          }
+        ],
         "number": 8221,
         "overdue": false,
         "own_key": null,
-        "phase": "worktree",
+        "phase": "phase2",
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/8221",
         "priority": true,
-        "progress": 0.024,
+        "progress": 0.201,
         "queue": "live",
         "queued_at": "2026-12-31T01:49:39Z",
-        "remaining_seconds": 314,
+        "remaining_seconds": 259,
         "repo": "dashpay/platform",
         "sha": "3aec91c43243a59b141876f675550a55f166593c",
         "started_at": "2026-12-31T01:49:46Z",
@@ -1628,24 +1699,92 @@
           {
             "info": {},
             "name": "worktree",
-            "seconds": 16,
+            "seconds": 23,
             "started_at": "2026-12-31T01:49:46Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "ffi-engineer",
+                "platform-versioning",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2026-12-31T01:50:09Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, intricate change that modifies consensus validation, protocol-version dispatch, fee charging, and transition limits in files such as packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/advanced_structure/v3/mod.rs and packages/rs-dpp/src/data_contract/methods/document_pattern_match_fee/v0/mod.rs, directly affecting paid document writes and cons",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 6,
+            "started_at": "2026-12-31T01:50:09Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 8,
+            "started_at": "2026-12-31T01:50:15Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "architecture-layering",
+                "ffi-engineer",
+                "platform-versioning",
+                "security-auditor"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "architecture-layering",
+              "ffi-engineer",
+              "platform-versioning",
+              "security-auditor"
+            ],
+            "lanes_total": 5,
+            "name": "phase2",
+            "seconds": 39,
+            "started_at": "2026-12-31T01:50:23Z",
+            "status": "running"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 39,
+            "started_at": "2026-12-31T01:50:23Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "critical",
         "title": "feat(platform)!: charge a document write for matching its texts against patterns",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_pr",
         "upcoming": [
-          "select",
-          "triage",
-          "context",
-          "phase1",
-          "verify1",
-          "gate",
-          "phase2",
           "verify2",
           "publish"
         ],
@@ -1725,7 +1864,7 @@
       },
       {
         "pool": "gpt",
-        "running": 0,
+        "running": 5,
         "slots": 15,
         "waiting": 0
       },
@@ -1737,7 +1876,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 2,
         "slots": 20,
         "waiting": 0
       },
@@ -1751,17 +1890,17 @@
     "last_run_done_at": "2026-12-31T01:45:52Z",
     "last_run_started_at": "2026-12-31T01:49:46Z",
     "median_run_minutes": 4.566666666666666,
-    "notify_last_at": "2026-12-31T01:48:24Z",
+    "notify_last_at": "2026-12-31T01:50:50Z",
     "oldest_queued_at": "2026-12-31T01:28:43Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1279,
+        "age_seconds": 1339,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-31T01:58:43Z",
-        "eligible_in_seconds": 521,
+        "eligible_in_seconds": 461,
         "number": 8499,
         "position": 1,
         "pr_url": "https://github.com/dashpay/dash/pull/8499",
@@ -1782,7 +1921,7 @@
       "reviews": 45,
       "tokens": 307576884
     },
-    "ts": "2026-12-31T01:50:02Z",
+    "ts": "2026-12-31T01:51:02Z",
     "typical_minutes_by_tier": {
       "critical": 6.9,
       "low": 3.1,
@@ -1793,7 +1932,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 0.26666666666666666,
+      "idle_minutes": 1.2666666666666666,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1801,7 +1940,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-31T01:50:02Z",
+    "generated_at": "2026-12-31T01:51:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
@@ -3335,30 +3474,30 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 1435,
+          "approved_n": 1434,
           "max": 74,
-          "mean": 2.81,
-          "median": 2.0,
-          "n": 1576,
+          "mean": 2.82,
+          "median": 2,
+          "n": 1575,
           "p90": 5,
           "share_over_5": 0.081,
           "to_approve_mean": 1.62,
-          "to_approve_median": 1
+          "to_approve_median": 1.0
         },
         "repos": [
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 713,
+            "approved_n": 712,
             "max": 74,
             "mean": 3.27,
-            "median": 2,
-            "n": 765,
+            "median": 2.0,
+            "n": 764,
             "p90": 6,
             "repo": "dashpay/platform",
             "share_over_5": 0.106,
             "to_approve_mean": 1.68,
-            "to_approve_median": 1
+            "to_approve_median": 1.0
           },
           {
             "above_ceiling": false,
