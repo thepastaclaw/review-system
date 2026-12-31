@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-31T06:16:01Z",
-  "generated_at": "2026-12-31T06:16:03Z",
+  "data_as_of": "2026-12-31T06:17:01Z",
+  "generated_at": "2026-12-31T06:17:03Z",
   "history": {
     "daily": [
       {
@@ -625,7 +625,7 @@
           },
           "wait": {
             "median_seconds": 15,
-            "n": 1394,
+            "n": 1395,
             "p90_seconds": 70
           }
         }
@@ -634,6 +634,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 1 sha=84fa218e",
+        "kind": "run.spawned",
+        "number": 3283,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": 27735,
+        "ts": "2026-12-31T06:16:52Z"
+      },
+      {
+        "detail": "84fa218e trigger=new_pr priority=0",
+        "kind": "head.queued",
+        "number": 3283,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": null,
+        "ts": "2026-12-31T06:16:49Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -873,22 +889,6 @@
         "repo": "dashpay/platform",
         "run_id": 27730,
         "ts": "2026-12-31T05:56:23Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 8174,
-        "repo": "dashpay/platform",
-        "run_id": 27730,
-        "ts": "2026-12-31T05:56:21Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 8174,
-        "repo": "dashpay/platform",
-        "run_id": 27730,
-        "ts": "2026-12-31T05:56:21Z"
       },
       {
         "detail": null,
@@ -1588,14 +1588,94 @@
       "findings_posted": 30188,
       "reviews": 21424,
       "reviews_imported": 2245,
-      "runs": 27734,
+      "runs": 27735,
       "tokens_in": 216214321127,
       "tokens_out": 2182996071,
       "tokens_total": 218397317198
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-31T12:16:52Z",
+        "deadline_in_seconds": 21591,
+        "degraded": false,
+        "elapsed_seconds": 9,
+        "findings": null,
+        "heartbeat_age_seconds": 8,
+        "heartbeat_at": "2026-12-31T06:16:53Z",
+        "id": 27735,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 3283,
+        "overdue": false,
+        "own_key": null,
+        "phase": "context",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3283",
+        "priority": true,
+        "progress": 0.099,
+        "queue": "live",
+        "queued_at": "2026-12-31T06:16:49Z",
+        "remaining_seconds": 145,
+        "repo": "dashpay/dashpay-desktop",
+        "sha": "84fa218e5e72d27893942e8870b14779d81633a6",
+        "started_at": "2026-12-31T06:16:52Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 4,
+            "started_at": "2026-12-31T06:16:53Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": []
+            },
+            "name": "select",
+            "seconds": 5,
+            "started_at": "2026-12-31T06:16:57Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a small, well-contained CI automation change that explicitly selects the Dash wallet in Linux and macOS app tests, with straightforward correctness checks and no production behavior changes.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 4,
+            "started_at": "2026-12-31T06:16:58Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 0,
+            "started_at": "2026-12-31T06:17:02Z",
+            "status": "running"
+          }
+        ],
+        "tier": "low",
+        "title": "ci(app-tests): pay from the Dash wallet in the Linux and macOS app tests",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "review_requested",
+        "upcoming": [
+          "phase1",
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 3
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1611,7 +1691,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 15,
       "priority_overflow": 5,
@@ -1642,10 +1722,11 @@
       "closed": 2134,
       "done": 20979,
       "failed": 283,
+      "running": 1,
       "superseded": 6777
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-31T06:13:39Z",
+    "ingest_last_at": "2026-12-31T06:16:51Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1691,7 +1772,7 @@
       }
     ],
     "last_run_done_at": "2026-12-31T06:14:03Z",
-    "last_run_started_at": "2026-12-31T06:05:27Z",
+    "last_run_started_at": "2026-12-31T06:16:52Z",
     "median_run_minutes": 7.116666666666666,
     "notify_last_at": "2026-12-31T06:15:58Z",
     "oldest_queued_at": null,
@@ -1704,7 +1785,7 @@
       "reviews": 129,
       "tokens": 885964831
     },
-    "ts": "2026-12-31T06:16:01Z",
+    "ts": "2026-12-31T06:17:01Z",
     "typical_minutes_by_tier": {
       "critical": 6.8,
       "low": 3.0,
@@ -1713,9 +1794,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 10.583333333333334,
+      "idle_minutes": 0.16666666666666666,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1723,7 +1804,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-31T06:16:01Z",
+    "generated_at": "2026-12-31T06:17:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
