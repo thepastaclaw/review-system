@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-31T16:42:02Z",
-  "generated_at": "2026-12-31T16:42:03Z",
+  "data_as_of": "2026-12-31T16:43:02Z",
+  "generated_at": "2026-12-31T16:43:03Z",
   "history": {
     "daily": [
       {
@@ -608,7 +608,7 @@
           },
           "wait": {
             "median_seconds": 1815,
-            "n": 1360,
+            "n": 1361,
             "p90_seconds": 1912
           }
         },
@@ -634,6 +634,14 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 1 sha=212d52d3",
+        "kind": "run.spawned",
+        "number": 1256,
+        "repo": "dashpay/yappr",
+        "run_id": 27951,
+        "ts": "2026-12-31T16:43:02Z"
+      },
       {
         "detail": "ok in 11s",
         "kind": "run.done",
@@ -937,14 +945,6 @@
         "repo": "dashpay/dashpay-desktop",
         "run_id": 27946,
         "ts": "2026-12-31T16:30:26Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 3308,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": 27946,
-        "ts": "2026-12-31T16:30:25Z"
       },
       {
         "detail": null,
@@ -1588,7 +1588,7 @@
       "findings_posted": 30411,
       "reviews": 21575,
       "reviews_imported": 2245,
-      "runs": 27950,
+      "runs": 27951,
       "tokens_in": 217331127059,
       "tokens_out": 2189955350,
       "tokens_total": 219521082409
@@ -1629,7 +1629,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2026-12-31T16:39:48Z",
+        "at": "2026-12-31T16:42:25Z",
         "quota_exhausted": false,
         "reason": "gpt-6.3-astra answered"
       },
@@ -1694,36 +1694,36 @@
     "last_run_done_at": "2026-12-31T16:39:44Z",
     "last_run_started_at": "2026-12-31T16:39:33Z",
     "median_run_minutes": 3.783333333333333,
-    "notify_last_at": "2026-12-31T16:40:08Z",
+    "notify_last_at": "2026-12-31T16:42:45Z",
     "oldest_queued_at": "2026-12-31T16:12:54Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1748,
+        "age_seconds": 1808,
         "attempts": 0,
         "author": "PastaPastaPasta",
-        "eligible": false,
+        "eligible": true,
         "eligible_at": "2026-12-31T16:42:54Z",
-        "eligible_in_seconds": 52,
+        "eligible_in_seconds": 0,
         "number": 1256,
         "position": 1,
         "pr_url": "https://github.com/dashpay/yappr/pull/1256",
         "prioritize_url": "https://github.com/dashpay/yappr/issues/1256#issuecomment-8258744299",
         "priority": false,
         "queued_at": "2026-12-31T16:12:54Z",
-        "reason": "debounce (more pushes may follow)",
+        "reason": "waiting for a review slot",
         "repo": "dashpay/yappr",
         "sha": "212d52d3b9f2e2c0a44d7837332550f16baff684",
         "title": "feat(profile): ask owners of Imgur avatars to upload them again",
         "trigger": "new_push"
       },
       {
-        "age_seconds": 1309,
+        "age_seconds": 1369,
         "attempts": 0,
         "author": "romchornyi",
         "eligible": false,
         "eligible_at": "2026-12-31T16:50:13Z",
-        "eligible_in_seconds": 491,
+        "eligible_in_seconds": 431,
         "number": 1972,
         "position": 2,
         "pr_url": "https://github.com/dashpay/dashwallet-ios/pull/1972",
@@ -1737,12 +1737,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 1040,
+        "age_seconds": 1100,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-31T16:54:42Z",
-        "eligible_in_seconds": 760,
+        "eligible_in_seconds": 700,
         "number": 3309,
         "position": 3,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3309",
@@ -1763,7 +1763,7 @@
       "reviews": 328,
       "tokens": 1924156948
     },
-    "ts": "2026-12-31T16:42:02Z",
+    "ts": "2026-12-31T16:43:02Z",
     "typical_minutes_by_tier": {
       "critical": 6.8,
       "low": 3.0,
@@ -1773,8 +1773,8 @@
     },
     "watchdog": {
       "active": 0,
-      "eligible": 0,
-      "idle_minutes": 2.4833333333333334,
+      "eligible": 1,
+      "idle_minutes": 3.4833333333333334,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1782,7 +1782,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-31T16:42:02Z",
+    "generated_at": "2026-12-31T16:43:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
@@ -2058,9 +2058,9 @@
       },
       "7d": {
         "overall": {
-          "mean": 2.51,
+          "mean": 2.49,
           "median": 2.0,
-          "n": 1076
+          "n": 1074
         },
         "repos": {
           "dashpay/base-sdk": {
@@ -2094,9 +2094,9 @@
             "n": 22
           },
           "dashpay/platform": {
-            "mean": 2.85,
+            "mean": 2.82,
             "median": 2,
-            "n": 519
+            "n": 517
           },
           "dashpay/tenderdash": {
             "mean": 1.0,
@@ -4421,13 +4421,13 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 985,
+          "approved_n": 983,
           "max": 36,
-          "mean": 2.51,
+          "mean": 2.49,
           "median": 2.0,
-          "n": 1076,
+          "n": 1074,
           "p90": 5,
-          "share_over_5": 0.049,
+          "share_over_5": 0.048,
           "to_approve_mean": 1.57,
           "to_approve_median": 1
         },
@@ -4435,14 +4435,14 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 482,
+            "approved_n": 480,
             "max": 36,
-            "mean": 2.85,
+            "mean": 2.82,
             "median": 2,
-            "n": 519,
+            "n": 517,
             "p90": 5,
             "repo": "dashpay/platform",
-            "share_over_5": 0.066,
+            "share_over_5": 0.064,
             "to_approve_mean": 1.59,
             "to_approve_median": 1.0
           },
