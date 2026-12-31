@@ -209,7 +209,12 @@ def report_quota(cfg: Config, mgmt: quota.Management | None = None) -> bool:
             _ok(label, True, "not gated (pay per token)" + ceiling)
             continue
         try:
-            st = quota.read(mgmt, lm.quota)
+            name = lm.quota.account or ""
+            st = (
+                quota.read_local(name, cfg.local_engines.get(name))
+                if lm.quota.provider == "local"
+                else quota.read(mgmt, lm.quota)
+            )
         except quota.QuotaError as exc:
             ok &= _ok(label, False, str(exc) + ceiling)
             continue

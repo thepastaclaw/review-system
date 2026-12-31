@@ -107,8 +107,8 @@ from collections.abc import Callable
 from datetime import timedelta
 from pathlib import Path
 
-from . import author_lanes, degraded, slots
-from .config import Config
+from . import author_lanes, degraded, quota, slots
+from .config import Config, QuotaSource
 from .db import fmt_ts, now, parse_ts, tx
 from .lane import LaneResult, LaneRunner, LaneSpec, run_with_corrections
 from .models import FailKind, ReviewError
@@ -372,6 +372,26 @@ def waiting_line(slot_dir: Path, pool: str) -> list[str]:
         return _line(line_dir(slot_dir, pool), prune=False)
     except OSError:
         return []
+
+
+def quota_reader(
+    conn: sqlite3.Connection, cfg: Config, mgmt: quota.Management | None = None
+) -> quota.QuotaReader:
+    """What gates the Phase-1 rungs: a subscription through `quota.cached_reader`; a local
+    engine asked every time, since an old reading says nothing about whether it is up now."""
+    subscription = quota.cached_reader(conn, mgmt)
+
+    def reader(source: QuotaSource) -> quota.QuotaStatus:
+        if source.provider != "local":
+            return subscription(source)
+        name = source.account or ""
+        engine = cfg.local_engines.get(name)
+        waiting = (
+            waiting_line(cfg.work_dir / "lane-slots", engine.pool) if engine and engine.pool else []
+        )
+        return quota.read_local(name, engine, len(waiting))
+
+    return reader
 
 
 def waiter_key() -> str:

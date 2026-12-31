@@ -21,7 +21,7 @@ tested, one daemon, one SQLite file, no lock files.
 | `prep.py` | one cheap lane answers both pre-review questions: the effort tier and the discretionary specialists |
 | `triage.py` | the tier guide and rules (trivial/low/normal/critical); the tier picks each phase's `--effort`; runs alone when there are no specialists to choose |
 | `select.py` | specialist selection: the selector lane (runs alone without triage) and the heuristic fallback |
-| `quota.py` | Phase-1 model ladder: remaining Antigravity / Z.AI quota via the proxy's management `api-call`; first rung with quota runs |
+| `quota.py` | Phase-1 model ladder: remaining Antigravity / Z.AI quota via the proxy's management `api-call`, or room on a local engine; first rung with quota runs |
 | `lane.py` | runs `claude --bare --permission-mode plan` in the worktree, captures JSON + token usage; stoppable mid-run; correction turns in the lane's own session |
 | `lanepool.py` | machine-wide lane slots per model family (`flock` files) and one priority line per pool, shared by every worker; the only concurrency limit on reviews |
 | `prompts.py` | assembles prompts from the `thepastaclaw/skills` repo templates |
@@ -195,6 +195,14 @@ as `phase1.model_selected`, stored per lane in `lanes.model` / `lanes.effort`,
 and disclosed in the review: "Phase 1 model: gemini-3.8-flash-high — antigravity quota: 5h 90% left,
 weekly 60% left; passed over …". Without a
 `candidates` list the policy is a single ungated rung (`phase1.reviewer`).
+
+A rung on an inference server of our own uses `"quota": {"provider": "local", "account":
+"NAME"}` and `[local_engines.NAME]` in config.toml (`metrics_url`, `max_requests`, `pool`; the
+address stays out of the public policy). Its metrics page is read at every choice, never from
+the cache: the rung is passed over when the server does not answer, runs `max_requests`
+requests (everyone's), or a review lane already waits in `pool`. A rung may also set
+`timeout_minutes` (instead of `lane_timeout_minutes`) and `attempts` (default 2), so a hung
+server costs one short lane before the run moves on. An unknown engine name skips the rung.
 
 Quota is read through CLIProxyAPI's management API (`~/.cli-proxy-api/management-key`),
 which has no quota endpoint of its own but relays a request signed with a stored

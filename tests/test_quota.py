@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 from typing import Any
 
 import pytest
 
-from reviewsys import quota
-from reviewsys.config import LaneModel, QuotaSource
+from reviewsys import lanepool, quota
+from reviewsys.config import LaneModel, LocalEngine, QuotaSource
 
 GEMINI = LaneModel(
     "phase1-reviewer", "gemini-3.8-flash-high", "high", QuotaSource("antigravity", "Gemini Models")
@@ -617,3 +618,67 @@ def test_cached_reader_ignores_stale_readings():
     # and the ladder then skips the rung rather than crashing
     c = quota.choose(LADDER, 0.15, quota.cached_reader(conn, _Flaky(99, [])))
     assert c.model is MUSE and [s.model for s in c.skipped] == [GEMINI.model, GLM.model]
+
+
+PAGE = (
+    "# TYPE vllm:num_requests_running gauge\n"
+    'vllm:num_requests_running{model_name="m"} %s\n'
+    'vllm:num_requests_waiting{model_name="m"} %s\n'
+)
+ENGINE = LocalEngine("http://engine/metrics", max_requests=8, pool="glimmer")
+LOCAL = LaneModel("phase1-reviewer", "glimmer", "max", QuotaSource("local", account="b70"))
+
+
+@pytest.mark.parametrize(
+    ("running", "waiting", "left"), [(0, 0, 1.0), (4, 0, 0.5), (6, 2, 0.0), (9, 9, 0.0)]
+)
+def test_local_engine_capacity_is_the_free_share_of_its_requests(running, waiting, left):
+    st = quota.read_local("b70", ENGINE, fetch=lambda url: PAGE % (running, waiting))
+    assert st.remaining == left
+
+
+def test_local_engine_with_review_lanes_waiting_has_no_room():
+    def never(url: str) -> str:
+        raise AssertionError("not asked")
+
+    assert quota.read_local("b70", ENGINE, 1, fetch=never).remaining == 0.0
+
+
+@pytest.mark.parametrize("answer", [OSError("refused"), "<html>not metrics</html>"])
+def test_local_engine_down_or_unreadable_is_a_quota_error(answer):
+    def fetch(url: str) -> str:
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    with pytest.raises(quota.QuotaError):
+        quota.read_local("b70", ENGINE, fetch=fetch)
+    with pytest.raises(quota.QuotaError):
+        quota.read_local("b70", None, fetch=fetch)
+
+
+def test_local_rung_falls_to_the_next_model_when_down_or_busy(conn, cfg, monkeypatch):
+    ladder = (LOCAL, MUSE)
+    cfg = dataclasses.replace(cfg, local_engines={"b70": ENGINE})
+    reader = lanepool.quota_reader(conn, cfg)
+    pages: dict[str, Any] = {"page": PAGE % (1, 0)}
+
+    def fetch(url: str) -> str:
+        if pages["page"] is None:
+            raise OSError("refused")
+        return pages["page"]
+
+    monkeypatch.setattr(quota.read_local, "__defaults__", (0, fetch))
+    assert quota.choose(ladder, 0.15, reader).model is LOCAL
+    pages["page"] = PAGE % (8, 0)
+    assert quota.choose(ladder, 0.15, reader).model is MUSE
+    pages["page"] = None
+    assert quota.choose(ladder, 0.15, reader).model is MUSE
+    pages["page"] = PAGE % (0, 0)
+    line = lanepool.line_dir(cfg.work_dir / "lane-slots", "glimmer")
+    line.mkdir(parents=True)
+    ticket = line / lanepool.ticket_name(lanepool.RANK_LIVE_REVIEWER, 1)
+    ticket.touch()
+    assert quota.choose(ladder, 0.15, reader).model is MUSE
+    ticket.unlink()
+    assert quota.choose(ladder, 0.15, reader).model is LOCAL

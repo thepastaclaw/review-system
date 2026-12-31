@@ -3654,6 +3654,40 @@ def test_phase1_lane_failure_falls_down_the_ladder(cfg, conn, gh, lanes, skills_
     assert [r["status"] for r in rows if r["model"] == "glm-5.3-flash"] == ["completed"] * 3
 
 
+def test_local_rung_gets_one_short_try_before_the_next_model(
+    cfg, conn, gh, lanes, skills_dir, tmp_path
+):
+    from reviewsys import config as cfg_mod
+
+    raw = json.loads((skills_dir / "config.json").read_text())
+    raw["review_model_policy"]["phase1"]["candidates"] = [
+        {
+            "model": "glimmer",
+            "reasoning": "max",
+            "quota": {"provider": "local", "account": "b70"},
+            "timeout_minutes": 30,
+            "attempts": 1,
+        },
+        {"model": "muse-ember-1.1", "reasoning": "max"},
+    ]
+    (skills_dir / "config.json").write_text(json.dumps(raw))
+    cfg2 = cfg_mod.load(tmp_path / "config.toml")
+    lanes.reviewer["default"] = {"summary": "ok", "findings": [], "out_of_scope_findings": []}
+    lanes.verifier["default"] = _verifier([])
+    lanes.dead_models = {"glimmer"}
+    _, status = _run_ladder(cfg2, conn, gh, lanes, _quota_reader({"local": (1.0, 1.0)}))
+    assert status == RunStatus.DONE
+    p1 = [s for s in _reviewer_calls(lanes) if s.model != "gpt-6-astra"]
+    local = [s for s in p1 if s.model == "glimmer"]
+    ember = [s for s in p1 if s.model == "muse-ember-1.1"]
+    roles = ["always-on", "general", "security-auditor"]
+    assert local and all([s.role for s in local].count(r) <= 1 for r in roles)
+    assert {s.timeout_seconds for s in local} == {30 * 60}
+    assert sorted(s.role for s in ember) == roles
+    assert {s.timeout_seconds for s in ember} == {cfg2.lane_timeout_minutes * 60}
+    assert "passed over `glimmer` (lane failed)" in gh.posted_reviews[0]["body"]
+
+
 def test_fallback_below_a_dead_rung_honours_the_ceiling(cfg, conn, gh, lanes, skills_dir, tmp_path):
     """Gemini (cap high) dies at tier max; the fallback must judge GLM against the tier's
     effort (max), not the clamped effort the dead rung ran at (high), and skip it."""
@@ -3757,6 +3791,10 @@ def test_ladder_config_validation(cfg, skills_dir, tmp_path):
         load_with(candidates=[{"model": "muse"}, {"model": "glm", "quota": {"provider": "zai"}}])
     with pytest.raises(ValueError, match="quota provider"):
         load_with(candidates=[{"model": "x", "quota": {"provider": "openai"}}])
+    with pytest.raises(ValueError, match="needs an `account`"):
+        load_with(candidates=[{"model": "x", "quota": {"provider": "local"}}])
+    with pytest.raises(ValueError, match="must be at least 1"):
+        load_with(candidates=[{"model": "x", "attempts": 0}])
     with pytest.raises(ValueError, match="quota_reserve"):
         load_with(quota_reserve=15)
     with pytest.raises(ValueError, match="effort"):

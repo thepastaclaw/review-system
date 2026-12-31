@@ -160,3 +160,18 @@ def test_review_like_reviews_a_box_only_repo_exactly_like_its_skills_repo(tmp_pa
     p.write_text(text + '\n[review_like]\n"acme/private-thing" = "platform"\n')
     with pytest.raises(ValueError, match="owner/name"):
         cfg_mod.load(p)
+
+
+def test_local_engines(cfg, tmp_path):
+    path = tmp_path / "config.toml"
+    base = path.read_text()
+    assert cfg.local_engines == {}
+    path.write_text(base + '\n[local_engines.b70]\nmetrics_url = "http://h:8000/metrics"\n')
+    assert cfg_mod.load(path).local_engines == {
+        "b70": cfg_mod.LocalEngine("http://h:8000/metrics", 10, "")
+    }
+    path.write_text(path.read_text() + 'pool = "glimmer"\n')
+    assert cfg_mod.load(path).lane_pools["glimmer"] == 4
+    path.write_text(base + "\n[local_engines.b70]\nmax_requests = 4\n")
+    with pytest.raises(ValueError, match="metrics_url"):
+        cfg_mod.load(path)

@@ -15,6 +15,9 @@ quota endpoint is called that way, so the credentials never leave the proxy:
   asked for both before the next, `daily-cloudcode-pa` first, as the Antigravity client and the
   proxy do: the prod host answers too, but with every bucket full while the daily host reports
   real usage.
+- local: the metrics page of an inference server of our own (`[local_engines.<name>]` in
+  config.toml), read directly. Its window is the free share of `max_requests`; an engine that
+  does not answer, or with review lanes already waiting for its pool, is passed over.
 - zai: `api.z.ai/api/monitor/usage/quota/limit` (what the Z.AI console shows): a 5h and a
   weekly `CREDIT_LIMIT` with `percentage` used.
 
@@ -30,6 +33,7 @@ import http.client
 import json
 import logging
 import os
+import re
 import sqlite3
 import urllib.error
 import urllib.request
@@ -39,7 +43,7 @@ from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
-from .config import EFFORT_LEVELS, LaneModel, QuotaSource, min_effort
+from .config import EFFORT_LEVELS, LaneModel, LocalEngine, QuotaSource, min_effort
 from .db import fmt_ts, kv_get, kv_set, now_dt, parse_ts, tx
 
 log = logging.getLogger(__name__)
@@ -365,6 +369,40 @@ def _zai(mgmt: Management, source: QuotaSource) -> list[QuotaStatus]:
             if auth_index:
                 credentials.append((f"{prov.get('name')}/{auth_index[:6]}", auth_index))
     return _collect("zai", credentials, lambda idx: _zai_windows(mgmt, idx))
+
+
+LOCAL_TIMEOUT_S = 5
+_LOCAL_REQUESTS = re.compile(
+    r"^vllm:num_requests_(running|waiting)(?:\{[^}]*\})?\s+([0-9.eE+]+)\s*$", re.MULTILINE
+)
+
+
+def _metrics_page(url: str) -> str:
+    with urllib.request.urlopen(url, timeout=LOCAL_TIMEOUT_S) as resp:
+        return bytes(resp.read()).decode("utf-8", "replace")
+
+
+def read_local(
+    name: str,
+    engine: LocalEngine | None,
+    waiting: int = 0,
+    fetch: Callable[[str], str] = _metrics_page,
+) -> QuotaStatus:
+    if engine is None:
+        raise QuotaError(f"no [local_engines.{name}] in config.toml")
+    if waiting:
+        return QuotaStatus(account=name, windows=(Window("lanes (review lanes waiting)", 0.0),))
+    try:
+        page = fetch(engine.metrics_url)
+    except (OSError, http.client.HTTPException) as exc:
+        raise QuotaError(f"local engine {name} does not answer: {exc}") from exc
+    counts = _LOCAL_REQUESTS.findall(page)
+    if "running" not in {kind for kind, _ in counts}:
+        raise QuotaError(f"local engine {name}: no request count on its metrics page")
+    busy = sum(float(n) for _, n in counts)
+    return QuotaStatus(
+        account=name, windows=(Window("capacity", max(0.0, 1.0 - busy / engine.max_requests)),)
+    )
 
 
 def read(mgmt: Management, source: QuotaSource) -> QuotaStatus:

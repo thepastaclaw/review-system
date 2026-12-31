@@ -27,7 +27,7 @@ DEFAULT_CONFIG_PATH = Path(
 ).expanduser()
 
 
-QUOTA_PROVIDERS = ("antigravity", "zai")
+QUOTA_PROVIDERS = ("antigravity", "zai", "local")
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,7 +36,19 @@ class QuotaSource:
 
     provider: str  # one of QUOTA_PROVIDERS
     group: str | None = None  # antigravity quota group, e.g. "Gemini Models"
-    account: str | None = None  # antigravity: credential email; zai: proxy provider name
+    # antigravity: credential email; zai: proxy provider name; local: `[local_engines.<name>]`
+    account: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class LocalEngine:
+    """`[local_engines.<name>]`: an inference server of our own behind a Phase-1 rung. It has
+    room while its metrics page answers, it runs fewer than `max_requests` requests (other
+    users' included) and no review lane waits in lane pool `pool`."""
+
+    metrics_url: str
+    max_requests: int = 10
+    pool: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,6 +63,10 @@ class LaneModel:
     # but far too slow at the top of the scale. Never allowed on the last rung, which must
     # always be able to run Phase 1.
     use_up_to: str | None = None
+    # for a Phase-1 ladder rung: how long one lane may run (None = `lane_timeout_minutes`) and
+    # how often it is tried before the run moves to the next rung
+    timeout_minutes: int | None = None
+    attempts: int = 2
     # set on a lane that runs on a degraded-mode stand-in: the primary model it replaces
     substitute_for: str | None = None
 
@@ -666,6 +682,7 @@ class Config:
     # model, from another provider; "" turns the fallback off (the lane fails, a reviewer is
     # dropped)
     refusal_fallback: str = "grok-4.7"
+    local_engines: dict[str, LocalEngine] = field(default_factory=dict)
 
     @property
     def enabled_repos(self) -> tuple[str, ...]:
@@ -971,6 +988,14 @@ relay_url = "http://127.0.0.1:8329"
 relay_key_file = "~/.reviewsys/author-relay/client-key"
 relay_config = "~/.reviewsys/author-relay/config.yaml"
 
+# our own inference servers behind a Phase-1 rung (`quota: {provider: "local", account: NAME}`).
+# The rung is passed over while the server does not answer, already runs max_requests requests
+# or has review lanes waiting for its lane pool
+# [local_engines.NAME]
+# metrics_url = "http://HOST:8000/metrics"
+# max_requests = 10
+# pool = "glimmer"
+
 [deferral]
 # a maintainer who defers a finding can ask the bot to file the follow-up's tracking issue;
 # it files only in repositories of these owners (or listed by full name), else it asks the
@@ -1018,6 +1043,8 @@ def _candidate(node: dict[str, Any], base: LaneModel) -> LaneModel:
                 f"phase1 candidate {model!r}: quota provider {provider!r} not in {QUOTA_PROVIDERS}"
             )
         quota = QuotaSource(provider=provider, group=q.get("group"), account=q.get("account"))
+        if provider == "local" and not quota.account:
+            raise ValueError(f"phase1 candidate {model!r}: a local quota needs an `account`")
     effort = str(node.get("reasoning", base.effort))
     if effort not in EFFORT_LEVELS:
         raise ValueError(f"phase1 candidate {model!r}: effort {effort!r} not in {EFFORT_LEVELS}")
@@ -1026,12 +1053,19 @@ def _candidate(node: dict[str, Any], base: LaneModel) -> LaneModel:
         raise ValueError(
             f"phase1 candidate {model!r}: use_up_to {use_up_to!r} not in {EFFORT_LEVELS}"
         )
+    timeout, attempts = node.get("timeout_minutes"), int(node.get("attempts", base.attempts))
+    if attempts < 1 or (timeout is not None and int(timeout) < 1):
+        raise ValueError(
+            f"phase1 candidate {model!r}: attempts and timeout_minutes must be at least 1"
+        )
     return LaneModel(
         agent=str(node.get("agent", base.agent)),
         model=model,
         effort=effort,
         quota=quota,
         use_up_to=str(use_up_to) if use_up_to is not None else None,
+        timeout_minutes=int(timeout) if timeout is not None else None,
+        attempts=attempts,
     )
 
 
@@ -1506,6 +1540,7 @@ def load(path: Path | None = None, *, skills_override: Path | None = None) -> Co
         stepback=_stepback(t.get("stepback") or {}),
         webhook=_webhook(t.get("webhook") or {}),
         author_lanes=_author_lanes(t.get("author_lanes") or {}),
+        local_engines=_local_engines(t.get("local_engines") or {}),
     )
 
 
@@ -1674,6 +1709,7 @@ def _checks(c: dict[str, Any]) -> ChecksConfig:
 
 
 REFUSAL_FALLBACK_SLOTS = 4  # the refusal fallback's pool when the config names none
+LOCAL_ENGINE_SLOTS = 4  # a local engine's pool when the config names none
 
 
 def _lane_pools(s: dict[str, Any], t: dict[str, Any]) -> dict[str, int]:
@@ -1687,6 +1723,9 @@ def _lane_pools(s: dict[str, Any], t: dict[str, Any]) -> dict[str, int]:
     fallback = str((t.get("lanes") or {}).get("refusal_fallback", "grok-4.7")).strip()
     if fallback and fallback.split("-", 1)[0] != "gpt":
         pools.setdefault(fallback.split("-", 1)[0], REFUSAL_FALLBACK_SLOTS)
+    for engine in _local_engines(t.get("local_engines") or {}).values():
+        if engine.pool:
+            pools.setdefault(engine.pool, LOCAL_ENGINE_SLOTS)
     return pools
 
 
@@ -1703,6 +1742,20 @@ def _webhook(c: dict[str, Any]) -> WebhookConfig:
         raise ValueError(f"[webhook] listen must be host:port, not {out.listen!r}")
     if not out.path.startswith("/"):
         raise ValueError("[webhook] path must start with /")
+    return out
+
+
+def _local_engines(c: dict[str, Any]) -> dict[str, LocalEngine]:
+    out: dict[str, LocalEngine] = {}
+    for name, node in c.items():
+        url = str(node.get("metrics_url") or "").strip()
+        if not url.startswith(("http://", "https://")):
+            raise ValueError(f"[local_engines.{name}] needs a metrics_url")
+        out[str(name)] = LocalEngine(
+            metrics_url=url,
+            max_requests=max(1, int(node.get("max_requests", 10))),
+            pool=str(node.get("pool") or "").strip(),
+        )
     return out
 
 

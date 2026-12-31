@@ -2287,7 +2287,7 @@ def _run_checked_lane[T](
     last = cause = ""
     off_schema = False  # the last failure was Claude Code giving up on the schema
     refused: list[str] = []  # models whose provider refused this lane's content
-    attempt, budget = 0, 1 if comparison else 2
+    attempt, budget = 0, 1 if comparison else lm.attempts
     while attempt < budget:
         attempt += 1
         if stop():
@@ -2333,7 +2333,7 @@ def _run_checked_lane[T](
             cwd=ctx.worktree,
             add_dir=ctx.run_dir,
             extra_dirs=sister.lane_dirs(ctx.evidence),
-            timeout_seconds=ctx.cfg.lane_timeout_minutes * 60,
+            timeout_seconds=(lm.timeout_minutes or ctx.cfg.lane_timeout_minutes) * 60,
             claude_bin=ctx.cfg.claude_bin,
             max_budget_usd=ctx.cfg.lane_budget_usd,
             should_stop=stop,
@@ -6585,7 +6585,7 @@ def _choose_phase1(ctx: RunContext, effort: str) -> LaneModel:
         # than sending every Phase 1 to the paid last rung while Phase 2 is already there
         effort = dp.phase1_effort(effort)
     ctx.phase1_effort = effort
-    reader = ctx.quota_reader or quota.cached_reader(ctx.conn)
+    reader = ctx.quota_reader or lanepool.quota_reader(ctx.conn, ctx.cfg)
     choice = quota.choose(pol.phase1_candidates, pol.quota_reserve, reader=reader, effort=effort)
     return _rung(ctx, choice, "phase1.model_selected")
 
@@ -6605,7 +6605,7 @@ def _phase1_fallback(ctx: RunContext, failed: LaneModel, exc: ReviewError) -> La
             return None
         log.warning("phase1 lane on %s failed (%s); falling down the ladder", failed.model, exc)
         skipped = (*choice.skipped, quota.Skipped(failed.model, "lane failed", str(exc)[:600]))
-        reader = ctx.quota_reader or quota.cached_reader(ctx.conn)
+        reader = ctx.quota_reader or lanepool.quota_reader(ctx.conn, ctx.cfg)
         nxt = quota.choose(
             lower, pol.quota_reserve, reader=reader, skipped=skipped, effort=ctx.phase1_effort
         )
