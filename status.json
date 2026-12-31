@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-31T06:28:01Z",
-  "generated_at": "2026-12-31T06:28:04Z",
+  "data_as_of": "2026-12-31T06:29:01Z",
+  "generated_at": "2026-12-31T06:29:04Z",
   "history": {
     "daily": [
       {
@@ -589,7 +589,7 @@
         "severity": "nitpick"
       },
       {
-        "count": 154763,
+        "count": 154764,
         "severity": "suggestion"
       }
     ],
@@ -634,6 +634,14 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 3284,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": null,
+        "ts": "2026-12-31T06:28:18Z"
+      },
       {
         "detail": "attempt 1 sha=5c33d9e0",
         "kind": "run.spawned",
@@ -945,14 +953,6 @@
         "repo": "dashpay/platform",
         "run_id": 27732,
         "ts": "2026-12-31T06:00:49Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 8238,
-        "repo": "dashpay/platform",
-        "run_id": null,
-        "ts": "2026-12-31T06:00:47Z"
       }
     ],
     "tokens_by_effort": [
@@ -982,9 +982,9 @@
       },
       {
         "effort": "high",
-        "lanes": 71698,
-        "tokens_in": 82866762811,
-        "tokens_out": 591150069
+        "lanes": 71699,
+        "tokens_in": 82867436794,
+        "tokens_out": 591159393
       },
       {
         "effort": "low",
@@ -1037,11 +1037,11 @@
         "tokens_out": 71762152
       },
       {
-        "avg_tokens_per_lane": 2188223.0,
-        "lanes": 8060,
+        "avg_tokens_per_lane": 2188037.0,
+        "lanes": 8061,
         "model": "muse-ember-1.1",
-        "tokens_in": 17510892527,
-        "tokens_out": 126188808
+        "tokens_in": 17511566510,
+        "tokens_out": 126198132
       },
       {
         "avg_tokens_per_lane": 1014489.0,
@@ -1080,6 +1080,11 @@
       }
     ],
     "tokens_by_run": [
+      {
+        "run_id": 27738,
+        "tokens_in": 673983,
+        "tokens_out": 9324
+      },
       {
         "run_id": 27736,
         "tokens_in": 5030334,
@@ -1574,24 +1579,19 @@
         "run_id": 27623,
         "tokens_in": 13531280,
         "tokens_out": 46092
-      },
-      {
-        "run_id": 27622,
-        "tokens_in": 8753012,
-        "tokens_out": 59405
       }
     ],
     "totals": {
-      "avg_tokens_per_completed_review": 9847005,
+      "avg_tokens_per_completed_review": 9847035,
       "completed_reviews": 22180,
-      "findings": 275608,
+      "findings": 275609,
       "findings_posted": 30190,
       "reviews": 21426,
       "reviews_imported": 2245,
       "runs": 27738,
-      "tokens_in": 216223508383,
-      "tokens_out": 2183051626,
-      "tokens_total": 218406560009
+      "tokens_in": 216224182366,
+      "tokens_out": 2183060950,
+      "tokens_total": 218407243316
     }
   },
   "live": {
@@ -1600,22 +1600,22 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2026-12-31T12:27:55Z",
-        "deadline_in_seconds": 21594,
+        "deadline_in_seconds": 21534,
         "degraded": false,
-        "elapsed_seconds": 6,
+        "elapsed_seconds": 66,
         "findings": null,
         "heartbeat_age_seconds": 5,
-        "heartbeat_at": "2026-12-31T06:27:56Z",
+        "heartbeat_at": "2026-12-31T06:28:56Z",
         "id": 27738,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "medium",
             "line_position": null,
             "model": "gpt-6.3-astra",
-            "phase": "prep",
+            "phase": "verify1",
             "pool": "gpt",
-            "role": "prep",
+            "role": "verifier",
             "since_seconds": 0,
             "state": "running"
           }
@@ -1623,14 +1623,14 @@
         "number": 3284,
         "overdue": false,
         "own_key": null,
-        "phase": "triage",
+        "phase": "verify1",
         "position": 1,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3284",
         "priority": true,
-        "progress": 0.066,
+        "progress": 0.363,
         "queue": "live",
         "queued_at": "2026-12-31T06:26:51Z",
-        "remaining_seconds": 286,
+        "remaining_seconds": 105,
         "repo": "dashpay/dashpay-desktop",
         "sha": "5c33d9e0306e89f408e596b8afb180c5e855be27",
         "started_at": "2026-12-31T06:27:55Z",
@@ -1644,28 +1644,61 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": []
+            },
             "name": "select",
-            "seconds": 0,
+            "seconds": 6,
             "started_at": "2026-12-31T06:28:01Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a small, self-contained PowerShell CI smoke-test retry change whose control flow and failure limits are straightforward to verify.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-31T06:28:02Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
+            "name": "context",
+            "seconds": 6,
+            "started_at": "2026-12-31T06:28:07Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 1,
+            "lanes_left": [],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 49,
+            "started_at": "2026-12-31T06:28:13Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "verify1",
             "seconds": 0,
-            "started_at": "2026-12-31T06:28:02Z",
+            "started_at": "2026-12-31T06:29:02Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "low",
         "title": "ci(rc-smoke): type the passphrases again when the Windows app says they do not match",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "review_requested",
         "upcoming": [
-          "context",
-          "phase1",
+          "gate",
           "phase2",
           "verify2",
           "publish"
@@ -1777,12 +1810,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 487,
+        "age_seconds": 547,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-31T06:49:54Z",
-        "eligible_in_seconds": 1313,
+        "eligible_in_seconds": 1253,
         "number": 8423,
         "position": 1,
         "pr_url": "https://github.com/dashpay/dash/pull/8423",
@@ -1803,7 +1836,7 @@
       "reviews": 132,
       "tokens": 895207642
     },
-    "ts": "2026-12-31T06:28:01Z",
+    "ts": "2026-12-31T06:29:01Z",
     "typical_minutes_by_tier": {
       "critical": 6.8,
       "low": 3.0,
@@ -1814,7 +1847,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 0.11666666666666667,
+      "idle_minutes": 1.1166666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1822,7 +1855,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-31T06:28:01Z",
+    "generated_at": "2026-12-31T06:29:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
