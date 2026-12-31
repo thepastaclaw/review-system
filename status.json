@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-31T19:48:02Z",
-  "generated_at": "2026-12-31T19:48:04Z",
+  "data_as_of": "2026-12-31T19:49:02Z",
+  "generated_at": "2026-12-31T19:49:04Z",
   "history": {
     "daily": [
       {
@@ -625,7 +625,7 @@
           },
           "wait": {
             "median_seconds": 15,
-            "n": 1445,
+            "n": 1448,
             "p90_seconds": 70
           }
         }
@@ -634,6 +634,30 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 1 sha=eeb6575a",
+        "kind": "run.spawned",
+        "number": 8293,
+        "repo": "dashpay/platform",
+        "run_id": 27993,
+        "ts": "2026-12-31T19:48:07Z"
+      },
+      {
+        "detail": "attempt 1 sha=5b5dfdc3",
+        "kind": "run.spawned",
+        "number": 8295,
+        "repo": "dashpay/platform",
+        "run_id": 27992,
+        "ts": "2026-12-31T19:48:07Z"
+      },
+      {
+        "detail": "attempt 1 sha=380fd78c",
+        "kind": "run.spawned",
+        "number": 8303,
+        "repo": "dashpay/platform",
+        "run_id": 27991,
+        "ts": "2026-12-31T19:48:07Z"
+      },
       {
         "detail": "eeb6575a trigger=new_push priority=1",
         "kind": "head.queued",
@@ -971,30 +995,6 @@
         "sha": "",
         "title": "",
         "ts": "2026-12-31T19:27:20Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 1973,
-        "repo": "dashpay/dashwallet-ios",
-        "run_id": null,
-        "ts": "2026-12-31T19:20:02Z"
-      },
-      {
-        "detail": "ok in 1039s",
-        "kind": "run.done",
-        "number": 1973,
-        "repo": "dashpay/dashwallet-ios",
-        "run_id": 27987,
-        "ts": "2026-12-31T19:19:12Z"
-      },
-      {
-        "detail": null,
-        "kind": "ci.watch",
-        "number": 1973,
-        "repo": "dashpay/dashwallet-ios",
-        "run_id": 27987,
-        "ts": "2026-12-31T19:19:12Z"
       }
     ],
     "tokens_by_effort": [
@@ -1630,14 +1630,339 @@
       "findings_posted": 30462,
       "reviews": 21608,
       "reviews_imported": 2245,
-      "runs": 27990,
+      "runs": 27993,
       "tokens_in": 217545191687,
       "tokens_out": 2191383188,
       "tokens_total": 219736574875
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "QuantumExplorer",
+        "deadline_at": "2027-01-01T01:48:07Z",
+        "deadline_in_seconds": 21545,
+        "degraded": false,
+        "elapsed_seconds": 55,
+        "findings": null,
+        "heartbeat_age_seconds": 9,
+        "heartbeat_at": "2026-12-31T19:48:53Z",
+        "id": 27991,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 19,
+            "state": "running"
+          }
+        ],
+        "number": 8303,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/8303",
+        "priority": true,
+        "progress": 0.161,
+        "queue": "live",
+        "queued_at": "2026-12-31T19:47:58Z",
+        "remaining_seconds": 252,
+        "repo": "dashpay/platform",
+        "sha": "380fd78c208a72464374bc2fee702b2fee568476",
+        "started_at": "2026-12-31T19:48:07Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 18,
+            "started_at": "2026-12-31T19:48:08Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "ffi-engineer"
+              ]
+            },
+            "name": "select",
+            "seconds": 9,
+            "started_at": "2026-12-31T19:48:26Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a cross-layer Kotlin SDK and example-app behavior change involving contact-request query batching, but it is read-only and does not modify a critical surface such as funds movement, cryptography, or consensus.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 9,
+            "started_at": "2026-12-31T19:48:26Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 8,
+            "started_at": "2026-12-31T19:48:35Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 19,
+            "started_at": "2026-12-31T19:48:43Z",
+            "status": "running"
+          }
+        ],
+        "tier": "normal",
+        "title": "feat(kotlin-sdk): ask how the requests to many contacts stand in one call, with or without shielded support",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_pr",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 9
+      },
+      {
+        "attempt": 1,
+        "author": "QuantumExplorer",
+        "deadline_at": "2027-01-01T01:48:07Z",
+        "deadline_in_seconds": 21545,
+        "degraded": false,
+        "elapsed_seconds": 55,
+        "findings": null,
+        "heartbeat_age_seconds": 9,
+        "heartbeat_at": "2026-12-31T19:48:53Z",
+        "id": 27992,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 19,
+            "state": "running"
+          }
+        ],
+        "number": 8295,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "position": 2,
+        "pr_url": "https://github.com/dashpay/platform/pull/8295",
+        "priority": true,
+        "progress": 0.161,
+        "queue": "live",
+        "queued_at": "2026-12-31T19:47:58Z",
+        "remaining_seconds": 252,
+        "repo": "dashpay/platform",
+        "sha": "5b5dfdc38dea09db0df97c4e5ac5d641ecc992af",
+        "started_at": "2026-12-31T19:48:07Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 17,
+            "started_at": "2026-12-31T19:48:08Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "ffi-engineer"
+              ]
+            },
+            "name": "select",
+            "seconds": 9,
+            "started_at": "2026-12-31T19:48:25Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, cross-cutting SDK and example-app change around displaying and releasing shielded-transfer holds, but it does not modify the underlying funds-movement, consensus, cryptographic, or storage-migration implementation.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 8,
+            "started_at": "2026-12-31T19:48:26Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 9,
+            "started_at": "2026-12-31T19:48:34Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 19,
+            "started_at": "2026-12-31T19:48:43Z",
+            "status": "running"
+          }
+        ],
+        "tier": "normal",
+        "title": "feat(swift-example-app): show the wallet's own hold after a shielded transfer of unknown outcome",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 9
+      },
+      {
+        "attempt": 1,
+        "author": "QuantumExplorer",
+        "deadline_at": "2027-01-01T01:48:07Z",
+        "deadline_in_seconds": 21545,
+        "degraded": false,
+        "elapsed_seconds": 55,
+        "findings": null,
+        "heartbeat_age_seconds": 9,
+        "heartbeat_at": "2026-12-31T19:48:53Z",
+        "id": 27993,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 20,
+            "state": "running"
+          }
+        ],
+        "number": 8293,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "position": 3,
+        "pr_url": "https://github.com/dashpay/platform/pull/8293",
+        "priority": true,
+        "progress": 0.165,
+        "queue": "live",
+        "queued_at": "2026-12-31T19:47:58Z",
+        "remaining_seconds": 250,
+        "repo": "dashpay/platform",
+        "sha": "eeb6575ac3a5a0ec75b8995c10a0ed6d5b95a9fd",
+        "started_at": "2026-12-31T19:48:07Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 19,
+            "started_at": "2026-12-31T19:48:08Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 5,
+            "started_at": "2026-12-31T19:48:27Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a large, cross-cutting Kotlin application change affecting wallet-hold state presentation, payment gating, release flows, deletion messaging, persistence migration, and concurrency-sensitive UI coordination, but it does not itself modify the underlying funds-movement, cryptographic, consensus, or key-handling implementation.",
+              "tier": "normal"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2026-12-31T19:48:27Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 9,
+            "started_at": "2026-12-31T19:48:32Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 21,
+            "started_at": "2026-12-31T19:48:41Z",
+            "status": "running"
+          }
+        ],
+        "tier": "normal",
+        "title": "feat(kotlin-example-app): show the wallet's own hold after a shielded transfer",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 9
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1653,7 +1978,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 3,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1684,11 +2009,12 @@
       "closed": 2139,
       "done": 21153,
       "failed": 283,
-      "queued": 4,
+      "queued": 1,
+      "running": 3,
       "superseded": 6803
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2026-12-31T19:44:53Z",
+    "ingest_last_at": "2026-12-31T19:48:04Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1722,7 +2048,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 3,
         "slots": 20,
         "waiting": 0
       },
@@ -1734,78 +2060,21 @@
       }
     ],
     "last_run_done_at": "2026-12-31T19:44:51Z",
-    "last_run_started_at": "2026-12-31T19:33:43Z",
+    "last_run_started_at": "2026-12-31T19:48:07Z",
     "median_run_minutes": 5.783333333333333,
     "notify_last_at": "2026-12-31T19:47:18Z",
     "oldest_queued_at": "2026-12-31T19:27:20Z",
-    "priority_queued": 3,
+    "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 4,
-        "attempts": 0,
-        "author": "QuantumExplorer",
-        "eligible": true,
-        "eligible_at": "2026-12-31T19:47:58Z",
-        "eligible_in_seconds": 0,
-        "number": 8303,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/8303",
-        "prioritize_url": "https://github.com/dashpay/platform/pull/8303#issuecomment-new",
-        "priority": true,
-        "queued_at": "2026-12-31T19:47:58Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "380fd78c208a72464374bc2fee702b2fee568476",
-        "title": "feat(kotlin-sdk): ask how the requests to many contacts stand in one call, with or without shielded support",
-        "trigger": "new_pr"
-      },
-      {
-        "age_seconds": 4,
-        "attempts": 0,
-        "author": "QuantumExplorer",
-        "eligible": true,
-        "eligible_at": "2026-12-31T19:47:58Z",
-        "eligible_in_seconds": 0,
-        "number": 8295,
-        "position": 2,
-        "pr_url": "https://github.com/dashpay/platform/pull/8295",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/8295#issuecomment-8258758181",
-        "priority": true,
-        "queued_at": "2026-12-31T19:47:58Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "5b5dfdc38dea09db0df97c4e5ac5d641ecc992af",
-        "title": "feat(swift-example-app): show the wallet's own hold after a shielded transfer of unknown outcome",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 4,
-        "attempts": 0,
-        "author": "QuantumExplorer",
-        "eligible": true,
-        "eligible_at": "2026-12-31T19:47:58Z",
-        "eligible_in_seconds": 0,
-        "number": 8293,
-        "position": 3,
-        "pr_url": "https://github.com/dashpay/platform/pull/8293",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/8293#issuecomment-8258480279",
-        "priority": true,
-        "queued_at": "2026-12-31T19:47:58Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "eeb6575ac3a5a0ec75b8995c10a0ed6d5b95a9fd",
-        "title": "feat(kotlin-example-app): show the wallet's own hold after a shielded transfer",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1242,
+        "age_seconds": 1302,
         "attempts": 0,
         "author": "",
         "eligible": false,
         "eligible_at": "2026-12-31T19:57:20Z",
-        "eligible_in_seconds": 558,
+        "eligible_in_seconds": 498,
         "number": null,
-        "position": 4,
+        "position": 1,
         "pr_url": "",
         "priority": false,
         "private": true,
@@ -1825,7 +2094,7 @@
       "reviews": 367,
       "tokens": 2124884963
     },
-    "ts": "2026-12-31T19:48:02Z",
+    "ts": "2026-12-31T19:49:02Z",
     "typical_minutes_by_tier": {
       "critical": 6.8,
       "low": 3.0,
@@ -1834,9 +2103,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 3,
-      "idle_minutes": 14.316666666666666,
+      "active": 3,
+      "eligible": 0,
+      "idle_minutes": 0.9166666666666666,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1844,7 +2113,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-31T19:48:02Z",
+    "generated_at": "2026-12-31T19:49:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
