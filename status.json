@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2026-12-31T08:05:02Z",
-  "generated_at": "2026-12-31T08:05:04Z",
+  "data_as_of": "2026-12-31T08:06:02Z",
+  "generated_at": "2026-12-31T08:06:03Z",
   "history": {
     "daily": [
       {
@@ -608,7 +608,7 @@
           },
           "wait": {
             "median_seconds": 1815,
-            "n": 1402,
+            "n": 1403,
             "p90_seconds": 1914
           }
         },
@@ -634,6 +634,14 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": "attempt 1 sha=348dceb0",
+        "kind": "run.spawned",
+        "number": 8241,
+        "repo": "dashpay/platform",
+        "run_id": 27757,
+        "ts": "2026-12-31T08:05:09Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -945,14 +953,6 @@
         "repo": "dashpay/base-sdk",
         "run_id": null,
         "ts": "2026-12-31T07:40:09Z"
-      },
-      {
-        "detail": "attempt 1 sha=8e8721f3",
-        "kind": "run.spawned",
-        "number": 190,
-        "repo": "dashpay/base-sdk",
-        "run_id": 27756,
-        "ts": "2026-12-31T07:39:59Z"
       }
     ],
     "tokens_by_effort": [
@@ -1588,14 +1588,120 @@
       "findings_posted": 30204,
       "reviews": 21441,
       "reviews_imported": 2245,
-      "runs": 27756,
+      "runs": 27757,
       "tokens_in": 216294348264,
       "tokens_out": 2183690785,
       "tokens_total": 218478039049
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2026-12-31T14:05:09Z",
+        "deadline_in_seconds": 21547,
+        "degraded": false,
+        "elapsed_seconds": 53,
+        "findings": null,
+        "heartbeat_age_seconds": 8,
+        "heartbeat_at": "2026-12-31T08:05:54Z",
+        "id": 27757,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 19,
+            "state": "running"
+          }
+        ],
+        "number": 8241,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/8241",
+        "priority": false,
+        "progress": 0.198,
+        "queue": "live",
+        "queued_at": "2026-12-31T07:35:05Z",
+        "remaining_seconds": 127,
+        "repo": "dashpay/platform",
+        "sha": "348dceb0b7bd0b959e0c1098fceda339404ba7d9",
+        "started_at": "2026-12-31T08:05:09Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 22,
+            "started_at": "2026-12-31T08:05:09Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": []
+            },
+            "name": "select",
+            "seconds": 4,
+            "started_at": "2026-12-31T08:05:31Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "This is a small, self-contained CI workflow change that alters build artifact naming and cleanup behavior but does not affect product runtime or critical surfaces.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 4,
+            "started_at": "2026-12-31T08:05:31Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 8,
+            "started_at": "2026-12-31T08:05:35Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 19,
+            "started_at": "2026-12-31T08:05:43Z",
+            "status": "running"
+          }
+        ],
+        "tier": "low",
+        "title": "ci(kotlin-sdk): stop builds linking another version's Rust libraries",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 1804
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1611,7 +1717,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1642,7 +1748,8 @@
       "closed": 2135,
       "done": 20994,
       "failed": 283,
-      "queued": 3,
+      "queued": 2,
+      "running": 1,
       "superseded": 6778
     },
     "ingest_error_streak": 0,
@@ -1680,7 +1787,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       },
@@ -1692,40 +1799,21 @@
       }
     ],
     "last_run_done_at": "2026-12-31T07:45:48Z",
-    "last_run_started_at": "2026-12-31T07:39:59Z",
+    "last_run_started_at": "2026-12-31T08:05:09Z",
     "median_run_minutes": 4.85,
     "notify_last_at": "2026-12-31T08:03:31Z",
-    "oldest_queued_at": "2026-12-31T07:35:05Z",
+    "oldest_queued_at": "2026-12-31T07:47:35Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1797,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": false,
-        "eligible_at": "2026-12-31T08:05:05Z",
-        "eligible_in_seconds": 3,
-        "number": 8241,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/8241",
-        "prioritize_url": "https://github.com/dashpay/platform/issues/8241#issuecomment-8247658683",
-        "priority": false,
-        "queued_at": "2026-12-31T07:35:05Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/platform",
-        "sha": "348dceb0b7bd0b959e0c1098fceda339404ba7d9",
-        "title": "ci(kotlin-sdk): stop builds linking another version's Rust libraries",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 1047,
+        "age_seconds": 1107,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2026-12-31T08:17:35Z",
-        "eligible_in_seconds": 753,
+        "eligible_in_seconds": 693,
         "number": 8242,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/8242",
         "prioritize_url": "https://github.com/dashpay/platform/issues/8242#issuecomment-8248041007",
         "priority": false,
@@ -1737,14 +1825,14 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 395,
+        "age_seconds": 455,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2026-12-31T08:28:27Z",
-        "eligible_in_seconds": 1405,
+        "eligible_in_seconds": 1345,
         "number": 3288,
-        "position": 3,
+        "position": 2,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3288",
         "prioritize_url": "https://github.com/dashpay/dashpay-desktop/issues/3288#issuecomment-8248294904",
         "priority": false,
@@ -1763,7 +1851,7 @@
       "reviews": 151,
       "tokens": 966686682
     },
-    "ts": "2026-12-31T08:05:02Z",
+    "ts": "2026-12-31T08:06:02Z",
     "typical_minutes_by_tier": {
       "critical": 6.8,
       "low": 3.0,
@@ -1772,9 +1860,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 25.05,
+      "idle_minutes": 0.8833333333333333,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1782,7 +1870,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2026-12-31T08:05:02Z",
+    "generated_at": "2026-12-31T08:06:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
@@ -3328,30 +3416,30 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 1452,
+          "approved_n": 1451,
           "max": 74,
           "mean": 2.81,
-          "median": 2.0,
-          "n": 1594,
+          "median": 2,
+          "n": 1593,
           "p90": 5,
           "share_over_5": 0.08,
           "to_approve_mean": 1.62,
-          "to_approve_median": 1.0
+          "to_approve_median": 1
         },
         "repos": [
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 724,
+            "approved_n": 723,
             "max": 74,
-            "mean": 3.25,
-            "median": 2,
-            "n": 777,
+            "mean": 3.26,
+            "median": 2.0,
+            "n": 776,
             "p90": 6,
             "repo": "dashpay/platform",
             "share_over_5": 0.104,
             "to_approve_mean": 1.68,
-            "to_approve_median": 1.0
+            "to_approve_median": 1
           },
           {
             "above_ceiling": false,
