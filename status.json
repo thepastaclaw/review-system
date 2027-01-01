@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2027-01-01T19:39:00Z",
-  "generated_at": "2027-01-01T19:39:02Z",
+  "data_as_of": "2027-01-01T19:40:01Z",
+  "generated_at": "2027-01-01T19:40:03Z",
   "history": {
     "daily": [
       {
@@ -640,6 +640,22 @@
     },
     "recent_events": [
       {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 3392,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": null,
+        "ts": "2027-01-01T19:39:10Z"
+      },
+      {
+        "detail": null,
+        "kind": "phase1.model_selected",
+        "number": 3392,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": 28365,
+        "ts": "2027-01-01T19:39:09Z"
+      },
+      {
         "detail": "attempt 1 sha=25276289",
         "kind": "run.spawned",
         "number": 3392,
@@ -942,22 +958,6 @@
         "repo": "dashpay/dashpay-desktop",
         "run_id": 28362,
         "ts": "2027-01-01T19:13:34Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 3337,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": null,
-        "ts": "2027-01-01T19:13:19Z"
-      },
-      {
-        "detail": "attempt 1 sha=e5682eb3",
-        "kind": "run.spawned",
-        "number": 3337,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": 28362,
-        "ts": "2027-01-01T19:13:18Z"
       }
     ],
     "tokens_by_effort": [
@@ -1612,37 +1612,47 @@
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2027-01-02T01:38:50Z",
-        "deadline_in_seconds": 21590,
+        "deadline_in_seconds": 21529,
         "degraded": false,
-        "elapsed_seconds": 10,
+        "elapsed_seconds": 71,
         "findings": null,
-        "heartbeat_age_seconds": 10,
-        "heartbeat_at": "2027-01-01T19:38:50Z",
+        "heartbeat_age_seconds": 11,
+        "heartbeat_at": "2027-01-01T19:39:50Z",
         "id": 28365,
         "lanes": [],
         "live_lanes": [
           {
-            "effort": "low",
+            "effort": "high",
             "line_position": null,
-            "model": "gpt-6.3-astra",
-            "phase": "prep",
-            "pool": "gpt",
-            "role": "prep",
-            "since_seconds": 4,
+            "model": "glimmer",
+            "phase": "phase1",
+            "pool": "glimmer",
+            "role": "general",
+            "since_seconds": 51,
+            "state": "running"
+          },
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "glimmer",
+            "phase": "phase1",
+            "pool": "glimmer",
+            "role": "rust-quality",
+            "since_seconds": 52,
             "state": "running"
           }
         ],
         "number": 3392,
         "overdue": false,
         "own_key": null,
-        "phase": "triage",
+        "phase": "phase1",
         "position": 1,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3392",
         "priority": false,
-        "progress": 0.069,
+        "progress": 0.284,
         "queue": "live",
         "queued_at": "2027-01-01T19:08:09Z",
-        "remaining_seconds": 344,
+        "remaining_seconds": 102,
         "repo": "dashpay/dashpay-desktop",
         "sha": "25276289d0a3f60e4c6df86dd6f1afc0ded41e1f",
         "started_at": "2027-01-01T19:38:50Z",
@@ -1656,28 +1666,59 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "selection": [
+                "rust-quality"
+              ]
+            },
             "name": "select",
-            "seconds": 5,
+            "seconds": 9,
             "started_at": "2027-01-01T19:38:55Z",
-            "status": "running"
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The change is a small, contained wallet-origin classification fix with a straightforward helper refactor and regression test, leaving secret derivation and funds movement unchanged.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 8,
+            "started_at": "2027-01-01T19:38:56Z",
+            "status": "ok"
           },
           {
             "info": {},
-            "name": "triage",
-            "seconds": 4,
-            "started_at": "2027-01-01T19:38:56Z",
+            "name": "context",
+            "seconds": 5,
+            "started_at": "2027-01-01T19:39:04Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general",
+                "rust-quality"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general",
+              "rust-quality"
+            ],
+            "lanes_total": 2,
+            "name": "phase1",
+            "seconds": 52,
+            "started_at": "2027-01-01T19:39:09Z",
             "status": "running"
           }
         ],
-        "tier": null,
+        "tier": "low",
         "title": "fix(platform): treat a phrase with a birth height as a restored wallet in the engine too",
         "tokens_in": 0,
         "tokens_out": 0,
         "trigger": "new_pr",
         "upcoming": [
-          "context",
-          "phase1",
           "verify1",
           "gate",
           "phase2",
@@ -1754,7 +1795,7 @@
       },
       {
         "pool": "glimmer",
-        "running": 0,
+        "running": 2,
         "slots": 4,
         "waiting": 0
       },
@@ -1766,7 +1807,7 @@
       },
       {
         "pool": "gpt",
-        "running": 1,
+        "running": 0,
         "slots": 18,
         "waiting": 0
       },
@@ -1797,12 +1838,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 1439,
+        "age_seconds": 1500,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2027-01-01T19:45:01Z",
-        "eligible_in_seconds": 361,
+        "eligible_in_seconds": 300,
         "number": 3394,
         "position": 1,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3394",
@@ -1816,12 +1857,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 1159,
+        "age_seconds": 1220,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2027-01-01T19:49:41Z",
-        "eligible_in_seconds": 641,
+        "eligible_in_seconds": 580,
         "number": 3397,
         "position": 2,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3397",
@@ -1835,12 +1876,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 91,
+        "age_seconds": 152,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2027-01-01T20:07:29Z",
-        "eligible_in_seconds": 1709,
+        "eligible_in_seconds": 1648,
         "number": 8397,
         "position": 3,
         "pr_url": "https://github.com/dashpay/platform/pull/8397",
@@ -1861,7 +1902,7 @@
       "reviews": 314,
       "tokens": 1621946525
     },
-    "ts": "2027-01-01T19:39:00Z",
+    "ts": "2027-01-01T19:40:01Z",
     "typical_minutes_by_tier": {
       "critical": 6.7,
       "low": 3.0,
@@ -1872,7 +1913,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 0.18333333333333332,
+      "idle_minutes": 1.2,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1880,7 +1921,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2027-01-01T19:39:00Z",
+    "generated_at": "2027-01-01T19:40:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
@@ -3391,15 +3432,15 @@
         "overall": {
           "above_ceiling": false,
           "above_target": false,
-          "approved_n": 1554,
+          "approved_n": 1553,
           "max": 74,
           "mean": 2.75,
-          "median": 2.0,
-          "n": 1692,
+          "median": 2,
+          "n": 1691,
           "p90": 5,
-          "share_over_5": 0.074,
+          "share_over_5": 0.075,
           "to_approve_mean": 1.6,
-          "to_approve_median": 1.0
+          "to_approve_median": 1
         },
         "repos": [
           {
@@ -3447,16 +3488,16 @@
           {
             "above_ceiling": false,
             "above_target": false,
-            "approved_n": 88,
+            "approved_n": 87,
             "max": 59,
-            "mean": 3.72,
-            "median": 2,
-            "n": 109,
+            "mean": 3.73,
+            "median": 2.5,
+            "n": 108,
             "p90": 5,
             "repo": "dashpay/dashwallet-ios",
-            "share_over_5": 0.092,
+            "share_over_5": 0.093,
             "to_approve_mean": 2.0,
-            "to_approve_median": 2.0
+            "to_approve_median": 2
           },
           {
             "above_ceiling": false,
