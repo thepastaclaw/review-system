@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2027-01-01T09:31:00Z",
-  "generated_at": "2027-01-01T09:31:03Z",
+  "data_as_of": "2027-01-01T09:32:00Z",
+  "generated_at": "2027-01-01T09:32:02Z",
   "history": {
     "daily": [
       {
@@ -630,7 +630,7 @@
           },
           "wait": {
             "median_seconds": 12,
-            "n": 1304,
+            "n": 1305,
             "p90_seconds": 70
           }
         }
@@ -639,6 +639,30 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 8342,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2027-01-01T09:31:26Z"
+      },
+      {
+        "detail": "attempt 1 sha=c9729406",
+        "kind": "run.spawned",
+        "number": 8342,
+        "repo": "dashpay/platform",
+        "run_id": 28111,
+        "ts": "2027-01-01T09:31:24Z"
+      },
+      {
+        "detail": "c9729406 trigger=new_push priority=1",
+        "kind": "head.queued",
+        "number": 8342,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2027-01-01T09:31:18Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -934,30 +958,6 @@
         "repo": "dashpay/dashpay-desktop",
         "run_id": null,
         "ts": "2027-01-01T09:20:45Z"
-      },
-      {
-        "detail": "ok in 434s",
-        "kind": "run.done",
-        "number": 3340,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": 28105,
-        "ts": "2027-01-01T09:19:11Z"
-      },
-      {
-        "detail": null,
-        "kind": "ci.watch",
-        "number": 3340,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": 28105,
-        "ts": "2027-01-01T09:19:11Z"
-      },
-      {
-        "detail": null,
-        "kind": "verdict.approve_nonblocking",
-        "number": 3340,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": 28105,
-        "ts": "2027-01-01T09:19:04Z"
       }
     ],
     "tokens_by_effort": [
@@ -1593,14 +1593,98 @@
       "findings_posted": 30585,
       "reviews": 21696,
       "reviews_imported": 2245,
-      "runs": 28110,
+      "runs": 28111,
       "tokens_in": 218004367872,
       "tokens_out": 2194609533,
       "tokens_total": 220198977405
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "QuantumExplorer",
+        "deadline_at": "2027-01-01T15:31:24Z",
+        "deadline_in_seconds": 21564,
+        "degraded": false,
+        "elapsed_seconds": 36,
+        "findings": null,
+        "heartbeat_age_seconds": 5,
+        "heartbeat_at": "2027-01-01T09:31:55Z",
+        "id": 28111,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 8342,
+        "overdue": false,
+        "own_key": null,
+        "phase": "context",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/8342",
+        "priority": true,
+        "progress": 0.074,
+        "queue": "live",
+        "queued_at": "2027-01-01T09:31:18Z",
+        "remaining_seconds": 470,
+        "repo": "dashpay/platform",
+        "sha": "c9729406daa056347e84aaab6a338b7246c59f32",
+        "started_at": "2027-01-01T09:31:24Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 20,
+            "started_at": "2027-01-01T09:31:25Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "architecture-layering",
+                "ffi-engineer",
+                "platform-versioning",
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 7,
+            "started_at": "2027-01-01T09:31:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The intricate cross-crate change modifies quorum signature verification ordering in packages/rs-drive-proof-verifier/src/proof.rs and proof-root handling in verify_identity_votes_given_proof/v0, directly affecting the authentication of node-supplied contract identifiers.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 7,
+            "started_at": "2027-01-01T09:31:45Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 8,
+            "started_at": "2027-01-01T09:31:52Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "fix(sdk): fetch a contract an answer needs instead of banning nodes",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_push",
+        "upcoming": [
+          "phase1",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 6
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1616,7 +1700,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1634,7 +1718,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2027-01-01T09:29:11Z",
+        "at": "2027-01-01T09:31:39Z",
         "quota_exhausted": false,
         "reason": "gpt-6.3-astra answered"
       },
@@ -1648,10 +1732,11 @@
       "done": 21238,
       "failed": 283,
       "queued": 1,
+      "running": 1,
       "superseded": 6808
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2027-01-01T09:28:10Z",
+    "ingest_last_at": "2027-01-01T09:31:24Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1697,19 +1782,19 @@
       }
     ],
     "last_run_done_at": "2027-01-01T09:28:18Z",
-    "last_run_started_at": "2027-01-01T09:25:17Z",
+    "last_run_started_at": "2027-01-01T09:31:24Z",
     "median_run_minutes": 4.983333333333333,
     "notify_last_at": "2027-01-01T09:29:57Z",
     "oldest_queued_at": "2027-01-01T09:24:54Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 366,
+        "age_seconds": 426,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2027-01-01T09:54:54Z",
-        "eligible_in_seconds": 1434,
+        "eligible_in_seconds": 1374,
         "number": 3339,
         "position": 1,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3339",
@@ -1730,7 +1815,7 @@
       "reviews": 66,
       "tokens": 300315354
     },
-    "ts": "2027-01-01T09:31:00Z",
+    "ts": "2027-01-01T09:32:00Z",
     "typical_minutes_by_tier": {
       "critical": 6.8,
       "low": 3.0,
@@ -1739,9 +1824,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 5.733333333333333,
+      "idle_minutes": 0.6166666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1749,7 +1834,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2027-01-01T09:31:00Z",
+    "generated_at": "2027-01-01T09:32:00Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
