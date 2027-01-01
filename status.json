@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2027-01-01T08:08:01Z",
-  "generated_at": "2027-01-01T08:08:03Z",
+  "data_as_of": "2027-01-01T08:09:00Z",
+  "generated_at": "2027-01-01T08:09:02Z",
   "history": {
     "daily": [
       {
@@ -1605,26 +1605,37 @@
         "attempt": 1,
         "author": "QuantumExplorer",
         "deadline_at": "2027-01-01T14:07:18Z",
-        "deadline_in_seconds": 21557,
+        "deadline_in_seconds": 21498,
         "degraded": false,
-        "elapsed_seconds": 43,
+        "elapsed_seconds": 102,
         "findings": null,
-        "heartbeat_age_seconds": 12,
-        "heartbeat_at": "2027-01-01T08:07:49Z",
+        "heartbeat_age_seconds": 11,
+        "heartbeat_at": "2027-01-01T08:08:49Z",
         "id": 28095,
         "lanes": [],
-        "live_lanes": [],
+        "live_lanes": [
+          {
+            "effort": "max",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 54,
+            "state": "running"
+          }
+        ],
         "number": 8336,
         "overdue": false,
         "own_key": null,
-        "phase": "context",
+        "phase": "phase1",
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/8336",
         "priority": true,
-        "progress": 0.097,
+        "progress": 0.187,
         "queue": "live",
         "queued_at": "2027-01-01T08:07:11Z",
-        "remaining_seconds": 322,
+        "remaining_seconds": 266,
         "repo": "dashpay/platform",
         "sha": "6664940ec3287c656795c806efba37f21b28e1f6",
         "started_at": "2027-01-01T08:07:18Z",
@@ -1664,8 +1675,24 @@
           {
             "info": {},
             "name": "context",
-            "seconds": 6,
+            "seconds": 11,
             "started_at": "2027-01-01T08:07:55Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 54,
+            "started_at": "2027-01-01T08:08:06Z",
             "status": "running"
           }
         ],
@@ -1675,7 +1702,6 @@
         "tokens_out": 0,
         "trigger": "new_push",
         "upcoming": [
-          "phase1",
           "verify1",
           "gate",
           "phase2",
@@ -1769,7 +1795,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       },
@@ -1783,7 +1809,7 @@
     "last_run_done_at": "2027-01-01T08:07:15Z",
     "last_run_started_at": "2027-01-01T08:07:18Z",
     "median_run_minutes": 5.916666666666667,
-    "notify_last_at": "2027-01-01T08:05:34Z",
+    "notify_last_at": "2027-01-01T08:08:04Z",
     "oldest_queued_at": null,
     "priority_queued": 0,
     "queued": [],
@@ -1794,7 +1820,7 @@
       "reviews": 51,
       "tokens": 211889159
     },
-    "ts": "2027-01-01T08:08:01Z",
+    "ts": "2027-01-01T08:09:00Z",
     "typical_minutes_by_tier": {
       "critical": 6.8,
       "low": 3.0,
@@ -1805,7 +1831,7 @@
     "watchdog": {
       "active": 1,
       "eligible": 0,
-      "idle_minutes": 0.7166666666666667,
+      "idle_minutes": 1.7166666666666666,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1813,7 +1839,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2027-01-01T08:08:01Z",
+    "generated_at": "2027-01-01T08:09:00Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
