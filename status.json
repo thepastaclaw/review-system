@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2027-01-01T01:50:01Z",
-  "generated_at": "2027-01-01T01:50:03Z",
+  "data_as_of": "2027-01-01T01:51:01Z",
+  "generated_at": "2027-01-01T01:51:03Z",
   "history": {
     "daily": [
       {
@@ -630,7 +630,7 @@
           },
           "wait": {
             "median_seconds": 14,
-            "n": 1401,
+            "n": 1402,
             "p90_seconds": 71
           }
         }
@@ -639,6 +639,22 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 8317,
+        "repo": "dashpay/platform",
+        "run_id": null,
+        "ts": "2027-01-01T01:50:27Z"
+      },
+      {
+        "detail": "attempt 1 sha=22671889",
+        "kind": "run.spawned",
+        "number": 8317,
+        "repo": "dashpay/platform",
+        "run_id": 28062,
+        "ts": "2027-01-01T01:50:05Z"
+      },
       {
         "detail": "22671889 trigger=new_pr priority=1",
         "kind": "head.queued",
@@ -942,22 +958,6 @@
         "repo": "dashpay/dashpay-desktop",
         "run_id": 28056,
         "ts": "2027-01-01T01:27:57Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 3331,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": null,
-        "ts": "2027-01-01T01:24:47Z"
-      },
-      {
-        "detail": null,
-        "kind": "check.synced",
-        "number": 210,
-        "repo": "dashpay/base-sdk",
-        "run_id": null,
-        "ts": "2027-01-01T01:24:46Z"
       }
     ],
     "tokens_by_effort": [
@@ -1593,14 +1593,120 @@
       "findings_posted": 30516,
       "reviews": 21658,
       "reviews_imported": 2245,
-      "runs": 28061,
+      "runs": 28062,
       "tokens_in": 217767691322,
       "tokens_out": 2193184819,
       "tokens_total": 219960876141
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "QuantumExplorer",
+        "deadline_at": "2027-01-01T07:50:05Z",
+        "deadline_in_seconds": 21544,
+        "degraded": false,
+        "elapsed_seconds": 56,
+        "findings": null,
+        "heartbeat_age_seconds": 10,
+        "heartbeat_at": "2027-01-01T01:50:51Z",
+        "id": 28062,
+        "lanes": [],
+        "live_lanes": [
+          {
+            "effort": "high",
+            "line_position": null,
+            "model": "muse-ember-1.1",
+            "phase": "phase1",
+            "pool": "muse",
+            "role": "general",
+            "since_seconds": 15,
+            "state": "running"
+          }
+        ],
+        "number": 8317,
+        "overdue": false,
+        "own_key": null,
+        "phase": "phase1",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/platform/pull/8317",
+        "priority": true,
+        "progress": 0.24,
+        "queue": "live",
+        "queued_at": "2027-01-01T01:49:40Z",
+        "remaining_seconds": 129,
+        "repo": "dashpay/platform",
+        "sha": "226718898840a5d8edc5ad094e7a173f813387f9",
+        "started_at": "2027-01-01T01:50:05Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 27,
+            "started_at": "2027-01-01T01:50:06Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": []
+            },
+            "name": "select",
+            "seconds": 6,
+            "started_at": "2027-01-01T01:50:33Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The change is confined to QA test plans and a one-line extension of an existing parser test, with no production behavior changes, but the new test expectations warrant a straightforward correctness review.",
+              "tier": "low"
+            },
+            "name": "triage",
+            "seconds": 5,
+            "started_at": "2027-01-01T01:50:34Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 7,
+            "started_at": "2027-01-01T01:50:39Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 0,
+            "lanes_left": [
+              "general"
+            ],
+            "lanes_total": 1,
+            "name": "phase1",
+            "seconds": 15,
+            "started_at": "2027-01-01T01:50:46Z",
+            "status": "running"
+          }
+        ],
+        "tier": "low",
+        "title": "docs(platform): add fee share rows to the protocol and JavaScript SDK test plans",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "new_pr",
+        "upcoming": [
+          "verify1",
+          "gate",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 25
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1616,7 +1722,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1647,7 +1753,8 @@
       "closed": 2142,
       "done": 21201,
       "failed": 283,
-      "queued": 2,
+      "queued": 1,
+      "running": 1,
       "superseded": 6807
     },
     "ingest_error_streak": 0,
@@ -1685,7 +1792,7 @@
       },
       {
         "pool": "muse",
-        "running": 0,
+        "running": 1,
         "slots": 20,
         "waiting": 0
       },
@@ -1697,40 +1804,21 @@
       }
     ],
     "last_run_done_at": "2027-01-01T01:40:51Z",
-    "last_run_started_at": "2027-01-01T01:40:40Z",
+    "last_run_started_at": "2027-01-01T01:50:05Z",
     "median_run_minutes": 5.5,
     "notify_last_at": "2027-01-01T01:49:48Z",
     "oldest_queued_at": "2027-01-01T01:39:50Z",
-    "priority_queued": 1,
+    "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 21,
-        "attempts": 0,
-        "author": "QuantumExplorer",
-        "eligible": true,
-        "eligible_at": "2027-01-01T01:49:40Z",
-        "eligible_in_seconds": 0,
-        "number": 8317,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/platform/pull/8317",
-        "prioritize_url": "https://github.com/dashpay/platform/pull/8317#issuecomment-new",
-        "priority": true,
-        "queued_at": "2027-01-01T01:49:40Z",
-        "reason": "waiting for a review slot",
-        "repo": "dashpay/platform",
-        "sha": "226718898840a5d8edc5ad094e7a173f813387f9",
-        "title": "docs(platform): add fee share rows to the protocol and JavaScript SDK test plans",
-        "trigger": "new_pr"
-      },
-      {
-        "age_seconds": 611,
+        "age_seconds": 671,
         "attempts": 0,
         "author": "llbartekll",
         "eligible": false,
         "eligible_at": "2027-01-01T02:09:50Z",
-        "eligible_in_seconds": 1189,
+        "eligible_in_seconds": 1129,
         "number": 8316,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/8316",
         "prioritize_url": "https://github.com/dashpay/platform/issues/8316#issuecomment-8270388275",
         "priority": false,
@@ -1749,7 +1837,7 @@
       "reviews": 18,
       "tokens": 62214090
     },
-    "ts": "2027-01-01T01:50:01Z",
+    "ts": "2027-01-01T01:51:01Z",
     "typical_minutes_by_tier": {
       "critical": 6.8,
       "low": 3.0,
@@ -1758,9 +1846,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
-      "eligible": 1,
-      "idle_minutes": 9.366666666666667,
+      "active": 1,
+      "eligible": 0,
+      "idle_minutes": 0.95,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1768,7 +1856,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2027-01-01T01:50:01Z",
+    "generated_at": "2027-01-01T01:51:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
