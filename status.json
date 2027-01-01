@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2027-01-01T19:19:02Z",
-  "generated_at": "2027-01-01T19:19:04Z",
+  "data_as_of": "2027-01-01T19:20:02Z",
+  "generated_at": "2027-01-01T19:20:03Z",
   "history": {
     "daily": [
       {
@@ -641,6 +641,22 @@
     "recent_events": [
       {
         "detail": null,
+        "kind": "label.sync_failed",
+        "number": null,
+        "repo": "dashpay/grovedb",
+        "run_id": null,
+        "ts": "2027-01-01T19:19:43Z"
+      },
+      {
+        "detail": "8eeb781a trigger=new_pr priority=0",
+        "kind": "head.queued",
+        "number": 3397,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": null,
+        "ts": "2027-01-01T19:19:41Z"
+      },
+      {
+        "detail": null,
         "kind": "check.synced",
         "number": 3337,
         "repo": "dashpay/dashpay-desktop",
@@ -942,22 +958,6 @@
         "repo": "dashpay/codeql-rust",
         "run_id": null,
         "ts": "2027-01-01T19:04:35Z"
-      },
-      {
-        "detail": null,
-        "kind": "label.review_now_missing",
-        "number": null,
-        "repo": "dashpay/base-sdk",
-        "run_id": null,
-        "ts": "2027-01-01T19:04:34Z"
-      },
-      {
-        "detail": null,
-        "kind": "label.review_now_missing",
-        "number": null,
-        "repo": "dashpay/tenderdash",
-        "run_id": null,
-        "ts": "2027-01-01T19:04:33Z"
       }
     ],
     "tokens_by_effort": [
@@ -1641,7 +1641,7 @@
       "configured": true,
       "forced": null,
       "last_probe": {
-        "at": "2027-01-01T19:16:47Z",
+        "at": "2027-01-01T19:19:45Z",
         "quota_exhausted": false,
         "reason": "gpt-6.3-astra answered"
       },
@@ -1654,11 +1654,11 @@
       "closed": 2147,
       "done": 21426,
       "failed": 283,
-      "queued": 2,
+      "queued": 3,
       "superseded": 6820
     },
     "ingest_error_streak": 0,
-    "ingest_last_at": "2027-01-01T19:15:02Z",
+    "ingest_last_at": "2027-01-01T19:19:42Z",
     "lane_pools": [
       {
         "pool": "compare",
@@ -1717,12 +1717,12 @@
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 653,
+        "age_seconds": 713,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2027-01-01T19:38:09Z",
-        "eligible_in_seconds": 1147,
+        "eligible_in_seconds": 1087,
         "number": 3392,
         "position": 1,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3392",
@@ -1736,12 +1736,12 @@
         "trigger": "new_pr"
       },
       {
-        "age_seconds": 241,
+        "age_seconds": 301,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2027-01-01T19:45:01Z",
-        "eligible_in_seconds": 1559,
+        "eligible_in_seconds": 1499,
         "number": 3394,
         "position": 2,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3394",
@@ -1753,6 +1753,25 @@
         "sha": "81b1ec8d190e2e6af232d40a2adbb43c409511dd",
         "title": "fix(platform): quote and spend from every address the wallet has a balance of",
         "trigger": "new_pr"
+      },
+      {
+        "age_seconds": 21,
+        "attempts": 0,
+        "author": "PastaPastaPasta",
+        "eligible": false,
+        "eligible_at": "2027-01-01T19:49:41Z",
+        "eligible_in_seconds": 1779,
+        "number": 3397,
+        "position": 3,
+        "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3397",
+        "prioritize_url": "https://github.com/dashpay/dashpay-desktop/pull/3397#issuecomment-new",
+        "priority": false,
+        "queued_at": "2027-01-01T19:19:41Z",
+        "reason": "debounce (more pushes may follow)",
+        "repo": "dashpay/dashpay-desktop",
+        "sha": "8eeb781aefc96eb3e4fef1daee5799fa4eb948f0",
+        "title": "test(engine): wait for the coins an abandon gives back",
+        "trigger": "new_pr"
       }
     ],
     "today": {
@@ -1762,7 +1781,7 @@
       "reviews": 312,
       "tokens": 1615827103
     },
-    "ts": "2027-01-01T19:19:02Z",
+    "ts": "2027-01-01T19:20:02Z",
     "typical_minutes_by_tier": {
       "critical": 6.7,
       "low": 3.0,
@@ -1773,7 +1792,7 @@
     "watchdog": {
       "active": 0,
       "eligible": 0,
-      "idle_minutes": 5.733333333333333,
+      "idle_minutes": 6.733333333333333,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1781,7 +1800,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2027-01-01T19:19:02Z",
+    "generated_at": "2027-01-01T19:20:02Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
