@@ -3668,7 +3668,7 @@ def test_local_rung_gets_one_short_try_before_the_next_model(
             "timeout_minutes": 30,
             "attempts": 1,
         },
-        {"model": "muse-ember-1.1", "reasoning": "max"},
+        {"model": "gpt-6.2-sol", "reasoning": "medium"},
     ]
     (skills_dir / "config.json").write_text(json.dumps(raw))
     cfg2 = cfg_mod.load(tmp_path / "config.toml")
@@ -3679,12 +3679,13 @@ def test_local_rung_gets_one_short_try_before_the_next_model(
     assert status == RunStatus.DONE
     p1 = [s for s in _reviewer_calls(lanes) if s.model != "gpt-6-astra"]
     local = [s for s in p1 if s.model == "glimmer"]
-    ember = [s for s in p1 if s.model == "muse-ember-1.1"]
+    sol = [s for s in p1 if s.model == "gpt-6.2-sol"]
+    assert {s.effort for s in sol} == {"medium"}
     roles = ["always-on", "general", "security-auditor"]
     assert local and all([s.role for s in local].count(r) <= 1 for r in roles)
     assert {s.timeout_seconds for s in local} == {30 * 60}
-    assert sorted(s.role for s in ember) == roles
-    assert {s.timeout_seconds for s in ember} == {cfg2.lane_timeout_minutes * 60}
+    assert sorted(s.role for s in sol) == roles
+    assert {s.timeout_seconds for s in sol} == {cfg2.lane_timeout_minutes * 60}
     assert "passed over `glimmer` (lane failed)" in gh.posted_reviews[0]["body"]
 
 

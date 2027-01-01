@@ -644,7 +644,16 @@ def test_local_engine_with_review_lanes_waiting_has_no_room():
     assert quota.read_local("b70", ENGINE, 1, fetch=never).remaining == 0.0
 
 
-@pytest.mark.parametrize("answer", [OSError("refused"), "<html>not metrics</html>"])
+@pytest.mark.parametrize(
+    "answer",
+    [
+        OSError("refused"),
+        "<html>not metrics</html>",
+        PAGE % (1, "??"),
+        PAGE % ("NaN", 0),
+        "vllm:num_requests_running 1",
+    ],
+)
 def test_local_engine_down_or_unreadable_is_a_quota_error(answer):
     def fetch(url: str) -> str:
         if isinstance(answer, Exception):
@@ -658,7 +667,8 @@ def test_local_engine_down_or_unreadable_is_a_quota_error(answer):
 
 
 def test_local_rung_falls_to_the_next_model_when_down_or_busy(conn, cfg, monkeypatch):
-    ladder = (LOCAL, MUSE)
+    fallback = LaneModel("phase1-reviewer", "gpt-6.2-sol", "medium")
+    ladder = (LOCAL, fallback)
     cfg = dataclasses.replace(cfg, local_engines={"b70": ENGINE})
     reader = lanepool.quota_reader(conn, cfg)
     pages: dict[str, Any] = {"page": PAGE % (1, 0)}
@@ -668,17 +678,18 @@ def test_local_rung_falls_to_the_next_model_when_down_or_busy(conn, cfg, monkeyp
             raise OSError("refused")
         return pages["page"]
 
-    monkeypatch.setattr(quota.read_local, "__defaults__", (0, fetch))
+    monkeypatch.setattr(quota, "_metrics_page", fetch)
     assert quota.choose(ladder, 0.15, reader).model is LOCAL
     pages["page"] = PAGE % (8, 0)
-    assert quota.choose(ladder, 0.15, reader).model is MUSE
+    assert quota.choose(ladder, 0.15, reader).model is fallback
+    assert quota.choose(ladder, 0.0, reader).model is fallback
     pages["page"] = None
-    assert quota.choose(ladder, 0.15, reader).model is MUSE
+    assert quota.choose(ladder, 0.15, reader).model is fallback
     pages["page"] = PAGE % (0, 0)
     line = lanepool.line_dir(cfg.work_dir / "lane-slots", "glimmer")
     line.mkdir(parents=True)
     ticket = line / lanepool.ticket_name(lanepool.RANK_LIVE_REVIEWER, 1)
     ticket.touch()
-    assert quota.choose(ladder, 0.15, reader).model is MUSE
+    assert quota.choose(ladder, 0.15, reader).model is fallback
     ticket.unlink()
     assert quota.choose(ladder, 0.15, reader).model is LOCAL

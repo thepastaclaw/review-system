@@ -1445,6 +1445,7 @@ def load(path: Path | None = None, *, skills_override: Path | None = None) -> Co
     p, s, i, r = t["paths"], t["scheduling"], t["identity"], t["retention"]
     skills_dir = (skills_override or Path(p["skills"])).expanduser()
     repos, specialists, policy, settings = load_skills_config(skills_dir)
+    local_engines = _local_engines(t.get("local_engines") or {})
     aliases = _review_like(t.get("review_like"), repos)
     repos, specialists = _with_aliases(aliases, repos, specialists)
     context = _context(t.get("context") or {})
@@ -1502,7 +1503,7 @@ def load(path: Path | None = None, *, skills_override: Path | None = None) -> Co
         dismiss_stale_when_disputed=bool(s.get("dismiss_stale_when_disputed", False)),
         watch_interval_seconds=max(0, int(s.get("watch_interval_seconds", 10))),
         phase_parallelism=max(0, int(s.get("phase_parallelism", 0))),
-        lane_pools=_lane_pools(s, t),
+        lane_pools=_lane_pools(s, t, local_engines),
         lane_deny_exec=_deny_exec((t.get("lanes") or {}).get("deny_exec", DEFAULT_LANE_DENY_EXEC)),
         refusal_fallback=str((t.get("lanes") or {}).get("refusal_fallback", "grok-4.7")).strip(),
         lane_correction_turns=min(
@@ -1540,7 +1541,7 @@ def load(path: Path | None = None, *, skills_override: Path | None = None) -> Co
         stepback=_stepback(t.get("stepback") or {}),
         webhook=_webhook(t.get("webhook") or {}),
         author_lanes=_author_lanes(t.get("author_lanes") or {}),
-        local_engines=_local_engines(t.get("local_engines") or {}),
+        local_engines=local_engines,
     )
 
 
@@ -1712,7 +1713,9 @@ REFUSAL_FALLBACK_SLOTS = 4  # the refusal fallback's pool when the config names 
 LOCAL_ENGINE_SLOTS = 4  # a local engine's pool when the config names none
 
 
-def _lane_pools(s: dict[str, Any], t: dict[str, Any]) -> dict[str, int]:
+def _lane_pools(
+    s: dict[str, Any], t: dict[str, Any], local_engines: dict[str, LocalEngine]
+) -> dict[str, int]:
     pools = {
         str(k): max(1, int(v))
         for k, v in (s.get("lane_pools", DEFAULT_LANE_POOLS) or {}).items()
@@ -1723,7 +1726,7 @@ def _lane_pools(s: dict[str, Any], t: dict[str, Any]) -> dict[str, int]:
     fallback = str((t.get("lanes") or {}).get("refusal_fallback", "grok-4.7")).strip()
     if fallback and fallback.split("-", 1)[0] != "gpt":
         pools.setdefault(fallback.split("-", 1)[0], REFUSAL_FALLBACK_SLOTS)
-    for engine in _local_engines(t.get("local_engines") or {}).values():
+    for engine in local_engines.values():
         if engine.pool:
             pools.setdefault(engine.pool, LOCAL_ENGINE_SLOTS)
     return pools

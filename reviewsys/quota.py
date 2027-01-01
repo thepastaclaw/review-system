@@ -373,7 +373,8 @@ def _zai(mgmt: Management, source: QuotaSource) -> list[QuotaStatus]:
 
 LOCAL_TIMEOUT_S = 5
 _LOCAL_REQUESTS = re.compile(
-    r"^vllm:num_requests_(running|waiting)(?:\{[^}]*\})?\s+([0-9.eE+]+)\s*$", re.MULTILINE
+    r"^vllm:num_requests_(running|waiting)(?:\{[^}]*\})?[ \t]+(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)[ \t\r]*$",
+    re.MULTILINE,
 )
 
 
@@ -386,19 +387,19 @@ def read_local(
     name: str,
     engine: LocalEngine | None,
     waiting: int = 0,
-    fetch: Callable[[str], str] = _metrics_page,
+    fetch: Callable[[str], str] | None = None,
 ) -> QuotaStatus:
     if engine is None:
         raise QuotaError(f"no [local_engines.{name}] in config.toml")
     if waiting:
         return QuotaStatus(account=name, windows=(Window("lanes (review lanes waiting)", 0.0),))
     try:
-        page = fetch(engine.metrics_url)
+        page = (fetch or _metrics_page)(engine.metrics_url)
     except (OSError, http.client.HTTPException) as exc:
         raise QuotaError(f"local engine {name} does not answer: {exc}") from exc
     counts = _LOCAL_REQUESTS.findall(page)
-    if "running" not in {kind for kind, _ in counts}:
-        raise QuotaError(f"local engine {name}: no request count on its metrics page")
+    if {kind for kind, _ in counts} != {"running", "waiting"}:
+        raise QuotaError(f"local engine {name}: missing running or waiting request count")
     busy = sum(float(n) for _, n in counts)
     return QuotaStatus(
         account=name, windows=(Window("capacity", max(0.0, 1.0 - busy / engine.max_requests)),)
@@ -517,7 +518,7 @@ def choose(
                 Skipped(lm.model, f"{lm.quota.provider} quota lookup failed", str(exc)[:600])
             )
             continue
-        if status.remaining >= reserve:
+        if status.remaining >= reserve and (lm.quota.provider != "local" or status.remaining > 0):
             return Choice(lm, f"{lm.quota.provider} quota: {status.describe()}", tuple(passed))
         passed.append(
             Skipped(
