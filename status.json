@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2027-01-02T08:53:02Z",
-  "generated_at": "2027-01-02T08:53:03Z",
+  "data_as_of": "2027-01-02T08:54:00Z",
+  "generated_at": "2027-01-02T08:54:03Z",
   "history": {
     "daily": [
       {
@@ -635,7 +635,7 @@
           },
           "wait": {
             "median_seconds": 10,
-            "n": 1249,
+            "n": 1250,
             "p90_seconds": 73
           }
         }
@@ -644,6 +644,30 @@
       "window_days": 7
     },
     "recent_events": [
+      {
+        "detail": null,
+        "kind": "phase1.model_selected",
+        "number": 3411,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": 28499,
+        "ts": "2027-01-02T08:54:01Z"
+      },
+      {
+        "detail": null,
+        "kind": "check.synced",
+        "number": 3411,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": null,
+        "ts": "2027-01-02T08:53:37Z"
+      },
+      {
+        "detail": "attempt 1 sha=1d69b980",
+        "kind": "run.spawned",
+        "number": 3411,
+        "repo": "dashpay/dashpay-desktop",
+        "run_id": 28499,
+        "ts": "2027-01-02T08:53:36Z"
+      },
       {
         "detail": null,
         "kind": "check.synced",
@@ -939,30 +963,6 @@
         "repo": "dashpay/dashpay-desktop",
         "run_id": 28492,
         "ts": "2027-01-02T08:24:03Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 3431,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": 28492,
-        "ts": "2027-01-02T08:24:03Z"
-      },
-      {
-        "detail": null,
-        "kind": "thread.answered",
-        "number": 3431,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": 28492,
-        "ts": "2027-01-02T08:24:03Z"
-      },
-      {
-        "detail": null,
-        "kind": "late.gated",
-        "number": 3431,
-        "repo": "dashpay/dashpay-desktop",
-        "run_id": 28492,
-        "ts": "2027-01-02T08:23:49Z"
       }
     ],
     "tokens_by_effort": [
@@ -1605,14 +1605,95 @@
       "findings_posted": 31077,
       "reviews": 22002,
       "reviews_imported": 2245,
-      "runs": 28498,
+      "runs": 28499,
       "tokens_in": 220085944195,
       "tokens_out": 2206757253,
       "tokens_total": 222292701448
     }
   },
   "live": {
-    "active": [],
+    "active": [
+      {
+        "attempt": 1,
+        "author": "PastaPastaPasta",
+        "deadline_at": "2027-01-02T14:53:36Z",
+        "deadline_in_seconds": 21576,
+        "degraded": false,
+        "elapsed_seconds": 24,
+        "findings": null,
+        "heartbeat_age_seconds": 8,
+        "heartbeat_at": "2027-01-02T08:53:52Z",
+        "id": 28499,
+        "lanes": [],
+        "live_lanes": [],
+        "number": 3411,
+        "overdue": false,
+        "own_key": null,
+        "phase": "context",
+        "position": 1,
+        "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3411",
+        "priority": true,
+        "progress": 0.029,
+        "queue": "live",
+        "queued_at": "2027-01-02T08:37:57Z",
+        "remaining_seconds": 818,
+        "repo": "dashpay/dashpay-desktop",
+        "sha": "1d69b9801c0029ac9fc669616b10d7809ededf6b",
+        "started_at": "2027-01-02T08:53:36Z",
+        "status": "running",
+        "steps": [
+          {
+            "info": {},
+            "name": "worktree",
+            "seconds": 6,
+            "started_at": "2027-01-02T08:53:37Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "selection": [
+                "rust-quality",
+                "security-auditor"
+              ]
+            },
+            "name": "select",
+            "seconds": 9,
+            "started_at": "2027-01-02T08:53:43Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "method": "llm:gpt-6.3-astra",
+              "reasoning": "The intricate changes to route_send_by, route_awaits_answer and route_stops in rust/crates/dw-engine/src/send/route.rs directly control whether a second payment executes automatically or requires explicit user confirmation, affecting funds movement and duplicate-payment prevention.",
+              "tier": "critical"
+            },
+            "name": "triage",
+            "seconds": 8,
+            "started_at": "2027-01-02T08:53:44Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "context",
+            "seconds": 8,
+            "started_at": "2027-01-02T08:53:52Z",
+            "status": "running"
+          }
+        ],
+        "tier": "critical",
+        "title": "feat(send): ask before paying an address again while an earlier payment to it has no answer",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "trigger": "mention",
+        "upcoming": [
+          "phase1",
+          "phase2",
+          "verify2",
+          "publish"
+        ],
+        "wait_seconds": 939
+      }
+    ],
     "audit": {
       "audited": 118,
       "enabled": false,
@@ -1628,7 +1709,7 @@
       "would_block": 23
     },
     "capacity": {
-      "live_in_flight": 0,
+      "live_in_flight": 1,
       "max_runs": 30,
       "maximum": 18,
       "priority_overflow": 6,
@@ -1659,7 +1740,8 @@
       "closed": 2152,
       "done": 21527,
       "failed": 283,
-      "queued": 2,
+      "queued": 1,
+      "running": 1,
       "superseded": 6826
     },
     "ingest_error_streak": 0,
@@ -1693,7 +1775,7 @@
         "pool": "gpt",
         "running": 0,
         "slots": 18,
-        "waiting": 0
+        "waiting": 1
       },
       {
         "pool": "grok",
@@ -1715,40 +1797,21 @@
       }
     ],
     "last_run_done_at": "2027-01-02T08:48:26Z",
-    "last_run_started_at": "2027-01-02T08:45:09Z",
+    "last_run_started_at": "2027-01-02T08:53:36Z",
     "median_run_minutes": 7.533333333333333,
-    "notify_last_at": "2027-01-02T08:50:56Z",
-    "oldest_queued_at": "2027-01-02T08:37:57Z",
+    "notify_last_at": "2027-01-02T08:53:18Z",
+    "oldest_queued_at": "2027-01-02T08:52:33Z",
     "priority_queued": 0,
     "queued": [
       {
-        "age_seconds": 905,
-        "attempts": 0,
-        "author": "PastaPastaPasta",
-        "eligible": false,
-        "eligible_at": "2027-01-02T09:07:57Z",
-        "eligible_in_seconds": 895,
-        "number": 3411,
-        "position": 1,
-        "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3411",
-        "prioritize_url": "https://github.com/dashpay/dashpay-desktop/issues/3411#issuecomment-8292570377",
-        "priority": false,
-        "queued_at": "2027-01-02T08:37:57Z",
-        "reason": "debounce (more pushes may follow)",
-        "repo": "dashpay/dashpay-desktop",
-        "sha": "1d69b9801c0029ac9fc669616b10d7809ededf6b",
-        "title": "feat(send): ask before paying an address again while an earlier payment to it has no answer",
-        "trigger": "new_push"
-      },
-      {
-        "age_seconds": 29,
+        "age_seconds": 87,
         "attempts": 0,
         "author": "PastaPastaPasta",
         "eligible": false,
         "eligible_at": "2027-01-02T09:22:33Z",
-        "eligible_in_seconds": 1771,
+        "eligible_in_seconds": 1713,
         "number": 3449,
-        "position": 2,
+        "position": 1,
         "pr_url": "https://github.com/dashpay/dashpay-desktop/pull/3449",
         "prioritize_url": "https://github.com/dashpay/dashpay-desktop/pull/3449#issuecomment-new",
         "priority": false,
@@ -1767,7 +1830,7 @@
       "reviews": 86,
       "tokens": 361607691
     },
-    "ts": "2027-01-02T08:53:02Z",
+    "ts": "2027-01-02T08:54:00Z",
     "typical_minutes_by_tier": {
       "critical": 6.9,
       "low": 3.0,
@@ -1776,9 +1839,9 @@
       "unknown": 0.5
     },
     "watchdog": {
-      "active": 0,
+      "active": 1,
       "eligible": 0,
-      "idle_minutes": 7.883333333333334,
+      "idle_minutes": 0.4166666666666667,
       "ingest_stale": false,
       "stuck": false
     }
@@ -1786,7 +1849,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2027-01-02T08:53:02Z",
+    "generated_at": "2027-01-02T08:54:00Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
