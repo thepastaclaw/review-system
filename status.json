@@ -1,6 +1,6 @@
 {
-  "data_as_of": "2027-01-02T00:54:01Z",
-  "generated_at": "2027-01-02T00:54:04Z",
+  "data_as_of": "2027-01-02T00:55:01Z",
+  "generated_at": "2027-01-02T00:55:04Z",
   "history": {
     "daily": [
       {
@@ -986,9 +986,9 @@
       },
       {
         "effort": "medium",
-        "lanes": 28894,
-        "tokens_in": 6660705090,
-        "tokens_out": 61145272
+        "lanes": 28897,
+        "tokens_in": 6660946532,
+        "tokens_out": 61147590
       },
       {
         "effort": "high",
@@ -1075,11 +1075,11 @@
         "tokens_out": 6933601
       },
       {
-        "avg_tokens_per_lane": 755366.0,
-        "lanes": 30290,
+        "avg_tokens_per_lane": 755299.0,
+        "lanes": 30293,
         "model": "gpt-6.3-astra",
-        "tokens_in": 22747673991,
-        "tokens_out": 132352832
+        "tokens_in": 22747915433,
+        "tokens_out": 132355150
       },
       {
         "avg_tokens_per_lane": 1924188.0,
@@ -1099,8 +1099,8 @@
     "tokens_by_run": [
       {
         "run_id": 28421,
-        "tokens_in": 440314,
-        "tokens_out": 3327
+        "tokens_in": 681756,
+        "tokens_out": 5645
       },
       {
         "run_id": 28420,
@@ -1599,16 +1599,16 @@
       }
     ],
     "totals": {
-      "avg_tokens_per_completed_review": 9722596,
+      "avg_tokens_per_completed_review": 9722607,
       "completed_reviews": 22831,
       "findings": 281213,
       "findings_posted": 30988,
       "reviews": 21941,
       "reviews_imported": 2245,
       "runs": 28421,
-      "tokens_in": 219771861275,
-      "tokens_out": 2204733581,
-      "tokens_total": 221976594856
+      "tokens_in": 219772102717,
+      "tokens_out": 2204735899,
+      "tokens_total": 221976838616
     }
   },
   "live": {
@@ -1617,12 +1617,16 @@
         "attempt": 1,
         "author": "QuantumExplorer",
         "deadline_at": "2027-01-02T06:49:35Z",
-        "deadline_in_seconds": 21334,
+        "deadline_in_seconds": 21274,
         "degraded": false,
-        "elapsed_seconds": 266,
-        "findings": null,
+        "elapsed_seconds": 326,
+        "findings": {
+          "blocking": 0,
+          "nitpick": 0,
+          "suggestion": 0
+        },
         "heartbeat_age_seconds": 11,
-        "heartbeat_at": "2027-01-02T00:53:50Z",
+        "heartbeat_at": "2027-01-02T00:54:50Z",
         "id": 28421,
         "lanes": [
           {
@@ -1634,31 +1638,50 @@
             "status": "completed",
             "tokens_in": 440314,
             "tokens_out": 3327
-          }
-        ],
-        "live_lanes": [
+          },
           {
+            "attempt": 1,
             "effort": "medium",
-            "line_position": null,
             "model": "gpt-6.3-astra",
             "phase": "verify1",
-            "pool": "gpt",
             "role": "verifier",
-            "since_seconds": 12,
-            "state": "running"
+            "status": "completed",
+            "tokens_in": 89273,
+            "tokens_out": 516
+          },
+          {
+            "attempt": 1,
+            "effort": "medium",
+            "model": "gpt-6.3-astra",
+            "phase": "phase2",
+            "role": "general",
+            "status": "completed",
+            "tokens_in": 91479,
+            "tokens_out": 1255
+          },
+          {
+            "attempt": 1,
+            "effort": "medium",
+            "model": "gpt-6.3-astra",
+            "phase": "verify2",
+            "role": "verifier",
+            "status": "completed",
+            "tokens_in": 60690,
+            "tokens_out": 547
           }
         ],
+        "live_lanes": [],
         "number": 8417,
         "overdue": false,
         "own_key": null,
-        "phase": "verify1",
+        "phase": "publish",
         "position": 1,
         "pr_url": "https://github.com/dashpay/platform/pull/8417",
         "priority": true,
-        "progress": 0.429,
+        "progress": 0.976,
         "queue": "live",
         "queued_at": "2027-01-02T00:49:10Z",
-        "remaining_seconds": 88,
+        "remaining_seconds": 4,
         "repo": "dashpay/platform",
         "sha": "687b08320aff6e54413139942718508cc4397e20",
         "started_at": "2027-01-02T00:49:35Z",
@@ -1713,36 +1736,77 @@
             "status": "ok"
           },
           {
-            "info": {},
+            "info": {
+              "blockers": 0,
+              "findings": 0
+            },
             "name": "verify1",
-            "seconds": 12,
+            "seconds": 16,
             "started_at": "2027-01-02T00:53:49Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "admit_phase2": true,
+              "blockers": 0,
+              "phase2_effort": "medium",
+              "tier": "low"
+            },
+            "name": "gate",
+            "seconds": 0,
+            "started_at": "2027-01-02T00:54:05Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "roles": [
+                "general"
+              ]
+            },
+            "lanes_done": 1,
+            "lanes_left": [],
+            "lanes_total": 1,
+            "name": "phase2",
+            "seconds": 39,
+            "started_at": "2027-01-02T00:54:05Z",
+            "status": "ok"
+          },
+          {
+            "info": {
+              "blockers": 0,
+              "findings": 0
+            },
+            "name": "verify2",
+            "seconds": 17,
+            "started_at": "2027-01-02T00:54:44Z",
+            "status": "ok"
+          },
+          {
+            "info": {},
+            "name": "publish",
+            "seconds": 0,
+            "started_at": "2027-01-02T00:55:01Z",
             "status": "running"
           }
         ],
         "tier": "low",
         "title": "fix(kotlin-example-app): leave a null creation time out of a delete by values",
-        "tokens_in": 440314,
-        "tokens_out": 3327,
+        "tokens_in": 681756,
+        "tokens_out": 5645,
         "trigger": "new_pr",
-        "upcoming": [
-          "gate",
-          "phase2",
-          "verify2",
-          "publish"
-        ],
+        "upcoming": [],
         "wait_seconds": 25
       },
       {
         "attempt": 1,
         "author": "PastaPastaPasta",
         "deadline_at": "2027-01-02T06:45:48Z",
-        "deadline_in_seconds": 21107,
+        "deadline_in_seconds": 21047,
         "degraded": false,
-        "elapsed_seconds": 493,
+        "elapsed_seconds": 553,
         "findings": null,
-        "heartbeat_age_seconds": 13,
-        "heartbeat_at": "2027-01-02T00:53:48Z",
+        "heartbeat_age_seconds": 12,
+        "heartbeat_at": "2027-01-02T00:54:49Z",
         "id": 28420,
         "lanes": [
           {
@@ -1794,7 +1858,7 @@
             "phase": "phase1",
             "pool": "glimmer",
             "role": "general",
-            "since_seconds": 472,
+            "since_seconds": 532,
             "state": "running"
           }
         ],
@@ -1880,7 +1944,7 @@
             ],
             "lanes_total": 2,
             "name": "phase1",
-            "seconds": 472,
+            "seconds": 532,
             "started_at": "2027-01-02T00:46:09Z",
             "status": "running"
           }
@@ -1975,7 +2039,7 @@
       },
       {
         "pool": "gpt",
-        "running": 1,
+        "running": 0,
         "slots": 18,
         "waiting": 0
       },
@@ -2001,7 +2065,7 @@
     "last_run_done_at": "2027-01-02T00:48:16Z",
     "last_run_started_at": "2027-01-02T00:49:35Z",
     "median_run_minutes": 9.383333333333333,
-    "notify_last_at": "2027-01-02T00:51:51Z",
+    "notify_last_at": "2027-01-02T00:54:14Z",
     "oldest_queued_at": null,
     "priority_queued": 0,
     "queued": [],
@@ -2012,7 +2076,7 @@
       "reviews": 7,
       "tokens": 33358855
     },
-    "ts": "2027-01-02T00:54:01Z",
+    "ts": "2027-01-02T00:55:01Z",
     "typical_minutes_by_tier": {
       "critical": 6.8,
       "low": 3.0,
@@ -2023,7 +2087,7 @@
     "watchdog": {
       "active": 2,
       "eligible": 0,
-      "idle_minutes": 4.45,
+      "idle_minutes": 5.45,
       "ingest_stale": false,
       "stuck": false
     }
@@ -2031,7 +2095,7 @@
   "rounds": {
     "ceiling": 5.0,
     "definition": "A round is a distinct head commit of a PR that got its own review from the bot, including one stopped at the Phase-1 gate: a `reviews` row with phase 'preliminary' or 'final' and imported=0, counted once per (repo, number, sha). Carried heads, CI updates and conversation follow-ups reuse a reviewed sha and add no round. Completed PRs (merged or abandoned, both closed) are those no longer open, dated by the moment the poll saw them close (prs.updated_at, which a closed PR is never touched after). Only completed PRs with at least one round count. Rounds to first APPROVE is the position of the first round whose sha received an APPROVE verdict, among PRs that got one. Only enabled repos count. Target: mean <= 4, ceiling 5; a repo is flagged only at n >= 5.",
-    "generated_at": "2027-01-02T00:54:01Z",
+    "generated_at": "2027-01-02T00:55:01Z",
     "min_n": 5,
     "overall": {
       "above_ceiling": false,
